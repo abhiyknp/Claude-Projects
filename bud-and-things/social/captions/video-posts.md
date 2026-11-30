@@ -1,6 +1,6 @@
 # Captions for the Berry Blast and tealights videos and stills
 
-The Berry Blast captions work before and after launch. The tealights captions (`TLREEL`, `TLPOST`) are written for the **pre-launch** wording; build the videos with `node video/make.js ... --state open` for the post-launch versions ("Now open"), and change those captions to match. The tealights video shows the Coming soon page on the laptop, so **if the shop is already open, do not post the tealights video or post as they are** (the screen would be out of date). Re-shoot the screen with the live shop and change "Opening soon" in `video/make.js`. No prices are quoted here (pricing is under review); the caption says to check the site.
+The Berry Blast captions work before and after launch. The tealights captions (`TLREEL`, `TLPOST`) and videos are now the **post-launch** versions ("Now open"). For a pre-launch version, build with `node video/make.js ... --state soon` and say "opening soon, join the list" in the caption. The laptop in the tealights video shows the old Coming soon page. The "Now open" wording frames it as where it began ("Something small began here"), which is true. Post only when the shop is really open, and re-shoot the screen with the live shop when you can. No prices are quoted here (pricing is under review); the caption says to check the site.
 
 Add music in Instagram's library when you post: the exported videos are silent on purpose. The Berry Blast frames show a book page, which is fine for a mood post, but avoid close-ups of the text.
 
@@ -42,20 +42,20 @@ Check the site for stock. Link in bio.
 
 ### TLREEL-IG · Reel · ribbon and tealights (`reel-tealights-ribbon.mp4`)
 ```text
-Something small is beginning to grow. 🌱
+Something small began here. 🌱
 
 BUD & THINGS by Ashi: hand-poured candles and Jesmonite objects, made in small batches in Greater Noida. These tiny lights are where it started.
 
-We're opening soon. Join the list at the link in bio and be the first to know.
+We're open. Everything is on the site, link in bio.
 
 #budandthings #byashi #handpouredcandles #tealights #greaternoida
 ```
 
 ### TLREEL-YT · Short · ribbon and tealights
 ```text
-Something small is beginning to grow | BUD & THINGS by Ashi
+Something small began here | BUD & THINGS by Ashi
 
-Hand-poured tealights, made in small batches in Greater Noida. Opening soon: join the list at budandthings.com
+Hand-poured tealights, made in small batches in Greater Noida. Now open: budandthings.com
 #handpouredcandles #tealights #Shorts
 ```
 
@@ -63,9 +63,9 @@ Hand-poured tealights, made in small batches in Greater Noida. Opening soon: joi
 ```text
 Small lights, made by hand. 🕯️
 
-Hand-poured tealights in sunflower, rose and violet shapes, from our first pour. We're opening soon.
+Hand-poured tealights in sunflower, rose and violet shapes, from our first pour. We're open.
 
-Join the list at the link in bio.
+Link in bio.
 
 #budandthings #byashi #tealights #handpouredcandles #greaternoida
 ```
@@ -105,7 +105,7 @@ A short film from our table: a flame, a ribbon and a row of hand-poured tealight
 |---|---|---|
 | `v-bb-story.png` (still) | "Would you light it?" (already on the image) | **Poll**: Yes / Too pretty to light |
 | `v-tl-story.png` (still) | "Which colour first?" (on the image) | **Poll** or **quiz**: yellow / pink / purple |
-| `story-tealights-join-list.mp4` (video) | "Opening soon. Tap the link to join the list" | **Link sticker** to the site (leave the space below the text clear) |
+| `story-tealights-join-list.mp4` (video) | "Now open. Tap the link to shop" | **Link sticker** to the site (leave the space below the text clear) |
 | Share the Berry Blast Reel to your Story | "New Reel" | Question sticker: "What scent next?" |
 
 ## Held back
