@@ -60,7 +60,7 @@ Needs Node and Playwright (`npm i -D playwright`, then `npx playwright install c
 
 - Product name, price, type and scent are read from the catalogue, so they cannot drift from the site. Wrap words in `*stars*` to make them gold italic.
 - Set `"price": false` on an entry, or `"showPrices": false` in `brand.json`, to hide prices.
-- The templates use the site's own logo files (`prototype/assets/logo-primary-reverse.webp` on maroon, `logo-primary.webp` on cream) and fonts (Playfair Display, Montserrat). Nothing is copied or edited.
+- **Brand assets come only from the website's Silk theme** (`prototype/assets/silk/`): `logo-stacked.webp` (red and gold leaves with the gold wordmark), `leaf.webp`, `emblem.webp` (profile picture), `logo-horizontal.webp`, and the `velvet.webp` background, plus the site's fonts (Playfair Display, Montserrat). Nothing is copied or edited. The older terracotta logo set (`logo-primary*.webp`, and the `brand/` folder's v1.0 kit) is **not** used.
 
 ### About the product pictures (please read)
 

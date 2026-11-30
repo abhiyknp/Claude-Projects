@@ -12,9 +12,10 @@ const OUT = path.resolve(ROOT, arg('out') || 'ready-video'); fs.mkdirSync(OUT, {
 const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'bt-video-'));
 const brand = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8'));
 
+const STATE = arg('state') === 'open' ? 'open' : 'soon';   // open = the shop is live
 const TEXT = {
   berryName: 'Berry Blast', berrySub: 'Hand-poured candle',
-  tlHook: 'Something small<br>is *beginning to grow.*', tlSoon: 'Opening soon · *link in bio*', tlStory: 'Opening soon<br>*Tap the link* to join the list',
+  tlHook: STATE === 'open' ? 'Something small<br>*began here.*' : 'Something small<br>is *beginning to grow.*', tlSoon: STATE === 'open' ? 'Now open · *link in bio*' : 'Opening soon · *link in bio*', tlStory: STATE === 'open' ? 'Now open<br>*Tap the link* to shop' : 'Opening soon<br>*Tap the link* to join the list',
   endLine: 'Made by hand in Greater Noida', endCta: 'budandthings.com · Link in bio',
   ai: 'AI-generated visual · not product footage',
 };
@@ -29,14 +30,14 @@ body{position:relative;font-family:Montserrat,sans-serif;color:#F8F0E4}em{font-s
 const em = (s) => s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
 const OV = {
   'bb-lower': `<div class="abs" style="top:1330px;gap:18px;text-shadow:0 2px 18px rgba(0,0,0,.8)"><div class="cap">${TEXT.berryName}</div><div style="font:italic 500 62px/1 'Playfair Display'">${TEXT.berrySub}</div></div>`,
-  'tl-band': `<div style="position:absolute;left:0;right:0;top:1660px;height:260px;background:linear-gradient(180deg,rgba(122,18,41,0),#7A1229 28%,#5C0D1F);"></div><div class="abs cap" style="top:1850px;font-size:22px;color:#F3D79B">BUD &amp; THINGS by Ashi</div>`,
+  'tl-band': `<div style="position:absolute;left:0;right:0;top:1660px;height:260px;background:linear-gradient(180deg,rgba(69,10,19,0),#450A13 30%,#2A0610);"></div><div style="position:absolute;left:350px;top:1815px;width:380px;aspect-ratio:1400/320;background:url(../../prototype/assets/silk/logo-horizontal.webp) center/contain no-repeat"></div>`,
   'tl-hook': `<div class="pill" style="top:1130px">${em(TEXT.tlHook)}</div>`,
   'tl-soon': `<div class="pill" style="top:1130px;font-size:50px">${em(TEXT.tlSoon)}</div>`,
   'tl-story': `<div class="pill" style="top:1130px;font-size:48px">${em(TEXT.tlStory)}</div>`,
   'ai-label': `<div style="position:absolute;left:50px;top:300px;padding:16px 24px;background:rgba(21,2,6,.78);border:2px solid #F8F0E4;border-radius:10px;font:700 26px/1 Montserrat;letter-spacing:.1em;text-transform:uppercase">${TEXT.ai}</div>`,
 };
-const END = `<div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,#8F1834,#7A1229 62%,#5C0D1F);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;text-align:center">
-<div style="width:640px;aspect-ratio:960/549;background:url(../../prototype/assets/logo-primary-reverse.webp) center/contain no-repeat"></div>
+const END = `<div style="position:absolute;inset:0;background:linear-gradient(rgba(21,2,6,.2),rgba(21,2,6,.4)),url(../../prototype/assets/silk/velvet.webp) center/cover,#450A13;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;text-align:center">
+<div style="width:600px;aspect-ratio:1240/944;background:url(../../prototype/assets/silk/logo-stacked.webp) center/contain no-repeat"></div>
 <div style="width:150px;height:3px;background:#D6A34A"></div><div style="font:italic 500 46px/1.3 'Playfair Display';color:#F3D79B">${TEXT.endLine}</div>
 <div class="cap" style="color:#F8F0E4;letter-spacing:.2em;font-size:28px">${TEXT.endCta}</div><div class="cap" style="font-size:24px">${brand.handle}</div></div>`;
 

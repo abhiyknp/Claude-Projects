@@ -14,8 +14,8 @@ BUD & THINGS by Ashi | Candles & Gifts
 
 ## Step 2 · Profile picture (2 min)
 
-- [ ] Upload `account-assets/profile-picture-1080.png` (maroon, gold leaf, wordmark). Instagram crops it to a circle; the design already leaves room.
-  It is built from the website's own leaf mark and wordmark, recoloured gold and cream on Silk maroon.
+- [ ] Upload `account-assets/profile-picture-1080.png` (the website's round emblem on its velvet-maroon background). Instagram crops it to a circle, and the emblem is already round.
+  It uses the website's own Silk emblem file, unchanged.
 
 ## Step 3 · Bio (5 min)
 

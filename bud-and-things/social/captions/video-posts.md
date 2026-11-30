@@ -1,6 +1,6 @@
 # Captions for the Berry Blast and tealights videos and stills
 
-All are written for the **pre-launch** wording. The tealights video shows the Coming soon page on the laptop, so **if the shop is already open, do not post the tealights video or post as they are** (the screen would be out of date). Re-shoot the screen with the live shop and change "Opening soon" in `video/make.js`. No prices are quoted here (pricing is under review); the caption says to check the site.
+The Berry Blast captions work before and after launch. The tealights captions (`TLREEL`, `TLPOST`) are written for the **pre-launch** wording; build the videos with `node video/make.js ... --state open` for the post-launch versions ("Now open"), and change those captions to match. The tealights video shows the Coming soon page on the laptop, so **if the shop is already open, do not post the tealights video or post as they are** (the screen would be out of date). Re-shoot the screen with the live shop and change "Opening soon" in `video/make.js`. No prices are quoted here (pricing is under review); the caption says to check the site.
 
 Add music in Instagram's library when you post: the exported videos are silent on purpose. The Berry Blast frames show a book page, which is fine for a mood post, but avoid close-ups of the text.
 
@@ -75,6 +75,28 @@ Join the list at the link in bio.
 Cosy candle night ideas: a hand-poured berry candle | India
 
 A hand-poured candle with a berries scent, made in small batches. Cosy night, quiet corner, candlelight. Keep dried grasses and paper away from the flame.
+```
+
+### CINE-IG · Reel · the cinematic film (`cinematic-moonlight-and-ribbon.mp4`, built with `--state open`)
+```text
+Meet me in the moonlight. 🕯️
+
+A flame. A quiet night. And where it all started: a laptop, a ribbon, and a table of tiny lights. Something small began here.
+
+BUD & THINGS by Ashi is open. Hand-poured candles and Jesmonite objects, made in small batches in Greater Noida. Link in bio.
+
+Light your candles safely: keep dried grasses and paper away from the flame, and never leave it unattended.
+
+#budandthings #byashi #handpouredcandles #candlenight #greaternoida
+```
+Post only once the shop is really open. Add a royalty-free track in Instagram.
+
+### CINE-YT · Short · the cinematic film
+```text
+Meet me in the moonlight | BUD & THINGS by Ashi
+
+A short film from our table: a flame, a ribbon and a row of hand-poured tealights. Hand-poured candles and Jesmonite objects, made in small batches in Greater Noida. budandthings.com
+#handpouredcandles #candlenight #Shorts
 ```
 
 ## Stories (text you type on the Story)
