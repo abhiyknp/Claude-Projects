@@ -51,7 +51,7 @@ const priceHtml = (price, post) => (brand.showPrices && post.price !== false && 
 
 function build(post) {
   const pr = product(post);
-  const f = { icon: esc(post.icon || ''), site: esc(brand.site), kicker: esc(post.kicker || ''), title: em(post.title || ''), sub: em(post.sub || ''),
+  const f = { pos: esc(post.pos || '50'), ty: esc(post.ty || '1040'), pos_x: esc(post.pos_x || '50'), band_html: post.band ? '<div class="band"></div>' : '', icon: esc(post.icon || ''), site: esc(brand.site), kicker: esc(post.kicker || ''), title: em(post.title || ''), sub: em(post.sub || ''),
     name: esc(post.name || pr.name || ''), meta: esc(post.meta || pr.meta || ''),
     price_html: priceHtml(post.price ?? pr.price, post), badge_html: post.badge ? `<div class="badge">${esc(post.badge)}</div>` : '' };
   f.photo_url = photo(post.photo || pr.img, post.id);

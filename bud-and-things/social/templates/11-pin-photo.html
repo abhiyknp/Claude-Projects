@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="size" content="1000x1500"><link rel="stylesheet" href="base.css">
+<style>
+html, body { width: 1000px; }
+.canvas { width: 1000px; height: 1500px; justify-content: flex-end; padding: 0 80px 80px; gap: 20px; text-align: center; background: #150206 url('{{photo_url}}') 50% {{pos}}% / cover no-repeat; }
+.canvas::before { content: ''; position: absolute; inset: auto 0 0 0; height: 640px; background: linear-gradient(180deg, rgba(21,2,6,0), rgba(21,2,6,.9)); }
+.canvas > * { position: relative; }
+h1 { font: 500 80px/1.08 var(--serif); text-shadow: 0 2px 20px rgba(0,0,0,.6); }
+.canvas .logo { width: 200px; }
+</style></head><body>
+<div class="canvas on-maroon"><div class="kicker">{{kicker}}</div><h1 data-fit>{{title}}</h1><span class="foot">{{site}}</span><div class="logo rev"></div></div></body></html>

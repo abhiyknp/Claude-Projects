@@ -9,7 +9,7 @@ let bad = 0; const err = (m) => { bad++; console.log('FAIL ' + m); };
 const LIMIT = { IG: 2200, YT: 5000, PIN: 800 };
 const blocks = (txt) => [...txt.matchAll(/^### ([\w-]+)[^\n]*\n```text\n([\s\S]*?)```/gm)].map((m) => ({ id: m[1], body: m[2].trimEnd() }));
 const ids = new Set(), all = [];
-for (const f of ['captions/instagram.md', 'captions/youtube-pinterest.md']) for (const b of blocks(rd(f))) { ids.add(b.id); all.push({ ...b, f }); }
+for (const f of ['captions/instagram.md', 'captions/youtube-pinterest.md', 'captions/video-posts.md']) for (const b of blocks(rd(f))) { ids.add(b.id); all.push({ ...b, f }); }
 for (const b of all) {
   const kind = b.id.endsWith('-IG') || b.id.startsWith('FB-') ? 'IG' : b.id.endsWith('-YT') ? 'YT' : 'PIN';
   const len = [...b.body].length;

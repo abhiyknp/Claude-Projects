@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="size" content="1080x1920"><link rel="stylesheet" href="base.css">
+<style>
+.canvas { height: 1920px; padding: 0 90px; }
+.canvas::before { content: ''; position: absolute; inset: auto 0 0 0; height: 900px; background: linear-gradient(180deg, rgba(21,2,6,0), rgba(21,2,6,.9)); }
+.canvas > * { position: relative; }
+.txt { position: absolute; left: 90px; right: 90px; top: 1040px; text-align: center; display: flex; flex-direction: column; gap: 26px; align-items: center; }
+h1 { font: 500 92px/1.08 var(--serif); text-shadow: 0 2px 24px rgba(0,0,0,.7); }
+.slot { position: absolute; left: 140px; right: 140px; top: 1330px; height: 200px; }
+.guides .slot { outline: 2px dashed var(--gold); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 260px; background: linear-gradient(180deg, rgba(122,18,41,0), #7A1229 28%, #5C0D1F); }
+.canvas .logo { position: absolute; width: 200px; bottom: 60px; left: 440px; }
+</style></head><body>
+<div class="canvas story on-maroon" style="background: #150206 url('{{photo_url}}') 50% {{pos}}% / cover no-repeat">
+{{band_html}}<div class="txt" style="top:{{ty}}px"><div class="kicker">{{kicker}}</div><h1 data-fit>{{title}}</h1></div><div class="slot"></div><div class="logo rev"></div></div></body></html>

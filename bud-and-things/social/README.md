@@ -10,6 +10,8 @@ Everything for Instagram, YouTube Shorts, WhatsApp and Pinterest from launch (Fr
 | [OUTREACH.md](OUTREACH.md) | Ready-to-send messages: friends, creators, businesses, offices; saved replies |
 | [SHOOT_BRIEF.md](SHOOT_BRIEF.md) | **Send to the team:** exactly which photos and clips are needed, specs and file names |
 | [PRICING_UPDATE.md](PRICING_UPDATE.md) | What to re-check when the new prices and shipping arrive |
+| [captions/video-posts.md](captions/video-posts.md) | Captions for the Berry Blast and tealights videos, stills and pin |
+| `video/make.js`, `ready-video/` | Turns the team's clips into 1080x1920 Reels, Shorts and Stories with brand overlays (videos are not stored in git) |
 | `account-assets/` | Profile picture and 7 Highlight covers, ready to upload |
 | [STRATEGY.md](STRATEGY.md) | Who it's for, 4 pillars, tone, honest-marketing rules, platform split, open questions |
 | [CALENDAR.md](CALENDAR.md) | Day by day, 14 Nov to 31 Dec: what to post, hook, caption ID, what to prepare |

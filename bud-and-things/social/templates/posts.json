@@ -128,5 +128,48 @@
     "kicker": "Made with thought",
     "title": "Opening *soon*",
     "sub": "Follow along while the shop gets ready. Link in bio to join the list."
+  },
+  {
+    "id": "v-bb-post",
+    "template": "09-post-photo",
+    "photo": "frame-berry-blast.jpg",
+    "pos": "26",
+    "kicker": "Berry Blast · hand-poured candle",
+    "title": ""
+  },
+  {
+    "id": "v-tl-post",
+    "template": "09-post-photo",
+    "photo": "frame-tealights.jpg",
+    "pos": "42",
+    "kicker": "Opening soon",
+    "title": "Small lights, *made by hand.*"
+  },
+  {
+    "id": "v-bb-story",
+    "template": "10-story-photo",
+    "photo": "frame-berry-blast.jpg",
+    "pos": "50",
+    "kicker": "Poll",
+    "title": "Would you light it?",
+    "ty": "430"
+  },
+  {
+    "id": "v-tl-story",
+    "template": "10-story-photo",
+    "photo": "frame-tealights.jpg",
+    "pos": "50",
+    "band": true,
+    "kicker": "Pick one",
+    "title": "Which colour first?",
+    "ty": "1130"
+  },
+  {
+    "id": "v-bb-pin",
+    "template": "11-pin-photo",
+    "photo": "frame-berry-blast.jpg",
+    "pos": "30",
+    "kicker": "Candle night ideas",
+    "title": "A berry candle for *quiet nights*"
   }
 ]
