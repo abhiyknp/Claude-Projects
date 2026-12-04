@@ -97,3 +97,9 @@ Reward = a coupon, not points (owner decision 2026-12-04): first 10 correct comm
 - Personality: loyal, calm, playful, curious (head tilt). Never speaks. He notices things first.
 - Safety: **no lit candles or flames anywhere near Buddy**, ever. No food or wax near his mouth.
 - Ashi (real founder) is kept off camera in AI films; her real photos are for founder posts only, with her OK.
+
+## STYLE: PHOTOREALISTIC ONLY (owner rule 2026-12-04, overrides the flat 2D style above)
+- All images and AI video are photorealistic cinematic live action. The illustrated images in `brand/character/` are older references only.
+- Bindi = an original fictional woman (never Ashi's likeness). Photoreal reference: Canva `MAHcyTOepUQ` (preview `bindi-photoreal-v1-preview.png`; owner downloads full size).
+- Buddy = the owner's real Labrador: use **real photos of him** as the reference, not an AI-invented dog.
+- Label posts with Instagram's "AI info" where AI video is used.
