@@ -1,5 +1,5 @@
-// First load and checkout comfort: the page paints in Silk (no flash of the old Signature colours) with the leaf loader on top
-// until the first screen is ready; what the shopper typed at checkout survives opening another page and a reload, and is cleared
+// First load and checkout comfort: the page paints in Silk (no flash of the old Signature colours) and, on a first visit, waits blank
+// for the shop's settings instead of flashing Coming soon; what the shopper typed at checkout survives opening another page and a reload, and is cleared
 // by the order; a code or gift card gives a confetti burst (not when the visitor asks for less motion).
 // Needs a preview server (tools/preview.sh); starts the stand-in database itself.
 const { spawn } = require('child_process'); const path = require('path');
@@ -21,14 +21,10 @@ const DB = 'http://localhost:54321';
   await post('settings', [{ key: 'comingSoon', value: false }, { key: 'codOn', value: true }]);
   const newCtx = async (o) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...(o || {}) }); await c.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CFG })); return c; };
   try {
-    // 1. first paint: Silk by default, the stored look when there is one; the leaf loader is there and then goes
+    // 1. first paint: Silk, whatever an old stored theme says
     let c = await newCtx(); let p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto(url, { waitUntil: 'commit' }); await p.waitForFunction(() => !!document.querySelector('#boot'), null, { timeout: 5000 }).catch(() => {});
-    const early = await p.evaluate(() => ({ skin: document.documentElement.dataset.skin, leaf: !!document.querySelector('#boot canvas') }));
-    ok('first paint is Silk, set before anything is drawn', early.skin === 'silk', early.skin);
-    ok('the loader (the logo that fills) is on the page while it loads', early.leaf);
-    await p.waitForTimeout(3500);
-    ok('the loader is gone once the page is ready', !(await p.evaluate(() => !!document.querySelector('#boot'))));
+    await p.goto(url, { waitUntil: 'commit' }); await p.waitForFunction(() => !!document.documentElement.dataset.skin, null, { timeout: 5000 }).catch(() => {});
+    ok('first paint is Silk, set before anything is drawn', (await p.evaluate(() => document.documentElement.dataset.skin)) === 'silk');
     await c.close();
     c = await newCtx(); await c.addInitScript(() => { try { localStorage.setItem('bt-skin', 'evening'); } catch (e) { /* ok */ } });
     await c.route('**/app.*.js', (r) => r.abort()); // hold the app back: what is left is what the very first paint used
@@ -38,11 +34,11 @@ const DB = 'http://localhost:54321';
 
     // 1b. a first visit on a slow connection: the Coming soon page must never show once the loader has gone (the shop is open in the database)
     c = await newCtx(); await c.route('**/rest/v1/**', async (r) => { await new Promise((x) => setTimeout(x, 1500)); r.continue(); });
-    await c.addInitScript(() => { window.__seen = []; setInterval(() => { try { window.__seen.push([!document.getElementById('boot') || document.getElementById('boot').classList.contains('boot-done'), document.body && document.body.classList.contains('cs')]); } catch (e) { /* early */ } }, 40); });
+    await c.addInitScript(() => { window.__seen = []; setInterval(() => { try { window.__seen.push([!(document.body && document.body.classList.contains('hold')), document.body && document.body.classList.contains('cs')]); } catch (e) { /* early */ } }, 40); });
     p = await c.newPage(); await p.goto(url + '#shop'); await p.waitForTimeout(4500);
     const seen = await p.evaluate(() => window.__seen);
-    ok('slow first visit: the Coming soon page never shows after the loader is lifted', seen.length > 20 && !seen.some(([gone, cs]) => gone && cs), 'samples ' + seen.length);
-    ok('slow first visit: the loader waited for the settings (it was still up at 1 s)', seen.slice(0, 25).every(([gone]) => !gone));
+    ok('slow first visit: the Coming soon page never shows once the page is shown', seen.length > 20 && !seen.some(([gone, cs]) => gone && cs), 'samples ' + seen.length);
+    ok('slow first visit: the page was held for the settings for a while', seen.filter(([gone]) => !gone).length >= 15);
     await c.close();
 
     // 2. checkout details survive another page and a reload
