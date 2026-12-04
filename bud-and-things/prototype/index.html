@@ -1224,6 +1224,30 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .pdp-main,.pdp-media>div:first-child{border-radius:var(--r-petal)}
 .facts>div,.trust>div,.pdp-pills>*{border-radius:var(--r-petal-s)}
 
+/* sign-in: the key (code) and the door */
+.so { max-width: 420px; margin: 8px auto; padding: 34px 22px 28px; text-align: center; color: #F8F0E4; border-radius: 18px; background: radial-gradient(120% 90% at 50% 0%, #3a0714 0%, #150206 72%); border: 1px solid rgba(214, 163, 74, .45); box-shadow: 0 20px 50px -24px rgba(21, 2, 6, .7); }
+.so-leaf { display: block; margin: 0 auto 14px; filter: drop-shadow(0 0 18px rgba(214, 163, 74, .35)); }
+.so-eye { font: 600 11px var(--body); letter-spacing: .32em; color: #D6A34A; text-transform: uppercase; }
+.so-h { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.12; margin: 10px 0 8px; color: #F8F0E4; } .so-h em { color: #D6A34A; }
+.so-p { font-size: 15px; line-height: 1.6; color: rgba(248, 240, 228, .82); margin: 0 0 18px; } .so-p strong { color: #F3D79B; word-break: break-all; }
+.so form { text-align: left; } .so-l { display: block; font: 600 12px var(--body); margin-bottom: 6px; color: #F8F0E4; }
+.so-in { width: 100%; min-height: 52px; border: 1px solid #D6A34A; border-radius: 12px; background: rgba(248, 240, 228, .96); color: #150206; padding: 0 14px; font: 400 16px var(--body); }
+.so-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; margin: 14px 0; color: rgba(248, 240, 228, .8); } .so-check a { color: #F3D79B; } .so-check input { margin-top: 3px; }
+.so-btn { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #D6A34A; color: #150206; font: 700 15px var(--body); cursor: pointer; margin-top: 8px; }
+.so-btn:disabled { opacity: .7; cursor: default; }
+.so-err { color: #ffb3a0; font-size: 14px; margin: 10px 0 0; text-align: center; } .so-hint { font-size: 13px; opacity: .65; text-align: center; margin: 12px 0 0; }
+.so-links { text-align: center; font-size: 13px; margin: 14px 0 0; } .muted-l { opacity: .65; }
+.so-link { background: none; border: 0; color: #F3D79B; text-decoration: underline; font: inherit; cursor: pointer; padding: 10px 6px; min-height: 44px; } .so-link:disabled { opacity: .5; text-decoration: none; cursor: default; }
+.so-demo { background: rgba(248, 240, 228, .1); border: 1px dashed #D6A34A; border-radius: 10px; padding: 8px 12px; font-size: 13px; margin: 0 0 14px; }
+.otp { position: relative; margin: 6px 0 0; }
+.otp-in { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; border: 0; background: transparent; color: transparent; caret-color: transparent; font-size: 16px; letter-spacing: 1em; text-indent: -999px; cursor: text; }
+.otp-tiles { display: flex; gap: 7px; justify-content: center; }
+.tile-d { flex: 1 1 0; max-width: 52px; height: 62px; border-radius: 12px; border: 1px solid rgba(214, 163, 74, .55); background: rgba(248, 240, 228, .06); color: #F3D79B; display: flex; align-items: center; justify-content: center; font: 400 28px var(--display); transition: background .2s, box-shadow .2s, border-color .2s; }
+.tile-d.f { background: linear-gradient(180deg, #8F1834, #5a0c20); }
+.otp:focus-within .tile-d.on { border-color: #F3D79B; box-shadow: 0 0 0 3px rgba(214, 163, 74, .3); }
+.otp-tiles.glow .tile-d { background: linear-gradient(180deg, #8F1834, #5a0c20); border-color: #D6A34A; box-shadow: 0 0 18px rgba(214, 163, 74, .4); margin-bottom: 18px; }
+.so-done .otp-tiles { margin: 22px 0 18px; }
+@media (prefers-reduced-motion: reduce) { .tile-d { transition: none; } }
 /* bulk, wedding and corporate orders */
 .bk-band { background: radial-gradient(120% 140% at 80% 0%, #3a0714 0%, #150206 70%); color: #F8F0E4; padding: 56px 0 52px; }
 .bk-band h1 { font-family: var(--display); font-size: clamp(36px, 5.6vw, 62px); line-height: 1.04; margin: 12px 0 14px; color: #F8F0E4; }
@@ -1548,8 +1572,16 @@ const TEXT = {
   'pdp.similar': ['You may also like', 'Product: similar products heading'],
   'pdp.ship': ['Free shipping over {freeOver}. Otherwise {shipFee}. Prepaid orders are packed first.', 'Product: delivery card line'],
   'pdp.damage': ['Damaged on the way? Message us within {exchangeDays} days of delivery with your order number and a photo or unboxing video. We check it and send a replacement free.', 'Product: damage cover line'],
-  'acct.title': ['Sign in to order', 'Account: sign-in heading'],
-  'acct.sub': ['We send a code to your email. No password to remember. Signing in keeps your orders, tracking and Bud Points in one place.', 'Account: sign-in text'],
+  'acct.eyebrow': ['Welcome', 'Account: small line above the sign-in heading'],
+  'acct.title': ['Sign in to *BUD & THINGS*', 'Account: sign-in heading'],
+  'acct.sub': ['No password to remember. We email you a short code each time, and signing in keeps your orders, tracking and Bud Points in one place.', 'Account: sign-in line under the heading'],
+  'acct.send': ['Send my sign-in code', 'Account: sign-in button'],
+  'acct.codeEyebrow': ['Check your email', 'Account: small line above the heading once the code is sent'],
+  'acct.codeTitle': ['We sent you a *key.*', 'Account: heading once the code is sent'],
+  'acct.codeSub': ['Enter the {digits} digits we sent to {to}. You can paste them too.', 'Account: line under it ({digits} and {to} are filled in)'],
+  'acct.doneEyebrow': ['Welcome back', 'Account: small line when the code is right'],
+  'acct.doneTitle': ['The door is *open.*', 'Account: heading when the code is right'],
+  'acct.doneSub': ['Your orders and Bud Points are right where you left them.', 'Account: line when the code is right'],
   'track.title': ['Track your order', 'Track order: heading'],
   'track.sub': ['Enter the order number from your confirmation email and the mobile number you ordered with.', 'Track order: text'],
   'foot.copy': ['© {year} BUD & THINGS by Ashi. All rights reserved.', 'Footer: copyright line'],
@@ -1729,7 +1761,7 @@ const SET_META = [
   ['bizName', 'Policies: registered business name', 'text'], ['bizAddress', 'Invoices: full registered address, printed on bills only (without "India")', 'text'], ['siteAddress', 'Website: address shown on policy pages and pack details, area only (without "India")', 'text'], ['gstin', 'Policies: GSTIN', 'text'],
   ['grievanceName', 'Policies: grievance officer name', 'text'], ['grievancePhone', 'Policies: grievance officer phone', 'text'], ['courtCity', 'Policies: city whose courts have jurisdiction', 'text'], ['policyDate', 'Policies: last updated, e.g. 19 October 2026', 'text'],
   ['pickupPin', 'Pickup PIN code, where the courier collects parcels (turns on the live PIN check)', 'text'], ['shiprocketPickup', 'Shiprocket pickup location name, as in Shiprocket → Settings → Pickup addresses', 'text'], ['parcelKg', 'Usual parcel weight (kg)', 'num'], ['parcelL', 'Usual box length (cm)', 'num'], ['parcelB', 'Usual box width (cm)', 'num'], ['parcelH', 'Usual box height (cm)', 'num'],
-  ['bulkMin', 'Bulk orders: fewest pieces', 'num'], ['bulkDays', 'Bulk orders: lead time in days', 'num'], ['whatsapp', 'Shop WhatsApp number (10 digits; 91 is added for you)', 'text'], ['orderAlerts', 'Email that gets a message for every new order (empty: the contact email)', 'text'], ['ownerWhatsappOn', 'Also tell me about every new order on the shop WhatsApp number above (turn on once the WhatsApp provider is set up)', 'bool'], ['reminderDays', 'Gift reminders: send this many days before the date', 'num'], ['whatsappOn', 'Messages: send order updates on WhatsApp to customers who ask (turn on once the provider is set up)', 'bool'], ['smsOn', 'Messages: send order updates by SMS to customers who ask (turn on once the provider is set up)', 'bool'], ['pushOn', 'Messages: send notifications to customers who allowed them (turn on once push is set up)', 'bool'], ['giftCards', 'Gift card amounts in ₹, separated by commas (empty to hide gift cards)', 'text'], ['refReward', 'Thank-you gift card for each friend who orders through a share link (₹, 0 for none)', 'num'], ['metaPixel', 'Meta Pixel id, for Instagram and Facebook ads (empty for off)', 'text'], ['gaId', 'Google Analytics id, like G-XXXXXXX (empty for off)', 'text'], ['email', 'Contact email', 'text'], ['instagram', 'Instagram handle', 'text'], ['pinterest', 'Pinterest username', 'text'],
+  ['otpLength', 'Sign-in code: number of digits (set the same in Supabase → Authentication → Email → OTP length)', 'num'], ['bulkMin', 'Bulk orders: fewest pieces', 'num'], ['bulkDays', 'Bulk orders: lead time in days', 'num'], ['whatsapp', 'Shop WhatsApp number (10 digits; 91 is added for you)', 'text'], ['orderAlerts', 'Email that gets a message for every new order (empty: the contact email)', 'text'], ['ownerWhatsappOn', 'Also tell me about every new order on the shop WhatsApp number above (turn on once the WhatsApp provider is set up)', 'bool'], ['reminderDays', 'Gift reminders: send this many days before the date', 'num'], ['whatsappOn', 'Messages: send order updates on WhatsApp to customers who ask (turn on once the provider is set up)', 'bool'], ['smsOn', 'Messages: send order updates by SMS to customers who ask (turn on once the provider is set up)', 'bool'], ['pushOn', 'Messages: send notifications to customers who allowed them (turn on once push is set up)', 'bool'], ['giftCards', 'Gift card amounts in ₹, separated by commas (empty to hide gift cards)', 'text'], ['refReward', 'Thank-you gift card for each friend who orders through a share link (₹, 0 for none)', 'num'], ['metaPixel', 'Meta Pixel id, for Instagram and Facebook ads (empty for off)', 'text'], ['gaId', 'Google Analytics id, like G-XXXXXXX (empty for off)', 'text'], ['email', 'Contact email', 'text'], ['instagram', 'Instagram handle', 'text'], ['pinterest', 'Pinterest username', 'text'],
   ['gstOn', 'GST: I am registered, make tax invoices', 'bool'], ['gstState', 'GST: my state', 'text'], ['invoicePrefix', 'Invoice number prefix (up to 3 letters, e.g. BT)', 'text'], ['invoiceAuto', 'Make the invoice automatically when an order is paid', 'bool'], ['hsnCandles', 'HSN: candles', 'text'], ['gstCandles', 'GST rate: candles (%)', 'num'], ['hsnObjects', 'HSN: Jesmonite objects', 'text'], ['gstObjects', 'GST rate: Jesmonite objects (%)', 'num'], ['hsnGifts', 'HSN: gift boxes', 'text'], ['gstGifts', 'GST rate: gift boxes (%)', 'num'],
   ['reviewAskDays', 'Ask for a review this many days after delivery (0 for never)', 'num'], ['reviewPoints', 'Bud Points for each published review by a signed-in customer (0 for none)', 'num'],
   ['monthlyGoal', 'Monthly sales goal (₹, 0 to hide)', 'num'], ['weeklySummary', 'Email me a summary every Monday', 'bool'], ['festiveOn', 'Home page: show the festive banner (needs at least one gift box)', 'bool'],
@@ -1743,7 +1775,7 @@ const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
 const SET_DEFAULTS = { pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 0, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
-  bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
+  otpLength: 6, bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
   theme: 'silk', homeStyle: 'gift', comingSoon: true, homeHide: [], previewHash: '', soonPages: [], newSections: [] };
@@ -4592,15 +4624,35 @@ function emailChangeBox() {
   </form>`;
 }
 function signInBox(next) {
-  const A = UI.acct;
-  return `<div class="signin"><span class="why-ic">${hl('user', 26)}</span><h2 style="font-size:30px">${T('acct.title')}</h2><p class="muted">${T('acct.sub')}</p>
-    ${A.sent ? `<form data-form="acct-code" data-next="${esc(next || '')}" class="form" style="grid-template-columns:1fr" novalidate><p>We sent a code to <strong>${esc(A.email)}</strong>. <button class="linkbtn" type="button" data-act="acct-change">Change</button></p>
-      ${A.demo ? `<div class="status" role="status">Preview: no email is sent. Your code is <strong class="num">${esc(A.demo)}</strong>.</div>` : ''}
-      <span class="field"><label for="acct-code">Code from the email</label><input id="acct-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" ${A.err ? 'aria-invalid="true" aria-describedby="acct-err"' : ''}></span>${A.err ? `<span class="err" id="acct-err" role="alert">${esc(A.err)}</span>` : ''}
-      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">${A.busy ? 'Checking…' : 'Sign in'}</button><button class="btn ghost" type="button" data-act="acct-resend">Send a new code</button></span></form>`
-    : `<form data-form="acct-email" data-next="${esc(next || '')}" class="form" style="grid-template-columns:1fr" novalidate><span class="field"><label for="acct-email">Email</label><input id="acct-email" type="email" autocomplete="email" value="${esc(A.email || '')}" ${A.err ? 'aria-invalid="true" aria-describedby="acct-err"' : ''}></span>${A.err ? `<span class="err" id="acct-err" role="alert">${esc(A.err)}</span>` : ''}
-      <label class="check" style="font-size:14px"><input type="checkbox" id="acct-agree" ${A.agree ? 'checked' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</span></label>
-      <button class="btn" type="submit">${A.busy ? 'Sending…' : 'Email me a code'}</button></form>`}</div>`;
+  const A = UI.acct; const n = Math.max(6, Math.min(10, Math.round(+SET.otpLength) || 6)); const val = String(A.code || '').replace(/\D/g, '').slice(0, 10); const tiles = Math.max(n, val.length);
+  const leaf = `<img class="so-leaf" src="assets/silk/leaf.webp" alt="" width="64" height="61">`;
+  const tilesHTML = (v, on) => Array.from({ length: tiles }, (_, i) => `<span class="tile-d${i < v.length ? ' f' : ''}${on && i === Math.min(v.length, tiles - 1) ? ' on' : ''}">${v[i] ? esc(v[i]) : ''}</span>`).join('');
+  if (A.done) return `<div class="so so-done">${leaf}<span class="so-eye">${T('acct.doneEyebrow')}</span><h2 class="so-h">${T('acct.doneTitle')}</h2><div class="otp-tiles glow" aria-hidden="true">${tilesHTML(val, false)}</div><p class="so-p">${T('acct.doneSub')}</p><button class="so-btn" type="button" data-act="acct-go">Continue</button></div>`;
+  if (A.sent) return `<div class="so">${leaf}<span class="so-eye">${T('acct.codeEyebrow')}</span><h2 class="so-h">${T('acct.codeTitle')}</h2>
+    <p class="so-p">${fill(Tx('acct.codeSub')).replace('{digits}', n).replace('{to}', `<strong>${esc(A.email)}</strong>`)}</p>
+    ${A.demo ? `<div class="so-demo" role="status">Preview: no email is sent. Your code is <strong class="num">${esc(A.demo)}</strong>.</div>` : ''}
+    <form data-form="acct-code" data-next="${esc(next || '')}" novalidate>
+      <div class="otp"><label class="sr" for="acct-code">The ${n}-digit code from your email</label><input id="acct-code" class="otp-in" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10" value="${esc(val)}" ${A.err ? 'aria-invalid="true" aria-describedby="acct-err"' : ''}><div class="otp-tiles" aria-hidden="true">${tilesHTML(val, true)}</div></div>
+      ${A.err ? `<p class="so-err" id="acct-err" role="alert">${esc(A.err)}</p>` : `<p class="so-hint">It opens as soon as the last digit is in.</p>`}
+      <button class="so-btn" type="submit">${A.busy ? 'Opening…' : 'Open the door'}</button>
+      <p class="so-links"><span class="muted-l">Nothing yet?</span> <button class="so-link" type="button" data-act="acct-resend" id="so-resend" ${A.resendAt && A.resendAt > Date.now() ? 'disabled' : ''}>Send a new code</button> <span class="muted-l" id="so-wait"></span></p>
+      <p class="so-links"><button class="so-link" type="button" data-act="acct-change">Use a different email</button></p></form></div>`;
+  return `<div class="so">${leaf}<span class="so-eye">${T('acct.eyebrow')}</span><h2 class="so-h">${T('acct.title')}</h2><p class="so-p">${T('acct.sub')}</p>
+    <form data-form="acct-email" data-next="${esc(next || '')}" novalidate><label class="so-l" for="acct-email">Email</label><input id="acct-email" class="so-in" type="email" autocomplete="email" value="${esc(A.email || '')}" ${A.err ? 'aria-invalid="true" aria-describedby="acct-err"' : ''}>${A.err ? `<p class="so-err" id="acct-err" role="alert">${esc(A.err)}</p>` : ''}
+      <label class="so-check"><input type="checkbox" id="acct-agree" ${A.agree ? 'checked' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</span></label>
+      <button class="so-btn" type="submit">${A.busy ? 'Sending…' : T('acct.send')}</button></form></div>`;
+}
+// the small countdown under "Send a new code" (30 s after each code), and the code tiles follow what is typed or pasted
+let ACCT_T = null;
+function acctTimer() {
+  clearInterval(ACCT_T); ACCT_T = null; const btn = document.getElementById('so-resend'); if (!btn) return;
+  const tick = () => { const b = document.getElementById('so-resend'); const w = document.getElementById('so-wait'); if (!b || !w) { clearInterval(ACCT_T); ACCT_T = null; return; } const left = Math.ceil(((UI.acct.resendAt || 0) - Date.now()) / 1000); if (left > 0) { b.disabled = true; w.textContent = 'in ' + left + ' s'; } else { b.disabled = false; w.textContent = ''; clearInterval(ACCT_T); ACCT_T = null; } };
+  tick(); if ((UI.acct.resendAt || 0) > Date.now()) ACCT_T = setInterval(tick, 1000);
+}
+function otpPaint(inp) {
+  const v = inp.value.replace(/\D/g, '').slice(0, 10); if (inp.value !== v) inp.value = v; UI.acct.code = v; const box = inp.closest('.otp'); const tl = box.querySelector('.otp-tiles'); const n = Math.max(6, Math.min(10, Math.round(+SET.otpLength) || 6)); const count = Math.max(n, v.length);
+  tl.innerHTML = Array.from({ length: count }, (_, i) => `<span class="tile-d${i < v.length ? ' f' : ''}${i === Math.min(v.length, count - 1) ? ' on' : ''}">${v[i] || ''}</span>`).join('');
+  if (v.length === n && !UI.acct.busy && inp.form) { UI.acct.err = null; inp.form.requestSubmit ? inp.form.requestSubmit() : inp.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }
 }
 // ---------- your account: a small corner of the shop that is yours ----------
 const ACCT_STEPS = [['Placed', 'Order in', 'note'], ['Packed', 'Packed by hand', 'gift'], ['Shipped', 'On its way', 'truck'], ['Delivered', 'Delivered', 'home']];
@@ -4959,6 +5011,7 @@ function render(nav) {
   if (!cs) { consentSync(); adsLoad(); }
   if (cs) { if (nav) window.scrollTo(0, 0); return; }
   if (r === 'home') carInit();
+  acctTimer();
   if (r === 'checkout' && UI.co.step === 'pay' && UI.co.method === 'qr') drawQR();
   drawMfaQR(); drawUpiQR();
   if (nav) { window.scrollTo(0, 0); const h = app.querySelector('h1[tabindex]'); if (h && r !== 'home') h.focus({ preventScroll: true }); }
@@ -5142,7 +5195,7 @@ function drawMfaQR() {
 // customer sign-in: a code (6 to 10 digits, set in Supabase) sent to their email (Supabase email OTP); in the preview without a database the code is shown on screen
 function acctSend(email, next) {
   const A = UI.acct = { email, next, busy: true }; render();
-  const done = (demo) => { Object.assign(A, { sent: true, busy: false, err: null, demo }); render(); $('#acct-code')?.focus(); track('signin_code', {}); };
+  const done = (demo) => { Object.assign(A, { sent: true, busy: false, err: null, demo, code: '', resendAt: Date.now() + 30000 }); render(); $('#acct-code')?.focus(); track('signin_code', {}); };
   if (!BTDB.on) { done(String(Math.floor(100000 + Math.random() * 900000))); return; }
   BTDB.sendCode(email).then(() => done(null), (err) => { A.busy = false; A.err = /rate|seconds/i.test(err.message) ? 'Please wait a minute before asking for another code.' : 'We couldn’t send the code (' + err.message + '). Check the email and try again.'; render(); $('#acct-email')?.focus(); });
 }
@@ -5345,6 +5398,7 @@ document.addEventListener('click', (e) => {
     case 'enq-del': if (confirm('Delete this enquiry? It cannot be undone.')) admDo(async () => { if (BTDB.on) await BTDB.remove('enquiries', 'id=eq.' + encodeURIComponent(d.id)); const l = admData('enquiries') || []; const i = l.findIndex((x) => String(x.id) === String(d.id)); if (i >= 0) l.splice(i, 1); if (!BTDB.on) save(); render(); }, 'Deleted.'); break;
     case 'bulk-again': UI.bulk = { type: UI.bulk && UI.bulk.type }; render(); break;
     case 'bulk-go': { const f = document.getElementById('bulk-form'); if (f) { e.preventDefault(); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.querySelector('input')?.focus({ preventScroll: true }); } break; }
+    case 'acct-go': if (UI.acct && UI.acct.done) acctIn(UI.acct.email, UI.acct.next); break;
     case 'car-go': carGo(+d.i); break;
     case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
@@ -5596,6 +5650,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('input', (e) => {
   const ti = e.target;
+  if (ti.id === 'acct-code') { otpPaint(ti); return; }
   if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; clearTimeout(coSave.t); coSave.t = setTimeout(coSave, 250); }
   if (ti.dataset && HOLD.has(ti.dataset.act) && route() === 'admin') { holdChange(ti); return; }
   if (ti.id === 'co-pin') {
@@ -5819,8 +5874,9 @@ document.addEventListener('submit', (e) => {
     BTDB.confirmEmailChange(C.email, code).then((r) => { if (r.done) finish(r.email); else fail('We could not finish the change here. Please write to us and we will change it for you.'); }, () => fail('That code didn’t work or has expired. Check it, or use a different email to get a new one.'));
     return; }
   if (kind === 'acct-code') { const A = UI.acct; const code = $('#acct-code').value.replace(/\D/g, ''); if (code.length < 6 || code.length > 10) { A.err = 'Enter the code from the email.'; render(); $('#acct-code')?.focus(); return; }
-    if (!BTDB.on) { if (code === A.demo) acctIn(A.email, f.dataset.next); else { A.err = 'That code doesn’t match. Check it and try again.'; render(); $('#acct-code')?.focus(); } return; }
-    A.busy = true; render(); BTDB.verifyEmailCode(A.email, code).then(() => acctIn(A.email, f.dataset.next), () => { A.busy = false; A.err = 'That code didn’t work or has expired. Check it, or send a new one.'; render(); $('#acct-code')?.focus(); });
+    const opened = () => { A.busy = false; A.done = true; A.code = code; render(); const em = A.email, nx = f.dataset.next; setTimeout(() => { if (UI.acct === A && A.done) acctIn(em, nx); }, 1300); };
+    if (!BTDB.on) { if (code === A.demo) opened(); else { A.err = 'That code doesn’t match. Check it and try again.'; render(); $('#acct-code')?.focus(); } return; }
+    A.busy = true; render(); BTDB.verifyEmailCode(A.email, code).then(opened, () => { A.busy = false; A.err = 'That code didn’t work or has expired. Check it, or send a new one.'; render(); const i = $('#acct-code'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } });
     return; }
   if (kind === 'pin') { const id = route().slice(2); const st = UI.pdp[id]; st.pin = f.querySelector('input').value.trim();
     const yes = (extra) => ({ ok: true, text: `Yes, we deliver to ${st.pin}. Order today and it usually arrives between ${arriveRange()}${extra || ''}${SET.codOn ? '. Cash on delivery is available' : ''}.` });

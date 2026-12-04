@@ -21,7 +21,7 @@ const DB = 'http://localhost:54321';
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(url + '#account'); await p.waitForTimeout(1500);
     await p.fill('#acct-email', 'old@example.com'); await p.check('#acct-agree'); await p.click('form[data-form="acct-email"] button[type="submit"]'); await p.waitForTimeout(500);
-    await p.fill('#acct-code', '111111'); await p.click('form[data-form="acct-code"] button[type="submit"]'); await p.waitForTimeout(1500);
+    await p.fill('#acct-code', '111111'); /* the code opens by itself on the last digit; the door shows for a moment */ await p.waitForTimeout(1900); await p.waitForTimeout(1500);
     ok('signed in: the email is shown and the Change email button is there', (await p.inputValue('#pf-email')) === 'old@example.com' && (await p.locator('[data-act="em-open"]').count()) === 1);
     await p.click('[data-act="em-open"]'); await p.waitForTimeout(300);
     // bad ones first

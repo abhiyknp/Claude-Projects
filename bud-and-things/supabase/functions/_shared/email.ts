@@ -10,6 +10,7 @@ export type EmailOpts = {
   code?: { label: string; value: string; note?: string }; // the sign-in code box
   items?: { name: string; qty?: number; price?: string; img?: string }[]; // pieces in an order
   facts?: [string, string][];         // label and value rows (an enquiry, an order total)
+  extraHtml?: string;                 // ready-made HTML block (the invoice table); the caller escapes it
   button?: [string, string];          // label and link
   hero?: boolean;                     // the band of pieces under the header
   sign?: boolean;                     // end with Ashi's signature
@@ -44,7 +45,7 @@ ${hero}
 <tr><td bgcolor="${CREAM}" style="background:${CREAM};padding:44px 40px 40px">
 ${o.eyebrow ? `<div style="text-align:center;font:600 11px ${sans};letter-spacing:.32em;color:${MAROON};text-transform:uppercase;margin-bottom:12px">${esc(o.eyebrow)}</div>` : ''}
 <h1 style="margin:0 0 18px;text-align:center;font:400 31px/1.2 ${serif};color:${INK}">${esc(o.title)}</h1>${divider}
-<div style="height:22px;line-height:22px">&nbsp;</div>${paras}${code}${items}${facts}${btn}${sign}</td></tr>
+<div style="height:22px;line-height:22px">&nbsp;</div>${paras}${code}${items}${facts}${o.extraHtml ? `<div style="margin:8px 0 18px">${o.extraHtml}</div>` : ''}${btn}${sign}</td></tr>
 <tr><td align="center" bgcolor="${INK}" style="background:${INK};padding:34px 24px 30px;border-bottom:3px solid ${GOLD}">
 ${site ? `<img src="${img('email-leaf.png')}" alt="" width="34" style="display:block;margin:0 auto 12px;width:34px;height:auto;border:0">` : ''}
 <div style="font:italic 400 17px ${serif};color:${GOLD}">Made with thought. Given with feeling.</div>
