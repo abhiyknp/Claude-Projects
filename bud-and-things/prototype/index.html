@@ -1,5 +1,22 @@
 <title>BUD &amp; THINGS by Ashi | Handmade Candles &amp; Jesmonite Trays in India</title>
+<script>/* first paint: the last-used look (Silk by default) is set before anything is drawn, so the page never flashes the old Signature colours; the leaf loader covers the page until the first screen is ready */
+try { var k = localStorage.getItem('bt-skin'); document.documentElement.setAttribute('data-skin', /^(signature|monsoon|silk|evening)$/.test(k) ? k : 'silk'); } catch (e) { document.documentElement.setAttribute('data-skin', 'silk'); }
+setTimeout(function () { var b = document.getElementById('boot'); if (b) b.classList.add('boot-done'); }, 9000); /* never keep the page covered if something goes wrong */
+</script>
+<div id="boot" role="status" aria-label="Loading BUD &amp; THINGS" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#150206"><span class="leaf-load" aria-hidden="true"><i></i><i></i></span></div>
+<noscript><style>#boot{display:none!important}</style></noscript>
 <style>
+/* Leaf loader: the brand leaf fills from the stem up, then rests, then starts again. Used as the first-load cover and wherever the page says Loading. */
+.leaf-load { display: block; position: relative; width: 84px; aspect-ratio: 500 / 479; }
+.leaf-load i { position: absolute; inset: 0; background: url(assets/silk/leaf.webp) center / contain no-repeat; }
+.leaf-load i:first-child { filter: grayscale(1) brightness(.55); opacity: .35; }
+.leaf-load i:last-child { animation: leaf-fill 2.2s cubic-bezier(.5, 0, .3, 1) infinite; }
+@keyframes leaf-fill { 0% { clip-path: inset(100% 0 0 0); opacity: 1; } 70% { clip-path: inset(0 0 0 0); opacity: 1; } 88% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .leaf-load i:last-child { animation: leaf-soft 2.4s ease-in-out infinite; clip-path: none; } @keyframes leaf-soft { 0%, 100% { opacity: .45; } 50% { opacity: 1; } } }
+#boot { transition: opacity .35s ease; }
+#boot.boot-done { opacity: 0; pointer-events: none; }
+.loading-row { display: flex; align-items: center; gap: 12px; }
+.loading-row .leaf-load { width: 34px; }
 /* Layout: Atelier of Light. One plaster room; warm light carries the colour; square, quiet UI around a single scroll moment. Single light theme by brand choice. */
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair.woff2) format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair-italic.woff2) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
@@ -1404,8 +1421,14 @@ let S = defaults();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(defaults(), JSON.parse(raw)); } catch (e) { /* storage unavailable */ }
 if (S.account && window.BTDB && BTDB.on && !BTDB.customer()) S.account = null; // the sign-in ended (signed out elsewhere or expired)
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+// the checkout draft: what the shopper has typed is kept on their own device until the order is placed (3 days at most), so opening a link, reloading or a phone closing the tab does not wipe it. Card numbers are never kept.
+const CO_KEY = 'bt-co-draft';
+function coSave() { try { const c = UI.co; if (!c || c.step === 'done') return; const has = Object.values(c.contact || {}).some(Boolean) || Object.values(c.address || {}).some(Boolean) || (c.gift && c.gift.on); if (!has) { localStorage.removeItem(CO_KEY); return; } localStorage.setItem(CO_KEY, JSON.stringify({ t: Date.now(), step: c.step, contact: c.contact, address: c.address, gift: c.gift, optin: !!c.optin, agree: !!c.agree, method: c.method })); } catch (e) { /* private window */ } }
+function coClear() { try { localStorage.removeItem(CO_KEY); } catch (e) { /* private window */ } }
+function coLoad() { try { const d = JSON.parse(localStorage.getItem(CO_KEY) || 'null'); if (!d || !(Date.now() - d.t < 3 * 864e5)) { if (d) localStorage.removeItem(CO_KEY); return null; } return d; } catch (e) { return null; } }
 const coFresh = (contact, address) => ({ step: 'contact', contact: contact || {}, address: address || {}, errors: {}, method: 'qr', upi: '', card: {}, upiSent: false, appSheet: false, gift: { on: false, wrap: false, name: '', phone: '', note: '', date: '' }, code: '', codeErr: null, optin: false });
 const UI = { drawer: false, search: false, searchQ: '', menu: false, shop: { cat: 'all', type: 'all', occ: 'all', sort: 'featured' }, pdp: {}, finder: { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }, ritual: { preset: 'four-oclock', pick: {}, custom: { candle: 'chai-at-four', object: 'ghat-tray' } }, co: coFresh(), toast: null, review: {}, restock: null, orderSync: {}, invOf: {}, track: null, adm: { tab: 'start', rows: {}, edit: null, q: '' }, gh: { cat: 'all', open: false }, na: 'all', acct: {} };
+{ const d = coLoad(); if (d) { const c = UI.co; c.contact = d.contact || {}; c.address = d.address || {}; if (d.gift) c.gift = Object.assign(c.gift, d.gift); c.optin = !!d.optin; c.agree = !!d.agree; if (d.method) c.method = d.method; c.step = d.step === 'contact' ? 'contact' : 'address'; } }
 
 
 // ---------- editable content: site text and settings ----------
@@ -2071,6 +2094,24 @@ const HEART = (on) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${o
 const CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function cartLines() { return S.cart.filter((l) => skuMap[l.sku]).map((l) => ({ ...l, p: skuMap[l.sku].p, v: skuMap[l.sku].v, vi: skuMap[l.sku].i })).filter((l) => l.p); }
 function cartCount() { return S.cart.reduce((a, l) => a + l.qty, 0); }
+// a small confetti burst for good news (a code, gift card or Bud Points applied); skipped when the visitor asks for less motion
+function celebrate(el) {
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
+    const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9500';
+    const r = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = innerHeight * r; document.body.appendChild(cv); const cx = cv.getContext('2d'); cx.scale(r, r);
+    const b = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null; const ox = b && b.width ? b.left + b.width / 2 : innerWidth / 2; const oy = b && b.width ? b.top + b.height / 2 : innerHeight * .35;
+    const cols = ['#D6A34A', '#F3D79B', '#8F1834', '#F8F0E4', '#E8A1B2'];
+    const ps = Array.from({ length: 80 }, (_, i) => { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6; const v = 5 + Math.random() * 9; return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 5, h: 3 + Math.random() * 4, a: Math.random() * 6, va: (Math.random() - .5) * .45, c: cols[i % cols.length] }; });
+    const t0 = performance.now(); const LIFE = 2600;
+    (function frame(now) {
+      const age = now - t0; if (age > LIFE) { cv.remove(); return; }
+      cx.clearRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = age > LIFE - 700 ? Math.max(0, (LIFE - age) / 700) : 1;
+      for (const q of ps) { q.vy += .26; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.a += q.va; cx.save(); cx.translate(q.x, q.y); cx.rotate(q.a); cx.fillStyle = q.c; cx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); cx.restore(); }
+      requestAnimationFrame(frame);
+    })(t0);
+  } catch (e) { /* the burst is only a treat */ }
+}
 function say(msg) { $('#live').textContent = msg; UI.toast = msg; renderOverlay(); clearTimeout(say.t); say.t = setTimeout(() => { UI.toast = null; renderOverlay(); }, 2800); }
 
 function addToCart(sku, qty, opts) {
@@ -2185,7 +2226,7 @@ function renderChrome() {
   $('#foot-copy').innerHTML = T('foot.copy'); $('#foot-pay').innerHTML = payBadges();
   const cs = document.body.classList.contains('cs'); $('#offers-slot').innerHTML = ''; $('#why-slot').innerHTML = cs || r === 'admin' || r === 'why' || /^(pay|bill|i|b)-/.test(r) ? '' : whyBand();
   $('#acct-btn').setAttribute('aria-label', S.account ? 'Your account, signed in' : 'Sign in'); $('#acct-btn').classList.toggle('on', !!S.account);
-  document.documentElement.dataset.skin = skin(); $('#mode-web').setAttribute('aria-pressed', String(S.mode === 'web')); $('#mode-app').setAttribute('aria-pressed', String(S.mode === 'app'));
+  document.documentElement.dataset.skin = skin(); try { localStorage.setItem('bt-skin', skin()); } catch (e) { /* private window */ } $('#mode-web').setAttribute('aria-pressed', String(S.mode === 'web')); $('#mode-app').setAttribute('aria-pressed', String(S.mode === 'app'));
   
   const tab = (k, l, icon, count) => `<a href="#${k}"${(r === k || (k === 'shop' && (['candles', 'collection'].concat(Object.keys(SUBS)).includes(r) || r.startsWith('p-'))) || (k === 'cart' && r === 'checkout')) ? ' aria-current="page"' : ''}>${icon}${l}${count ? `<span class="count num">${count}</span>` : ''}</a>`;
   $('#tabbar').innerHTML = tab('home', 'Home', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10a8 8 0 0 1 16 0v10z"/></svg>')
@@ -2856,7 +2897,7 @@ async function admLoad(k) {
   A.loading = null; if (A.inflight) delete A.inflight[k]; if (route() === 'admin') render();
 }
 async function admDo(fn, ok) { try { await fn(); if (ok) say(ok); if (UI.adm && UI.adm.pv) setTimeout(pvRefresh, 400); } catch (e) { say('Couldn’t save: ' + e.message); } }
-const loadingRow = '<p class="muted" role="status">Loading…</p>';
+const loadingRow = '<p class="muted loading-row" role="status"><span class="leaf-load" aria-hidden="true"><i></i><i></i></span>Loading…</p>';
 const pill = (on, a, b) => `<span class="pill${on ? '' : ' out'}">${on ? a : b}</span>`;
 
 function viewAdmin() {
@@ -3381,7 +3422,7 @@ function admHome() {
 }
 const saveHome = (order, hide) => { SET.homeOrder = order; SET.homeHide = hide; return Promise.all([dbPut('settings', { key: 'homeOrder', value: order }), dbPut('settings', { key: 'homeHide', value: hide })]); };
 function admHistory() {
-  const rows = admData('history'); if (!rows) return '<p class="muted">Loading…</p>';
+  const rows = admData('history'); if (!rows) return loadingRow;
   const nice = { site_text: 'Site text', settings: 'Setting', products: 'Product', pairings: 'Ritual' };
   const show = (v, tbl) => { if (v == null) return '(nothing)'; const x = tbl === 'products' || tbl === 'pairings' ? ((v.data && v.data.name) || v.id) + (v.live === false ? ' (draft)' : '') : typeof v.value === 'string' ? v.value : JSON.stringify(v.value); const t = String(x); return t.length > 90 ? t.slice(0, 90) + '…' : t; };
   return `<p class="muted">The last 200 changes to site text, settings, products and rituals. Press Put this back to undo one; the undo is itself saved here.${BTDB.on ? ' If this stays empty after you have saved changes, run schema.sql again in Supabase.' : ''}</p>
@@ -4774,7 +4815,7 @@ function viewFor(r, cs) {
 function render(nav) {
   const r = route(); let html; const cs = gated(); document.body.classList.toggle('cs', cs); document.body.classList.toggle('bare', /^(pay|bill|i|b)-/.test(r)); document.body.classList.toggle('framed', /[?&]frame=1/.test(location.search));
   document.body.classList.toggle('public', BTDB.on && !BTDB.owner()); // the preview bar is for the owner and the demo only
-  html = viewFor(r, cs);
+  html = viewFor(r, cs); if (r === 'checkout') coSave();
   const app = $('#app'); app.innerHTML = (BTDB.on && DB.state === 'error' && r !== 'admin' && !BTDB.owner() ? `<div class="wrap" style="padding-top:12px"><div class="status err" role="alert" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px">${T('err.load')}</span><button class="btn small" type="button" data-act="db-retry">Try again</button></div></div>` : '') + html;
   applyBrand(); applySeo(r);
   // the scrolling offers strip sits after the page's first banner, not glued under the menu
@@ -5009,7 +5050,7 @@ async function placeOrder(via) {
   S.orders.unshift(o); S.cart = []; save();
   if (!BTDB.on && o.status === 'Placed' && SET.invoiceAuto !== false) issueInvoice(o, 'invoice').catch(() => { /* GST details missing: the owner makes it by hand */ });
   if (o.status === 'Awaiting payment') track('order_saved', { order: id, value: t.total }); else track('purchase', { order: id, value: t.total, method: via, gift: !!o.gift });
-  UI.justPlaced = id; UI.co = coFresh(o.contact, o.gift ? {} : o.address);
+  UI.justPlaced = id; UI.co = coFresh(o.contact, o.gift ? {} : o.address); coClear();
   location.hash = 'order-' + id;
   if (o.status === 'Awaiting payment' && via === 'Online') payOnline(id);
 }
@@ -5201,7 +5242,7 @@ document.addEventListener('click', (e) => {
     case 'gh-unwrap': UI.gh.open = true; track('gift_unwrap', {}); render(); $('#gh-won')?.focus(); break;
     case 'gh-pair': { const fo = PAIRINGS.find((x) => x.id === d.v); if (!fo) break; let n = 0; fo.items.forEach(([pid, vi]) => { if (byId[pid] && addToCart(byId[pid].variants[vi].sku, 1, { quiet: true, source: 'ritual' })) n++; }); if (n) { showAdded({ text: `${n} piece${n > 1 ? 's' : ''} from ${fo.name}` }); renderChrome(); renderOverlay(); track('ritual_add', { pairing: fo.id, items: n, from: 'gift-home' }); } break; }
     case 'mode': S.mode = d.v; save(); renderChrome(); say(d.v === 'app' ? 'Showing the installed-app layout.' : 'Showing the website layout.'); break;
-    case 'reset': { const mode = S.mode, db = S.db; S = defaults(); S.mode = mode; if (db) S.db = db; save(); loadData(); UI.pdp = {}; UI.finder = { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }; UI.co = coFresh(); render(); say('Demo reset. Cart, saved items, orders and stock are back to the start.'); break; }
+    case 'reset': { const mode = S.mode, db = S.db; S = defaults(); S.mode = mode; if (db) S.db = db; save(); coClear(); loadData(); UI.pdp = {}; UI.finder = { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }; UI.co = coFresh(); render(); say('Demo reset. Cart, saved items, orders and stock are back to the start.'); break; }
     case 'menu': UI.menu = !UI.menu; renderChrome(); break;
     case 'menu-search': UI.menu = false; UI.search = true; renderChrome(); renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
     case 'search': UI.search = true; renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
@@ -5223,7 +5264,7 @@ document.addEventListener('click', (e) => {
     case 'reorder': { const o = S.orders.find((x) => x.id === d.id); if (!o) break; let n = 0; o.items.forEach((l) => { if (skuMap[l.sku] && stockOf(l.sku) > 0 && addToCart(l.sku, l.qty, { quiet: true, source: 'reorder' })) n++; }); if (n) { UI.drawer = true; UI.drawerMsg = n === o.items.length ? 'Your last order is back in the cart.' : `Added ${n} of ${o.items.length} pieces; the rest are sold out.`; renderOverlay(); track('reorder', { order: o.id }); setTimeout(() => $('#drawer-close')?.focus(), 0); } else say('Sorry, those pieces are sold out right now.'); break; }
     case 'walk-again': e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); track('walk_again', {}); break;
     case 'review-open': UI.review[d.id] = { open: true }; render(); setTimeout(() => $('#rv-name')?.focus(), 0); break;
-    case 'pts-use': UI.co.usePts = t.checked; render(); break;
+    case 'pts-use': UI.co.usePts = t.checked; if (t.checked) celebrate(t); render(); break;
     case 'pts-remove': UI.co.usePts = false; render(); break;
     case 'gc-amt': UI.gc.amt = +d.v; render(); break;
     case 'co-sum': { UI.co.sumOpen = !UI.co.sumOpen; const sd = document.querySelector('.checkout-side'); if (sd) { sd.classList.toggle('open', UI.co.sumOpen); const sbtn = sd.querySelector('.sum-toggle'); if (sbtn) sbtn.setAttribute('aria-expanded', UI.co.sumOpen ? 'true' : 'false'); } break; }
@@ -5414,6 +5455,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('input', (e) => {
   const ti = e.target;
+  if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; clearTimeout(coSave.t); coSave.t = setTimeout(coSave, 250); }
   if (ti.dataset && HOLD.has(ti.dataset.act) && route() === 'admin') { holdChange(ti); return; }
   if (ti.id === 'co-pin') {
     // a new, complete PIN replaces the city and state that came from a saved address (the PIN says where it is); a city or state the customer typed themselves is left alone
@@ -5492,13 +5534,13 @@ document.addEventListener('submit', (e) => {
   if (kind === 'code') { const v = $('#co-code').value.trim(); const bad = 'That code isn’t valid. Check the spelling, or leave it empty.'; const done = () => { render(); if (co.codeErr) $('#co-code')?.focus(); };
     if (!v) { co.codeErr = 'Enter a code.'; done(); return; }
     const cl = cartLines(); const base = cl.reduce((a, l) => a + l.v.price * l.qty, 0) - ritualSaving(cl);
-    checkCoupon(v, base).then((c) => { co.coupon = c; co.code = c.code; co.codeErr = null; track('code_applied', { code: c.code }); say('Code applied.'); done(); }, (err) => {
+    checkCoupon(v, base).then((c) => { co.coupon = c; co.code = c.code; co.codeErr = null; track('code_applied', { code: c.code }); say('Code applied.'); celebrate($('#co-code')); done(); }, (err) => {
       const m = String(err.message || '');
       if (/too_many/.test(m)) { co.codeErr = 'Too many tries from this connection. Please wait an hour, or message us.'; done(); return; }
       if (/coupon_/.test(m)) { co.codeErr = couponMsg(m); done(); return; }
       // not one of our codes: it may be a gift card
       if (!BTDB.on) { co.codeErr = bad; done(); return; }
-      BTDB.rpc('gift_card_balance', { card_code: v }).then((bal) => { if (+bal > 0) { co.gcard = { code: v.toUpperCase(), bal: +bal }; co.codeErr = null; track('gift_card_applied', {}); say('Gift card applied.'); } else co.codeErr = bal === 0 ? 'That gift card has been used up.' : bad; done(); },
+      BTDB.rpc('gift_card_balance', { card_code: v }).then((bal) => { if (+bal > 0) { co.gcard = { code: v.toUpperCase(), bal: +bal }; co.codeErr = null; track('gift_card_applied', {}); say('Gift card applied.'); celebrate($('#co-code')); } else co.codeErr = bal === 0 ? 'That gift card has been used up.' : bad; done(); },
         (e2) => { co.codeErr = /too_many/.test(e2.message) ? 'Too many tries from this connection. Please wait an hour, or message us.' : 'We couldn’t check that code right now. Please try again.'; done(); });
     });
     return; }
@@ -5652,6 +5694,7 @@ document.addEventListener('submit', (e) => {
     placeOrder('Card');
   }
 });
+document.addEventListener('change', (e) => { const ti = e.target; if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; coSave(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
 
 // cart route opens page; keep track of checkout entry
@@ -5662,6 +5705,8 @@ if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
 // the skip link must not change the page address, because the address is the route
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
 render(false);
+// the leaf cover goes once the first screen is drawn and the fonts are ready (at most 1.5 s more)
+Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1500))]).then(() => { const b = document.getElementById('boot'); if (b) { b.classList.add('boot-done'); setTimeout(() => b.remove(), 500); } });
 track('page_view', { page: pageName(route()) });
 })();
 </script>
