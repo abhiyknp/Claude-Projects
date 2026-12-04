@@ -332,3 +332,5 @@ body.ft-world #ft-foot:after{content:"";position:absolute;left:0;right:0;top:-1p
 .ft-santa,.ft-sleigh{pointer-events:none}
 .ft-santa{top:auto!important;bottom:6px!important;right:0!important;width:min(9vw,110px)!important;opacity:.95}
 @media (max-width:700px){.ft-santa{display:none!important}}
+
+.ft-gimg{object-fit:contain!important;background:#fff}
