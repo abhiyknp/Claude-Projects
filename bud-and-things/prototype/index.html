@@ -806,12 +806,37 @@ body.cs main { padding-bottom: 0; }
 .gh-strip .gh-marq { display: inline-flex; gap: 48px; padding: 9px 0; animation: gh-marq 26s linear infinite; }
 .gh-hero { display: grid; gap: 22px; padding-block: 20px 0; }
 .gh-hero .gh-ph { overflow: hidden; aspect-ratio: 1 / 1; max-width: 480px; width: 100%; justify-self: center; background: var(--sand); position: relative; }
-.gh-hero .gh-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gh-hero .gh-ph { border-radius: 18px !important; }
+.gh-hero .gh-ph img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; border-radius: inherit !important; }
 .gh-hero h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.02; margin: 0; }
 .gh-hero .gh-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .gh-hero .gh-cta .btn { flex: 1 1 200px; }
 .gh-badge { position: absolute; left: 12px; top: 12px; background: var(--card); color: var(--terra-ink); font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 999px; display: inline-flex; gap: 6px; align-items: center; }
 .gh-badge svg { transform-origin: 50% 90%; animation: gh-flick 1.6s ease-in-out infinite; }
+@media (max-width: 700px) {
+  /* phones: the photo beside the headline, the same width as one product card, so products show on the first screen */
+  .gh-hero { grid-template-columns: calc(50% - 6px) 1fr; gap: 12px; align-items: center; padding-block: 14px 0; }
+  .gh-hero .gh-ph { max-width: none; border-radius: 12px !important; }
+  .gh-hero .gh-badge, .gh-hero p { display: none; }
+  .gh-hero > div:last-child { gap: 10px !important; }
+  .gh-hero h1 { font-size: 25px; line-height: 1.1; }
+  .gh-hero .gh-cta .btn { flex: 1 1 100%; min-height: 42px; font-size: 14px; padding-inline: 10px; }
+  /* compact product cards: name, price and a round add button; the type and colours stay on the product page */
+  .grid > .card { gap: 4px; padding-bottom: 9px; border-radius: 12px; }
+  .grid > .card > :not(.tile) { margin-inline: 10px; }
+  .grid > .card .eyebrow, .grid > .card .swatches, .grid > .card .stars, .grid > .card .rating { display: none; }
+  .grid > .card { position: relative; }
+  .grid > .card .name { font-size: 16px; line-height: 1.25; min-height: 0 !important; display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .grid > .card .row .icon-btn[data-act="save"] { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .88); display: inline-flex; align-items: center; justify-content: center; z-index: 2; }
+  .grid > .card .badge { left: 8px; top: 8px; }
+  .grid > .card .row { gap: 4px; flex-wrap: nowrap; }
+  .grid > .card .row > * { flex: 0 1 auto !important; width: auto !important; }
+  .grid > .card .row > span:last-child { margin-left: auto; flex: none !important; }
+  .grid > .card .row .num { font-size: 15px; }
+  .grid > .card .row button[data-act="quick-add"] { font-size: 0 !important; width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; padding: 0 !important; flex: none !important; border-radius: 50% !important; background: var(--cta) !important; color: var(--on-cta) !important; border-color: var(--cta) !important; display: inline-flex !important; align-items: center; justify-content: center; letter-spacing: 0 !important; }
+  .grid > .card .row button[data-act="quick-add"]::before { content: '+'; font-size: 22px; line-height: 1; font-weight: 600; }
+  .grid { gap: 10px; }
+}
 @media (min-width: 900px) { .gh-hero { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; padding-block: 32px 0; } }
 .gh-rise { animation: gh-rise .7s cubic-bezier(.2,.8,.2,1) both; } .gh-rise.d1 { animation-delay: .12s; } .gh-rise.d2 { animation-delay: .24s; }
 .gh-shine { position: relative; overflow: hidden; }
@@ -1255,16 +1280,18 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 /* type scale: 12 14 16 20 24 30 38 48 (about 1.2 to 1.25 between steps) */
 
 .gh-ph .badge,.gh-ph .pill,.gh-ph>span:not(.tile){white-space:nowrap}
-.cat-tile .tile.photo-tile img,.cat-tile .tile img{object-fit:cover!important}
+.cat-tile .tile.photo-tile img,.cat-tile .tile img{object-fit:contain!important}
 .note-card,.promo-choc,.promos .promo{border-radius:var(--r-petal)}
 .promo-choc{overflow:hidden}
 .pdp-main,.pdp-media>div:first-child{border-radius:var(--r-petal)}
 .facts>div,.trust>div,.pdp-pills>*{border-radius:var(--r-petal-s)}
 
-/* photos fill their frames: no cream bands inside arches, cards or tiles */
-.tile img,.tile .fill,.photo-tile img{object-fit:cover!important;object-position:50% 45%}
-.card>a.tile,.card>.tile{aspect-ratio:4/5;height:auto!important}
-.cat-tile .tile.photo-tile{height:auto!important;aspect-ratio:4/5}
+/* photos are never cut: each one is shown whole; when the frame is a different shape it sits on a soft blur of itself (no bands, no crop) */
+.tile img,.tile .fill,.photo-tile img{object-fit:contain!important;object-position:50% 50%}
+.tile .fill{z-index:1}
+.tile.lb::before,.gh-ph.lb::before{content:'';position:absolute;inset:-18%;background:var(--ph) center/cover no-repeat;filter:blur(20px) saturate(1.1);opacity:.85;z-index:0;pointer-events:none}
+.card>a.tile,.card>.tile{aspect-ratio:1/1;height:auto!important}
+.cat-tile .tile.photo-tile{height:auto!important;aspect-ratio:1/1}
 .cat-tile .tile.photo-tile img{width:100%;height:100%;display:block}
 
 </style>
@@ -1555,6 +1582,7 @@ const TEXT = {
   'ghome.sub': ['Hand-poured candles and Jesmonite objects, wrapped and ready to give. Made in small batches by Ashi.', 'Gift home: text under the heading'],
   'ghome.cta1': ['Shop gifts', 'Gift home: first button'],
   'ghome.cta2': ['Shop all pieces', 'Gift home: second button'],
+  'ghome.loved': ['Most loved', 'Gift home: heading of the four pieces under the opening banner'],
   'ghome.unwrap': ['Tap to unwrap your gift', 'Gift home: gift card heading'],
   'ghome.unwrapSub': ['Everyone gets one. It works on your first order.', 'Gift home: gift card text'],
   'ghome.won': ['Use {welcomeCode} at checkout for {welcomeOff}% off your first order.', 'Gift home: unwrapped gift text'],
@@ -4774,14 +4802,15 @@ function giftBoxesHTML(id) {
 
 // the gift-first home page: products, gifts and reasons to buy first, and no scroll intro
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
-const HOME_SECTIONS = [['hero', 'Opening banner'], ['note', 'Daily note'], ['welcome', 'Welcome gift'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
+const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
 function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
 function viewGiftHome() {
   const G = UI.gh; const t = totals(); const sub = t.sub || 0; const free = +SET.freeOver || 0;
   const feat = idList('featured').map((id) => byId[id]);
   const pool = feat.concat(P.filter((p) => !feat.includes(p)));
   const cats = [['all', 'Best sellers']].concat(Object.keys(SUBS).map((k) => [k, SUBS[k].label]));
-  const list = pool.filter((p) => G.cat === 'all' || (SUBS[G.cat] ? inSub(p, G.cat) : p.cat === G.cat)).slice(0, 8);
+  // the first four of the best sellers are already shown under the opening banner (Most loved), so this list carries on after them
+  const list = pool.filter((p) => G.cat === 'all' || (SUBS[G.cat] ? inSub(p, G.cat) : p.cat === G.cat)).slice(G.cat === 'all' && homeOrder().includes('loved') ? 4 : 0).slice(0, 8);
   const pairs = PAIRINGS.filter((fo) => fo.items.every(([pid, vi]) => byId[pid] && byId[pid].variants[vi])).slice(0, 3);
   const hero = mediaFor('brand', { kind: 'photo', role: ['gift', 'packaging', 'lifestyle'] })[0];
   const pack = brandImgs('packaging', [[IMG.box, 'Handmade BUD & THINGS pieces.', 'Our packaging'], [IMG.tag, 'Handmade BUD & THINGS pieces.', 'Hang tag'], [IMG.card, 'Handmade BUD & THINGS pieces.', 'Care tag'], [IMG.seal, 'Handmade BUD & THINGS pieces.', 'Wax seals']]);
@@ -4800,6 +4829,7 @@ function viewGiftHome() {
     ? `<div class="gh-won" id="gh-won" tabindex="-1" role="status"><span class="eyebrow" style="color:var(--ivory)">${T('ghome.wonEyebrow')}</span><strong>${T('ghome.wonTitle')}</strong><span>${T('ghome.won').replace(esc(SET.welcomeCode), `<code>${esc(SET.welcomeCode)}</code>`)}</span></div>`
     : `<button type="button" class="gh-unwrap gh-shine" data-act="gh-unwrap"><span class="gh-box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFF8ED" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg></span><span><strong>${T('ghome.unwrap')}</strong><span class="muted">${T('ghome.unwrapSub')}</span></span></button>`}</section>` : ''}`,
     cats: () => catTiles('gh-cats'),
+    loved: () => { const top = pool.filter((p) => inStock(p)).slice(0, 4); return top.length ? `  <section class="wrap" aria-labelledby="gh-loved" style="padding-top:var(--s4);padding-bottom:var(--section)"><div class="section-head"><h2 id="gh-loved">${T('ghome.loved')}</h2><a href="#shop" style="font-weight:600">${T('home.seeAll').replace('{count}', P.length)}</a></div><div class="grid">${top.map(card).join('')}</div></section>` : ''; },
     boxes: () => giftBoxesHTML('gh-boxes-h'),
     new: () => newArrivals('gh-new'),
     promos: () => promoBanners(),
@@ -5772,6 +5802,11 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('change', (e) => { const ti = e.target; if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; coSave(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
+
+// photos are shown whole. When a photo is a different shape from its frame, the frame gets a soft blur of the same photo behind it.
+document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const f = im.closest('.tile, .gh-ph'); if (!f || !im.naturalWidth) return;
+  const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) return; const a = im.naturalWidth / im.naturalHeight, b = fr.width / fr.height;
+  if (Math.abs(a - b) / b > 0.04) { f.style.setProperty('--ph', 'url("' + im.currentSrc.replace(/"/g, '%22') + '")'); f.classList.add('lb'); } }, true);
 
 // cart route opens page; keep track of checkout entry
 const origRender = render;
