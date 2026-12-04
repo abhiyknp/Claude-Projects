@@ -4,7 +4,7 @@ LOGLINE: In the studio the leaf in her plait begins to glow → she opens a carv
 FORMAT: ~16 s · 9:16 · 2 AI clips (5 s + 7 s) + 3 s real footage + 1–2 s end card · Seedance 2.5, prompts only
 REFERENCE: `bud-and-things/brand/character/character-giftbox-blank-v3.png` as @image1
 MUSIC: SFX only (default): soft chimes, door creak, 0.5 s silence, deep warm "whoom" + sleigh-bell shimmer on the drop at 0:05.
-HIDDEN LEAF: one small gold leaf hidden in clip 2's room. First followers to spot it in the comments get Bud Points (owner awards by hand in the Owner view; write the rule and the number of points in the caption).
+HIDDEN LEAF: one small gold leaf hidden in clip 2 (placed in the edit). Reward: the first 10 followers to comment where it is get ₹50 off their next order (= 50 Bud Points; 1 point = ₹1). The Owner view has no "add points by hand" yet, so for now send winners a one-time code by DM (e.g. LEAF50, ₹50 off, valid 30 days) made in Owner view codes. Caption rule: "First 10 to spot the hidden gold leaf and comment where it is get ₹50 off. Ends 25 Dec."
 
 | # | Source | What happens | Wow frame |
 |---|---|---|---|
