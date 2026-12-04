@@ -3,20 +3,29 @@
 try { var k = localStorage.getItem('bt-skin'); document.documentElement.setAttribute('data-skin', /^(signature|monsoon|silk|evening)$/.test(k) ? k : 'silk'); } catch (e) { document.documentElement.setAttribute('data-skin', 'silk'); }
 setTimeout(function () { var b = document.getElementById('boot'); if (b) b.classList.add('boot-done'); }, 9000); /* never keep the page covered if something goes wrong */
 </script>
-<div id="boot" role="status" aria-label="Loading BUD &amp; THINGS" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#150206"><span class="leaf-load" aria-hidden="true"><i></i><i></i></span></div>
+<div id="boot" role="status" aria-label="Loading BUD &amp; THINGS" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#150206"><span class="leaf-load" aria-hidden="true"><i></i><b></b><s></s><u></u></span></div>
 <noscript><style>#boot{display:none!important}</style></noscript>
 <style>
-/* Leaf loader: the brand leaf fills from the stem up, then rests, then starts again. Used as the first-load cover and wherever the page says Loading. */
-.leaf-load { display: block; position: relative; width: 84px; aspect-ratio: 500 / 479; }
-.leaf-load i { position: absolute; inset: 0; background: url(assets/silk/leaf.webp) center / contain no-repeat; }
-.leaf-load i:first-child { filter: grayscale(1) brightness(.55); opacity: .35; }
-.leaf-load i:last-child { animation: leaf-fill 2.2s cubic-bezier(.5, 0, .3, 1) infinite; }
-@keyframes leaf-fill { 0% { clip-path: inset(100% 0 0 0); opacity: 1; } 70% { clip-path: inset(0 0 0 0); opacity: 1; } 88% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .leaf-load i:last-child { animation: leaf-soft 2.4s ease-in-out infinite; clip-path: none; } @keyframes leaf-soft { 0%, 100% { opacity: .45; } 50% { opacity: 1; } } }
+/* Leaf loader: a glowing red and gold liquid is poured into the brand leaf until it is full, the true-colour leaf shines, and it starts again.
+   Layers: i = the empty leaf, b = the liquid (cut to the leaf's shape), s = the finished leaf, u = the stream falling in. Used as the first-load cover and wherever the page says Loading. */
+.leaf-load { display: block; position: relative; width: 104px; aspect-ratio: 500 / 479; margin-top: 48px; filter: drop-shadow(0 0 10px rgba(214, 163, 74, .35)); }
+.leaf-load > * { position: absolute; display: block; }
+.leaf-load i, .leaf-load s { inset: 0; background: url(assets/silk/leaf.webp) center / contain no-repeat; }
+.leaf-load i { filter: grayscale(1) brightness(.5); opacity: .4; }
+.leaf-load b { inset: 0; overflow: hidden; -webkit-mask: url(assets/silk/leaf.webp) center / contain no-repeat; mask: url(assets/silk/leaf.webp) center / contain no-repeat; }
+.leaf-load b::before { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M0 8 Q15 0 30 8 T60 8 V14 H0Z' fill='%23FFE7A8'/%3E%3C/svg%3E") repeat-x 0 0 / 60px 14px, linear-gradient(180deg, #FFE7A8 0%, #E5B45A 14%, #C8283F 46%, #8F1834 76%, #5A0C20 100%) no-repeat 0 8px / 100% 100%; transform: translateY(100%); animation: liq-rise 3.4s cubic-bezier(.45, .05, .35, 1) infinite, liq-wave 1s linear infinite; }
+.leaf-load s { opacity: 0; animation: leaf-reveal 3.4s ease-in-out infinite; }
+.leaf-load u { left: 50%; top: -46px; width: 4px; height: 46px; margin-left: -2px; border-radius: 4px; background: linear-gradient(180deg, rgba(255, 231, 168, 0), #FFE7A8 40%, #E5B45A 70%, #C8283F); box-shadow: 0 0 10px rgba(229, 180, 90, .9); transform-origin: top; animation: pour 3.4s ease-in-out infinite; }
+@keyframes liq-rise { 0% { transform: translateY(100%); } 8% { transform: translateY(100%); } 72% { transform: translateY(-2%); } 100% { transform: translateY(-2%); } }
+@keyframes liq-wave { from { background-position: 0 0, 0 8px; } to { background-position: -60px 0, 0 8px; } }
+@keyframes pour { 0% { transform: scaleY(0); opacity: 0; } 6% { transform: scaleY(1); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 78% { transform: scaleY(0); opacity: 0; } 100% { transform: scaleY(0); opacity: 0; } }
+@keyframes leaf-reveal { 0%, 70% { opacity: 0; } 82% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .leaf-load b, .leaf-load u, .leaf-load i { display: none; } .leaf-load s { animation: leaf-soft 2.4s ease-in-out infinite; } @keyframes leaf-soft { 0%, 100% { opacity: .5; } 50% { opacity: 1; } } }
+#boot .leaf-load { width: 140px; margin-top: 60px; }
 #boot { transition: opacity .35s ease; }
 #boot.boot-done { opacity: 0; pointer-events: none; }
 .loading-row { display: flex; align-items: center; gap: 12px; }
-.loading-row .leaf-load { width: 34px; }
+.loading-row .leaf-load { width: 40px; margin-top: 18px; filter: none; }
 /* Layout: Atelier of Light. One plaster room; warm light carries the colour; square, quiet UI around a single scroll moment. Single light theme by brand choice. */
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair.woff2) format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair-italic.woff2) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
@@ -2897,7 +2906,7 @@ async function admLoad(k) {
   A.loading = null; if (A.inflight) delete A.inflight[k]; if (route() === 'admin') render();
 }
 async function admDo(fn, ok) { try { await fn(); if (ok) say(ok); if (UI.adm && UI.adm.pv) setTimeout(pvRefresh, 400); } catch (e) { say('Couldn’t save: ' + e.message); } }
-const loadingRow = '<p class="muted loading-row" role="status"><span class="leaf-load" aria-hidden="true"><i></i><i></i></span>Loading…</p>';
+const loadingRow = '<p class="muted loading-row" role="status"><span class="leaf-load" aria-hidden="true"><i></i><b></b><s></s><u></u></span>Loading…</p>';
 const pill = (on, a, b) => `<span class="pill${on ? '' : ' out'}">${on ? a : b}</span>`;
 
 function viewAdmin() {
