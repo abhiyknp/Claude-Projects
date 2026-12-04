@@ -12,12 +12,12 @@ Social media has one job in the first six weeks: **get people to see how the pie
 
 | Who | What they want | Where they are |
 |---|---|---|
-| **Gift-givers, women 22 to 40, Delhi NCR** (Noida, Greater Noida, Ghaziabad, Gurugram, Delhi). Main audience | A gift under ₹300 that looks thought-through: friends, colleagues, in-laws, Secret Santa, housewarming | Instagram, Pinterest, WhatsApp |
+| **Gift-givers, women 22 to 40, Delhi NCR** (Noida, Greater Noida, Ghaziabad, Gurugram, Delhi). Main audience | A gift from ₹99 to ₹550 that looks thought-through: friends, colleagues, in-laws, Secret Santa, housewarming | Instagram, Pinterest, WhatsApp |
 | **Self-treaters, 20 to 35** | A pretty candle or trinket dish for their own desk or shelf | Instagram Reels, Shorts |
-| **Students and first-job crowd** (Greater Noida has several universities) | Tiny gifts at ₹15 to ₹99 | Instagram, Shorts |
+| **Students and first-job crowd** (Greater Noida has several universities) | Small gifts from ₹99 | Instagram, Shorts |
 | **Office and small-business gifters** | Many small gifts at once, wrapped | WhatsApp, Instagram DMs |
 
-The price ladder is the strength: ₹15 tealight, ₹29 ladoo candle, ₹79 dish, ₹99 jar, ₹149 tray, ₹169 to ₹299 glass and Murphy candles. Show it. Prices are part of the content (see "Prices" below).
+The price ladder (December 2026 prices): moulded candles from ₹99, tealight packs of six ₹149, Jesmonite dishes ₹199 and trays ₹229, Dessert Jar ₹249, Christmas Tree candle ₹299, glass candles ₹329, Murphy candles ₹449 to ₹549, candle sets ₹249 to ₹479. Show it. Prices are part of the content (see "Prices" below).
 
 ## 3. Four content pillars
 
@@ -32,7 +32,7 @@ Rough weekly mix: 3 making, 2 gifting, 1 festive/occasion, 1 customer love. Pill
 
 Warm, specific, a little playful. A friend who makes things, not a brand shouting.
 
-- **Say:** "I poured this one on Sunday." "Smells like a coffee shop." "A ₹15 way to say thank you." Short sentences. One idea per post. First person ("I") for making posts, because the brand is Ashi's.
+- **Say:** "I poured this one on Sunday." "Smells like a coffee shop." "A ₹99 way to say thank you." Short sentences. One idea per post. First person ("I") for making posts, because the brand is Ashi's.
 - **Hinglish: light.** At most one Hinglish line or phrase per caption, where it comes naturally ("ek chhota sa gift", "mithai wali khushboo", "diwali ke baad bhi roshni"). Roman script. Never forced, never a whole caption.
 - **Don't say:** "luxury", "premium", "best", "No.1", "pure", "natural", "organic", "non-toxic", "eco-friendly", "toxin-free", "stress-relief", "therapy", "aromatherapy", anything with a burn-time number. We have not tested or certified those claims, and several need proof under Indian advertising rules. If Ashi later has proof (a wax supplier's certificate, a measured burn test), it can be added with the evidence kept on file.
 - **Say what is true and plain:** hand-poured, hand-moulded, small batch, made in Greater Noida, scent names as listed on the site.
@@ -43,7 +43,7 @@ These are rules for this plan, not suggestions. The relevant framework in India:
 
 1. **Stock is real and tiny.** Most pieces have 1 to 6 units. Post only what the Owner view shows as in stock *today*. Never imply a piece is available when it is at 0.
 2. **No fake urgency.** No countdown clocks that reset, no "only 2 left!" unless it is true at the moment of posting, no "last chance" unless it is the last chance. "Small batch" is true; "hurry" is not needed.
-3. **Real prices.** Prices come from the site. Mention shipping honestly: ₹99, free over ₹1,999 (check the Owner view settings before posting).
+3. **Real prices.** Prices come from the site. Mention shipping honestly: ₹79, free over ₹699 (check the Owner view settings before posting).
 4. **No invented reviews or testimonials.** Customer-love posts use real messages, unedited, with the sender's permission, and the order has actually been delivered. No "customers love us" without customers.
 5. **Offers only if live.** The welcome code (HELLO10, 10% off first order) may be mentioned only while the Owner view shows it active. Captions keep it in a separate "offer line" you delete if it is not live.
 6. **Photos must show what ships.** The site's current catalogue pictures are marked *temporary* in the README. Posting them as if they were photographs of the actual piece could mislead. Use your own photos (put them in `photos/`). The exporter flags temporary images and `--final` refuses to export them.

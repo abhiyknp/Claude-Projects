@@ -10,7 +10,7 @@ Replace `[name]`, `[handle]` and `[city]` yourself. Send one by one, to people y
 
 ### OUT-1
 ```text
-Hi [name]! A small thing I've been working on: I've started BUD & THINGS, hand-poured candles and Jesmonite gifts, made by me, from ₹15. 🕯️
+Hi [name]! A small thing I've been working on: I've started BUD & THINGS, hand-poured candles and Jesmonite gifts, made by me, from ₹99. 🕯️
 
 Would you follow the page and tell me which one you like best? It helps me a lot: [handle]
 
@@ -45,7 +45,7 @@ Would you like to do a small swap: you share a photo of my [candle or dish] with
 
 ### OUT-4
 ```text
-Hi [name], I'm Ashi from BUD & THINGS, hand-poured candles and Jesmonite gifts from ₹15, wrapped with a hand-written note. 🎁
+Hi [name], I'm Ashi from BUD & THINGS, hand-poured candles and Jesmonite gifts from ₹99, wrapped with a hand-written note. 🎁
 
 For Secret Santa or team gifts, I can put together a mix at a budget per person, such as ₹100, ₹200 or ₹300. I make everything by hand in small batches, so I need the number of gifts and the date a few weeks ahead.
 
@@ -59,7 +59,7 @@ Only agree to a quantity you can make. Confirm lead time honestly.
 ```text
 Hi [name], I'm Ashi from BUD & THINGS, a small handmade gift shop in Greater Noida. 🤍
 
-For fests, Secret Santa or farewell gifts, we have candles and Jesmonite pieces from ₹15, wrapped with a note. May I share the link with your group, or send a small price list for your members?
+For fests, Secret Santa or farewell gifts, we have candles and Jesmonite pieces from ₹99, wrapped with a note. May I share the link with your group, or send a small price list for your members?
 ```
 
 ## 6 · Saved replies (Instagram and WhatsApp)
@@ -68,7 +68,7 @@ Save these as quick replies. Always check the numbers against the site.
 
 ### REPLY-price
 ```text
-Thank you for asking! 🤍 Prices start at ₹15 for a tealight, and go up to ₹299. You can see every price at budandthings.com (link in bio).
+Thank you for asking! 🤍 Prices start at ₹99 and go up from there. Shipping is ₹79, and free over ₹699. You can see every price at budandthings.com (link in bio).
 ```
 ### REPLY-delivery
 ```text

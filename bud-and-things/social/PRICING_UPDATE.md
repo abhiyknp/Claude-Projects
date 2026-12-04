@@ -1,3 +1,5 @@
+> **Done 4 Dec 2026:** the new prices (tealight packs of 6 at ₹149, glass candles ₹329, shipping ₹79 free over ₹699, and so on) were applied to every caption, reel script, bio, outreach message and template. `node check.js` flags quoted catalogue prices that drift. Still to confirm: the Teddy price (₹99 vs ₹129), and the free-shipping and wrap settings in the Owner view.
+
 # When the new pricing arrives (Friday): what to re-check
 
 Prices, shipping and the free-shipping amount are being decided by the team. Until they are, the plan quotes **item prices from the catalogue** and **no shipping amounts**. Re-check these after the update.

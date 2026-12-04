@@ -10,7 +10,7 @@
 | 2 | 2 to 5 s | Wide: your making table, wax pots, moulds, a finished candle | Made by hand. |
 | 3 | 5 to 8 s | Pour into a glass jar, slow | Small batches. |
 | 4 | 8 to 11 s | Jesmonite dish lifted out of its mould | Candles. Jesmonite objects. |
-| 5 | 11 to 14 s | Tealight, ladoo candle and a ₹149 tray lined up | From ₹15. |
+| 5 | 11 to 14 s | Tealight pack, ladoo candle and a ₹229 tray lined up | From ₹99. |
 | 6 | 14 to 17 s | You tie a ribbon on a wrapped gift | Ready to give. |
 | 7 | 17 to 20 s | Phone showing budandthings.com (screen record), then the lit candle again | budandthings.com · Link in bio |
 

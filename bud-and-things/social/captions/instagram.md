@@ -24,9 +24,9 @@ Save this to see it open. Which scent should I pour next? Tell me below.
 
 ### 1118-IG · Carousel · first pour
 ```text
-What's in the first pour? Here it is, from ₹15.
+What's in the first pour? Here it is, from ₹99.
 
-Tealights ₹15 · Ladoo-shaped candle ₹29 · Jesmonite dishes ₹79 · Dessert Jar ₹99 · Trays ₹149 · Glass candles ₹169 to ₹199 · Murphy candles ₹249 to ₹299.
+Moulded candles from ₹99 · Tealight packs of 6 ₹149 · Jesmonite dishes ₹199 · Trays ₹229 · Dessert Jar ₹249 · Glass candles ₹329 · Murphy candles ₹449 to ₹549.
 
 All made by hand, in small batches. When something is gone, it's gone until the next pour.
 
@@ -51,7 +51,7 @@ Set a reminder, and save the shop's WhatsApp number to see the daily Status. Kal
 ```text
 The shop is open. 🕯️
 
-BUD & THINGS by Ashi: hand-poured candles and Jesmonite objects, made in small batches and ready to give. Prices start at ₹15.
+BUD & THINGS by Ashi: hand-poured candles and Jesmonite objects, made in small batches and ready to give. Prices start at ₹99.
 
 Everything is made by hand, so there are only a few of each. Link in bio.
 
@@ -91,7 +91,7 @@ Light a small light tonight. 🪔
 
 Wishing everyone celebrating Kartik Purnima, Dev Deepawali and Gurpurab a warm, bright day.
 
-A tealight is ₹15 and burns on a dish by the window. Diwali ke baad bhi roshni chalti rahe.
+A pack of six tealights is ₹149. Light one on a dish by the window. Diwali ke baad bhi roshni chalti rahe.
 
 #budandthings #byashi #kartikpurnima #devdeepawali #festivelights
 ```
@@ -100,7 +100,7 @@ A tealight is ₹15 and burns on a dish by the window. Diwali ke baad bhi roshni
 ```text
 A dish, made from powder and liquid.
 
-Mix. Colour. Pour. Wait. Sand the edge. That's a Jesmonite trinket dish, made by hand. This one is the Rose Dawn tray (₹149). Perfect for rings, keys and earrings.
+Mix. Colour. Pour. Wait. Sand the edge. That's a Jesmonite trinket dish, made by hand. This one is the Rose Dawn tray (₹229). Perfect for rings, keys and earrings.
 
 Not for food. Made for the small things you put down at the end of the day. What would you keep in yours?
 
@@ -140,7 +140,7 @@ Today, shop what's here at budandthings.com (link in bio).
 ```text
 Mithai. But you light it. 🪔
 
-The ladoo-shaped candle: ₹29, mithai scent, made by hand. NOT for eating, only for lighting. 😄
+The ladoo-shaped candle: ₹99, mithai scent, made by hand. NOT for eating, only for lighting. 😄
 
 A tiny gift for any festival or any friend. Tag the person who would try to eat it.
 
@@ -151,10 +151,10 @@ A tiny gift for any festival or any friend. Tag the person who would try to eat 
 ```text
 Gifts by budget, all made by hand.
 
-₹50 · a tealight or a ladoo candle
-₹100 · a Jesmonite dish or the Dessert Jar
-₹200 · a glass candle
-₹300 · a Murphy candle
+₹100 · a moulded candle or the ladoo candle
+₹150 · a pack of six tealights
+₹200 · a Jesmonite dish
+₹350 · a glass candle
 
 Pick the number, then the person. We'll wrap it and write your note. (Gift wrap and shipping are shown at checkout.)
 
@@ -168,7 +168,7 @@ Slides: 1 template 02 cover · 2 to 4 template 01 or 03.
 ```text
 Secret Santa under ₹300? Done. 🎁
 
-A tealight ₹15 · a ladoo candle ₹29 · a Jesmonite dish ₹79 · the Dessert Jar ₹99 · a glass candle ₹169 · a Murphy candle ₹249. All made by hand.
+A moulded candle ₹99 · a tealight pack ₹149 · a Jesmonite dish ₹199 · the Dessert Jar ₹249 · the Christmas Tree candle ₹299. All made by hand.
 
 Save this for your office Secret Santa, and tell me who you're gifting. Link in bio.
 
@@ -179,11 +179,11 @@ Save this for your office Secret Santa, and tell me who you're gifting. Link in 
 ```text
 Secret Santa under ₹200: five picks.
 
-1. Dessert Jar ₹99
-2. Jesmonite dish ₹79
-3. Mini Bubble Candle ₹49
-4. Sunflower Float ₹39
-5. Tealight ₹15 (add three for ₹45)
+1. Sunflower Float ₹99
+2. Ladoo-shaped candle ₹99
+3. Mini Bubble Candle ₹129
+4. A pack of six tealights ₹149
+5. A Jesmonite dish ₹199
 
 Small, thoughtful, easy to wrap. The best kind of Secret Santa gift. 🎅
 
@@ -208,7 +208,7 @@ Link in bio, I'll pack yours too.
 ```text
 Where the keys and rings land. 🗝️
 
-The Rose Dawn tray (₹149) and the Ivory Gilt tray (₹149): Jesmonite, made by hand, no two the same. For a table by the door, a dressing table or a desk.
+The Rose Dawn tray (₹229) and the Ivory Gilt tray (₹229): Jesmonite, made by hand, no two the same. For a table by the door, a dressing table or a desk.
 
 A gift for the person who has everything but a place to put it.
 
@@ -243,7 +243,7 @@ Confirm real capacity and lead times before posting.
 ```text
 Daisy Pop: a flower that lights. 🌼
 
-A hand-poured Murphy candle, yellow and white, Nargis scent, ₹249. It looks like a daisy sitting in a glass. Light it, and it becomes the glow in the room.
+A hand-poured Murphy candle, yellow and white, Nargis scent, ₹479. It looks like a daisy sitting in a glass. Light it, and it becomes the glow in the room.
 
 One of a few. Check the site for today's stock.
 
@@ -289,7 +289,7 @@ Gift wrap is ₹99. We can send it straight to them. Link in bio.
 ```text
 Tealights are the smallest pour. 🕯️
 
-₹15 each, hand-poured, assorted scent, in Sunflower Glow, Marigold Glow, Love Note and Violet Whisper. A tiny gift, a table full of light, or your New Year ritual.
+Packs of six, ₹149, hand-poured, assorted scent, in Sunflower Glow, Marigold Glow, Love Note and Violet Whisper. A tiny gift, a table full of light, or your New Year ritual.
 
 Link in bio.
 
@@ -311,7 +311,7 @@ Add the note and gift wrap at checkout. Link in bio.
 ```text
 Iced Latte: a candle that smells like coffee. ☕
 
-A hand-poured glass candle in brown and white, ₹199. For the friend who is never without a coffee.
+A hand-poured glass candle in brown and white, ₹329. For the friend who is never without a coffee.
 
 Tell me in the comments: is your friend a latte, a cappuccino or a masala chai person?
 
@@ -346,7 +346,7 @@ Gift wrap is ₹99 and your note is included. Ek naam batao, baaki mujh par chho
 ```text
 A Christmas table, in small lights. 🎄
 
-Three tealights (₹15 each) in a Jesmonite dish. That's all it takes. Dim the lights, pour the chai, sit down.
+Three tealights from a ₹149 pack of six, in a Jesmonite dish. That's all it takes. Dim the lights, pour the chai, sit down.
 
 Ek chhoti si roshni, bahut sa pyaar.
 
@@ -366,7 +366,7 @@ The match, the flame, the room going quiet. Light yours tonight, and remember: l
 ```text
 The longest night of the year. 🌙
 
-Tonight, light something small and sit with it for a minute. A tealight, ₹15, will do.
+Tonight, light something small and sit with it for a minute. A tealight from a ₹149 pack of six will do.
 
 Happy winter solstice.
 
@@ -390,7 +390,7 @@ Swipe for each. Which would you make?
 ```text
 New Year gifts, still possible. ✨
 
-Not everyone remembers a gift for 1 January. You do. Tealights from ₹15, dishes from ₹79, candles from ₹99.
+Not everyone remembers a gift for 1 January. You do. Tealight packs from ₹149, dishes from ₹199, candles from ₹99.
 
 Link in bio.
 
@@ -435,7 +435,7 @@ A tiny New Year ritual. 🕯️
 
 Light one for what you're leaving. Light one for what's next. Light one for someone you love.
 
-Three tealights (₹15 each) in a dish. That's all. Send this to someone you want to start the year with.
+Three tealights from a ₹149 pack of six, in a dish. That's all. Send this to someone you want to start the year with.
 
 #budandthings #byashi #newyearritual #newyear2027 #tealights
 ```
@@ -454,9 +454,9 @@ Delete the bracketed line before posting.
 
 ### 1230-IG · Single image · party gifts
 ```text
-Party host gift? Start under ₹100. 🎉
+Party host gift? Start at ₹99. 🎉
 
-A tealight, a ladoo candle (not for eating!), a Jesmonite dish or the Dessert Jar. Wrap it, add a note, and the host gets a small light for the evening.
+A ladoo candle (not for eating!), a pack of tealights, a Jesmonite dish or the Dessert Jar. Wrap it, add a note, and the host gets a small light for the evening.
 
 Link in bio.
 
@@ -507,7 +507,7 @@ Which scent should I pour next? Tell me below.
 ```text
 Vanilla Gold. 🤍
 
-A hand-poured glass candle, vanilla scent, in white and gold. ₹169. A small, quiet gift for someone who likes a calm corner.
+A hand-poured glass candle, vanilla scent, in white and gold. ₹329. A small, quiet gift for someone who likes a calm corner.
 
 Made in small batches, so there are only a few. Link in bio.
 
@@ -517,15 +517,80 @@ Check Vanilla Gold is in stock on the day; if it is not, use another in-stock gl
 
 ### S04-IG · Carousel · the price ladder
 ```text
-What's in the first pour? From ₹15.
+What's in the first pour? From ₹99.
 
-Tealights ₹15 · Ladoo-shaped candle ₹29 · Jesmonite dishes ₹79 · Dessert Jar ₹99 · Trays ₹149 · Glass candles ₹169 to ₹199 · Murphy candles ₹249 to ₹299.
+Moulded candles from ₹99 · Tealight packs of 6 ₹149 · Jesmonite dishes ₹199 · Trays ₹229 · Dessert Jar ₹249 · Glass candles ₹329 · Murphy candles ₹449 to ₹549.
 
 All made by hand, in small batches. When something is gone, it's gone until the next pour. Swipe, then tell me your favourite.
 
 #budandthings #byashi #handpouredcandles #jesmonite #giftideas
 ```
 Slides: 1 template 04 · 2 template 03 (candles) · 3 template 03 (objects) · 4 template 01 hero · 5 "Link in bio" (template 02).
+
+## December additions: new products and "how to order" (prices as on the site on 4 Dec 2026)
+
+### N01-IG · Single image or Reel · Christmas Tree candle
+```text
+A Christmas tree you can light. 🎄
+
+A hand-moulded Christmas tree candle in green, white oud scent. A little something for the table, or a small Secret Santa gift that gets remembered.
+
+₹299. Light it on a heatproof dish and never leave it unattended. Link in bio.
+
+#budandthings #byashi #christmasgifts #secretsanta #handmadegifts
+```
+
+### N02-IG · Carousel · gift sets
+```text
+Gifts that come in threes. 🎁
+
+Float & Bloom Trio ₹249: a lotus-style float, a sunflower float and a rose, each hand-moulded.
+Mini Bubble Trio ₹349: three Mini Bubble candles in one box.
+Moulded Six ₹479: six small hand-moulded candles, mixed shapes and colours.
+
+Pick a set, add your note at checkout. Shipping is ₹79, and free over ₹699. Link in bio.
+
+#budandthings #byashi #giftsets #christmasgifts #giftideas
+```
+Check the shipping figures in the Owner view before posting.
+
+### N03-IG · Reel or image · Teddy
+```text
+Meet Teddy. 🧸
+
+A hand-moulded teddy candle in red and white, with a strawberry and white oud scent. Tiny, sweet, and made to be given.
+
+Check the site for the price. Link in bio.
+
+#budandthings #byashi #handmadegifts #secretsanta #candlelover
+```
+The price on the catalogue (₹99) and in the product sheet (₹129) differ, so this caption does not quote it. Confirm and add it.
+
+### N04-IG · Single image · Paint Your Starfish
+```text
+Paint your own starfish. 🎨
+
+A paint-your-own starfish kit, ₹149. Also in a set of 2 (₹249) and a set of 3 (₹349), each kit with paints and a brush. A gift to do together, on a quiet evening.
+
+Link in bio.
+
+#budandthings #byashi #diygifts #giftideas #paintingtime
+```
+
+### N05-IG · Single image or carousel · How to order (pin this one)
+```text
+How to order from BUD & THINGS, in 4 steps. 🤍
+
+1. Pick your piece at budandthings.com (link in bio).
+2. Add a gift note and wrap at checkout if it's a gift (wrap ₹99).
+3. Sign in with the one-time code we email you, then pay online: UPI, cards or net banking.
+4. We pack it by hand and send it. Delivery takes 4 to 7 days, and you can track it on the site. Shipping is ₹79, and free over ₹699.
+
+Stuck anywhere? Message us here and we'll help.
+
+#budandthings #byashi #howtoorder #giftideas #smallbusinessindia
+```
+Check the delivery time, shipping and payment methods in the Owner view first.
 
 ## Fallbacks for Customer Love slots
 

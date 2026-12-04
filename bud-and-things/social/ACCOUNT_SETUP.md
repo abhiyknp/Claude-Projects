@@ -24,14 +24,14 @@ Instagram allows **150 characters**. Pick one. Do not put a phone number, addres
 ### BIO-1 (recommended)
 ```text
 Hand-poured candles & Jesmonite gifts 🕯️
-From ₹15 · Wrapped with a note
+From ₹99 · Wrapped with a note
 Made by Ashi, Greater Noida
 👇 Shop
 ```
 
 ### BIO-2 (gifting focus)
 ```text
-Small, handmade gifts from ₹15 🎁
+Small, handmade gifts from ₹99 🎁
 Candles + Jesmonite, wrapped with a note
 By Ashi · Greater Noida
 👇 Order
@@ -67,9 +67,9 @@ Seven covers are ready in `account-assets/` (maroon, gold line icon). You need t
 
 | Highlight name | Cover file | What goes in it (post these as Stories first) |
 |---|---|---|
-| **Start here** | `highlight-start-here.png` | 4 frames: who you are (face-less is fine: hands + a line); what you make; the price range ("from ₹15"); how to order ("link in bio") |
+| **Start here** | `highlight-start-here.png` | 4 frames: who you are (face-less is fine: hands + a line); what you make; the price range ("from ₹99"); how to order ("link in bio") |
 | **Shop** | `highlight-shop.png` | One frame per best in-stock product, with the link sticker to its page. Replace as stock changes |
-| **Gifts** | `highlight-gifts.png` | Gift guide frames (under ₹50, ₹100, ₹200, ₹300), gift wrap and note, gift cards |
+| **Gifts** | `highlight-gifts.png` | Gift guide frames (₹100, ₹150, ₹250, ₹350), gift wrap and note, gift cards |
 | **Making** | `highlight-making.png` | Pour clip, Jesmonite clip, packing clip |
 | **Care** | `highlight-care.png` | Three frames: first burn to the edges (about 2 hours), trim the wick to 5 mm, never leave it unattended |
 | **FAQ** | `highlight-faq.png` | Delivery time, shipping fee, wrap, note, returns summary (link to the site's policy), "not for eating" on the ladoo candle |
@@ -81,13 +81,13 @@ Cover tip: Instagram shows a circle in the middle. Upload the PNG, then drag to 
 ```text
 Hi, I'm Ashi. I make candles and Jesmonite objects by hand.
 Small batches, made in Greater Noida.
-Prices start at ₹15. Everything is wrapped and ready to give.
+Prices start at ₹99. Everything is wrapped and ready to give.
 Order at budandthings.com (link in bio).
 ```
 **FAQ frames, ready to paste (check each against the site before posting):**
 ```text
 Delivery takes 4 to 7 days.
-Shipping is shown at checkout. Check the site for the free-shipping amount.
+Shipping is ₹79, and free over ₹699 (check the Owner view before posting).
 Gift wrap and a hand-written note: choose them at checkout.
 The ladoo candle is not for eating. Only for lighting.
 Anything wrong when it arrives? Message us, we'll sort it. Full policy is on the site.

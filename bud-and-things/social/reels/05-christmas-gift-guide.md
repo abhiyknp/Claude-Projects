@@ -9,11 +9,11 @@ Pick one item per price tier **from what is in stock on posting day**. Example (
 | # | Time | Shot | Text on screen |
 |---|---|---|---|
 | 1 | 0 to 2 s | Four wrapped gifts slide in | Secret Santa under ₹300? |
-| 2 | 2 to 7 s | Tealight, held in a hand | Under ₹50 · Tealight ₹15 |
-| 3 | 7 to 12 s | Ladoo-shaped candle (add "not for eating") | Under ₹50 · Ladoo candle ₹29 |
-| 4 | 12 to 17 s | A Jesmonite dish with a ring in it | ₹79 · Jesmonite dish |
-| 5 | 17 to 22 s | Dessert Jar, then a glass candle | Dessert Jar ₹99 · Vanilla Gold ₹169 |
-| 6 | 22 to 27 s | A Murphy candle (e.g. Daisy Pop) | ₹249 · Daisy Pop |
+| 2 | 2 to 7 s | Tealight, held in a hand | Tealight pack of 6 · ₹149 |
+| 3 | 7 to 12 s | Ladoo-shaped candle (add "not for eating") | Ladoo candle · ₹99 |
+| 4 | 12 to 17 s | A Jesmonite dish with a ring in it | ₹199 · Jesmonite dish |
+| 5 | 17 to 22 s | Dessert Jar, then the Christmas Tree candle | Dessert Jar ₹249 · Christmas Tree candle ₹299 |
+| 6 | 22 to 27 s | A Murphy candle (e.g. Daisy Pop) | ₹479 · Daisy Pop |
 | 7 | 27 to 30 s | Gifts together, ribbon | All made by hand · Link in bio |
 
 **Audio mood:** playful, festive but not jingle-bells: light acoustic or a soft bossa. Upbeat, 100 to 110 bpm.

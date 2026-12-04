@@ -13,7 +13,7 @@
 | 4 | 10 to 14 s | Pouring into a silicone mould, tapping out bubbles | Step 3 · Pour |
 | 5 | 14 to 18 s | Timelapse: it sets | Step 4 · Wait |
 | 6 | 18 to 22 s | Demould and a light sand of the edge | Step 5 · Finish |
-| 7 | 22 to 25 s | Finished dish with earrings and a ring | Rose Dawn tray · ₹149 |
+| 7 | 22 to 25 s | Finished dish with earrings and a ring | Rose Dawn tray · ₹229 |
 
 **Audio mood:** curious and tactile: soft beat, a few clean percussion clicks on each step card.
 **CTA:** "What would you keep in yours? Link in bio."

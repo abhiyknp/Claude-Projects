@@ -2,7 +2,7 @@
 
 **Legend.** Pillar: **M** making · **G** gifting · **F** festive/occasion · **C** customer love. Caption IDs point to `captions/instagram.md` (`-IG`), `captions/youtube-pinterest.md` (`-YT`, `-PIN`) and the day's Stories and WhatsApp lines in `captions/stories-status.md`. The hook is the first line of the caption and the first 2 seconds of any video. Reel numbers point to `reels/`.
 
-**Nothing was posted before 18 Nov, so 14 to 19 Nov are replaced by [ROLLOUT.md](ROLLOUT.md).** From Fri 20 Nov this calendar applies. If the shop opens later than 20 Nov, shift every row from 20 Nov by the same number of days and keep "opening soon" content until it does.
+**Update 4 Dec: the shop launched on 1 Dec. From 4 Dec use [PHASE2_PLAN.md](PHASE2_PLAN.md), which keeps most of the December rows below with the new prices. Rows before 4 Dec are history.** (Original note: nothing was posted before 18 Nov, so 14 to 19 Nov were replaced by [ROLLOUT.md](ROLLOUT.md).) From Fri 20 Nov this calendar applies. If the shop opens later than 20 Nov, shift every row from 20 Nov by the same number of days and keep "opening soon" content until it does.
 
 **Gates (do not skip):**
 1. **Do not post "we are open / order now" until the launch checklist's test order has passed** (`tasks/LAUNCH_CHECKLIST.md`: payments, shop WhatsApp number, stock counts). Until then, posts say "opening 20 Nov".
@@ -20,7 +20,7 @@ Planned rhythm: Instagram feed Mon to Sat, Stories and WhatsApp Status every day
 | Sun 15 Nov | *Elapsed. Stories poll, if it went out* | "Which scent first?" | n/a | n/a |
 | Mon 16 Nov | *Elapsed. Meet BUD, if it went out* | "Why BUD?" | n/a | n/a |
 | Tue 17 Nov | **Reel 02 Pouring process** · M | "Watch a candle become a candle." | `1117-IG` | Pour footage (macro + wide), 25 s; cover still |
-| Wed 18 Nov | Carousel (5 slides) · G | "What's in the first pour, from ₹15." | `1118-IG` | Template 03 list (2 slides), 01 product (2 slides), 04 announce (cover). Your photos |
+| Wed 18 Nov | Carousel (5 slides) · G | "What's in the first pour, from ₹99." | `1118-IG` | Template 03 list (2 slides), 01 product (2 slides), 04 announce (cover). Your photos |
 | Thu 19 Nov | Single image · F | "Tomorrow, 20 November." | `1119-IG` | Template 04 announce. Story countdown sticker (real date) |
 
 ## Launch week
@@ -37,7 +37,7 @@ Planned rhythm: Instagram feed Mon to Sat, Stories and WhatsApp Status every day
 | Fri 27 Nov | Single image · G | "No countdown clocks here." | `1127-IG` | Template 02. (Black Friday day: honest pricing post) |
 | Sat 28 Nov | **Reel 07 Ladoo candle** · G | "Mithai. But you light it." | `1128-IG` | Ladoo candle + real ladoos, 15 s |
 | Sun 29 Nov | Stories only: first parcels · C | "First parcels are out." | Stories line | **Real only.** Fallback: packing Story. Pin batch #2 |
-| Mon 30 Nov | Carousel (4) · G | "Gifts by budget: ₹50, ₹100, ₹200, ₹300." | `1130-IG` | Template 03 (x1) + 01 product (x3) |
+| Mon 30 Nov | Carousel (4) · G | "Gifts by budget: ₹100, ₹150, ₹200, ₹350." | `1130-IG` | Template 03 (x1) + 01 product (x3) |
 
 ## December: Secret Santa to Christmas
 
@@ -77,7 +77,7 @@ Planned rhythm: Instagram feed Mon to Sat, Stories and WhatsApp Status every day
 |---|---|---|---|---|
 | Mon 28 Dec | **Reel 10 New Year ritual** · F | "A tiny New Year ritual." | `1228-IG` | Three tealights, window, 20 s |
 | Tue 29 Dec | Carousel (5) · M | "The season, in the studio." | `1229-IG` | Your photos from the last six weeks. Template 02 cover |
-| Wed 30 Dec | Single image · G | "Party host gift? Start under ₹100." | `1230-IG` | Template 03 |
+| Wed 30 Dec | Single image · G | "Party host gift? Start at ₹99." | `1230-IG` | Template 03 |
 | Thu 31 Dec | Reel remix + Stories · F | "Light one for the year ahead." | `1231-IG` | Re-cut Reel 10, 15 s |
 
 ## Coverage check

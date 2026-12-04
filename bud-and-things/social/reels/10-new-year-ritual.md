@@ -16,4 +16,4 @@ Re-cut for 31 Dec (`1231-IG`).
 **Audio mood:** reflective and warm. Soft piano, a held note, a quiet build with no drop.
 **CTA:** "Send this to someone you want to start the year with."
 
-**Honesty checks:** Tealights are ₹15 each (check stock). Keep the candles on a heatproof dish and never leave them unattended. No claims about luck, fortune or wellbeing.
+**Honesty checks:** Tealights are a ₹149 pack of six (check the price and stock). Keep the candles on a heatproof dish and never leave them unattended. No claims about luck, fortune or wellbeing.

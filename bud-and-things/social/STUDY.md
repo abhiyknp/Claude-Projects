@@ -37,6 +37,8 @@ What this means (Judgement):
 - **Sold out at zero:** BlueBerry Swirl, Strawberry Cream, Cocoa Bites. Do not feature these as available.
 - **Not a lot to restock-from yet:** costs, margins and batch records are not in the project. (Audit 19, 20: "not assessable.")
 
+> **Update 4 Dec 2026:** this section is largely resolved. Shipping is now ₹79 and free over ₹699, prices are 2 to 3 times higher (cheapest item ₹99), and gift sets exist. The numbers below are the old 20 Nov snapshot, kept for history. See `PHASE2_PLAN.md`.
+
 ### The biggest conversion problem: shipping versus basket size (Default)
 
 Defaults: shipping **₹99**, free over **₹1,999**, gift wrap **₹99**. A ₹15 tealight or ₹29 ladoo candle costs a third to a seventh as much as shipping it. Free shipping at ₹1,999 is more than half the whole catalogue's value. Gift cards start at ₹500.

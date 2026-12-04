@@ -4,6 +4,7 @@ Everything for Instagram, YouTube Shorts, WhatsApp and Pinterest from launch (Fr
 
 | File | What it is |
 |---|---|
+| [PHASE2_PLAN.md](PHASE2_PLAN.md) | **Start here now (4 Dec).** Post-launch strategy, 30-day sprint, growth, dashboard, and the questions I need answered |
 | [STUDY.md](STUDY.md) | Full study of the business from the whole repo: readiness, catalogue numbers, shipping problem, positioning, SWOT |
 | [ACCOUNT_SETUP.md](ACCOUNT_SETUP.md) | Build the Instagram account from zero: name, bio, link, settings, Highlights |
 | [ROLLOUT.md](ROLLOUT.md) | **Start here.** Day-by-day first 14 days, the first 9 posts, daily engagement routine, first-100 targets |

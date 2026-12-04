@@ -9,7 +9,7 @@
 | 1 | 0 to 2 s | Ladoo candle held up in a hand, in its paper cup | Mithai. But you light it. |
 | 2 | 2 to 5 s | A plate of real ladoos next to it, camera pans | Spot the candle? |
 | 3 | 5 to 8 s | Close on the texture | Not for eating. Only for lighting. |
-| 4 | 8 to 12 s | Lit, glowing, next to a diya | ₹29 |
+| 4 | 8 to 12 s | Lit, glowing, next to a diya | ₹99 |
 | 5 | 12 to 15 s | Held in a gift-wrapped hand | A small gift for any festival |
 
 **Audio mood:** cheeky, light, a tabla-flavoured loop at a gentle tempo, or a playful pizzicato.

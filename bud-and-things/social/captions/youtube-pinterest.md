@@ -13,7 +13,7 @@ Melt, colour, scent, wick, pour. Every BUD & THINGS candle is hand-poured by Ash
 ```
 ### 1120-YT
 ```text
-BUD & THINGS is open | Hand-poured candles from ₹15
+BUD & THINGS is open | Hand-poured candles from ₹99
 
 Hand-poured candles and Jesmonite objects, made in small batches by Ashi in Greater Noida. Wrapped and ready to give. budandthings.com
 #handpouredcandles #giftideas #Shorts
@@ -34,7 +34,7 @@ Mix, colour, pour, wait, sand. A hand-made Jesmonite tray for rings, keys and ea
 ```
 ### 1128-YT
 ```text
-A ladoo you light, not eat | Ladoo-shaped candle ₹29
+A ladoo you light, not eat | Ladoo-shaped candle ₹99
 
 A hand-made ladoo-shaped candle with mithai scent. Not for eating, only for lighting. budandthings.com
 #handpouredcandles #festivegifting #Shorts
@@ -43,7 +43,7 @@ A hand-made ladoo-shaped candle with mithai scent. Not for eating, only for ligh
 ```text
 Secret Santa under ₹300 | Christmas gift ideas India
 
-Tealight ₹15, ladoo candle ₹29, Jesmonite dish ₹79, Dessert Jar ₹99, glass candle ₹169, Murphy candle ₹249. All made by hand. Prices and stock as on the website on the day of posting. budandthings.com
+Moulded candle ₹99, tealight pack ₹149, Jesmonite dish ₹199, Dessert Jar ₹249, Christmas Tree candle ₹299. All made by hand. Prices and stock as on the website on the day of posting. budandthings.com
 #christmasgifts #secretsanta #Shorts
 ```
 ### 1203-YT
@@ -71,7 +71,7 @@ Coffee, vanilla, rose, white oud and nargis. A fun way to pick a candle, not med
 ```text
 A tiny New Year ritual with tealights
 
-Light one for what you're leaving, one for what's next, one for someone you love. Tealights are ₹15 each. budandthings.com
+Light one for what you're leaving, one for what's next, one for someone you love. Tealight packs of six are ₹149. budandthings.com
 #newyearritual #tealights #Shorts
 ```
 
@@ -81,21 +81,21 @@ The automatic product feed (`pinterest/products.xml`) already publishes live pro
 
 ### 1118-PIN
 ```text
-Handmade candles and Jesmonite gifts from ₹15 | India
+Handmade candles and Jesmonite gifts from ₹99 | India
 
-Hand-poured tealights, glass candles and Jesmonite trinket dishes, made in small batches in Greater Noida. Gift ideas from ₹15 to ₹299, wrapped and ready to give.
+Hand-poured tealights, glass candles and Jesmonite trinket dishes, made in small batches in Greater Noida. Gift ideas from ₹99 to ₹549, wrapped and ready to give.
 ```
 ### 1130-PIN
 ```text
 Gifts under ₹300: candles, dishes and trays | India gift ideas
 
-Tealights ₹15, ladoo candle ₹29, Jesmonite dish ₹79, jar candle ₹99, glass candle ₹169. Hand-made, with gift wrap and a hand-written note.
+Ladoo candle ₹99, tealight pack ₹149, Jesmonite dish ₹199, jar candle ₹249, glass candle ₹329. Hand-made, with gift wrap and a hand-written note.
 ```
 ### 1202-PIN
 ```text
 Secret Santa gifts under ₹200 | Christmas gift ideas India
 
-Five small, thoughtful gifts under ₹200: a dessert jar candle, a Jesmonite dish, a mini bubble candle, a sunflower float and tealights. All made by hand.
+Five small, thoughtful gifts under ₹200: a sunflower float, a ladoo candle, a mini bubble candle, a pack of tealights and a Jesmonite dish. All made by hand.
 ```
 ### 1204-PIN
 ```text
@@ -113,13 +113,13 @@ A hand-poured glass candle in brown and white with a coffee scent. Made in small
 ```text
 Christmas table decor with tealights | Easy festive centrepiece
 
-Three tealights in a Jesmonite dish is all it takes. Hand-poured tealights from ₹15.
+Three tealights in a Jesmonite dish is all it takes. Hand-poured tealight packs from ₹149.
 ```
 ### 1223-PIN
 ```text
-New Year gift ideas from ₹15 | Tealights, candles and dishes
+New Year gift ideas from ₹99 | Tealights, candles and dishes
 
-Small, hand-made gifts for New Year parties and hosts. Tealights ₹15, ladoo candle ₹29, Jesmonite dish ₹79.
+Small, hand-made gifts for New Year parties and hosts. Tealight pack ₹149, ladoo candle ₹99, Jesmonite dish ₹199.
 ```
 ### 1228-PIN
 ```text
