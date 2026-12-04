@@ -54,3 +54,31 @@ Christmas & Secret Santa · New Year (resolutions, "new year, new corner") · we
 - Put "BUD & THINGS" on what she carries (gift box, bag, ribbon tag) or a pocket apron in making scenes; a small "Bindi · BUD & THINGS" line on intro posts. Speech bubbles sometimes.
 - Never as permanent text on her kurta/dupatta, never big across her.
 - Generate her with a plain blank box/bag, then paste the real logo (red-and-gold set: `bud-and-things/brand/logos/gold/`) (no AI-drawn logos or lettering). Example: `bud-and-things/brand/character/bindi-giftbox-logo-mockup.png`.
+
+## Bindi's story (series bible)
+Bindi is the brand's **friend at the work table**: she lives in Ashi's studio, wraps every order, writes the little notes, and loves festivals and giving. She is not Ashi; she is the spirit of "Made with thought. Given with feeling."
+- **Want:** that every gift makes someone feel remembered.
+- **Habit:** sniffs every candle before it is packed; ties the gold ribbon "just right"; tucks the leaf into her plait every morning.
+- **Small flaw (for humour):** can never choose a favourite scent; is always "just one more ribbon" late.
+- **Catchphrases (pick, don't overuse):** "Thoda sa glow." · "Wrapped by hand, for you." · "Kisko yaad kar rahe ho aaj?" (Who are you thinking of today?)
+
+### Recurring series
+1. **Bud & Bindi** (weekly): one real product, Bindi's reaction and one gift idea.
+2. **Kisko gift karein?** (Stories): she helps pick a gift for an occasion; polls.
+3. **Pour & Tell** (Reels): real making footage by Ashi; Bindi only on intro sticker and the leaf-to-flame end card.
+4. **Festival diary**: Bindi celebrates each festival with one real product.
+5. **Dear Bindi** (later): answers real customer questions (care tips only from tested facts).
+
+### Story arc, first 3 months
+- Ep 1 "Meet Bindi": leaf falls into her plait in the studio; she becomes the gift wrapper.
+- Ep 2–4 Christmas: wraps Secret Santa gifts; last-order reminder.
+- Ep 5 New Year: sets up a calm corner; "new year, new corner".
+- Wedding season: packs favours and return gifts.
+- Jan festivals, Basant (yellow), Valentine's/Galentine's, Holi (Holi Bloom dish).
+- Month 3: "Bindi's favourite?" poll; followers choose; tease the next new pour.
+
+### Where she lives
+- Instagram: Reels intro/end, Stories, a "Bindi" highlight, post corners.
+- Packaging: thank-you card and gift note corner; sticker.
+- Website (later): small figure on the gift pages, empty cart and order-thank-you page; never covers products.
+- Files: `bud-and-things/brand/character/` (approved images, poses, stickers).
