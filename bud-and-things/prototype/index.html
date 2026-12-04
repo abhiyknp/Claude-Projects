@@ -766,7 +766,7 @@ body.cs main { padding-bottom: 0; }
   .grid > .card .eyebrow, .grid > .card .swatches, .grid > .card .stars, .grid > .card .rating { display: none; }
   .grid > .card { position: relative; }
   .grid > .card .name { font-size: 16px; line-height: 1.25; min-height: 0 !important; display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-  .grid > .card .row .icon-btn[data-act="save"] { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .88); display: inline-flex; align-items: center; justify-content: center; z-index: 2; }
+  .grid > .card .row .icon-btn[data-act="save"] { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .88); display: inline-flex; align-items: center; justify-content: center; z-index: 2; }
   .grid > .card .badge { left: 8px; top: 8px; }
   .grid > .card .row { gap: 4px; flex-wrap: nowrap; }
   .grid > .card .row > * { flex: 0 1 auto !important; width: auto !important; }
@@ -1232,15 +1232,16 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .car-track > li { flex: 0 0 100%; scroll-snap-align: start; position: relative; min-width: 0; }
 .car-slide { position: absolute !important; inset: 0; border-radius: inherit; }
 .gh-hero .gh-car .car-slide img.fill { position: absolute !important; inset: 0; width: 100%; height: 100%; }
-.car-cap { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); background: rgba(21, 2, 6, .78); color: #F8F0E4; border-radius: 9px; padding: 5px 9px; font: 600 12px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
+.car-cap { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); background: #150206; color: #F8F0E4; border-radius: 9px; padding: 5px 9px; font: 600 12px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
 .car-btn { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: var(--terra); font: 700 24px/1 var(--body); z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 0 3px; }
 .car-prev { left: 6px; } .car-next { right: 6px; }
-.car-dots { display: flex; justify-content: center; margin-top: 4px; }
-.car-dots button { width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.car-dots { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 0; }
+.car-dots button { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .car-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 7px; background: rgba(143, 24, 52, .28); transition: width .25s, background .25s; }
 .car-dots button[aria-current="true"]::before { width: 18px; background: var(--terra); }
 @media (prefers-reduced-motion: reduce) { .car-track { scroll-behavior: auto; } .car-dots button::before { transition: none; } }
-@media (max-width: 700px) { .car-btn { width: 36px; height: 36px; margin-top: -18px; font-size: 20px; } .car-cap { font-size: 11px; padding: 4px 7px; } }
+.car-count { display: none; text-align: center; margin-top: 6px; font: 600 12px var(--body); color: var(--dusk); letter-spacing: .08em; }
+@media (max-width: 700px) { .car-btn { left: auto; } .car-prev { left: 4px; } .car-next { right: 4px; } .car-cap { padding: 4px 7px; } .car-dots { display: none; } .car-count { display: block; } }
 /* a customer's photo on a review: whole, never cut */
 .rv-photo { display: block; width: 100%; max-height: 260px; object-fit: contain; background: var(--linen); border-radius: 10px; margin: 8px 0 4px; }
 /* welcome pop-up: small, at the bottom, easy to close */
@@ -4792,7 +4793,7 @@ function viewGiftHome() {
       const car = slides.length ? `<div class="gh-carwrap"><div class="gh-ph gh-car" role="region" aria-roledescription="carousel" aria-label="Our pieces">
         <ul class="car-track">${slides.map((x, i) => `<li role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="tile car-slide" href="#p-${x.p.id}" aria-label="${esc(x.p.name)}"><img class="fill" src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="car-cap">${esc(x.p.name)} · ${priceFrom(x.p)}</span></a></li>`).join('')}</ul>
         ${slides.length > 1 ? `<button type="button" class="car-btn car-prev" data-act="car-prev" aria-label="Previous piece">‹</button><button type="button" class="car-btn car-next" data-act="car-next" aria-label="Next piece">›</button>` : ''}</div>
-        ${slides.length > 1 ? `<div class="car-dots" role="group" aria-label="Choose a piece">${slides.map((x, i) => `<button type="button" data-act="car-go" data-i="${i}" aria-label="Show ${esc(x.p.name)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}</div>` : '';
+        ${slides.length > 1 ? `<div class="car-dots" role="group" aria-label="Choose a piece">${slides.map((x, i) => `<button type="button" data-act="car-go" data-i="${i}" aria-label="Show ${esc(x.p.name)}" aria-current="${i === 0}"></button>`).join('')}</div><span class="car-count" aria-hidden="true">1 / ${slides.length}</span>` : ''}</div>` : '';
       return `  <section class="wrap gh-hero" aria-labelledby="gh-h">
     ${car || fallback}
     <div style="display:flex;flex-direction:column;gap:16px">
@@ -5795,7 +5796,7 @@ function carInit() {
   const n = tr.children.length; if (n < 2) return; const dots = [...document.querySelectorAll('.car-dots button')]; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let stopped = calm, inView = true, hover = false;
   const idx = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
-  const mark = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); };
+  const cnt = document.querySelector('.car-count'); const mark = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); if (cnt) cnt.textContent = (i + 1) + ' / ' + n; };
   tr.addEventListener('scroll', () => { clearTimeout(tr._s); tr._s = setTimeout(mark, 50); }, { passive: true });
   const stop = () => { stopped = true; tr.parentElement.removeAttribute('aria-live'); };
   ['pointerdown', 'keydown', 'focusin'].forEach((ev) => tr.parentElement.parentElement.addEventListener(ev, stop, { passive: true }));
