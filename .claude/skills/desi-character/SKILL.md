@@ -49,3 +49,8 @@ Christmas & Secret Santa · New Year (resolutions, "new year, new corner") · we
 
 ## Signature Reel end card (leaf to flame)
 2 s, 9:16, cream background: the BUD & THINGS leaf logo unfolds from the stem (0–0.8 s), the top leaf gently flickers like a candle flame with a soft gold glow (0.8–1.6 s), "BUD & THINGS" in Cormorant Garamond fades in below (1.2–2 s). Bindi may appear small at the side cupping her hands under the flame. Use the real logo file from `bud-and-things/brand/logos/`; never redraw the logo with AI.
+
+## Brand name with Bindi
+- Put "BUD & THINGS" on what she carries (gift box, bag, ribbon tag) or a pocket apron in making scenes; a small "Bindi · BUD & THINGS" line on intro posts. Speech bubbles sometimes.
+- Never as permanent text on her kurta/dupatta, never big across her.
+- Generate her with a plain blank box/bag, then paste the real logo from `bud-and-things/brand/logos/*/png/` (no AI-drawn logos or lettering). Example: `bud-and-things/brand/character/bindi-giftbox-logo-mockup.png`.
