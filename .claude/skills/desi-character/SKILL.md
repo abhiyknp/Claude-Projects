@@ -90,3 +90,10 @@ Work like a critic: editorial layout, generous empty space, one headline, no pla
 
 ## Leaf hunt (every festival)
 Reward = a coupon, not points (owner decision 2026-12-04): first 10 correct commenters get a one-time code (e.g. LEAF50, ₹50 off, 30 days), sent by DM. State the rule and end date in the caption. Leaf placed in the edit.
+
+## Buddy — the companion (added 2026-12-04, owner decision: option C, both illustrated)
+- Based on the owner's real Labrador. Illustrated in the same flat style as Bindi: cream-golden Labrador, warm brown eyes, pinkish-brown nose, floppy ears, happy smile, **burgundy #8F1834 collar with a round gold "BUD" tag** (add "BUD" text in the edit, never by AI).
+- Reference: Canva media `MAHcyD8MGJA` (preview `bud-and-things/brand/character/buddy-reference-v1-preview.png`; owner to download full size).
+- Personality: loyal, calm, playful, curious (head tilt). Never speaks. He notices things first.
+- Safety: **no lit candles or flames anywhere near Buddy**, ever. No food or wax near his mouth.
+- Ashi (real founder) is kept off camera in AI films; her real photos are for founder posts only, with her OK.
