@@ -21,7 +21,7 @@ const custSession = (email) => ({ access_token: custJwt(email), refresh_token: '
 const PAYLAG = {};
 const TWO_STEP = process.env.TWO_STEP === '1'; // matches ownerTwoStep in config.js; off until launch
 const KEYS = { site_text: 'key', settings: 'key', stock: 'sku', coupons: 'code', invoices: 'id', bills: 'code', customer_meta: 'contact', review_authors: 'review_id' };
-const T = { bills: [], coupons: [{ code: 'HELLO10', kind: 'percent', amount: 10, min_order: 0, max_off: 0, starts_on: null, ends_on: null, max_uses: 0, per_customer: 0, first_order_only: false, tag: 'welcome', featured: true, active: true, created_at: new Date().toISOString() }], invoices: [], points_log: [], products: [], pairings: [], site_text: [], settings: [], stock: [], media: [], orders: [], reviews: [], subscribers: [], restock_requests: [], reminders: [], gift_cards: [], referrers: [], review_authors: [], customer_meta: [], events: [], notifications: [], profiles: [] };
+const T = { enquiries: [], bills: [], coupons: [{ code: 'HELLO10', kind: 'percent', amount: 10, min_order: 0, max_off: 0, starts_on: null, ends_on: null, max_uses: 0, per_customer: 0, first_order_only: false, tag: 'welcome', featured: true, active: true, created_at: new Date().toISOString() }], invoices: [], points_log: [], products: [], pairings: [], site_text: [], settings: [], stock: [], media: [], orders: [], reviews: [], subscribers: [], restock_requests: [], reminders: [], gift_cards: [], referrers: [], review_authors: [], customer_meta: [], events: [], notifications: [], profiles: [] };
 const FILES = {};
 let orderNo = 1001;
 const QUOTES = []; // live shipping quotes made by the delivery function (30 minutes)
@@ -29,7 +29,7 @@ const uuid = () => 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (M
 
 // what a visitor (not signed in) may read and write, as in schema.sql
 const canRead = (t, r, own) => own || ({ products: r.live, pairings: r.live, media: r.published, reviews: r.published, site_text: true, settings: true, stock: true }[t] || false);
-const canInsert = (t, r, own) => (own && !['invoices', 'review_authors', 'events'].includes(t)) || (t === 'reviews' && !r.published) || t === 'subscribers' || t === 'restock_requests' || t === 'reminders' || (t === 'events' && !own);
+const canInsert = (t, r, own) => (own && !['invoices', 'review_authors', 'events'].includes(t)) || (t === 'reviews' && !r.published) || t === 'enquiries' || t === 'subscribers' || t === 'restock_requests' || t === 'reminders' || (t === 'events' && !own);
 
 function filter(rows, q) {
   for (const [k, v] of q) {
@@ -287,6 +287,11 @@ http.createServer((req, res) => {
           if (!canInsert(t, r, own)) return fail(res, 403, 'new row violates row-level security policy for table "' + t + '"');
           if (!own && ['subscribers', 'restock_requests', 'reminders'].includes(t)) { r.contact = normContact(r.contact); if (!r.contact) return fail(res, 400, 'bad_contact'); }
           if (key === 'id' && !r.id) r.id = uuid();
+          if (!own && t === 'enquiries') { // as enquiry_guard in schema.sql
+            Object.assign(r, { id: uuid(), status: 'New', note: '' }); r.email = String(r.email || '').trim().toLowerCase(); r.name = String(r.name || '').trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return fail(res, 400, 'bad_contact'); if (!(+r.qty >= 50)) return fail(res, 400, 'bad_qty');
+            T.notifications.push({ event: 'enquiry', recipient: 'hello@budandthings.com', data: r }, { event: 'enquiry_ack', recipient: r.email, data: { name: r.name, qty: r.qty } });
+          }
           if (!own && t === 'reviews') {
             const em = custOf(auth); Object.assign(r, { published: false, verified: false, reply: null, featured: false, source: 'site' });
             if (em) {

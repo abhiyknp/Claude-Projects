@@ -29,6 +29,7 @@ Never write a secret's value in this file. Names only.
 | 2026-11-17 | Owner two-step on: `ownerTwoStep: true` (site) and `owner_two_step()` returns `true` (`schema.sql`) | Done 2026-11-17 (owner-reported): code scanned, `owner_two_step()` returns `true`, sign-in tested |
 | 2026-12-04 | Change sign-in email: `move_customer_email` trigger on `auth.users` (`schema.sql`, `change-email-2026-12-04.sql`) | Owner: run `change-email-2026-12-04.sql`; switch Secure email change OFF; edit the Change Email Address template to show `{{ .Token }}` (see `supabase/README.md`, "Changing the sign-in email") |
 | 2026-12-04 | Reviews: `photo` and `consent` columns and a tighter visitor policy (`schema.sql`, `reviews-photo-2026-12-04.sql`) | Owner: run `reviews-photo-2026-12-04.sql` (reviews can be added without it, but not with a photo) |
+| 2026-12-04 | Bulk enquiries: `enquiries` table, rate limit, queued emails (`schema.sql`, `bulk-enquiries-2026-12-04.sql`) and two new emails in `notify` | Owner: run `bulk-enquiries-2026-12-04.sql`; redeploy `notify` |
 
 ## Status of those two changes (2026-11-16)
 - `orders_awb` index: **not yet run.** Optional; it only speeds up the courier tracking lookup once there are many orders. Safe to run any time: `create index if not exists orders_awb on orders ((data -> 'parcel' ->> 'awb'));`

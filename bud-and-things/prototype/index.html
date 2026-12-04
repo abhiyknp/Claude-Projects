@@ -1224,6 +1224,31 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .pdp-main,.pdp-media>div:first-child{border-radius:var(--r-petal)}
 .facts>div,.trust>div,.pdp-pills>*{border-radius:var(--r-petal-s)}
 
+/* bulk, wedding and corporate orders */
+.bk-band { background: radial-gradient(120% 140% at 80% 0%, #3a0714 0%, #150206 70%); color: #F8F0E4; padding: 56px 0 52px; }
+.bk-band h1 { font-family: var(--display); font-size: clamp(36px, 5.6vw, 62px); line-height: 1.04; margin: 12px 0 14px; color: #F8F0E4; }
+.bk-band h1 em { color: #D6A34A; }
+.bk-band p { max-width: 560px; color: rgba(248, 240, 228, .8); font-size: 17px; line-height: 1.6; }
+.bk-band .eyebrow { color: #D6A34A; }
+.bk-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.bk-facts span { border: 1px solid rgba(214, 163, 74, .6); border-radius: 999px; padding: 8px 14px; font: 600 13px var(--body); color: #F3D79B; letter-spacing: .04em; }
+.bk-cta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; background: #D6A34A; color: #150206; border-radius: 10px; padding: 0 22px; font: 700 15px var(--body); text-decoration: none; }
+.bk-sec { padding-top: 44px; }
+.bk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+.bk-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.bk-card h3 { font-size: 24px; margin: 6px 0 8px; } .bk-card p { margin: 0 0 10px; color: var(--dusk); font-size: 15px; line-height: 1.55; }
+.bk-card ul { margin: 0; padding-left: 18px; color: var(--dusk); font-size: 14px; line-height: 1.7; }
+.bk-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
+.bk-step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.bk-step b { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--terra); color: #F8F0E4; align-items: center; justify-content: center; font: 600 15px var(--body); }
+.bk-step h3 { font-size: 22px; margin: 12px 0 6px; } .bk-step p { margin: 0; color: var(--dusk); font-size: 15px; line-height: 1.55; }
+.bk-form { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.bk-form .full { grid-column: 1 / -1; }
+.bk-form .btn { width: 100%; justify-content: center; }
+.bk-contact { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.bk-contact h3 { margin: 0 0 4px; } .bk-contact p { margin: 0; }
+.bk-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 700px) { .bk-form { grid-template-columns: 1fr; padding: 18px; } .bk-band { padding: 40px 0 38px; } }
 /* the opening carousel: swipe or tap through the pieces; each photo whole */
 .gh-carwrap { max-width: 480px; width: 100%; justify-self: center; }
 .gh-hero .gh-ph.gh-car { max-width: none; position: relative; }
@@ -1655,13 +1680,23 @@ const TEXT = {
   'faq.a10': ['Yes. Burned to the end? Send the jar back and we re-pour it for {repourPrice}.', 'FAQ: answer 10'],
   'faq.q12': ['Do I need an account to order?', 'FAQ: question 12 (empty to hide)'],
   'faq.a12': ['Yes, but there is no password. Enter your email and we send a code to sign in. Your account keeps your orders, tracking and Bud Points together.', 'FAQ: answer 11'],
-  'bulk.eyebrow': ['Corporate & bulk gifts', 'Bulk: small line above the heading'],
-  'bulk.title': ['Gifts your team and clients *will keep.*', 'Bulk: heading'],
-  'bulk.sub': ['Hand-poured candles, Jesmonite trays for teams, clients, weddings and return gifts. Tell us how many and by when, and we’ll send options the same day.', 'Bulk: line under the heading'],
-  'bulk.perks': ['Your logo on a wax seal or tag|A hand-written or printed note in every box|One box or a mix, packed to your budget|Shipped to one office or to each person|Invoice on every order|50% to confirm, the rest before dispatch', 'Bulk: what you get (separate lines with |)'],
-  'bulk.uses': ['Diwali and festive gifts|New Year and client thank-yous|Employee welcome kits|Wedding favours and return gifts|Events, speakers and VIP gifts', 'Bulk: occasions (separate lines with |)'],
-  'bulk.formTitle': ['Ask for a quote', 'Bulk: form heading'],
-  'bulk.done': ['Thank you. Your message is ready to send. We reply within a working day.', 'Bulk: after the form is sent'],
+  'bulk.eyebrow': ['Corporate, weddings and festive hampers', 'Bulk: small line above the heading'],
+  'bulk.title': ['Gifts for *many hands*, made with the same care.', 'Bulk: heading'],
+  'bulk.sub': ['Wedding favours, return gifts, client thank-yous and Diwali hampers. Tell us what you need and we reply by email with a quote.', 'Bulk: line under the heading'],
+  'bulk.facts': ['From {bulkMin} pieces|{bulkDays} days lead time|Custom note or name card', 'Bulk: the three facts under the heading (separate with |; {bulkMin} and {bulkDays} come from Settings)'],
+  'bulk.cta': ['Send an enquiry', 'Bulk: button under the heading'],
+  'bulk.groupsTitle': ['What we make for groups', 'Bulk: heading above the three kinds of order'],
+  'bulk.g1': ['Offices and brands|Corporate and Diwali hampers|Festive hampers, client thank-yous and welcome kits.|Your note or name card in each box|One delivery or many addresses', 'Bulk: kind 1 (small line|title|line|point|point)'],
+  'bulk.g2': ['Weddings and events|Favours and return gifts|Small candles and Jesmonite pieces for guests.|Names or a date on the card|Packed ready to hand out', 'Bulk: kind 2 (small line|title|line|point|point)'],
+  'bulk.g3': ['Celebrations|Festive and special occasions|Rakhi, housewarming, baby showers and birthdays.|Pick from our ready gift boxes|Or tell us your budget', 'Bulk: kind 3 (small line|title|line|point|point)'],
+  'bulk.stepsTitle': ['How it works', 'Bulk: heading above the four steps'],
+  'bulk.steps': ['Enquire|Tell us the quantity, date and budget.~Quote by email|We reply with options and a price.~Approve|Confirm the pieces, note and payment.~Made and sent|Hand-poured and packed in about {bulkDays} days.', 'Bulk: the four steps (title|line, separate steps with ~)'],
+  'bulk.formTitle': ['Tell us what you need', 'Bulk: form heading'],
+  'bulk.send': ['Send enquiry', 'Bulk: form button'],
+  'bulk.reply': ['We reply by email, usually within 2 working days.', 'Bulk: line under the form button'],
+  'bulk.contactTitle': ['Prefer to write to us?', 'Bulk: small card after the form, heading'],
+  'bulk.contactText': ['Email us, or send a message on Instagram.', 'Bulk: small card after the form, line'],
+  'bulk.done': ['Thank you, {name}. We have your enquiry for {qty} pieces and will reply to {reply} by email, usually within 2 working days.', 'Bulk: after the form is sent ({name}, {qty} and {reply} are filled in)'],
   'soon.eyebrow': ['Coming soon', 'Coming soon: small line above the heading'],
   'soon.title': ['Something small\n*is beginning to grow.*', 'Coming soon: heading'],
   'soon.text': ['Candles and Jesmonite objects, made in small batches for everyday rituals and meaningful giving. Leave your email and we’ll tell you the day we open.', 'Coming soon: text'],
@@ -1694,7 +1729,7 @@ const SET_META = [
   ['bizName', 'Policies: registered business name', 'text'], ['bizAddress', 'Invoices: full registered address, printed on bills only (without "India")', 'text'], ['siteAddress', 'Website: address shown on policy pages and pack details, area only (without "India")', 'text'], ['gstin', 'Policies: GSTIN', 'text'],
   ['grievanceName', 'Policies: grievance officer name', 'text'], ['grievancePhone', 'Policies: grievance officer phone', 'text'], ['courtCity', 'Policies: city whose courts have jurisdiction', 'text'], ['policyDate', 'Policies: last updated, e.g. 19 October 2026', 'text'],
   ['pickupPin', 'Pickup PIN code, where the courier collects parcels (turns on the live PIN check)', 'text'], ['shiprocketPickup', 'Shiprocket pickup location name, as in Shiprocket → Settings → Pickup addresses', 'text'], ['parcelKg', 'Usual parcel weight (kg)', 'num'], ['parcelL', 'Usual box length (cm)', 'num'], ['parcelB', 'Usual box width (cm)', 'num'], ['parcelH', 'Usual box height (cm)', 'num'],
-  ['whatsapp', 'Shop WhatsApp number (10 digits; 91 is added for you)', 'text'], ['orderAlerts', 'Email that gets a message for every new order (empty: the contact email)', 'text'], ['ownerWhatsappOn', 'Also tell me about every new order on the shop WhatsApp number above (turn on once the WhatsApp provider is set up)', 'bool'], ['reminderDays', 'Gift reminders: send this many days before the date', 'num'], ['whatsappOn', 'Messages: send order updates on WhatsApp to customers who ask (turn on once the provider is set up)', 'bool'], ['smsOn', 'Messages: send order updates by SMS to customers who ask (turn on once the provider is set up)', 'bool'], ['pushOn', 'Messages: send notifications to customers who allowed them (turn on once push is set up)', 'bool'], ['giftCards', 'Gift card amounts in ₹, separated by commas (empty to hide gift cards)', 'text'], ['refReward', 'Thank-you gift card for each friend who orders through a share link (₹, 0 for none)', 'num'], ['metaPixel', 'Meta Pixel id, for Instagram and Facebook ads (empty for off)', 'text'], ['gaId', 'Google Analytics id, like G-XXXXXXX (empty for off)', 'text'], ['email', 'Contact email', 'text'], ['instagram', 'Instagram handle', 'text'], ['pinterest', 'Pinterest username', 'text'],
+  ['bulkMin', 'Bulk orders: fewest pieces', 'num'], ['bulkDays', 'Bulk orders: lead time in days', 'num'], ['whatsapp', 'Shop WhatsApp number (10 digits; 91 is added for you)', 'text'], ['orderAlerts', 'Email that gets a message for every new order (empty: the contact email)', 'text'], ['ownerWhatsappOn', 'Also tell me about every new order on the shop WhatsApp number above (turn on once the WhatsApp provider is set up)', 'bool'], ['reminderDays', 'Gift reminders: send this many days before the date', 'num'], ['whatsappOn', 'Messages: send order updates on WhatsApp to customers who ask (turn on once the provider is set up)', 'bool'], ['smsOn', 'Messages: send order updates by SMS to customers who ask (turn on once the provider is set up)', 'bool'], ['pushOn', 'Messages: send notifications to customers who allowed them (turn on once push is set up)', 'bool'], ['giftCards', 'Gift card amounts in ₹, separated by commas (empty to hide gift cards)', 'text'], ['refReward', 'Thank-you gift card for each friend who orders through a share link (₹, 0 for none)', 'num'], ['metaPixel', 'Meta Pixel id, for Instagram and Facebook ads (empty for off)', 'text'], ['gaId', 'Google Analytics id, like G-XXXXXXX (empty for off)', 'text'], ['email', 'Contact email', 'text'], ['instagram', 'Instagram handle', 'text'], ['pinterest', 'Pinterest username', 'text'],
   ['gstOn', 'GST: I am registered, make tax invoices', 'bool'], ['gstState', 'GST: my state', 'text'], ['invoicePrefix', 'Invoice number prefix (up to 3 letters, e.g. BT)', 'text'], ['invoiceAuto', 'Make the invoice automatically when an order is paid', 'bool'], ['hsnCandles', 'HSN: candles', 'text'], ['gstCandles', 'GST rate: candles (%)', 'num'], ['hsnObjects', 'HSN: Jesmonite objects', 'text'], ['gstObjects', 'GST rate: Jesmonite objects (%)', 'num'], ['hsnGifts', 'HSN: gift boxes', 'text'], ['gstGifts', 'GST rate: gift boxes (%)', 'num'],
   ['reviewAskDays', 'Ask for a review this many days after delivery (0 for never)', 'num'], ['reviewPoints', 'Bud Points for each published review by a signed-in customer (0 for none)', 'num'],
   ['monthlyGoal', 'Monthly sales goal (₹, 0 to hide)', 'num'], ['weeklySummary', 'Email me a summary every Monday', 'bool'], ['festiveOn', 'Home page: show the festive banner (needs at least one gift box)', 'bool'],
@@ -1708,7 +1743,7 @@ const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
 const SET_DEFAULTS = { pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 0, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
-  heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
+  bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
   theme: 'silk', homeStyle: 'gift', comingSoon: true, homeHide: [], previewHash: '', soonPages: [], newSections: [] };
@@ -1886,7 +1921,7 @@ async function dbDel(table, col, val) {
 async function visitorSend(table, row) {
   if (BTDB.on) return (table === 'reviews' ? BTDB.custInsert : BTDB.insert)(table, row).catch((err) => { const m = String(err.message || '');
     throw new Error(/already_reviewed/.test(m) ? 'you’ve already reviewed this piece. Thank you' : /too_many/.test(m) ? 'we’ve had a lot from this connection, so please try again in an hour' : /bad_contact/.test(m) ? 'check the email or mobile number' : /unknown_item/.test(m) ? 'that piece isn’t on the shop any more' : /bad_reminder/.test(m) ? 'choose a date within the next year' : m); });
-  S.db = S.db || {}; const k = table === 'reviews' ? 'reviews' : table === 'gift_cards' ? 'cards' : 'people'; S.db[k] = S.db[k] || [];
+  S.db = S.db || {}; const k = table === 'reviews' ? 'reviews' : table === 'gift_cards' ? 'cards' : table === 'enquiries' ? 'enquiries' : 'people'; S.db[k] = S.db[k] || [];
   S.db[k].unshift(Object.assign({ id: 'L' + Date.now(), created_at: new Date().toISOString(), table }, row)); save();
 }
 
@@ -2868,20 +2903,29 @@ function viewFaq() {
     <p style="margin-top:28px">${socialLinks()}</p></div>`;
 }
 function viewBulk() {
-  const b = UI.bulk = UI.bulk || {}; const list = (k) => Tx(k).split('|').map((x) => x.trim()).filter(Boolean);
-  const boxes = P.filter((p) => p.cat === 'gifts').sort((a, c) => minPrice(a) - minPrice(c));
-  const inp = (id, label, opts) => { const tel = opts && opts.type === 'tel'; const box = `<input id="bk-${id}" ${opts && opts.type ? `type="${opts.type}"` : ''} ${opts && opts.mode ? `inputmode="${opts.mode}"` : ''} ${opts && opts.ac ? `autocomplete="${opts.ac}"` : ''} value="${esc(b[id] || '')}">`; return `<span class="field${opts && opts.full ? ' full' : ''}"><label for="bk-${id}">${label}</label>${tel ? pfx('bk-' + id, `${opts.ac ? `autocomplete="${opts.ac}"` : ''}`, b[id]) : box}</span>`; };
-  return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><span class="eyebrow">${T('bulk.eyebrow')}</span><h1 tabindex="-1">${T('bulk.title')}</h1><p class="muted" style="max-width:640px">${T('bulk.sub')}</p></div>
-    <div class="split" style="margin-bottom:40px;align-items:start"><div style="display:flex;flex-direction:column;gap:18px">
-      <ul class="trust">${list('bulk.perks').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <div><strong>Good for</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">${list('bulk.uses').map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
-      ${boxes.length ? `<div><strong>Start from a gift box</strong><ul class="trust" style="margin-top:10px">${boxes.map((p) => `<li><a href="#p-${p.id}">${esc(p.name)}</a> · from ${inr(minPrice(p))} each</li>`).join('')}</ul></div>` : ''}</div>
-    <form data-form="bulk" class="form adm-card" novalidate><strong style="font-size:20px">${T('bulk.formTitle')}</strong>
-      ${inp('name', 'Your name', { ac: 'name' })}${inp('company', 'Company or occasion', { ac: 'organization' })}${inp('phone', 'Phone or WhatsApp', { type: 'tel', mode: 'tel', ac: 'tel' })}
-      ${inp('qty', 'How many gifts', { mode: 'numeric' })}${inp('budget', 'Budget per gift (₹)', { mode: 'numeric' })}${inp('date', 'Needed by', { type: 'date' })}
-      <span class="field full"><label for="bk-msg">Anything else (logo, scents, delivery addresses)</label><textarea id="bk-msg" rows="3">${esc(b.msg || '')}</textarea></span>
-      ${b.err ? `<p class="err full" role="alert" style="color:var(--terra-ink);font-weight:500">${esc(b.err)}</p>` : ''}${b.sent ? `<div class="status ok full" role="status">${T('bulk.done')}</div>` : ''}
-      <button class="btn full" type="submit">${SET.whatsapp ? 'Send on WhatsApp' : 'Send by email'}</button></form></div></div>`;
+  const b = UI.bulk = UI.bulk || {}; const list = (k) => Tx(k).split('|').map((x) => x.trim()).filter(Boolean); const min = +SET.bulkMin || 50, days = +SET.bulkDays || 30;
+  const earliest = new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
+  const g = (k) => { const [e, t, l, p1, p2] = Tx(k).split('|').map((x) => fill(x.trim())); return `<div class="bk-card"><span class="eyebrow">${esc(e || '')}</span><h3>${esc(t || '')}</h3><p>${esc(l || '')}</p><ul>${[p1, p2].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`; };
+  const steps = Tx('bulk.steps').split('~').map((x) => x.split('|').map((y) => fill(y.trim()))).filter((x) => x[0]);
+  const fld = (id, label, o) => { o = o || {}; return `<span class="field${o.full ? ' full' : ''}"><label for="bk-${id}">${label}${o.opt ? ' <span class="hint">optional</span>' : ''}</label>${o.select ? `<select id="bk-${id}">${o.select.map((x) => `<option${(b[id] || o.select[0]) === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>` : o.area ? `<textarea id="bk-${id}" rows="3" maxlength="2000">${esc(b[id] || '')}</textarea>` : `<input id="bk-${id}" ${o.type ? `type="${o.type}"` : ''} ${o.mode ? `inputmode="${o.mode}"` : ''} ${o.ac ? `autocomplete="${o.ac}"` : ''} ${o.min ? `min="${o.min}"` : ''} ${o.max ? `maxlength="${o.max}"` : ''} value="${esc(b[id] || '')}">`}${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</span>`; };
+  const ig = String(SET.instagram || '').trim().replace(/^@/, ''); const em = String(SET.email || '').trim();
+  const done = b.sent ? `<div class="status ok full" role="status">${esc(fill(Tx('bulk.done')).replace('{name}', (b.sentName || '').split(' ')[0] || 'there').replace('{qty}', b.sentQty || '').replace('{reply}', b.sentEmail || 'you'))}</div><p class="full"><button type="button" class="linkbtn" data-act="bulk-again">Send another enquiry</button></p>` : '';
+  const form = b.sent ? `<div class="bk-form">${done}</div>` : `<form data-form="bulk" class="bk-form" novalidate id="bulk-form">
+      ${fld('name', 'Your name', { ac: 'name', max: 80 })}${fld('company', 'Company or occasion', { ac: 'organization', max: 120, opt: 1 })}
+      ${fld('email', 'Email', { type: 'email', ac: 'email', max: 120, hint: 'We reply here.' })}${fld('phone', 'Phone', { type: 'tel', mode: 'tel', ac: 'tel', opt: 1 })}
+      ${fld('type', 'Type of order', { select: ['Corporate gifts', 'Diwali or festive hampers', 'Wedding favours', 'Return gifts', 'Something else'] })}${fld('qty', 'How many pieces', { mode: 'numeric', hint: `Minimum ${min} pieces.` })}
+      ${fld('date', 'Needed by', { type: 'date', min: earliest, hint: `Please allow ${days} days.` })}${fld('budget', 'Budget per gift (₹)', { mode: 'numeric', opt: 1 })}
+      ${fld('city', 'City', { ac: 'address-level2', max: 60 })}${fld('pin', 'PIN code', { mode: 'numeric', ac: 'postal-code', max: 6 })}
+      ${fld('card', 'Name or logo on the card?', { select: ['No card needed', 'A printed note', 'Our logo (I will send it)', 'Names of the guests or team'], full: 1 })}
+      ${fld('msg', 'Anything else', { area: 1, full: 1, opt: 1, hint: 'Scents, colours, several delivery addresses…' })}
+      ${b.err ? `<p class="err full" role="alert">${esc(b.err)}</p>` : ''}
+      <span class="full"><button class="btn" type="submit"${b.busy ? ' disabled' : ''}>${b.busy ? 'Sending…' : T('bulk.send')}</button><span class="hint" style="display:block;margin-top:6px">${T('bulk.reply')}</span></span></form>`;
+  const contact = (em || ig) ? `<div class="bk-card bk-contact"><div><h3>${T('bulk.contactTitle')}</h3><p>${T('bulk.contactText')}</p></div><div class="bk-btns">${em ? `<a class="btn small" href="mailto:${esc(em)}?subject=${encodeURIComponent('Bulk order enquiry')}">Email us</a>` : ''}${ig ? `<a class="btn small ghost" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">Instagram</a>` : ''}</div></div>` : '';
+  return `<section class="bk-band"><div class="wrap"><span class="eyebrow">${T('bulk.eyebrow')}</span><h1 tabindex="-1">${T('bulk.title')}</h1><p>${T('bulk.sub')}</p>
+      <div class="bk-facts">${list('bulk.facts').map((x) => `<span>${esc(fill(x))}</span>`).join('')}</div><a class="bk-cta" href="#bulk" data-act="bulk-go">${T('bulk.cta')}</a></div></section>
+    <section class="wrap bk-sec"><div class="section-head"><h2>${T('bulk.groupsTitle')}</h2></div><div class="bk-cards">${g('bulk.g1')}${g('bulk.g2')}${g('bulk.g3')}</div></section>
+    <section class="wrap bk-sec"><div class="section-head"><h2>${T('bulk.stepsTitle')}</h2></div><div class="bk-steps">${steps.map((x, i) => `<div class="bk-step"><b>${i + 1}</b><h3>${esc(x[0])}</h3><p>${esc(x[1] || '')}</p></div>`).join('')}</div></section>
+    <section class="wrap bk-sec" style="padding-bottom:var(--section)"><div class="section-head"><h2>${T('bulk.formTitle')}</h2></div>${form}${contact}</section>`;
 }
 function viewGifting() {
   const picks = idList('giftPicks').map((id) => byId[id]);
@@ -2896,7 +2940,7 @@ function viewGifting() {
 }
 
 // ---------- owner view: the control panel for everything kept in the database ----------
-const ADM_TABS = [['start', 'Launch checklist'], ['orders', 'Orders'], ['invoices', 'Invoices'], ['products', 'Products'], ['import', 'Import from sheet'], ['pairings', 'Rituals'], ['media', 'Photos & videos'], ['text', 'Site text'], ['lists', 'Menus & FAQ'], ['policies', 'Policy pages'], ['journal', 'Journal'], ['filters', 'Filters & quiz'], ['homepage', 'Home page'], ['festive', 'Festive looks'], ['history', 'History'], ['guide', 'Owner guide'], ['stock', 'Stock'], ['settings', 'Settings'], ['reviews', 'Reviews'], ['people', 'Sign-ups'], ['coupons', 'Coupons'], ['rewards', 'Rewards'], ['cards', 'Gift cards'], ['events', 'Analytics'], ['setup', 'Setup']];
+const ADM_TABS = [['start', 'Launch checklist'], ['orders', 'Orders'], ['invoices', 'Invoices'], ['products', 'Products'], ['import', 'Import from sheet'], ['pairings', 'Rituals'], ['media', 'Photos & videos'], ['text', 'Site text'], ['lists', 'Menus & FAQ'], ['policies', 'Policy pages'], ['journal', 'Journal'], ['filters', 'Filters & quiz'], ['homepage', 'Home page'], ['festive', 'Festive looks'], ['history', 'History'], ['guide', 'Owner guide'], ['stock', 'Stock'], ['settings', 'Settings'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['people', 'Sign-ups'], ['coupons', 'Coupons'], ['rewards', 'Rewards'], ['cards', 'Gift cards'], ['events', 'Analytics'], ['setup', 'Setup']];
 const ARTS = [['jar', 'Candle jar'], ['pillar', 'Pillar candle'], ['tray', 'Tray'], ['dish', 'Ring dish'], ['archtray', 'Arched catch-all'], ['pebbles', 'Coasters'], ['arch', 'Sculptural arch'], ['plate', 'Candle plate']];
 // what each product needs before it can go live with real photography (see the photo checklist doc)
 const NEED = { candles: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['lit', 'photo', 'Lit, close'], ['detail', 'photo', 'Label and lid'], ['loop', 'video', 'Flame loop']], other: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['hand', 'photo', 'In the hand'], ['detail', 'photo', 'Texture'], ['loop', 'video', 'Turntable loop']], brand: [['packaging', 'photo', 'Packaging'], ['gift', 'photo', 'Gift card and wrap'], ['unboxing', 'video', 'Unboxing'], ['founder', 'photo', 'Ashi'], ['process', 'photo', 'Pouring and casting'], ['story', 'photo', 'Home page story band'], ['logo-wide', 'photo', 'Logo, wide (header)'], ['logo-stack', 'photo', 'Logo, stacked (footer)'], ['logo-leaf', 'photo', 'Logo, leaf only (phone header)'], ['favicon', 'photo', 'Browser tab icon'], ['share', 'photo', 'Link preview picture'], ['signature', 'photo', 'Signature and seal (invoices)']] };
@@ -2912,7 +2956,7 @@ const csvList = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Bo
 const lineList = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boolean);
 function admData(k) {
   if (k === 'history' && !BTDB.on) return (S.db && S.db.log) || [];
-  if (!BTDB.on) return k === 'orders' ? S.orders : k === 'cards' ? { cards: (S.db && S.db.cards) || [], refs: [] } : k === 'invoices' ? ((S.db && S.db.invoices) || []) : k === 'coupons' ? localCoupons() : k === 'rewards' ? { log: (S.db && S.db.pointsLog) || [] } : k === 'reviews' ? ((S.db && S.db.reviews) || []) : ((S.db && S.db.people) || []);
+  if (!BTDB.on) return k === 'enquiries' ? ((S.db && S.db.enquiries) || []) : k === 'orders' ? S.orders : k === 'cards' ? { cards: (S.db && S.db.cards) || [], refs: [] } : k === 'invoices' ? ((S.db && S.db.invoices) || []) : k === 'coupons' ? localCoupons() : k === 'rewards' ? { log: (S.db && S.db.pointsLog) || [] } : k === 'reviews' ? ((S.db && S.db.reviews) || []) : ((S.db && S.db.people) || []);
   if (!UI.adm.rows[k]) { const f = UI.adm.inflight = UI.adm.inflight || {}; if (!f[k]) { f[k] = true; setTimeout(() => admLoad(k)); } return null; }
   return UI.adm.rows[k];
 }
@@ -2920,6 +2964,7 @@ async function admLoad(k) {
   const A = UI.adm; A.loading = k;
   try {
     if (k === 'orders') A.rows.orders = (await BTDB.list('orders', 'order=created_at.desc&limit=300')).map((r) => Object.assign({ placedAt: r.created_at, contact: {}, address: {}, items: [] }, r.data, { id: r.id, status: r.status }));
+    if (k === 'enquiries') A.rows.enquiries = await BTDB.list('enquiries', 'order=created_at.desc&limit=500').catch(() => []);
     if (k === 'history') A.rows.history = await BTDB.list('change_log', 'order=at.desc&limit=200').catch(() => null) || [];
     if (k === 'orders' || k === 'invoices') { try { A.rows.invoices = await BTDB.list('invoices', 'order=created_at.desc&limit=500'); } catch (e) { A.rows.invoices = []; } }
     if (k === 'reviews') { const [a, b] = await Promise.all([BTDB.list('reviews', 'order=created_at.desc&limit=1000'), BTDB.list('review_authors', 'limit=1000').catch(() => [])]); A.rows.reviews = a; A.rows.revAuthors = b; }
@@ -2963,7 +3008,7 @@ function viewAdmin() {
       ${A.err ? `<span class="err full" role="alert">${esc(A.err)}</span>` : ''}<span class="full"><button class="btn" type="submit">Sign in</button></span></form></div>`;
   }
   const tabs = admTabsHTML(A);
-  const body = { start: admStart, orders: admOrders, products: admProducts, import: admImport, pairings: admPairings, media: admMedia, text: admText, lists: admLists, policies: admPolicies, journal: admJournal, filters: admFilters, homepage: admHome, festive: admFestive, history: admHistory, guide: admGuide, stock: admStock, settings: admSettings, reviews: admReviews, people: admPeople, invoices: admInvoices, coupons: admCoupons, rewards: admRewards, cards: admCards, events: admEvents, setup: admSetup }[A.tab] || admOrders;
+  const body = { start: admStart, orders: admOrders, products: admProducts, import: admImport, pairings: admPairings, media: admMedia, text: admText, lists: admLists, policies: admPolicies, journal: admJournal, filters: admFilters, homepage: admHome, festive: admFestive, history: admHistory, guide: admGuide, stock: admStock, settings: admSettings, reviews: admReviews, enquiries: admEnquiries, people: admPeople, invoices: admInvoices, coupons: admCoupons, rewards: admRewards, cards: admCards, events: admEvents, setup: admSetup }[A.tab] || admOrders;
   const gaps = LEGAL_KEYS.concat(['email']).filter((k) => k !== 'gstin' && !String(SET[k] || '').trim()).map((k) => (SET_META.find((m) => m[0] === k) || [k, k])[1]);
   const gapNote = gaps.length ? `<div class="status adm-banner" role="status"><strong>Empty, so hidden from customers:</strong> ${gaps.map(esc).join('; ')}. Fill them in Settings. You see “[to add]” on the policy and product pages until you do.</div>` : '';
   const loadErr = BTDB.on && A.err ? `<div class="status err adm-banner" role="alert">Some of this couldn’t load: ${esc(A.err)}. If you just updated the site, run schema.sql again in Supabase.</div>` : '';
@@ -3427,12 +3472,13 @@ function admToday() {
   let waiting = 0; try { waiting = (admData('orders') || []).filter((o) => o.status === 'Placed').length; } catch (e) { /* not loaded yet */ }
   const sc = B ? B.scenes.filter((s) => s.m >= 0).map((s) => ({ s, n: daysTo(s.m, s.d) })).sort((a, b) => a.n - b.n)[0] : null;
   const occ = sc && sc.n <= 45 ? `<div class="ft-cel"><small>${sc.n === 0 ? 'Today' : 'Coming up'}</small>${sc.n === 0 ? `Today is ${esc(sc.s.name)}. Wishing you a bright day.` : `${esc(sc.s.name)} is ${sc.n} days away.`} <button class="linkbtn" type="button" data-act="adm-tab" data-v="festive">${SET.festiveScene ? 'Festive looks' : 'Preview the look'}</button></div>` : '';
-  const tiles = [['orders', 'See and pack orders', waiting ? waiting + ' waiting' : 'Nothing waiting', waiting], ['products', 'Add or change a product', 'Name, price, photos'], ['stock', 'Update stock', 'How many are left'], ['media', 'Change a photo', 'Pictures and videos'], ['text', 'Change words on the site', 'Any line you can read'], ['festive', 'Festive looks', SET.festiveScene ? 'One is on' : 'Off for now'], ['settings', 'Shop details', 'Contact, shipping, payment'], ['guide', 'Help and guide', 'Plain-English steps']];
+  let enqNew = 0; try { enqNew = (admData('enquiries') || []).filter((x) => x.status === 'New').length; } catch (e) { /* not loaded yet */ }
+  const tiles = [['orders', 'See and pack orders', waiting ? waiting + ' waiting' : 'Nothing waiting', waiting], ['enquiries', 'Bulk enquiries', enqNew ? enqNew + ' new' : 'None waiting', enqNew], ['products', 'Add or change a product', 'Name, price, photos'], ['stock', 'Update stock', 'How many are left'], ['media', 'Change a photo', 'Pictures and videos'], ['text', 'Change words on the site', 'Any line you can read'], ['festive', 'Festive looks', SET.festiveScene ? 'One is on' : 'Off for now'], ['settings', 'Shop details', 'Contact, shipping, payment'], ['guide', 'Help and guide', 'Plain-English steps']];
   return `<div class="adm-today"><div class="adm-card"><span class="eyebrow">${g}</span><h2 style="font-size:24px;margin:4px 0 6px">What would you like to do?</h2><p class="muted" style="margin:0 0 12px;font-style:italic">${esc(B ? B.ownerNote() : '')}</p>${occ}
     <div class="adm-tiles">${tiles.map(([k, a, b, n]) => `<button type="button" data-act="adm-tab" data-v="${k}"><strong>${a}${n ? ` <span class="nb">${n}</span>` : ''}</strong><span>${b}</span></button>`).join('')}</div></div></div>`;
 }
-const ADM_SIMPLE = ['start', 'orders', 'products', 'stock', 'media', 'festive', 'settings', 'guide'];
-const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'lists', 'policies', 'journal', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
+const ADM_SIMPLE = ['start', 'orders', 'enquiries', 'products', 'stock', 'media', 'festive', 'settings', 'guide'];
+const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews', 'enquiries']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'lists', 'policies', 'journal', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
 const TAB_HELP = { start: 'Your starting point: quick jumps, what is coming up, and the launch checklist.', orders: 'New orders, packing, shipping and delays. Move an order along one step at a time.', invoices: 'Bills and tax invoices for paid orders.', products: 'Add or change products, prices, scents and sizes.', import: 'Bring many products in at once from a spreadsheet.', pairings: 'Ready-made sets of products shown together.', media: 'Photos and videos for products and the whole site.', text: 'Every line of words on the site. Click, type, done.', lists: 'Menus, footer links and the questions people ask.', policies: 'Privacy, terms, shipping and refund pages.', journal: 'Stories and articles.', filters: 'The filters and the Find Your Feeling quiz.', homepage: 'Choose which sections show on the Home page and in what order.', festive: 'Seasonal looks for the Home page. Preview first, then apply when you are ready.', history: 'Every change that was saved, with a way to put it back.', guide: 'Plain-English steps for common jobs.', stock: 'How many of each piece are left. Change a number and leave the box to save.', settings: 'Shop details: contact, shipping, payment, tax and switches.', reviews: 'Read, publish or hide customer reviews.', people: 'Newsletter and restock sign-ups.', coupons: 'Discount codes.', rewards: 'Bud Points and referrals.', cards: 'Gift cards sold and used.', events: 'What visitors do on the site.', setup: 'Technical set-up: database, payments, courier, email.' };
 function admTabsHTML(A) {
   let mode = A.mode; if (!mode) { try { mode = localStorage.getItem('bt-adm-mode'); } catch (e) { /* private window */ } mode = mode === 'full' ? 'full' : 'simple'; A.mode = mode; }
@@ -3510,7 +3556,7 @@ function launchItems() {
   ];
 }
 // ---------- backup: one click in the Owner view, no need to open Supabase ----------
-const BACKUP_TABLES = ['orders', 'products', 'pairings', 'site_text', 'settings', 'stock', 'media', 'reviews', 'subscribers', 'restock_requests', 'gift_cards', 'coupons', 'points_log', 'invoices', 'invoice_counters', 'profiles', 'referrers', 'customer_meta', 'change_log'];
+const BACKUP_TABLES = ['orders', 'enquiries', 'products', 'pairings', 'site_text', 'settings', 'stock', 'media', 'reviews', 'subscribers', 'restock_requests', 'gift_cards', 'coupons', 'points_log', 'invoices', 'invoice_counters', 'profiles', 'referrers', 'customer_meta', 'change_log'];
 const daysSinceBackup = () => { try { const d = localStorage.getItem('bt-last-backup'); return d ? Math.floor((Date.now() - new Date(d).getTime()) / 864e5) : null; } catch (e) { return null; } };
 function saveFile(name, mime, text) { const url = URL.createObjectURL(new Blob([text], { type: mime })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); }
 async function backupData() {
@@ -3601,6 +3647,29 @@ async function revPatch(id, patch) {
 // one setting as a box (or a tick box) that saves when it changes
 const setField = ([k, l, t]) => t === 'bool' ? `<label class="check full"><input type="checkbox" data-act="adm-set" data-k="${k}" ${SET[k] ? 'checked' : ''}> ${esc(l)}</label>`
   : `<span class="field${t === 'text' && /featured|giftPicks/.test(k) ? ' full' : ''}"><label for="set-${k}">${esc(l)}</label><input id="set-${k}" data-act="adm-set" data-k="${k}" ${t === 'num' ? 'type="number" min="0"' : ''} value="${esc(SET[k])}"></span>`;
+// bulk, wedding and corporate enquiries from the Bulk page: a status for each (New, Quoted, Won, Lost) and your own note
+const ENQ_STATUS = ['New', 'Quoted', 'Won', 'Lost'];
+async function enqSet(id, patch) {
+  patch = Object.assign({ updated_at: new Date().toISOString() }, patch);
+  if (BTDB.on) await BTDB.update('enquiries', 'id=eq.' + encodeURIComponent(id), patch);
+  const list = admData('enquiries') || []; const i = list.findIndex((x) => String(x.id) === String(id)); if (i >= 0) Object.assign(list[i], patch); if (!BTDB.on) save();
+}
+function admEnquiries() {
+  const list = admData('enquiries'); if (!list) return loadingRow; const A = UI.adm; const f = A.ef = A.ef || 'New';
+  const count = (st) => list.filter((x) => x.status === st).length; const rows = list.filter((x) => f === 'All' || x.status === f);
+  const day = (d) => (d ? new Date(String(d).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'not given');
+  const mail = (x) => { const body = `Hello ${String(x.name).split(' ')[0]},\n\nThank you for your enquiry for ${x.qty} pieces${x.needed_by ? ' by ' + day(x.needed_by) : ''}.\n\n`; return `mailto:${esc(x.email)}?subject=${encodeURIComponent('Your BUD & THINGS enquiry')}&body=${encodeURIComponent(body)}`; };
+  const card = (x) => `<div class="adm-card adm-review"><div class="adm-bar"><strong style="font-size:20px">${esc(x.name)}${x.company ? ' · ' + esc(x.company) : ''}</strong><span class="muted">${new Date(x.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span></div>
+    <div class="facts" style="border-top:0;padding-top:0"><div><strong>${esc(x.kind)}</strong><span class="muted">${x.qty} pieces${x.budget ? ' · ' + inr(x.budget) + ' each' : ''}</span></div><div><strong>Needed by</strong><span class="muted">${day(x.needed_by)}</span></div><div><strong>Deliver to</strong><span class="muted">${esc([x.city, x.pin].filter(Boolean).join(' ')) || 'not given'}</span></div><div><strong>On the card</strong><span class="muted">${esc(x.card || 'not given')}</span></div></div>
+    ${x.message ? `<p style="margin:0 0 10px">“${esc(x.message)}”</p>` : ''}
+    <p style="margin:0 0 10px"><a href="${mail(x)}">${esc(x.email)}</a>${x.phone ? ` · <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>` : ''}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end"><span class="field"><label for="enq-st-${esc(x.id)}">Status</label><select id="enq-st-${esc(x.id)}" data-act="enq-status" data-id="${esc(x.id)}">${ENQ_STATUS.map((st) => `<option${x.status === st ? ' selected' : ''}>${st}</option>`).join('')}</select></span>
+      <span class="field" style="flex:1 1 260px"><label for="enq-nt-${esc(x.id)}">Your note</label><textarea id="enq-nt-${esc(x.id)}" rows="2" maxlength="1000" data-act="enq-note" data-id="${esc(x.id)}">${esc(x.note || '')}</textarea></span>
+      <a class="btn small" href="${mail(x)}">Reply by email</a><button class="btn small ghost" type="button" data-act="enq-del" data-id="${esc(x.id)}">Delete</button></div></div>`;
+  return `<div class="adm-card"><h2 style="font-size:24px">Bulk and custom enquiries</h2><p class="muted">From the Bulk page. Each one is also emailed to your shop inbox. Move it to Quoted when you have replied, then Won or Lost.</p>
+    <div class="gh-chips" role="group" aria-label="Show">${['New', 'Quoted', 'Won', 'Lost', 'All'].map((st) => `<button type="button" class="chip" data-act="enq-filter" data-v="${st}" aria-pressed="${f === st}">${st}${st === 'All' ? ` (${list.length})` : ` (${count(st)})`}</button>`).join('')}</div></div>
+    ${rows.length ? rows.map(card).join('') : `<p class="muted">${list.length ? 'Nothing in ' + f + '.' : 'No enquiries yet. They appear here when someone fills in the Bulk page.'}</p>`}`;
+}
 function admReviews() {
   const list = admData('reviews'); if (!list) return loadingRow; const A = UI.adm; const f = A.rf = A.rf || { view: 'waiting', star: 0, prod: '', q: '' }; A.rsel = A.rsel || {};
   const pub = list.filter((r) => r.published), wait = list.filter((r) => !r.published);
@@ -5272,6 +5341,10 @@ document.addEventListener('click', (e) => {
     case 'room-close': roomClose(); break;
     case 'na-tab': UI.na = d.v; render(); break;
     case 'car-prev': case 'car-next': { const tr = document.querySelector('.car-track'); if (tr) carGo(Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)) + (a === 'car-next' ? 1 : -1)); break; }
+    case 'enq-filter': UI.adm.ef = d.v; render(); break;
+    case 'enq-del': if (confirm('Delete this enquiry? It cannot be undone.')) admDo(async () => { if (BTDB.on) await BTDB.remove('enquiries', 'id=eq.' + encodeURIComponent(d.id)); const l = admData('enquiries') || []; const i = l.findIndex((x) => String(x.id) === String(d.id)); if (i >= 0) l.splice(i, 1); if (!BTDB.on) save(); render(); }, 'Deleted.'); break;
+    case 'bulk-again': UI.bulk = { type: UI.bulk && UI.bulk.type }; render(); break;
+    case 'bulk-go': { const f = document.getElementById('bulk-form'); if (f) { e.preventDefault(); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.querySelector('input')?.focus({ preventScroll: true }); } break; }
     case 'car-go': carGo(+d.i); break;
     case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
@@ -5495,6 +5568,8 @@ document.addEventListener('change', (e) => {
   if (d.act === 'adm-ns') { const v = readNs(); admDo(async () => { SET.newSections = v; UI.adm.draftNs = null; await dbPut('settings', { key: 'newSections', value: v }); renderChrome(); render(); }, 'Saved.'); }
   if (d.act === 'adm-soon') { const v = [...document.querySelectorAll('[data-act=adm-soon]')].filter((x) => x.checked).map((x) => x.dataset.k); admDo(async () => { SET.soonPages = v; await dbPut('settings', { key: 'soonPages', value: v }); render(); }, v.length ? 'Saved. These sections show Coming soon.' : 'Saved. No section shows Coming soon.'); }
   if (d.act === 'ft-offer') { const v = d.k === 'festiveCode' ? t.value.trim().toUpperCase() : t.value.trim(); t.value = v; admDo(async () => { await dbPut('settings', { key: d.k, value: v }); if (window.BTFest) BTFest.refresh(); const ae = document.activeElement; if (!ae || !/^ft-(offer|code)$/.test(ae.id)) render(); }, 'Saved.'); }
+  if (d.act === 'enq-status') { const v = ENQ_STATUS.includes(t.value) ? t.value : 'New'; admDo(async () => { await enqSet(d.id, { status: v }); render(); }, 'Saved.'); return; }
+  if (d.act === 'enq-note') { const v = t.value.trim().slice(0, 1000); admDo(async () => { await enqSet(d.id, { note: v }); }, 'Note saved.'); return; }
   if (d.act === 'adm-set') { const meta = SET_META.find((m) => m[0] === d.k); const value = meta[2] === 'bool' ? t.checked : meta[2] === 'num' ? Math.max(0, parseInt(t.value, 10) || 0) : t.value.trim(); const launching = d.k === 'comingSoon' && value === false && !!(SET.previewHash || SET.previewCode);
     admDo(async () => { await dbPut('settings', { key: d.k, value });
       // launch: the tester link ends by itself, so nobody needs to remember to make a new code
@@ -5580,12 +5655,14 @@ document.addEventListener('submit', (e) => {
     if (!BTDB.on) { sh.err = 'Share links work once the shop is connected to its database.'; render(); return; }
     BTDB.rpc('my_referral', { contact_in: c }).then((id) => { sh.ref = id; sh.err = null; track('share_link', {}); render(); say('Your link is ready.'); }, (err) => { sh.err = /too_many/.test(err.message) ? 'Too many tries. Please wait an hour.' : 'We couldn’t make your link right now. Please try again.'; render(); });
     return; }
-  if (kind === 'bulk') { const b = UI.bulk = UI.bulk || {}; ['name', 'company', 'phone', 'qty', 'budget', 'date'].forEach((k) => { b[k] = rd($('#bk-' + k)); }); b.msg = $('#bk-msg').value.trim();
-    b.err = !b.name ? 'Add your name.' : !asPhone(b.phone) ? 'Add a mobile or WhatsApp number (10 digits for +91).' : !(+b.qty > 0) ? 'Add roughly how many gifts you need.' : null;
-    if (b.err) { b.sent = false; render(); return; }
-    const text = `Bulk gift enquiry\nName: ${b.name}\nCompany or occasion: ${b.company || '-'}\nPhone: ${asPhone(b.phone)}\nHow many: ${b.qty}\nBudget per gift: ${b.budget ? '₹' + b.budget : '-'}\nNeeded by: ${b.date || '-'}\n${b.msg}`;
-    const url = waLink(text) || `mailto:${SET.email}?subject=${encodeURIComponent('Bulk gift enquiry')}&body=${encodeURIComponent(text)}`;
-    track('bulk_enquiry', { qty: +b.qty }); b.sent = true; render(); if (SET.whatsapp) window.open(url, '_blank', 'noopener'); else location.href = url;
+  if (kind === 'bulk') { const b = UI.bulk = UI.bulk || {}; ['name', 'company', 'email', 'phone', 'type', 'qty', 'date', 'budget', 'city', 'pin', 'card'].forEach((k) => { const e = $('#bk-' + k); b[k] = e ? e.value.trim() : ''; }); b.msg = $('#bk-msg').value.trim();
+    const min = +SET.bulkMin || 50, days = +SET.bulkDays || 30, earliest = new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
+    b.err = !b.name ? 'Add your name.' : !isEmail(b.email) ? 'Add the email we should reply to, like name@example.com.' : b.phone && !asPhone(b.phone) ? 'Check the phone number, or leave it empty.' : !(+b.qty >= min) ? `Please ask for ${min} pieces or more. For fewer, choose from the shop.` : !b.date ? 'Add the date you need them by.' : b.date < earliest ? `Please choose a date at least ${days} days from today (${new Date(earliest + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })} or later).` : b.pin && !/^[1-9]\d{5}$/.test(b.pin) ? 'The PIN code is 6 digits, or leave it empty.' : null;
+    if (b.err) { b.sent = false; render(); document.querySelector('#bulk-form .err')?.scrollIntoView({ block: 'center' }); return; }
+    b.busy = true; b.err = null; render();
+    const row = { kind: b.type, name: b.name, company: b.company, email: b.email.toLowerCase(), phone: b.phone ? asPhone(b.phone) : '', qty: +b.qty, budget: +b.budget || 0, needed_by: b.date, city: b.city, pin: b.pin, card: b.card, message: b.msg };
+    visitorSend('enquiries', row).then(() => { track('bulk_enquiry', { qty: +b.qty }); Object.assign(b, { busy: false, sent: true, sentName: b.name, sentQty: b.qty, sentEmail: b.email.toLowerCase() }); render(); document.querySelector('#bulk-form, .bk-form')?.scrollIntoView({ block: 'center' }); },
+      (err) => { b.busy = false; b.err = /bad_qty/.test(err.message) ? `Please ask for ${min} pieces or more.` : /bad_contact/.test(err.message) ? 'Check the email address.' : 'That didn’t go through: ' + err.message; render(); });
     return; }
   if (kind === 'restock') { const c = contactOf(f.querySelector('input').value.trim()); const sku = f.dataset.sku;
     if (!c) { say('Enter an email or a 10-digit mobile number.'); f.querySelector('input').setAttribute('aria-invalid', 'true'); f.querySelector('input').focus(); return; }

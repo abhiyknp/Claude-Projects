@@ -185,6 +185,12 @@ Three switches, all in Owner view → Settings, all **off** until you turn them 
 
 **To switch on:** run `supabase/live-shipping.sql` in the SQL Editor (the short way; running all of `schema.sql` again does the same), redeploy `pay` and `delivery` (GitHub → Actions → Deploy shop functions → "pay and delivery"), make sure `pickupPin` is set, then try one order of each kind with a test payment before ticking **Live shipping rates**. Turn the two switches on separately.
 
+## Bulk, wedding and corporate enquiries (December 2026)
+
+The Bulk page (`#bulk`) has a form: type of order, pieces (at least the minimum in Settings, 50), needed-by date (at least the lead time in Settings, 30 days after today), budget, city and PIN, what goes on the card, and a message. There is no WhatsApp on that page; people reach you by email or Instagram. Each enquiry is saved (Owner view → Enquiries, with a status New, Quoted, Won or Lost and your own note), emailed to your shop inbox, and the sender gets a thank-you email.
+
+Two owner steps: run `supabase/bulk-enquiries-2026-12-04.sql` once in the SQL editor, then redeploy the `notify` function (it now knows the two new emails). The minimum and the lead time are in Owner view → Settings.
+
 ## Real reviews with a customer's photo (December 2026)
 
 Reviews stay hidden on the home page until there is a real one. In Owner view → Reviews → "Add a review by hand" you can copy kind words sent on Instagram or email. It now asks you to tick that you have the customer's permission, and takes an optional photo (shown whole on the page). Run `supabase/reviews-photo-2026-12-04.sql` once in the SQL editor to turn the photo and the permission note on; until then reviews are still added, without the photo.

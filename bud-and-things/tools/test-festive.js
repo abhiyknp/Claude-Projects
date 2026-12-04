@@ -26,8 +26,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
       await p.evaluate(() => BTFest.stop());
     }
     await p.goto(url + '#admin'); await p.waitForTimeout(700);
-    ok(tag + ': Owner start screen has the quick tiles', await p.evaluate(() => document.querySelectorAll('.adm-tiles button').length === 8));
-    ok(tag + ': easy mode shows the everyday tabs only', await p.evaluate(() => document.querySelectorAll('.adm-tabs [role=tab]').length === 8));
+    ok(tag + ': Owner start screen has the quick tiles', await p.evaluate(() => document.querySelectorAll('.adm-tiles button').length === 9));
+    ok(tag + ': easy mode shows the everyday tabs only', await p.evaluate(() => document.querySelectorAll('.adm-tabs [role=tab]').length === 9));
     await p.click('[data-act="adm-mode"]'); await p.waitForTimeout(200);
     ok(tag + ': show all tools lists every tab', await p.evaluate(() => document.querySelectorAll('[role=tab]').length >= 25));
     await p.click('[data-act="adm-tab"][data-v="festive"]'); await p.waitForTimeout(300);

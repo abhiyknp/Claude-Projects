@@ -23,6 +23,9 @@ OUT=$($P -v ON_ERROR_STOP=1 -f "$HERE/test-settings-privacy.sql" 2>&1) || { echo
 echo "$OUT" | grep -q "settings privacy checks passed" || { echo "FAIL:"; echo "$OUT" | tail -8; exit 1; }
 OUT=$($P -v ON_ERROR_STOP=1 -f "$HERE/test-change-email.sql" 2>&1) || { echo "FAIL:"; echo "$OUT" | tail -8; exit 1; }
 echo "$OUT" | grep -q "change email checks passed" || { echo "FAIL:"; echo "$OUT" | tail -8; exit 1; }
+OUT=$($P -v ON_ERROR_STOP=1 -f "$HERE/test-bulk-enquiry.sql" 2>&1) || { echo "FAIL:"; echo "$OUT" | tail -8; exit 1; }
+echo "$OUT" | grep -q "bulk enquiry checks passed" || { echo "FAIL:"; echo "$OUT" | tail -8; exit 1; }
+echo "ok   a bulk enquiry is tidied, held to the minimum, rate limited, saved as New, and emails are queued to the shop and the sender"
 echo "ok   changing the sign-in email moves orders, Bud Points, saved details, referral link and notes; invoices and marketing sign-ups stay"
 echo "ok   the full address is hidden from visitors and customers, invoices can still read it"
 echo "ok   schema.sql applies on PostgreSQL, and place_order: live quote, weight band, expiry, flat fee, total check"
