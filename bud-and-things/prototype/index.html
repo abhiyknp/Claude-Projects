@@ -116,15 +116,11 @@ setTimeout(function () { var b = document.getElementById('boot'); if (b) b.class
 :root[data-skin="silk"] .btn:not(.ghost):not(.light) { box-shadow: 0 4px 12px rgba(58,6,16,.22); }
 :root[data-skin="silk"] .card { box-shadow: 0 10px 28px -14px rgba(58,6,16,.4); }
 * { box-sizing: border-box; }
-/* Brand marks from the identity system, used as masks so they take each theme's colour */
-.mark { display: inline-block; background-color: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; flex-shrink: 0; }
-.mark.wordmark { -webkit-mask-image: url(assets/logo-wordmark.png); mask-image: url(assets/logo-wordmark.png); width: 200px; aspect-ratio: 1400 / 146; }
-/* the primary logo and sprig are full-colour artwork (olive leaf included), so they are images, not masks */
-.mark.lockup { background: url(assets/logo-primary.webp) center / contain no-repeat; width: min(430px, 36vw); aspect-ratio: 1800 / 1029; }
-.ink-light .mark.lockup, .dark-band .mark.lockup, :root[data-skin="evening"] .mark.lockup { background-image: url(assets/logo-primary-reverse.webp); }
-.mark.monogram { background: url(assets/logo-icon.webp) center / contain no-repeat; width: 40px; aspect-ratio: 160 / 167; }
-.mark.seal { -webkit-mask-image: url(assets/monogram-seal.png); mask-image: url(assets/monogram-seal.png); width: 64px; aspect-ratio: 500 / 489; }
-.mark.leafmark { -webkit-mask-image: url(assets/leaf.png); mask-image: url(assets/leaf.png); width: 40px; aspect-ratio: 400 / 418; color: var(--terra); }
+/* Brand marks: the maroon and gold logo and leaf, in every theme (full-colour artwork, so these are images, not masks) */
+.mark { display: inline-block; background-repeat: no-repeat; background-position: center; background-size: contain; }
+.mark.wordmark { background-image: url(assets/silk/logo-horizontal.webp); width: 200px; aspect-ratio: 1400 / 320; }
+.mark.lockup { background-image: url(assets/silk/logo-stacked.webp); width: min(430px, 36vw); aspect-ratio: 1240 / 944; }
+.mark.monogram { background-image: url(assets/silk/leaf.webp); width: 40px; aspect-ratio: 500 / 479; }
 .photo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .photo img { width: 100%; max-width: 100%; height: auto; display: block; aspect-ratio: 464 / 544; object-fit: cover; }
 .photo figcaption, .pack-grid figcaption { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--choc2); }
@@ -1286,6 +1282,23 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .pdp-main,.pdp-media>div:first-child{border-radius:var(--r-petal)}
 .facts>div,.trust>div,.pdp-pills>*{border-radius:var(--r-petal-s)}
 
+/* the opening carousel: swipe or tap through the pieces; each photo whole */
+.gh-carwrap { max-width: 480px; width: 100%; justify-self: center; }
+.gh-hero .gh-ph.gh-car { max-width: none; position: relative; }
+.car-track { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track > li { flex: 0 0 100%; scroll-snap-align: start; position: relative; min-width: 0; }
+.car-slide { position: absolute !important; inset: 0; border-radius: inherit; }
+.gh-hero .gh-car .car-slide img.fill { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+.car-cap { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); background: rgba(21, 2, 6, .78); color: #F8F0E4; border-radius: 9px; padding: 5px 9px; font: 600 12px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
+.car-btn { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: var(--terra); font: 700 24px/1 var(--body); z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 0 3px; }
+.car-prev { left: 6px; } .car-next { right: 6px; }
+.car-dots { display: flex; justify-content: center; margin-top: 4px; }
+.car-dots button { width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.car-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 7px; background: rgba(143, 24, 52, .28); transition: width .25s, background .25s; }
+.car-dots button[aria-current="true"]::before { width: 18px; background: var(--terra); }
+@media (prefers-reduced-motion: reduce) { .car-track { scroll-behavior: auto; } .car-dots button::before { transition: none; } }
+@media (max-width: 700px) { .car-btn { width: 36px; height: 36px; margin-top: -18px; font-size: 20px; } .car-cap { font-size: 11px; padding: 4px 7px; } }
 /* a customer's photo on a review: whole, never cut */
 .rv-photo { display: block; width: 100%; max-height: 260px; object-fit: contain; background: var(--linen); border-radius: 10px; margin: 8px 0 4px; }
 /* welcome pop-up: small, at the bottom, easy to close */
@@ -1734,7 +1747,7 @@ const SET_META = [
   ['exchangeDays', 'Replacement window (days)', 'num'], ['onlineOn', 'Offer online payment (Razorpay). Keep this off until Razorpay is live', 'bool'], ['upiQrOn', 'Offer manual UPI QR payment (the way customers pay while online payment is off)', 'bool'], ['upiId', 'UPI ID for the QR (for example name@bank)', 'text'], ['upiName', 'Name shown in the UPI app (up to 30 characters)', 'text'], ['codOn', 'Offer cash on delivery', 'bool'], ['codFee', 'Cash on delivery fee (₹)', 'num'],
   ['wrapFee', 'Gift wrap price (₹)', 'num'], ['ritualOff', 'Ritual saving: % off a candle and object bought together (0 for none)', 'num'],
   ['welcomeCode', 'Welcome code for newsletter sign-ups', 'text'], ['welcomeOff', 'Welcome code saving (%)', 'num'], ['repourPrice', 'Jar re-pour price (₹, 0 to hide)', 'num'], ['rewardPct', 'Bud Points: % of each paid order given back as points (1 point = ₹1; 0 to hide)', 'num'],
-  ['featured', 'Home: featured product ids', 'text'], ['giftPicks', 'Gifting: popular product ids', 'text'], ['homeRitual', 'Home: ritual pairing id', 'text'], ['newIn', 'Home: new arrival product ids', 'text'], ['spotlight', 'Home: spotlight product id', 'text'],
+  ['featured', 'Home: featured product ids', 'text'], ['heroSlides', 'Home: pieces in the opening picture carousel (product ids, up to 8, in order; empty = featured and new pieces)', 'text'], ['giftPicks', 'Gifting: popular product ids', 'text'], ['homeRitual', 'Home: ritual pairing id', 'text'], ['newIn', 'Home: new arrival product ids', 'text'], ['spotlight', 'Home: spotlight product id', 'text'],
   ['bizName', 'Policies: registered business name', 'text'], ['bizAddress', 'Invoices: full registered address, printed on bills only (without "India")', 'text'], ['siteAddress', 'Website: address shown on policy pages and pack details, area only (without "India")', 'text'], ['gstin', 'Policies: GSTIN', 'text'],
   ['grievanceName', 'Policies: grievance officer name', 'text'], ['grievancePhone', 'Policies: grievance officer phone', 'text'], ['courtCity', 'Policies: city whose courts have jurisdiction', 'text'], ['policyDate', 'Policies: last updated, e.g. 19 October 2026', 'text'],
   ['pickupPin', 'Pickup PIN code, where the courier collects parcels (turns on the live PIN check)', 'text'], ['shiprocketPickup', 'Shiprocket pickup location name, as in Shiprocket → Settings → Pickup addresses', 'text'], ['parcelKg', 'Usual parcel weight (kg)', 'num'], ['parcelL', 'Usual box length (cm)', 'num'], ['parcelB', 'Usual box width (cm)', 'num'], ['parcelH', 'Usual box height (cm)', 'num'],
@@ -1752,7 +1765,7 @@ const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
 const SET_DEFAULTS = { pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 0, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
-  featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
+  heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
   theme: 'silk', homeStyle: 'gift', comingSoon: true, homeHide: [], previewHash: '', soonPages: [], newSections: [] };
@@ -3134,7 +3147,7 @@ function admProducts() {
   const A = UI.adm; const rows = prodRows();
   if (A.edit != null) return admProductForm(A.edit === '' ? null : rows.find((r) => r.id === A.edit));
   return `<div class="adm-bar"><p class="muted">Turn a product off to take it off the site without losing it. Lower numbers show first.</p><button class="btn small" type="button" data-act="adm-edit" data-id="">Add a product</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Options and prices</th><th>Photos</th><th>Order</th><th>On the site</th><th></th></tr></thead><tbody>${rows.map((r) => { const d = r.data || {}; const n = DATA.media.filter((m) => m.product_id === r.id).length; return `<tr><td><strong>${esc(d.name || r.id)}</strong><br><span class="muted num">${esc(r.id)}</span>${marketGaps(d).length ? `<br><span class="muted" style="font-size:14px">Marketplace: add ${esc(marketGaps(d).join(', '))}</span>` : ''}</td><td>${d.cat === 'candles' ? 'Candles' : 'Jesmonite'}</td><td class="num">${(d.variants || []).map((v) => esc(v.label) + ' · ' + inr(v.price)).join('<br>')}</td><td class="num">${n ? n : '<span class="pill Packed" title="The shop shows a temporary photo from the product sheet until you add a real one">Temporary photo</span>'}</td><td class="num">${r.sort || 0}</td><td>${pill(r.live !== false, 'Published', 'Draft')}</td><td><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" type="button" data-act="adm-edit" data-id="${esc(r.id)}">Edit</button>${r.live !== false ? `<a class="btn small ghost" href="#p-${esc(r.id)}">View</a>` : ''}</span></td></tr>`; }).join('')}</tbody></table></div>`;
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Options and prices</th><th>Photos</th><th>Order</th><th>On the site</th><th></th></tr></thead><tbody>${rows.map((r) => { const d = r.data || {}; const n = DATA.media.filter((m) => m.product_id === r.id).length; return `<tr><td><strong>${esc(d.name || r.id)}</strong><br><span class="muted num">${esc(r.id)}</span>${marketGaps(d).length ? `<br><span class="muted" style="font-size:14px">Marketplace: add ${esc(marketGaps(d).join(', '))}</span>` : ''}</td><td>${d.cat === 'candles' ? 'Candles' : 'Jesmonite'}</td><td class="num">${(d.variants || []).map((v) => esc(v.label) + ' · ' + inr(v.price)).join('<br>')}</td><td class="num">${n}</td><td class="num">${r.sort || 0}</td><td>${pill(r.live !== false, 'Published', 'Draft')}</td><td><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" type="button" data-act="adm-edit" data-id="${esc(r.id)}">Edit</button>${r.live !== false ? `<a class="btn small ghost" href="#p-${esc(r.id)}">View</a>` : ''}</span></td></tr>`; }).join('')}</tbody></table></div>`;
 }
 // ---------- import products from a sheet (Excel file, Google Sheet link or .csv; the reading rules are in import.js) ----------
 const IMP_TABS = 'Glass Candles, Moulded Candles, Tealight Candles, Jesmonite Tray, DIY Items';
@@ -3471,8 +3484,7 @@ function admToday() {
   let waiting = 0; try { waiting = (admData('orders') || []).filter((o) => o.status === 'Placed').length; } catch (e) { /* not loaded yet */ }
   const sc = B ? B.scenes.filter((s) => s.m >= 0).map((s) => ({ s, n: daysTo(s.m, s.d) })).sort((a, b) => a.n - b.n)[0] : null;
   const occ = sc && sc.n <= 45 ? `<div class="ft-cel"><small>${sc.n === 0 ? 'Today' : 'Coming up'}</small>${sc.n === 0 ? `Today is ${esc(sc.s.name)}. Wishing you a bright day.` : `${esc(sc.s.name)} is ${sc.n} days away.`} <button class="linkbtn" type="button" data-act="adm-tab" data-v="festive">${SET.festiveScene ? 'Festive looks' : 'Preview the look'}</button></div>` : '';
-  let tmp = 0; try { tmp = prodRows().filter((r) => r.live !== false && !(DATA.media || []).some((m) => m.product_id === r.id && m.published !== false && m.kind !== 'video')).length; } catch (e) { /* not loaded yet */ }
-  const tiles = [['orders', 'See and pack orders', waiting ? waiting + ' waiting' : 'Nothing waiting', waiting], ['products', 'Add or change a product', 'Name, price, photos'], ['stock', 'Update stock', 'How many are left'], ['media', tmp ? 'Add real photos' : 'Change a photo', tmp ? tmp + ' product' + (tmp === 1 ? ' still shows' : 's still show') + ' a temporary photo' : 'Pictures and videos', tmp], ['text', 'Change words on the site', 'Any line you can read'], ['festive', 'Festive looks', SET.festiveScene ? 'One is on' : 'Off for now'], ['settings', 'Shop details', 'Contact, shipping, payment'], ['guide', 'Help and guide', 'Plain-English steps']];
+  const tiles = [['orders', 'See and pack orders', waiting ? waiting + ' waiting' : 'Nothing waiting', waiting], ['products', 'Add or change a product', 'Name, price, photos'], ['stock', 'Update stock', 'How many are left'], ['media', 'Change a photo', 'Pictures and videos'], ['text', 'Change words on the site', 'Any line you can read'], ['festive', 'Festive looks', SET.festiveScene ? 'One is on' : 'Off for now'], ['settings', 'Shop details', 'Contact, shipping, payment'], ['guide', 'Help and guide', 'Plain-English steps']];
   return `<div class="adm-today"><div class="adm-card"><span class="eyebrow">${g}</span><h2 style="font-size:24px;margin:4px 0 6px">What would you like to do?</h2><p class="muted" style="margin:0 0 12px;font-style:italic">${esc(B ? B.ownerNote() : '')}</p>${occ}
     <div class="adm-tiles">${tiles.map(([k, a, b, n]) => `<button type="button" data-act="adm-tab" data-v="${k}"><strong>${a}${n ? ` <span class="nb">${n}</span>` : ''}</strong><span>${b}</span></button>`).join('')}</div></div></div>`;
 }
@@ -4820,6 +4832,12 @@ function giftBoxesHTML(id) {
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
 const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
 function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
+// the opening carousel: the pieces the owner listed (Settings → Home), else the featured and new pieces, then the rest; only pieces with a photo, at most 8
+function heroSlides() {
+  const own = pickIds(SET.heroSlides).map((id) => byId[id]); const feat = pickIds(SET.featured).concat(pickIds(SET.newIn)).map((id) => byId[id]);
+  const order = (own.length ? own : feat.concat(P)).filter((p, i, a) => p && a.indexOf(p) === i);
+  return order.map((p) => { const m = coverOf(p, 0); const src = m ? mUrl(m) : p.img; return src ? { p, src } : null; }).filter(Boolean).slice(0, 8);
+}
 function viewGiftHome() {
   const G = UI.gh; const t = totals(); const sub = t.sub || 0; const free = +SET.freeOver || 0;
   const feat = idList('featured').map((id) => byId[id]);
@@ -4831,15 +4849,19 @@ function viewGiftHome() {
   const hero = mediaFor('brand', { kind: 'photo', role: ['gift', 'packaging', 'lifestyle'] })[0];
   const pack = brandImgs('packaging', [[IMG.box, 'Handmade BUD & THINGS pieces.', 'Our packaging'], [IMG.tag, 'Handmade BUD & THINGS pieces.', 'Hang tag'], [IMG.card, 'Handmade BUD & THINGS pieces.', 'Care tag'], [IMG.seal, 'Handmade BUD & THINGS pieces.', 'Wax seals']]);
   const BLOCKS = {
-    hero: () => `  <section class="wrap gh-hero" aria-labelledby="gh-h">
-    <div class="gh-ph"><img src="${esc(hero ? mUrl(hero) : IMG.box)}" alt="${esc(hero ? hero.alt : 'Handmade BUD & THINGS pieces.')}">
-      <span class="gh-badge"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1C9 5 13 7 13 11.5A6 6 0 0 1 1 11.5C1 8 4 7 4 4c1.5 1 2 2.5 2 4C7 6 7 3 7 1z" fill="#C9A227"/></svg>${T('ghome.badge')}</span></div>
+    hero: () => { const slides = heroSlides(); const fallback = `<div class="gh-ph"><img src="${esc(hero ? mUrl(hero) : IMG.box)}" alt="${esc(hero ? hero.alt : 'Handmade BUD & THINGS pieces.')}"></div>`;
+      const car = slides.length ? `<div class="gh-carwrap"><div class="gh-ph gh-car" role="region" aria-roledescription="carousel" aria-label="Our pieces">
+        <ul class="car-track">${slides.map((x, i) => `<li role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="tile car-slide" href="#p-${x.p.id}" aria-label="${esc(x.p.name)}"><img class="fill" src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="car-cap">${esc(x.p.name)} · ${priceFrom(x.p)}</span></a></li>`).join('')}</ul>
+        ${slides.length > 1 ? `<button type="button" class="car-btn car-prev" data-act="car-prev" aria-label="Previous piece">‹</button><button type="button" class="car-btn car-next" data-act="car-next" aria-label="Next piece">›</button>` : ''}</div>
+        ${slides.length > 1 ? `<div class="car-dots" role="group" aria-label="Choose a piece">${slides.map((x, i) => `<button type="button" data-act="car-go" data-i="${i}" aria-label="Show ${esc(x.p.name)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}</div>` : '';
+      return `  <section class="wrap gh-hero" aria-labelledby="gh-h">
+    ${car || fallback}
     <div style="display:flex;flex-direction:column;gap:16px">
       <h1 id="gh-h" class="gh-rise">${T('ghome.title')}</h1>
       <p class="muted gh-rise d1" style="font-size:16px;max-width:520px">${T('ghome.sub')}</p>
       <div class="gh-cta gh-rise d2"><a class="btn gh-shine" href="#gifting">${T('ghome.cta1')}</a><a class="btn ghost" href="#shop">${T('ghome.cta2')}</a></div>
     </div>
-  </section>`,
+  </section>`; },
     note: () => { if (!window.BTFest) return ''; const q = BTFest.quote(); return `  <section class="wrap ft-note" aria-label="Today’s note"><span class="eyebrow" id="ft-nk">${esc(q.k)}</span><blockquote id="ft-nq">${q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join('')}</blockquote><button type="button" class="linkbtn" data-act="ft-note">Another note</button></section>`; },
     welcome: () => '', // the welcome gift is a small pop-up (welcomePop), so the code is not repeated on the page
     cats: () => catTiles('gh-cats'),
@@ -4927,6 +4949,7 @@ function render(nav) {
   if (r !== 'admin') { applyText(app, r); ['.site-head', '.site-foot', '#mobile-menu', '#offers-slot'].forEach((q) => applyText($(q), 'every page')); }
   if (!cs) { consentSync(); adsLoad(); }
   if (cs) { if (nav) window.scrollTo(0, 0); return; }
+  if (r === 'home') carInit();
   if (r === 'checkout' && UI.co.step === 'pay' && UI.co.method === 'qr') drawQR();
   drawMfaQR(); drawUpiQR();
   if (nav) { window.scrollTo(0, 0); const h = app.querySelector('h1[tabindex]'); if (h && r !== 'home') h.focus({ preventScroll: true }); }
@@ -4953,7 +4976,7 @@ const TINT = {};
 // the owner picks the site theme in Owner view → Settings; a mood chosen in the house recolours the site for that visitor
 const skin = (only) => { return (SKINS[SET.theme] ? SET.theme : 'silk'); };
 LEAF.onload = () => { for (const k in PIMG) delete PIMG[k]; render(); };
-LEAF.src = 'assets/leaf.png';
+LEAF.src = 'assets/silk/leaf.webp';
 
 function rp(ctx, x, y, w, h, r) { ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.closePath(); }
 function sil(o, x, y, s) {
@@ -5057,7 +5080,7 @@ function prodImg(p, vi) {
 
 // B · The Pour: sketched outlines fill with a marbled pour and a wax pour, then the pieces are lifted from their moulds.
 
-const MARKS = {}; const MARK_SRC = { wordmark: 'assets/logo-wordmark.png' };
+const MARKS = {}; const MARK_SRC = { wordmark: 'assets/silk/logo-horizontal.webp' };
 function tintMark(name, col) {
   const key = name + col; if (MARKS[key]) return MARKS[key];
   if (!MARKS['img:' + name]) { const im = new Image(); im.onload = () => { MARKS['ready:' + name] = true; }; im.src = MARK_SRC[name]; MARKS['img:' + name] = im; }
@@ -5311,6 +5334,8 @@ document.addEventListener('click', (e) => {
     case 'room-open': roomOpen(d.id, UI.pdp[d.id] ? UI.pdp[d.id].vi || 0 : 0); break;
     case 'room-close': roomClose(); break;
     case 'na-tab': UI.na = d.v; render(); break;
+    case 'car-prev': case 'car-next': { const tr = document.querySelector('.car-track'); if (tr) carGo(Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)) + (a === 'car-next' ? 1 : -1)); break; }
+    case 'car-go': carGo(+d.i); break;
     case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
     case 'combo-add': { let n = 0; d.skus.split(',').forEach((sku) => { if (skuMap[sku] && addToCart(sku, 1, { quiet: true, source: 'combo' })) n++; }); if (n) { showAdded({ text: `The set (${n} piece${n > 1 ? 's' : ''})` }); renderChrome(); renderOverlay(); track('combo_add', { items: n }); } break; }
@@ -5825,6 +5850,24 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document
 document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const f = im.closest('.tile, .gh-ph'); if (!f || !im.naturalWidth) return;
   const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) return; const a = im.naturalWidth / im.naturalHeight, b = fr.width / fr.height;
   if (Math.abs(a - b) / b > 0.04) { f.style.setProperty('--ph', 'url("' + im.currentSrc.replace(/"/g, '%22') + '")'); f.classList.add('lb'); } }, true);
+
+// the opening carousel: swipe (native scroll snap), arrows, dots; it moves by itself every 5 s until the visitor touches it, never for
+// visitors who ask for calm, never while hidden or off screen
+const CAR = { t: null };
+function carInit() {
+  clearInterval(CAR.t); CAR.t = null; const tr = document.querySelector('.car-track'); if (!tr || tr.dataset.bound) return; tr.dataset.bound = '1';
+  const n = tr.children.length; if (n < 2) return; const dots = [...document.querySelectorAll('.car-dots button')]; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stopped = calm, inView = true, hover = false;
+  const idx = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+  const mark = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); };
+  tr.addEventListener('scroll', () => { clearTimeout(tr._s); tr._s = setTimeout(mark, 50); }, { passive: true });
+  const stop = () => { stopped = true; tr.parentElement.removeAttribute('aria-live'); };
+  ['pointerdown', 'keydown', 'focusin'].forEach((ev) => tr.parentElement.parentElement.addEventListener(ev, stop, { passive: true }));
+  tr.parentElement.addEventListener('mouseenter', () => { hover = true; }); tr.parentElement.addEventListener('mouseleave', () => { hover = false; });
+  try { new IntersectionObserver((en) => { inView = en[0].isIntersecting; }).observe(tr); } catch (e) { /* no observer: keep going */ }
+  CAR.t = setInterval(() => { if (stopped || hover || !inView || document.hidden || !document.contains(tr)) return; tr.scrollTo({ left: ((idx() + 1) % n) * tr.clientWidth, behavior: 'smooth' }); }, 5000);
+}
+function carGo(i) { const tr = document.querySelector('.car-track'); if (!tr) return; const n = tr.children.length; tr.scrollTo({ left: ((i % n) + n) % n * tr.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 
 // the welcome gift: one small pop-up at the bottom, once per visitor, after 15 seconds or the first scroll (whichever comes first).
 // It is the only place besides the offers strip where the code is pushed (checkout and the newsletter thank-you still show it).

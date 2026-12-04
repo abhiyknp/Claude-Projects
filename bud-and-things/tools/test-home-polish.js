@@ -53,6 +53,29 @@ const DB = 'http://localhost:54321';
     c = await newCtx({ reducedMotion: 'reduce' }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(5000);
     ok('reduced motion: no snow canvas', await p.evaluate(() => !document.querySelector('.ft-wcv') || !document.querySelector('.ft-wcv').offsetParent));
     await c.close();
+    // the opening carousel
+    c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(4500);
+    const cr = await p.evaluate(() => { const tr = document.querySelector('.car-track'); const li = tr ? [...tr.children] : []; const dots = [...document.querySelectorAll('.car-dots button')];
+      return { slides: li.length, dots: dots.length, first: li[0] && li[0].querySelector('a').getAttribute('href'), cap: li[0] && li[0].querySelector('.car-cap').textContent, fit: li[0] && getComputedStyle(li[0].querySelector('img')).objectFit, cur: dots.findIndex((d) => d.getAttribute('aria-current') === 'true'), w: tr && tr.getBoundingClientRect().width, btns: document.querySelectorAll('.car-btn').length }; });
+    ok('the hero is a carousel of 2 to 8 pieces with one dot each', cr.slides >= 2 && cr.slides <= 8 && cr.dots === cr.slides, JSON.stringify(cr));
+    ok('each slide links to its piece, shows name and price, and the photo is whole', /^#p-/.test(cr.first || '') && /₹/.test(cr.cap || '') && cr.fit === 'contain');
+    await p.click('.car-next'); await p.waitForTimeout(900);
+    ok('the next arrow moves to the second piece and the dot follows', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 1);
+    await p.click('.car-dots button:nth-child(4)'); await p.waitForTimeout(900);
+    ok('a dot jumps to that piece', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 3);
+    await c.close();
+    c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(4000); await p.waitForTimeout(6500);
+    ok('on its own it moves to the next piece after about 5 s', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) >= 1);
+    await c.close();
+    c = await newCtx({ reducedMotion: 'reduce' }); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(4000); await p.waitForTimeout(6500);
+    ok('with reduced motion it never moves by itself', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 0);
+    await c.close();
+    // the owner's own list decides the order
+    await post('settings', [{ key: 'heroSlides', value: 'bnt-prd-mc-002, bnt-prd-cg-001' }]);
+    c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(4500);
+    ok('the Owner view list (Settings → Home) sets the pieces and the order', (await p.evaluate(() => [...document.querySelectorAll('.car-track a')].map((a) => a.getAttribute('href')))).join() === '#p-bnt-prd-mc-002,#p-bnt-prd-cg-001');
+    await c.close();
+    await post('settings', [{ key: 'heroSlides', value: '' }]);
     // the shop page and a product page: photos whole there too
     c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForTimeout(3500);
     ok('#shop: no photo uses cover', await p.evaluate(() => [...document.querySelectorAll('.tile img.fill')].filter((i) => getComputedStyle(i).objectFit === 'cover').length === 0));
