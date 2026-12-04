@@ -23,7 +23,7 @@ Ashi edits all of it from the website's **Owner view** (`#admin`). The site read
    window.BT_CONFIG = { supabase: { url: 'https://abcdefghijkl.supabase.co', anonKey: 'eyJhbGciOi…' } };
    ```
    The anon key is meant to be public. The rules in `schema.sql` decide what it can do. Never put the `service_role` key in the site.
-7. **Set up the second step (after launch).** It is off until launch, so the Owner view needs only the email and password. To turn it on, change `false` to `true` in `owner_two_step()` in `schema.sql` and run it again, and set `ownerTwoStep: true` in `prototype/config.js`. Then open the site at `#admin` and sign in. The first time, the site shows a code to scan with an authenticator app on Ashi's phone (Google Authenticator, Microsoft Authenticator or 1Password); type the 6-digit code it shows. From then on, signing in needs the password and a code from the app. The database only lets a sign-in that has passed both steps change anything, so a stolen password alone can't. Do this straight after connecting the site. If the phone is lost, remove the factor under Authentication → Users → Ashi's user, then sign in again to set up the new phone.
+7. **Set up the second step.** It is on from 2026-11-17: `ownerTwoStep: true` in `prototype/config.js` and `owner_two_step()` returns `true` in `schema.sql`. Order matters the first time: the site change goes live first, then sign in and scan the code, and only then run `create or replace function owner_two_step() returns boolean language sql immutable as $$ select true $$;` in the SQL editor. Then open the site at `#admin` and sign in. The first time, the site shows a code to scan with an authenticator app on Ashi's phone (Google Authenticator, Microsoft Authenticator or 1Password); type the 6-digit code it shows. From then on, signing in needs the password and a code from the app. The database only lets a sign-in that has passed both steps change anything, so a stolen password alone can't. Do this straight after connecting the site. If the phone is lost, remove the factor under Authentication → Users → Ashi's user, then sign in again to set up the new phone.
 8. **Fill it.** In the Owner view, go to **Setup** and press **Copy into the database**. This saves the built-in products, rituals and current stock counts. From then on, edit everything in the Owner view.
 
 ## Coming soon page (until launch)
@@ -76,6 +76,10 @@ To change a limit, add a row with the name in brackets as its key and a number a
 - An order fully covered by a gift card or Bud Points needs no payment and starts as **Placed**.
 - **Cancel** in the Owner view puts an order's pieces back in stock. It works until the order is shipped.
 - Order numbers have a random part, such as `BT-1042-7F3A9C`, so nobody can find other people's orders by counting.
+
+## Locked prices (26 November 2026)
+
+Run `apply-price-master-2026-11-26.sql` once in the SQL editor. It sets the locked names and prices on the 31 live products (tealights become packs of 6) and hides Paint Your Starfish. It does not touch stock, photos, orders or settings. The check query at the end lists every live product with its price. Then, in Owner view → Settings, set the shipping fee to 79 and the free-shipping limit to 699 (the code defaults are now the same). The source of truth is `data/BUD-and-THINGS_MASTER_Products-and-Prices.xlsx`.
 
 ## Photos and videos
 
@@ -169,6 +173,17 @@ The `delivery` Edge Function (`supabase/functions/delivery`) does three things:
 7. **Each day:** in Owner view → Orders, press **Book courier** on each paid order, print the label, and hand the parcels over at pickup.
 
 Testing without accounts: `tools/mock-supabase.js` stands in for both functions. A payment goes through at once, every PIN is reachable, and booking gives a made-up AWB.
+
+### Live shipping rates and automatic booking (November 2026)
+
+Three switches, all in Owner view → Settings, all **off** until you turn them on:
+
+- **Live shipping rates** (`shipAuto`). At the payment step the shop asks Shiprocket (through `delivery`, action `quote`) for the rates to the customer's PIN code for this cart's weight and value, picks the **quickest** courier (fewest days; the cheaper one if two tie), rounds its price up to `shipRound` (₹10), adds `shipBuffer`, and keeps the result between `shipMin` and `shipMax` (0 = no highest). The price is saved as a quote for 30 minutes in the `ship_quotes` table; `place_order` checks that the quote is for the same PIN and weight band and still fresh, so a browser can never set its own shipping fee. If Shiprocket cannot be reached, or no courier serves the PIN, the flat `shipFee` applies and the order still goes through.
+- **Weight.** A cart weighs the sum of each product's `weight` (grams, set in Owner view → Products; `pieceG`, 300 by default, for a piece with none) plus `packG` (100 by default) for the box and wrap, rounded up to the next half kilo. Set real weights once the team has measured them.
+- **Automatic booking** (`autoBook`). When Razorpay confirms a payment, the `pay` function books the courier by itself: Shiprocket order, AWB, pickup request and label, using the courier saved with the quote (or Shiprocket's own choice if that courier can no longer take it). If it fails the payment stays recorded and the order shows the reason; press **Book courier** as before. Orders paid by hand (UPI QR) or on delivery are still booked with the button.
+- **Free shipping.** `freeOver` works as before: orders at or above it ship free, with live rates on or off.
+
+**To switch on:** run `supabase/live-shipping.sql` in the SQL Editor (the short way; running all of `schema.sql` again does the same), redeploy `pay` and `delivery` (GitHub → Actions → Deploy shop functions → "pay and delivery"), make sure `pickupPin` is set, then try one order of each kind with a test payment before ticking **Live shipping rates**. Turn the two switches on separately.
 
 ## Customer profiles (October 2026)
 

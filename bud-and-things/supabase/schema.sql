@@ -6,10 +6,10 @@
 -- ---------- who may edit ----------
 -- The owner is the signed-in account whose confirmed email is in this table. With the second step on, that sign-in
 -- must also have passed the authenticator app code ("aal2"), so a stolen password alone can change nothing.
--- The second step is OFF until launch. To turn it on: change `false` to `true` in owner_two_step() below, run this
--- file again, and set ownerTwoStep: true in prototype/config.js.
+-- The second step is ON (2026-11-17), matching ownerTwoStep: true in prototype/config.js. To switch it off in an
+-- emergency (for example a lost phone and no other way in), change `true` to `false` below and run just that line.
 create table if not exists owners (email text primary key);
-create or replace function owner_two_step() returns boolean language sql immutable as $$ select false $$;
+create or replace function owner_two_step() returns boolean language sql immutable as $$ select true $$;
 create or replace function is_owner() returns boolean language sql stable security definer set search_path = public as $$
   select (not owner_two_step() or coalesce(auth.jwt() ->> 'aal', '') = 'aal2') and exists (
     select 1 from auth.users u join owners o on lower(o.email) = lower(u.email)
@@ -205,15 +205,27 @@ alter table referrers enable row level security;
 alter table profiles enable row level security;
 alter table coupons enable row level security;
 alter table points_log enable row level security;
-alter table invoice_counters enable row level security; -- no rules on purpose: only issue_invoice() uses it
+alter table invoice_counters enable row level security; -- visitors and customers get nothing; only the owner may read it (for the backup), and issue_invoice() writes it
 alter table invoices enable row level security;
 alter table notifications enable row level security;
 alter table review_authors enable row level security;
 alter table customer_meta enable row level security;
 alter table events enable row level security;
 alter table hits enable row level security; -- no rules on purpose: only the functions here read or write it
+
+-- live shipping quotes: the delivery function asks Shiprocket for the quickest courier to a PIN code and saves the price
+-- here for 30 minutes. Customers cannot write or read this table; place_order reads it, so a browser can only point at a
+-- quote, never invent one.
+create table if not exists ship_quotes (
+  id uuid primary key, pin text not null, slab numeric not null, value int not null, rate numeric not null, fee int not null,
+  courier_id int, courier text, days int, created_at timestamptz not null default now(), expires_at timestamptz not null);
+create index if not exists ship_quotes_expiry on ship_quotes (expires_at);
+alter table ship_quotes enable row level security; -- no rules on purpose: only the delivery function and place_order use it
 revoke all on hits from anon, authenticated;
 revoke all on invoice_counters from anon, authenticated;
+grant select on invoice_counters to authenticated; -- the owner policy below is what lets rows through
+drop policy if exists "owner" on invoice_counters;
+create policy "owner" on invoice_counters for select using (is_owner());
 revoke insert, update, delete on invoices from anon, authenticated;
 
 -- change history: what each save to site text, settings, products and rituals replaced, so Owner view can put it back
@@ -237,7 +249,7 @@ create policy "owner" on owners for select using (is_owner());
 create policy "read" on products for select using (live or is_owner());
 create policy "read" on pairings for select using (live or is_owner());
 create policy "read" on site_text for select using (true);
-create policy "read" on settings for select using (true);
+create policy "read" on settings for select using (key <> 'bizAddress'); -- the full address is for invoices only (the server reads it)
 create policy "read" on stock for select using (true);
 create policy "read" on media for select using (published or is_owner());
 create policy "read" on reviews for select using (published or is_owner());
@@ -415,11 +427,13 @@ declare
   sub int := 0; ritual int := 0; code_off int := 0; ship int := 0; wrap int := 0; cod int := 0; total int; code text := '';
   gift_on boolean := false; gift jsonb := null; new_id text; st text;
   em text := customer_email(); use_pts int := 0; earned int := 0;
+  grams numeric := 0; pg numeric; kg_band numeric; flat int; q ship_quotes%rowtype; sq jsonb := null;
   card text := upper(trim(coalesce(o ->> 'card', ''))); card_off int := 0; bal int; ref text := null; cpn jsonb;
 begin
   -- no guest orders: the customer signs in first
   if em is null then raise exception 'sign_in'; end if;
   perform release_unpaid();
+  if random() < 0.05 then delete from ship_quotes where expires_at < now() - interval '1 day'; end if;
   -- how often: per connection, per phone, and for the whole shop
   perform hit('order', client_key(), 5, '1 hour');
   perform hit('order-site', 'site', greatest(cfg_num('maxOrdersHour', 40), 1)::int, '1 hour');
@@ -457,11 +471,13 @@ begin
     if n < 1 or n > greatest(cfg_num('maxQty', 5), 1) then raise exception 'bad_quantity'; end if;
     if (it ->> 'sku') = any (skus) then raise exception 'bad_order:items'; end if;
     skus := skus || (it ->> 'sku');
-    select (v ->> 'price')::int, p.data ->> 'cat', p.data ->> 'name', v ->> 'label' into price, cat, pname, plabel
+    select (v ->> 'price')::int, p.data ->> 'cat', p.data ->> 'name', v ->> 'label',
+      round(case when p.data ->> 'weight' ~ '^[0-9]{1,5}(\.[0-9]+)?$' then (p.data ->> 'weight')::numeric else cfg_num('pieceG', 300) end) into price, cat, pname, plabel, pg
       from products p, jsonb_array_elements(p.data -> 'variants') v where p.live and v ->> 'sku' = it ->> 'sku' limit 1;
     if price is null then raise exception 'unknown_item:%', it ->> 'sku'; end if;
     pieces := pieces + n;
     sub := sub + price * n;
+    grams := grams + pg * n;
     for i in 1 .. n loop if cat = 'candles' then candles := candles || price; else objects := objects || price; end if; end loop;
     items := items || jsonb_build_object('sku', it ->> 'sku', 'name', pname, 'label', plabel, 'price', price, 'qty', n);
     update stock set qty = qty - n, updated_at = now() where sku = it ->> 'sku' and qty >= n;
@@ -480,7 +496,20 @@ begin
     cpn := coupon_off(o ->> 'code', sub - ritual, em, true);
     code := cpn ->> 'code'; code_off := (cpn ->> 'off')::int;
   end if;
-  ship := case when sub = 0 then 0 when cfg_num('freeOver', 1999) > 0 and sub >= cfg_num('freeOver', 1999) then 0 else round(cfg_num('shipFee', 99)) end;
+  -- shipping: the flat fee, or, when the owner has switched on live rates, the fee from the Shiprocket quote this browser
+  -- points at (it must be for this PIN, this weight and still fresh). Free over the owner's limit.
+  kg_band := greatest(ceil((grams + cfg_num('packG', 100)) / 500.0) * 0.5, 0.5);
+  flat := round(cfg_num('shipFee', 99));
+  if cfg_on('shipAuto', false) and coalesce(o ->> 'quote', '') <> '' then
+    if (o ->> 'quote') !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then raise exception 'ship_quote'; end if;
+    select * into q from ship_quotes sq_ where sq_.id = (o ->> 'quote')::uuid and sq_.pin = a ->> 'pin' and sq_.slab = kg_band and sq_.expires_at > now();
+    if not found then raise exception 'ship_quote'; end if;
+    flat := q.fee;
+    sq := jsonb_build_object('id', q.id, 'rate', q.rate, 'courier_id', q.courier_id, 'courier', q.courier, 'days', q.days, 'kg', q.slab);
+  end if;
+  ship := case when sub = 0 then 0
+    when cfg_num('freeOver', 1999) > 0 and sub >= cfg_num('freeOver', 1999) then 0
+    else flat end;
   if gift_on and (gift ->> 'wrap')::boolean then wrap := round(cfg_num('wrapFee', 99)); end if;
   if method = 'Cash on delivery' then cod := round(cfg_num('codFee', 49)); end if;
   -- Bud Points: 1 point is ₹1 off the pieces, up to what the customer has; one order at a time per customer
@@ -514,7 +543,7 @@ begin
     'id', new_id, 'placedAt', now(), 'method', method, 'items', items,
     'email', em, 'contact', jsonb_build_object('name', trim(c ->> 'name'), 'phone', phone, 'email', em),
     'address', jsonb_build_object('line1', trim(a ->> 'line1'), 'line2', coalesce(a ->> 'line2', ''), 'pin', a ->> 'pin', 'city', trim(a ->> 'city'), 'state', a ->> 'state'),
-    'sub', sub, 'ritual', ritual, 'code', code, 'codeOff', code_off, 'pointsUsed', use_pts, 'points', earned, 'ship', ship, 'wrap', wrap, 'cod', cod, 'total', total,
+    'sub', sub, 'ritual', ritual, 'code', code, 'codeOff', code_off, 'pointsUsed', use_pts, 'points', earned, 'ship', ship, 'shipQuote', sq, 'shipKg', kg_band, 'wrap', wrap, 'cod', cod, 'total', total,
     'gift', gift, 'optin', coalesce(o ->> 'optin', 'false') = 'true', 'card', nullif(card, ''), 'cardOff', card_off, 'ref', ref,
     'src', case when o ->> 'src' ~ '^[a-z0-9._-]{1,40}$' then o ->> 'src' end), st, phone, total, method);
   perform remember_details(em, trim(c ->> 'name'), phone, case when gift_on then null else a end);
@@ -522,10 +551,13 @@ begin
 end $$;
 
 -- a customer can look up their own order with its number and their phone number (20 tries an hour per connection)
--- the page behind a short invoice link; the code is 8 random characters, so it cannot be guessed
-create or replace function get_bill(code_in text) returns jsonb language sql security definer set search_path = public as $$
-  select data from bills where code = upper(trim(code_in)) limit 1
-$$;
+-- the page behind a short invoice link; the code is 8 random characters, so it cannot be guessed, and a connection may
+-- try 60 codes an hour (opening or reloading a real link is a handful), so nobody can run through them either
+create or replace function get_bill(code_in text) returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  perform hit('bill', client_key(), 60, '1 hour');
+  return (select data from bills where code = upper(trim(code_in)) limit 1);
+end $$;
 
 drop function if exists get_order(text, text);
 create function get_order(order_id text, phone_no text) returns jsonb language plpgsql security definer set search_path = public as $$

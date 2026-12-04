@@ -7,6 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
   const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   for (const [w, h] of [[1280, 900], [390, 844]]) {
     const pg = await b.newPage({ viewport: { width: w, height: h } });
+    await pg.addInitScript(() => { try { localStorage.setItem('bt-adm-mode', 'full'); } catch (e) { /* ok */ } });
     // config.js now points at the live project, where the Coming soon page hides the shop; this flow runs on the built-in draft content
     await pg.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG = {};' }));
     pg.on('pageerror', (e) => errs.push(w + ' pageerror: ' + e.message));
@@ -20,7 +21,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     await pg.goto(url + '#p-bnt-prd-cg-001'); await pg.waitForTimeout(100); await over('product');
     await pg.click('[data-act="pdp-qty"][data-d="1"]');
     await pg.click('[data-act="add"]');
-    const msg = await pg.textContent('.drawer .status'); console.log(w, 'drawer:', msg.trim());
+    await pg.waitForTimeout(300);
+    if (await pg.$('.drawer')) throw new Error('the cart slid open on add');
+    console.log(w, 'added card:', (await pg.textContent('.added-pop')).replace(/\s+/g, ' ').trim().slice(0, 90));
+    await pg.click('.added-pop [data-act="open-cart"]'); await pg.waitForTimeout(150);
+    if (!(await pg.$('.drawer'))) throw new Error('View cart did not open the cart');
     await pg.click('.drawer a[href="#checkout"]'); await pg.waitForTimeout(100);
     // checkout asks for sign-in first; the preview shows the emailed code on screen
     console.log(w, 'checkout gate:', (await pg.textContent('.signin h2')).trim());
@@ -48,9 +53,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     console.log(w, 'admin status now:', await pg.$$eval('td .pill', (e) => e.map((x) => x.textContent).slice(0, 1)));
     // Bud Points: earned once delivered, then spent at the next checkout
     await pg.goto(url + '#account'); await pg.waitForTimeout(100);
-    console.log(w, 'points:', (await pg.textContent('.acct-card.points strong')).trim());
+    console.log(w, 'points:', (await pg.textContent('.ah-pts .ring-n')).trim());
     await pg.goto(url + '#p-bnt-prd-jt-001'); await pg.click('[data-act="add"]'); await pg.keyboard.press('Escape'); await pg.goto(url + '#checkout'); await pg.waitForTimeout(100);
-    const before = (await pg.textContent('.checkout-side .grand')).trim(); await pg.click('[data-act="pts-use"]'); await pg.waitForTimeout(100);
+    const before = (await pg.textContent('.checkout-side .grand')).trim(); const sumBar = await pg.$('.sum-toggle'); if (sumBar && await sumBar.isVisible()) { console.log(w, 'phone: order summary is a bar at the top:', (await sumBar.textContent()).replace(/\s+/g, ' ').trim()); if ((await pg.$eval('.checkout-side', (e) => e.getBoundingClientRect().top)) > (await pg.$eval('.checkout-main', (e) => e.getBoundingClientRect().top))) errs.push(w + ' the summary bar is not above the form'); await sumBar.click(); } else if (w < 800) errs.push(w + ' no summary bar on the phone');
+    await pg.click('[data-act="pts-use"]'); await pg.waitForTimeout(100);
     console.log(w, 'with points:', before, '→', (await pg.textContent('.checkout-side .grand')).trim());
     await pg.goto(url + '#admin'); await pg.waitForTimeout(100);
     await pg.click('[data-act="adm-tab"][data-v="stock"]'); console.log(w, 'stock CG-001:', await pg.inputValue('#st-BNT-PRD-CG-001'));
