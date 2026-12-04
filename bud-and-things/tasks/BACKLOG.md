@@ -13,6 +13,7 @@ Taken from `../../audit/legal/TODO.md`, `../../audit/26_MASTER_FINDINGS_REGISTER
 | T-005 | Add lint and a vendor CVE check to CI | F-10, F-17 | |
 | T-006 | Sitemap lists products after launch | F-20 | When Coming soon is turned off |
 | T-007 | Re-run the independent audit after the CA replies and the owner steps are done | audit | |
+| T-009 | Later: sell on Amazon Handmade, Etsy India or a quick-delivery app. Start only once real photos, labels and stock are steady. Keep budandthings.com as the main home for loyal buyers (Bud Points) | owner 2026-12-04 | Not before launch |
 
 ## Merged since (2026-11-16)
 - PR #117 (docs, rate-limit fallback, AWB index, CI, function tests), #118 (false site-check failures), #119 (empty details hidden from customers, zero Bud Points line hidden).
