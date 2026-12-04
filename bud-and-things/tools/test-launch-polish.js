@@ -33,7 +33,7 @@ const DB = 'http://localhost:54321';
     c = await newCtx(); await c.addInitScript(() => { try { localStorage.setItem('bt-skin', 'evening'); } catch (e) { /* ok */ } });
     await c.route('**/app.*.js', (r) => r.abort()); // hold the app back: what is left is what the very first paint used
     p = await c.newPage(); await p.goto(url, { waitUntil: 'domcontentloaded' }).catch(() => {}); await p.waitForTimeout(300);
-    ok('the last-used look is applied from the first paint', (await p.evaluate(() => document.documentElement.dataset.skin)) === 'evening');
+    ok('the shop has one look: an old stored theme is ignored', (await p.evaluate(() => document.documentElement.dataset.skin)) === 'silk');
     await c.close();
 
     // 1b. a first visit on a slow connection: the Coming soon page must never show once the loader has gone (the shop is open in the database)

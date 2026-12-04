@@ -1,6 +1,6 @@
 <title>BUD &amp; THINGS by Ashi | Handmade Candles &amp; Jesmonite Trays in India</title>
-<script>/* first paint: the last-used look (Silk by default) is set before anything is drawn, so the page never flashes the old Signature colours; the leaf loader covers the page until the first screen is ready */
-try { var k = localStorage.getItem('bt-skin'); document.documentElement.setAttribute('data-skin', /^(signature|monsoon|silk|evening)$/.test(k) ? k : 'silk'); } catch (e) { document.documentElement.setAttribute('data-skin', 'silk'); }
+<script>/* first paint: the Silk look is set before anything is drawn, so the page never flashes the base colours; the leaf loader covers the page until the first screen is ready */
+document.documentElement.setAttribute('data-skin', 'silk');
 setTimeout(function () { var b = document.getElementById('boot'); if (b) b.classList.add('boot-done'); }, 9000); /* never keep the page covered if something goes wrong */
 </script>
 <div id="boot" role="status" aria-label="Loading BUD &amp; THINGS" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 38%,#2a0612 0%,#150206 62%,#0b0103 100%)"><div class="bt-stack" aria-hidden="true"><canvas id="boot-cv" width="600" height="457"></canvas><div class="bt-pct"><span id="boot-n">0</span><small>%</small></div><div class="bt-say" id="boot-say">Opening the studio</div><div class="bt-bar"><i id="boot-bar"></i></div></div><div class="bt-tag" aria-hidden="true">Made with thought. Given with feeling.</div></div>
@@ -84,8 +84,6 @@ setTimeout(function () { var b = document.getElementById('boot'); if (b) b.class
   color-scheme: light;
 }
 /* Themes: Signature, Monsoon, Silk and Evening. Everyday, Festive and Gifting live on in abhiyknp/pixelpatra (kits/theme-kit). Product colours never change. */
-:root[data-skin="monsoon"] { --ivory: #EEF4F1; --plaster: #DDE9E4; --linen: #DCE8E2; --sand: #9FC0B5; --sand2: #C3D9D0; --card: #F8FBF9; --terra: #0E8077; --terra-ink: #0B6B63; --olive: #4F5E12; --choc: #0C2624; --choc2: #2E4A46; --line: #C5DAD2; --line2: #9DBFB3; --glow: #C9E265; --cta: #0B6B63; --on-cta: #F2FBF8; --ok: #2F5A2C; --ok-bg: #DCEBCF; --err-bg: #F3DAD3; --head-bg: rgba(238,244,241,.96); --sk-accent: #0B6B63; --sk-dark: #0C2624; --sk-glow: #C9E265; --sk-cta: #C9E265; --sk-on-cta: #0C2624; }
-:root[data-skin="evening"] { --ivory: #12142B; --plaster: #1A1D3A; --linen: #1D2040; --sand: #2E3260; --sand2: #252950; --card: #171A33; --caramel: #C99A6C; --terra: #E2B45C; --terra-ink: #E2B45C; --olive: #B9C38A; --choc: #F1EDE4; --choc2: #C2C0D6; --line: #2E3260; --line2: #3D4278; --glow: #7A5410; --cta: #E2B45C; --on-cta: #12142B; --ok: #B9D38A; --ok-bg: #24302A; --err-bg: #3A2236; --head-bg: rgba(18,20,43,.94); --sk-ink: #F1EDE4; --sk-ink2: #C2C0D6; --sk-accent: #E2B45C; --sk-dark: #12142B; --sk-glow: #E2B45C; --sk-cta: #E2B45C; --sk-on-cta: #12142B; color-scheme: dark; }
 
 /* Silk · Maroon & Gold: deep wine header, hero and footer over cream shop pages. Every text pair is at least 4.5:1. Gold is only ever used on maroon; on cream, labels use dark gold. The shiny logos replace the flat marks. */
 :root[data-skin="silk"] { --ivory: #F8F0E4; --plaster: #F1E4D0; --linen: #F1E4D0; --sand: #EEDFC4; --sand2: #F3E8D2; --card: #FFFFFF; --caramel: #D6A34A; --terra: #8F1834; --terra-ink: #7A1229; --olive: #7A1229; --choc: #150206; --choc2: #2E0412; --line: #E0CBB0; --line2: #C9A56F; --glow: #D6A34A; --cta: #8F1834; --on-cta: #F8F0E4; --ok: #3F5A2A; --ok-bg: #E6EBD2; --err-bg: #F5D9D9; --head-bg: #080102; --sk-ink: #150206; --sk-ink2: #2E0412; --sk-accent: #8F1834; --sk-light: #F3D79B; --sk-dark: #150206; --sk-glow: #D6A34A; --sk-cta: #D6A34A; --sk-on-cta: #080102; --sk-chip: rgba(248,240,228,.95); }
@@ -365,7 +363,6 @@ select, input[type="text"], input[type="email"], input[type="tel"], input[type="
 select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234B2E1E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 :root[data-skin="silk"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233A0610' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-:root[data-skin="evening"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23F1EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 label { font-size: 14px; font-weight: 600; }
 .empty { padding: clamp(24px, 5vw, 48px); background: var(--linen); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 
@@ -932,7 +929,6 @@ body.app .why-band { padding-bottom: 96px; }
 .festive-copy { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 40px; justify-content: center; }
 .festive-copy::after { content: ""; position: absolute; inset: 0; background: url(assets/pattern-leaf-ivory.png) right bottom / 220px auto; opacity: .1; pointer-events: none; }
 .festive-copy .eyebrow { color: var(--glow); }
-:root[data-skin="signature"] .promo .eyebrow, :root[data-skin="signature"] .festive-copy .eyebrow, :root:not([data-skin]) .promo .eyebrow, :root:not([data-skin]) .festive-copy .eyebrow { color: #FFF8ED; }
 .festive-copy strong { font-family: var(--display); font-size: clamp(32px, 4vw, 50px); font-weight: 500; line-height: 1.04; }
 .festive:hover { color: var(--ivory); }
 .festive .btn.light { color: var(--choc); }
@@ -2324,7 +2320,7 @@ function renderChrome() {
   $('#foot-copy').innerHTML = T('foot.copy'); $('#foot-pay').innerHTML = payBadges();
   const cs = document.body.classList.contains('cs'); $('#offers-slot').innerHTML = ''; $('#why-slot').innerHTML = cs || r === 'admin' || r === 'why' || /^(pay|bill|i|b)-/.test(r) ? '' : whyBand();
   $('#acct-btn').setAttribute('aria-label', S.account ? 'Your account, signed in' : 'Sign in'); $('#acct-btn').classList.toggle('on', !!S.account);
-  document.documentElement.dataset.skin = skin(); try { localStorage.setItem('bt-skin', skin()); } catch (e) { /* private window */ } $('#mode-web').setAttribute('aria-pressed', String(S.mode === 'web')); $('#mode-app').setAttribute('aria-pressed', String(S.mode === 'app'));
+  document.documentElement.dataset.skin = skin(); $('#mode-web').setAttribute('aria-pressed', String(S.mode === 'web')); $('#mode-app').setAttribute('aria-pressed', String(S.mode === 'app'));
   
   const tab = (k, l, icon, count) => `<a href="#${k}"${(r === k || (k === 'shop' && (['candles', 'collection'].concat(Object.keys(SUBS)).includes(r) || r.startsWith('p-'))) || (k === 'cart' && r === 'checkout')) ? ' aria-current="page"' : ''}>${icon}${l}${count ? `<span class="count num">${count}</span>` : ''}</a>`;
   $('#tabbar').innerHTML = tab('home', 'Home', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10a8 8 0 0 1 16 0v10z"/></svg>')
@@ -3632,9 +3628,6 @@ function admSettings() {
     <div class="form adm-card" id="ns-card"><h2 class="full" style="font-size:24px">New sections</h2><p class="muted full">Launching a new kind of product? Add a section here. It gets its own page and stays on Coming soon until you tick “Open to visitors”. Then add it to the menu in Menus &amp; FAQ (choose the page named s-…), and put products in it with the “New section” choice on the product form.</p>
       ${((UI.adm.draftNs || newSections()).map((x, i) => `<div class="lrow" style="grid-column:1/-1"><span class="field"><label for="ns-${i}-n">Section name</label><input id="ns-${i}-n" class="ns-n" data-act="adm-ns" value="${esc(x.name)}"></span><span class="field"><label for="ns-${i}-l">One line about it</label><input id="ns-${i}-l" class="ns-l" data-act="adm-ns" value="${esc(x.line || '')}"></span><label class="chk" style="display:flex;align-items:center;gap:10px;min-height:44px"><input id="ns-${i}-o" class="ns-o" type="checkbox" data-act="adm-ns" ${x.live ? 'checked' : ''}> Open to visitors</label><span class="muted" style="font-size:14px">${x.id ? 'Page: <code>s-' + esc(x.id) + '</code>' : 'Page name is made when you save'}</span><button class="btn small ghost" type="button" data-act="adm-ns-del" data-i="${i}">Remove</button></div>`).join(''))}
       <div class="full"><button class="btn small" type="button" data-act="adm-ns-add">Add a section</button></div></div>
-    <div class="form adm-card"><h2 class="full" style="font-size:24px">Site theme</h2><p class="muted full">The colours every visitor sees. Choosing a mood in the house still recolours the site for that visitor while they browse.</p>
-      <span class="field full"><label for="set-theme">Theme</label><select id="set-theme" data-act="adm-set" data-k="theme">${Object.entries(SKINS).map(([k, v]) => `<option value="${k}" ${k === skin('site') ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></span>
-      <p class="muted full">${esc(SKINS[skin('site')].use)}</p></div>
     <div class="form adm-card"><h2 class="full" style="font-size:24px">GST and invoices</h2>
       <p class="muted full">Leave this off until you are registered: invoices are then a <strong>bill of supply</strong> with no tax. Once registered, add your details and switch it on; new invoices become <strong>tax invoices</strong> that show the GST split (CGST and SGST in your state, IGST for other states). Prices on the site are treated as including GST. Ask your accountant to confirm the HSN codes and rates before you switch it on.</p>
       <label class="check full"><input type="checkbox" data-act="adm-set" data-k="gstOn" ${SET.gstOn ? 'checked' : ''}> I am registered for GST: make tax invoices</label>
@@ -4966,15 +4959,12 @@ const win = (p, w) => seg(p, w[0], w[1]) * (1 - seg(p, w[2], w[3]));
 function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
 const SKINS = {
-  signature: { name: 'Signature · Approved palette', use: 'The approved palette: ivory, sand, caramel, terracotta, olive and chocolate.', eyebrow: 'Collection 01 · Everyday Rituals', dark: true, wall: ['#C45A3A', '#8F4C33', '#7A3F2A'], floor: ['#4A3125', '#4B2E1E', '#33211A'], arch: ['#8F4C33', '#C45A3A', '#B36C49', '#C9A227'], plinth: '#FFF8ED', duskWall: '#2A1B14', duskFloor: '#1F140F', night: '#120B08', light: '255,236,210', type: '#FFF8ED', ink2: '#F3E6D6', fx: null },
-  monsoon: { name: 'Monsoon · Peacock & Moss', use: 'For June to September: a deep peacock room, moss light and soft rain, made for earthy scents like Monsoon Letters.', eyebrow: 'The monsoon edit', dark: true, wall: ['#0F4C4A', '#0D4341', '#0B3A38'], floor: ['#082B29', '#072624', '#06201F'], arch: ['#0C3F3D', '#11504D', '#16605C', '#1B706B'], plinth: '#DDE9E4', duskWall: '#06201F', duskFloor: '#041716', night: '#020C0B', light: '214,236,190', type: '#C9E265', ink2: '#CFE7DE', fx: 'rain' },
   silk: { name: 'Silk · Maroon & Gold', use: 'The maroon and gold look from the new logo: deep wine header, hero and footer, silk shine, cream shop pages with dark text. Every text pair passes 4.5:1.', eyebrow: 'Made with thought. Given with feeling.', dark: true, wall: ['#250310', '#1C0309', '#150206'], floor: ['#0A0103', '#080102', '#060102'], arch: ['#1C0309', '#2E0412', '#340614', '#8F1834'], plinth: '#F8F0E4', duskWall: '#080102', duskFloor: '#060102', night: '#0E0105', light: '243,215,155', type: '#D6A34A', ink2: '#F3D79B', fx: null },
-  evening: { name: 'Evening · Indigo & Brass', use: 'For night-time browsing and dark-mode phones: an indigo room, brass light and the candle already burning.', eyebrow: 'After dark', dark: true, lit: true, wall: ['#1B1F45', '#181B3D', '#141735'], floor: ['#0F1129', '#0D0F24', '#0B0C1F'], arch: ['#14173A', '#1C2050', '#242962', '#2C3274'], plinth: '#2E3260', duskWall: '#0B0C1F', duskFloor: '#07081A', night: '#05060F', light: '226,180,92', type: '#E2B45C', ink2: '#C2C0D6', fx: 'evening' }
 };
 const LEAF = new Image();
 const TINT = {};
 // the owner picks the site theme in Owner view → Settings; a mood chosen in the house recolours the site for that visitor
-const skin = (only) => { return (SKINS[SET.theme] ? SET.theme : 'silk'); };
+const skin = () => 'silk'; // the shop has one look: Silk, maroon and gold (the other themes now live in abhiyknp/pixelpatra, kits/theme-kit/from-bud-and-things)
 LEAF.onload = () => { for (const k in PIMG) delete PIMG[k]; render(); };
 LEAF.src = 'assets/silk/leaf.webp';
 
@@ -5562,7 +5552,7 @@ document.addEventListener('change', (e) => {
     admDo(async () => { await dbPut('settings', { key: d.k, value });
       // launch: the tester link ends by itself, so nobody needs to remember to make a new code
       if (launching) { await dbDel('settings', 'key', 'previewHash'); if (SET.previewCode) await dbDel('settings', 'key', 'previewCode'); SET.previewHash = ''; SET.previewCode = ''; try { localStorage.removeItem('bt-preview-code'); } catch (e) { /* link not kept */ } PV_OK = false; render(); }
-      renderChrome(); if (d.k === 'theme') render(); const l = $('#cs-link'); if (l) l.value = previewLink(); }, launching ? 'Saved. The shop is open. The old tester preview link has stopped working.' : 'Saved.'); }
+      renderChrome(); const l = $('#cs-link'); if (l) l.value = previewLink(); }, launching ? 'Saved. The shop is open. The old tester preview link has stopped working.' : 'Saved.'); }
   if (d.act === 'adm-pol') { const id = d.id; const box = t.closest('[data-pol]'); const body = box.querySelector('.pol-body').value; const ti = box.querySelector('.pol-title');
     admDo(async () => { if (ti) { const list = (SET.policyPages || []).map((x) => (x.id === id ? { id, title: ti.value.trim() || x.title, body } : x)); await savePolicies(list); } else { const k = 'legal.' + id; if (body === TEXT[k][0]) { if (k in TXT) await dbDel('site_text', 'key', k); } else await dbPut('site_text', { key: k, value: body }); } renderChrome(); }, 'Saved.'); }
   if (d.act === 'adm-pol-file') { const file = t.files && t.files[0]; if (!file) return; const box = t.closest('[data-pol]'); const ta = box.querySelector('.pol-body');

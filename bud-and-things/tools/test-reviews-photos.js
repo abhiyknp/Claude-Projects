@@ -1,5 +1,5 @@
 // Reviews: the home section stays hidden until there is a real one; the owner adds real ones by hand only with a permission tick, with an
-// optional photo shown whole; products still on a temporary photo are flagged in the Owner view. Needs a preview server (tools/preview.sh).
+// optional photo shown whole. Needs a preview server (tools/preview.sh).
 const { spawn } = require('child_process'); const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const DB = 'http://localhost:54321';
@@ -30,10 +30,8 @@ const DB = 'http://localhost:54321';
     c = await newCtx(); await c.addInitScript(() => { try { localStorage.setItem('bt-adm-mode', 'full'); } catch (e) { /* ok */ } }); const o = await c.newPage(); o.on('pageerror', (e) => errs.push(e.message));
     await o.goto(url + '#admin'); await o.waitForTimeout(1200);
     await o.fill('#own-email', 'hello@budandthings.com'); await o.fill('#own-pass', 'demo'); await o.click('form[data-form="owner-signin"] button[type=submit]'); await o.waitForTimeout(1800);
-    const start = await o.locator('.adm-tiles').innerText();
-    ok('the Start tab says how many products still show a temporary photo', /still show a temporary photo/.test(start), start.slice(0, 160));
     await o.click('[data-act="adm-tab"][data-v="products"]'); await o.waitForTimeout(600);
-    ok('the Products list flags a temporary photo', /Temporary photo/.test(await o.locator('table').first().innerText()));
+    ok('every product photo counts as real: no temporary-photo flag in the Products list', !/Temporary photo/.test(await o.locator('table').first().innerText()));
     await o.click('[data-act="adm-tab"][data-v="reviews"]'); await o.waitForTimeout(700);
     await o.locator('summary', { hasText: 'Add a review by hand' }).click();
     await o.fill('#ra-name', 'Meera, Noida'); await o.fill('#ra-body', 'The candle lit our whole evening.');

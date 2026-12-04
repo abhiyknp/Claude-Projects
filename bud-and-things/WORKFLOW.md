@@ -59,7 +59,7 @@ bud-and-things/
     functions/             pay (Razorpay), delivery (Shiprocket), notify (email), _shared/util.ts
     README.md              how to set up the database and what the Owner view edits
   tools/                   build scripts (catalogue, Pinterest, CSP, script split), tests (test-*.js) and probes
-  brand/, system/          logo and pattern masters; design tokens, components, icons, print and social templates
+  brand/, system/          the maroon and gold logo files and fonts; design tokens, components, icons, print and social templates
   data/catalogue.sheet.json  snapshot of the team product sheet
   tasks/                   task workspace: backlog, active and done notes
 .github/workflows/         pages.yml (build and deploy), audit.yml (tests), uptime.yml (site check),
