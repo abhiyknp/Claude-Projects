@@ -12,7 +12,7 @@ One recurring character so every post feels like the same brand. She is a
 
 ## Fixed look (never change these)
 - Young Indian woman, warm brown skin, round friendly face, big dark eyes, small smile.
-- Small maroon bindi. Dark hair in a low side plait with a small BUD & THINGS leaf sprig (three pointed red-and-gold leaves, gold outline), approved 2026-12-04.
+- Small maroon bindi. Dark hair in a low side plait with a small BUD & THINGS leaf in maroon silk (#8F1834 tones) with gold outline, the real logo leaf `bud-and-things/brand/logos/gold/bud-and-things-maroon-silk-leaf-mark.png`, approved 2026-12-04.
 - Maroon kurta (#8F1834) with a thin gold border (#D6A34A); cream dupatta (#F8F0E4) with a gold edge and a fine small gold leaf pattern.
 - Small gold jhumkas. No other jewellery.
 - Style: flat 2D illustration, soft rounded lines, gentle grain, no 3D, no photo-real.
@@ -55,7 +55,7 @@ Christmas & Secret Santa · New Year (resolutions, "new year, new corner") · we
 ## Brand name with Bindi
 - Put "BUD & THINGS" on what she carries (gift box, bag, ribbon tag) or a pocket apron in making scenes; a small "Bindi · BUD & THINGS" line on intro posts. Speech bubbles sometimes.
 - Never as permanent text on her kurta/dupatta, never big across her.
-- Generate her with a plain blank box/bag, then paste the real logo (red-and-gold set: `bud-and-things/brand/logos/gold/`) (no AI-drawn logos or lettering). Current reference: `bud-and-things/brand/character/character-giftbox-logo-v2.png` (real leaf in plait + logo on box; blank box version `character-giftbox-blank-v2.png`).
+- Generate her with a plain blank box/bag, then paste the real logo (red-and-gold set: `bud-and-things/brand/logos/gold/`) (no AI-drawn logos or lettering). Current reference: `bud-and-things/brand/character/character-giftbox-logo-v3.png` (maroon-silk leaf in plait + logo on box; blank box `character-giftbox-blank-v3.png`).
 
 ## Bindi's story (series bible)
 Bindi is the brand's **friend at the work table**: she lives in Ashi's studio, wraps every order, writes the little notes, and loves festivals and giving. She is not Ashi; she is the spirit of "Made with thought. Given with feeling."
@@ -84,3 +84,6 @@ Bindi is the brand's **friend at the work table**: she lives in Ashi's studio, w
 - Packaging: thank-you card and gift note corner; sticker.
 - Website (later): small figure on the gift pages, empty cart and order-thank-you page; never covers products.
 - Files: `bud-and-things/brand/character/` (approved images, poses, stickers).
+
+## Premium standard (owner rule)
+Work like a critic: editorial layout, generous empty space, one headline, no placeholders ("Meet ___"), no clutter or emoji walls, no discount talk in character posts. Fonts: Playfair Display + Montserrat (`bud-and-things/brand/fonts/`). If in doubt, cut.
