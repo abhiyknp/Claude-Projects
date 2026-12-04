@@ -171,5 +171,37 @@
     "pos": "30",
     "kicker": "Candle night ideas",
     "title": "A berry candle for *quiet nights*"
+  },
+  {
+    "id": "cover-little-lights",
+    "template": "12-reel-cover",
+    "photo": "frame-tealights-clean.jpg",
+    "pos": "50",
+    "kicker": "Little Lights · No. 1",
+    "title": "One tiny *flame.*"
+  },
+  {
+    "id": "cover-made-by-us",
+    "template": "12-reel-cover",
+    "photo": "frame-berry-clean.jpg",
+    "pos": "50",
+    "kicker": "Made by us · No. 1",
+    "title": "Watch it *come together.*"
+  },
+  {
+    "id": "cover-gift-the-feeling",
+    "template": "12-reel-cover",
+    "photo": "frame-tealights-clean.jpg",
+    "pos": "50",
+    "kicker": "Gift the feeling · No. 1",
+    "title": "For the friend who *always shows up.*"
+  },
+  {
+    "id": "cover-pick-one",
+    "template": "12-reel-cover",
+    "photo": "frame-berry-clean.jpg",
+    "pos": "50",
+    "kicker": "Pick one",
+    "title": "Which would you *light first?*"
   }
 ]

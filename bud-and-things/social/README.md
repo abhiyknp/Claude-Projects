@@ -4,8 +4,8 @@ Everything for Instagram (`@budandthings_official`) from the 1 Dec 2026 launch o
 
 | File | What it is |
 |---|---|
-| [PLAN.md](PLAN.md) | **Start here.** The facts, what capacity means, the strategy, how to get the first 10 orders, the weekly review, and what I still need from you |
-| [CALENDAR.md](CALENDAR.md) | The only calendar: Fri 4 Dec to Sun 3 Jan, plus a bench of ready captions |
+| [PLAN.md](PLAN.md) | **Start here.** Focus: engagement and recognition (no sales push yet). The recognition kit, the four series, the daily engagement routine, what to measure, and what I still need from you |
+| [CALENDAR.md](CALENDAR.md) | The only calendar: Fri 4 Dec to Sun 3 Jan, with the series, hook, caption and engagement closer for each day. Sales posts are on a hold list |
 | [STRATEGY.md](STRATEGY.md) | Voice, the honest-marketing rules, platforms |
 | [ACCOUNT_SETUP.md](ACCOUNT_SETUP.md) | Profile checklist: name, bio, link, settings, Highlights, pinned posts |
 | [OUTREACH.md](OUTREACH.md) | Ready-to-send messages (friends, creators, local brands) and saved replies |
@@ -13,10 +13,10 @@ Everything for Instagram (`@budandthings_official`) from the 1 Dec 2026 launch o
 | [CINEMATIC_BRIEF.md](CINEMATIC_BRIEF.md) | The director's plan for the film and for AI-assisted shots |
 | `captions/` | `instagram.md` (ready to paste), `video-posts.md`, `stories-status.md` (daily lines), `hashtags.md`, `youtube-pinterest.md` (parked) |
 | `reels/` | 9 Reel scripts: hook, shot list, on-screen text, audio mood, CTA |
-| `templates/` | 11 on-brand graphic templates and the PNG exporter |
+| `templates/` | 12 on-brand graphic templates (including the Reel cover) and the PNG exporter |
 | `video/` | Scripts that turn the team's clips into Reels, Stories and the cinematic film |
 | `account-assets/` | Profile picture and 7 Highlight covers, ready to upload |
-| `ready/` | Finished graphics (`our-story/`, `video-stills/`) |
+| `ready/` | Finished graphics (`our-story/`, `reel-covers/` samples, `video-stills/`) |
 | `photos/` | **Your** product photos go here |
 | `brand.json`, `check.js` | Handle and site (one place), and the checker |
 
@@ -24,14 +24,14 @@ Everything for Instagram (`@budandthings_official`) from the 1 Dec 2026 launch o
 
 | Min | Do this |
 |---|---|
-| 5 | **Facts.** In the Owner view: what is truly ready, prices, shipping, wrap, HELLO10. Set stock counts to the truth |
+| 5 | **Facts.** In the Owner view: what is truly ready, and prices. Set stock counts to the truth before any product post |
 | 3 | **Plan.** Find next week in `CALENDAR.md` and check the "Asset needed" column |
-| 10 | **Graphics.** Put photos in `photos/` (named by SKU), add or edit entries in `templates/posts.json`, run `node social/templates/export.js`. PNGs appear in `out/` |
-| 7 | **Schedule.** Paste captions from `captions/instagram.md` into Meta Business Suite. Add the HELLO10 line only if the code is live |
+| 10 | **Graphics.** Make each Reel's cover with template 12 (same look every time). Put photos in `photos/`, edit `templates/posts.json`, run `node social/templates/export.js`. PNGs appear in `out/` |
+| 7 | **Schedule.** Paste captions from `captions/instagram.md` into Meta Business Suite. Swap the last line for the day's closer from the calendar |
 | 3 | **Check.** `node social/check.js` must say "All checks passed." |
-| 2 | **Review.** Fill in the dashboard in `PLAN.md` |
+| 2 | **Review.** Fill in the engagement dashboard in `PLAN.md` |
 
-**Not in the 30 minutes:** filming (2 to 3 clips on each pour day) and the daily 20 minutes of replies and comments.
+**Not in the 30 minutes:** filming (2 to 3 clips on each pour day) and the daily 20 to 30 minutes of replies, comments and Stories. That daily engagement is where recognition comes from.
 
 ## Making graphics and videos
 

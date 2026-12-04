@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="size" content="1080x1920"><link rel="stylesheet" href="base.css">
+<style>
+/* Reel cover: the same look every time, so the grid is recognisable. The profile grid crops covers to the middle (about 3:4), so the text sits in the centre band. */
+.canvas { height: 1920px; justify-content: center; text-align: center; gap: 34px; padding: 0 110px; }
+.canvas::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 52%, rgba(21,2,6,.78), rgba(21,2,6,.35) 70%, rgba(21,2,6,.1)); }
+.canvas > * { position: relative; }
+.series { font: 700 28px/1 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--gold); padding: 16px 28px; border: 2px solid var(--gold); border-radius: 999px; background: rgba(21,2,6,.55); }
+h1 { font: 500 112px/1.08 var(--serif); text-shadow: 0 3px 28px rgba(0,0,0,.8); }
+.sign { font: 400 96px/1 'Mrs Saint Delafield', cursive; color: var(--gold-soft); text-shadow: 0 2px 18px rgba(0,0,0,.8); margin-top: 10px; }
+.canvas .logo { position: absolute; bottom: 380px; width: 150px; }
+</style></head><body>
+<div class="canvas story on-maroon" style="background: #150206 url('{{photo_url}}') 50% {{pos}}% / cover no-repeat">
+<div class="series">{{kicker}}</div><h1 data-fit>{{title}}</h1><div class="sign">Ashi</div></div></body></html>

@@ -32,3 +32,4 @@ em { font-style: italic; color: var(--gold); }
 /* Story safe zones: Instagram covers about 250px at the top and 340px at the bottom. Run with --guides to see them. */
 .guides .canvas::before, .guides .canvas::after { content: ''; position: absolute; left: 0; right: 0; background: rgba(0,200,255,.18); z-index: 9; }
 .guides .canvas::before { top: 0; height: 250px; } .guides .canvas::after { bottom: 0; height: 340px; }
+@font-face { font-family: 'Mrs Saint Delafield'; src: url(../../prototype/assets/fonts/signature.woff2) format('woff2'); font-weight: 400; font-style: normal; }  /* the site's signature font */
