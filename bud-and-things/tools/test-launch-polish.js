@@ -24,9 +24,9 @@ const DB = 'http://localhost:54321';
     // 1. first paint: Silk by default, the stored look when there is one; the leaf loader is there and then goes
     let c = await newCtx(); let p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(url, { waitUntil: 'commit' }); await p.waitForFunction(() => !!document.querySelector('#boot'), null, { timeout: 5000 }).catch(() => {});
-    const early = await p.evaluate(() => ({ skin: document.documentElement.dataset.skin, leaf: !!document.querySelector('#boot .leaf-load i') }));
+    const early = await p.evaluate(() => ({ skin: document.documentElement.dataset.skin, leaf: !!document.querySelector('#boot canvas') }));
     ok('first paint is Silk, set before anything is drawn', early.skin === 'silk', early.skin);
-    ok('the leaf loader is on the page while it loads', early.leaf);
+    ok('the loader (the logo that fills) is on the page while it loads', early.leaf);
     await p.waitForTimeout(3500);
     ok('the loader is gone once the page is ready', !(await p.evaluate(() => !!document.querySelector('#boot'))));
     await c.close();

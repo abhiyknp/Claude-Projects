@@ -3,29 +3,62 @@
 try { var k = localStorage.getItem('bt-skin'); document.documentElement.setAttribute('data-skin', /^(signature|monsoon|silk|evening)$/.test(k) ? k : 'silk'); } catch (e) { document.documentElement.setAttribute('data-skin', 'silk'); }
 setTimeout(function () { var b = document.getElementById('boot'); if (b) b.classList.add('boot-done'); }, 9000); /* never keep the page covered if something goes wrong */
 </script>
-<div id="boot" role="status" aria-label="Loading BUD &amp; THINGS" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#150206"><span class="leaf-load" aria-hidden="true"><i></i><b></b><s></s><u></u></span></div>
+<div id="boot" role="status" aria-label="Loading BUD &amp; THINGS" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 38%,#2a0612 0%,#150206 62%,#0b0103 100%)"><div class="bt-stack" aria-hidden="true"><canvas id="boot-cv" width="600" height="457"></canvas><div class="bt-pct"><span id="boot-n">0</span><small>%</small></div><div class="bt-say" id="boot-say">Opening the studio</div><div class="bt-bar"><i id="boot-bar"></i></div></div><div class="bt-tag" aria-hidden="true">Made with thought. Given with feeling.</div></div>
 <noscript><style>#boot{display:none!important}</style></noscript>
+<script>/* the loader: the real logo fills with its own colours as the page really loads. window.__bootSet(n) is told how far along it is (fonts, scripts, first screen, shop data); the picture eases to that, with a liquid surface on top. */
+(function () {
+  var cv = document.getElementById('boot-cv'); if (!cv || !cv.getContext) return;
+  var x = cv.getContext('2d'), W = cv.width, H = cv.height, tgt = 4, lvl = 0, t0 = Date.now(), img = new Image(), ghost = null, done = false, T = 0;
+  var words = [[0, 'Opening the studio'], [24, 'Laying out the pieces'], [52, 'Pouring the wax'], [78, 'Lighting the last candle'], [96, 'Welcome']];
+  var nEl = document.getElementById('boot-n'), sEl = document.getElementById('boot-say'), bEl = document.getElementById('boot-bar');
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__bootSet = function (n) { if (n > tgt) tgt = Math.min(100, n); };
+  window.__bootDone = function () { done = true; };
+  img.onload = function () { var g = document.createElement('canvas'); g.width = W; g.height = H; var c = g.getContext('2d'); c.drawImage(img, 0, 0, W, H); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(21,2,6,.80)'; c.fillRect(0, 0, W, H); ghost = g; };
+  img.src = 'assets/silk/logo-stacked.webp';
+  var live = document.createElement('canvas'); live.width = W; live.height = H; var lx = live.getContext('2d');
+  function frame() {
+    if (!document.getElementById('boot')) return;
+    T += 1 / 60; var min = Math.min(1, (Date.now() - t0) / 1500); /* never faster than 1.5 s, so it reads as a calm, complete fill */
+    var goal = Math.min(tgt, done ? 100 : 97, min * 100); lvl += (goal - lvl) * (calm ? 1 : .07); if (done && Math.abs(goal - lvl) < .4) lvl = goal;
+    var p = Math.max(0, Math.min(100, lvl)); if (nEl) nEl.textContent = Math.round(p); if (bEl) bEl.style.transform = 'scaleX(' + (p / 100) + ')';
+    for (var i = words.length - 1; i >= 0; i--) if (p >= words[i][0]) { if (sEl && sEl.textContent !== words[i][1]) sEl.textContent = words[i][1]; break; }
+    x.clearRect(0, 0, W, H);
+    if (ghost) {
+      x.drawImage(ghost, 0, 0);
+      var surf = H * (1 - p / 100) * 1.04 - H * .02, amp = calm ? 0 : 7 * Math.sin(Math.PI * Math.min(1, p / 100)) * (1 - Math.pow(p / 100, 4)) + 1.2;
+      lx.clearRect(0, 0, W, H); lx.save(); lx.beginPath(); lx.moveTo(0, H + 2);
+      for (var px = 0; px <= W; px += 6) { var y = surf + amp * (Math.sin(px * .021 + T * 2.6) * .6 + Math.sin(px * .047 - T * 1.7) * .4); lx.lineTo(px, y); }
+      lx.lineTo(W, H + 2); lx.closePath(); lx.clip(); lx.drawImage(img, 0, 0, W, H); lx.restore();
+      lx.globalCompositeOperation = 'source-atop'; var g = lx.createLinearGradient(0, surf - 6, 0, surf + 46); g.addColorStop(0, 'rgba(255,238,190,.62)'); g.addColorStop(.35, 'rgba(243,215,155,.20)'); g.addColorStop(1, 'rgba(243,215,155,0)'); lx.fillStyle = g; lx.fillRect(0, surf - 8, W, 64); lx.globalCompositeOperation = 'source-over';
+      x.drawImage(live, 0, 0);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  /* what has really happened so far */
+  window.__bootSet(10); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { window.__bootSet(40); });
+  addEventListener('load', function () { window.__bootSet(62); });
+})();
+</script>
 <style>
-/* Leaf loader: a glowing red and gold liquid is poured into the brand leaf until it is full, the true-colour leaf shines, and it starts again.
-   Layers: i = the empty leaf, b = the liquid (cut to the leaf's shape), s = the finished leaf, u = the stream falling in. Used as the first-load cover and wherever the page says Loading. */
-.leaf-load { display: block; position: relative; width: 104px; aspect-ratio: 500 / 479; margin-top: 48px; filter: drop-shadow(0 0 10px rgba(214, 163, 74, .35)); }
-.leaf-load > * { position: absolute; display: block; }
-.leaf-load i, .leaf-load s { inset: 0; background: url(assets/silk/leaf.webp) center / contain no-repeat; }
-.leaf-load i { filter: grayscale(1) brightness(.5); opacity: .4; }
-.leaf-load b { inset: 0; overflow: hidden; -webkit-mask: url(assets/silk/leaf.webp) center / contain no-repeat; mask: url(assets/silk/leaf.webp) center / contain no-repeat; }
-.leaf-load b::before { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M0 8 Q15 0 30 8 T60 8 V14 H0Z' fill='%23FFE7A8'/%3E%3C/svg%3E") repeat-x 0 0 / 60px 14px, linear-gradient(180deg, #FFE7A8 0%, #E5B45A 14%, #C8283F 46%, #8F1834 76%, #5A0C20 100%) no-repeat 0 8px / 100% 100%; transform: translateY(100%); animation: liq-rise 3.4s cubic-bezier(.45, .05, .35, 1) infinite, liq-wave 1s linear infinite; }
-.leaf-load s { opacity: 0; animation: leaf-reveal 3.4s ease-in-out infinite; }
-.leaf-load u { left: 50%; top: -46px; width: 4px; height: 46px; margin-left: -2px; border-radius: 4px; background: linear-gradient(180deg, rgba(255, 231, 168, 0), #FFE7A8 40%, #E5B45A 70%, #C8283F); box-shadow: 0 0 10px rgba(229, 180, 90, .9); transform-origin: top; animation: pour 3.4s ease-in-out infinite; }
-@keyframes liq-rise { 0% { transform: translateY(100%); } 8% { transform: translateY(100%); } 72% { transform: translateY(-2%); } 100% { transform: translateY(-2%); } }
-@keyframes liq-wave { from { background-position: 0 0, 0 8px; } to { background-position: -60px 0, 0 8px; } }
-@keyframes pour { 0% { transform: scaleY(0); opacity: 0; } 6% { transform: scaleY(1); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 78% { transform: scaleY(0); opacity: 0; } 100% { transform: scaleY(0); opacity: 0; } }
-@keyframes leaf-reveal { 0%, 70% { opacity: 0; } 82% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .leaf-load b, .leaf-load u, .leaf-load i { display: none; } .leaf-load s { animation: leaf-soft 2.4s ease-in-out infinite; } @keyframes leaf-soft { 0%, 100% { opacity: .5; } 50% { opacity: 1; } } }
-#boot .leaf-load { width: 140px; margin-top: 60px; }
+/* Loader. First load: the real logo fills with its own colours as the page really loads (fonts, scripts, shop data), with the progress in words and numbers.
+   Small "Loading" rows use a thin gold ring. */
+#boot .bt-stack { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; }
+#boot canvas { width: min(300px, 74vw); height: auto; filter: drop-shadow(0 0 22px rgba(214, 163, 74, .22)); }
+#boot .bt-pct { margin-top: 26px; font: 300 34px/1 'Montserrat', 'Segoe UI', system-ui, sans-serif; letter-spacing: .08em; color: #F3D79B; font-variant-numeric: tabular-nums; }
+#boot .bt-pct small { font-size: 13px; letter-spacing: .12em; margin-left: 3px; color: #D6A34A; }
+#boot .bt-say { margin-top: 12px; min-height: 18px; font: 500 11px/1.4 'Montserrat', 'Segoe UI', system-ui, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: rgba(243, 215, 155, .72); }
+#boot .bt-tag { position: absolute; left: 0; right: 0; bottom: max(34px, env(safe-area-inset-bottom)); font: italic 400 16px/1.4 'Playfair Display', Georgia, serif; color: rgba(248, 240, 228, .62); letter-spacing: .02em; }
+#boot .bt-bar { width: min(220px, 56vw); height: 1px; margin-top: 22px; background: rgba(214, 163, 74, .22); overflow: hidden; }
+#boot .bt-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #8F1834, #D6A34A, #F3D79B); transform-origin: left; transform: scaleX(0); }
+.gold-ring { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(214, 163, 74, .25); border-top-color: #D6A34A; animation: ring-spin .9s linear infinite; flex: none; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .gold-ring { animation-duration: 2.4s; } }
+.loading-row { display: flex; align-items: center; gap: 12px; }
 #boot { transition: opacity .35s ease; }
 #boot.boot-done { opacity: 0; pointer-events: none; }
 .loading-row { display: flex; align-items: center; gap: 12px; }
-.loading-row .leaf-load { width: 40px; margin-top: 18px; filter: none; }
 /* Layout: Atelier of Light. One plaster room; warm light carries the colour; square, quiet UI around a single scroll moment. Single light theme by brand choice. */
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair.woff2) format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair-italic.woff2) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
@@ -2906,7 +2939,7 @@ async function admLoad(k) {
   A.loading = null; if (A.inflight) delete A.inflight[k]; if (route() === 'admin') render();
 }
 async function admDo(fn, ok) { try { await fn(); if (ok) say(ok); if (UI.adm && UI.adm.pv) setTimeout(pvRefresh, 400); } catch (e) { say('Couldn’t save: ' + e.message); } }
-const loadingRow = '<p class="muted loading-row" role="status"><span class="leaf-load" aria-hidden="true"><i></i><b></b><s></s><u></u></span>Loading…</p>';
+const loadingRow = '<p class="muted loading-row" role="status"><span class="gold-ring" aria-hidden="true"></span>Loading…</p>';
 const pill = (on, a, b) => `<span class="pill${on ? '' : ' out'}">${on ? a : b}</span>`;
 
 function viewAdmin() {
@@ -5743,16 +5776,18 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (UI.a
 // cart route opens page; keep track of checkout entry
 const origRender = render;
 render = function (nav) { if (route() === 'checkout' && nav && UI.co.step === 'contact' && cartCount()) track('checkout_start', { items: cartCount() }); origRender(nav); };
+if (window.__bootSet) __bootSet(66);
 loadData();
 if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
 // the skip link must not change the page address, because the address is the route
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
 render(false);
-// the leaf cover goes once the first screen is drawn, the fonts are ready and, for a first visit with nothing saved yet, the shop's own
+// the loader goes once the first screen is drawn, the fonts are ready and, for a first visit with nothing saved yet, the shop's own
 // settings have arrived (so nobody sees the Coming soon page or old prices flash before the real ones); never later than 5 s
+if (window.__bootSet) __bootSet(78);
 { let cached = false; try { cached = !!localStorage.getItem('bt-db-cache'); } catch (e) { /* private window */ } const t0 = performance.now();
-  const lift = () => { const b = document.getElementById('boot'); if (b) { b.classList.add('boot-done'); setTimeout(() => b.remove(), 500); } };
-  const wait = () => { if (BTDB.on && !cached && DB.state === 'loading' && performance.now() - t0 < 5000) setTimeout(wait, 60); else Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1500))]).then(lift); };
+  const lift = () => { const b = document.getElementById('boot'); if (window.__bootDone) __bootDone(); if (window.__bootSet) __bootSet(100); if (b) setTimeout(() => { b.classList.add('boot-done'); setTimeout(() => b.remove(), 600); }, 800); };
+  const wait = () => { if (BTDB.on && !cached && DB.state === 'loading' && performance.now() - t0 < 5000) { setTimeout(wait, 60); return; } if (window.__bootSet) __bootSet(92); Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1500))]).then(lift); };
   wait(); }
 track('page_view', { page: pageName(route()) });
 })();
