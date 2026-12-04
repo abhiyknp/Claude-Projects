@@ -157,7 +157,7 @@ const THX=['Thank you for choosing something handmade.','Your order is in good h
 const OQ=['Small flames make big evenings.','Pack it like you would want to receive it.','A gift is a thought, held out in two hands.','Light first, hurry later.','Warmth is a habit. Start with one candle.','Make one person’s day feel looked after.','Good wax, good wicks, good mood.','Today’s order is somebody’s surprise.','Trim the wick, keep the glow.','Write the gift note by hand. They will keep it.'];
 let qoff=0;const doy=()=>Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
 function greet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
-function quote(){return fest&&SQ[fest.id]?{k:fest.name+' note',t:SQ[fest.id]}:{k:"Today's note · "+greet(),t:CQ[(doy()+qoff)%CQ.length]}}
+function quote(){return fest&&SQ[fest.id]&&qoff%3===0?{k:fest.name+' note',t:SQ[fest.id]}:{k:"Today's note · "+greet(),t:CQ[(doy()+qoff)%CQ.length]}}
 let layer=null,titleEl=null;
 function mount(){if(layer)return;layer=document.createElement('div');layer.id='ft-layer';titleEl=document.createElement('div');titleEl.className='ft-title';layer.appendChild(tintEl);layer.appendChild(scene);layer.appendChild(titleEl);document.body.appendChild(layer);document.body.appendChild(cv);fit()}
 function introCard(o){const d=document.createElement('div');d.className='ft-intro'+(o.photo?' ph':'');d.setAttribute('role','presentation');d.innerHTML=(o.photo?'<div class="ft-ib" style="background-image:url(\''+AS(o.photo)+'\')"></div>':'')+'<div><div class="e">'+esc(o.ey)+'</div><h2>'+esc(o.name)+'</h2><p>'+esc(SQ[o.id]||o.line)+'</p></div>';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}

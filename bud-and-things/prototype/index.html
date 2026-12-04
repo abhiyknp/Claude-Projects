@@ -1339,6 +1339,9 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .photo,.pack-grid figure,figure.gal,.story-hero,.gh-boxph,.festive,.story-band-ph,.story-collage>*{background:var(--sand)}
 .tile.lb::before,.gh-ph.lb::before{display:none!important}
 .tile.lb,.gh-ph.lb{background:var(--sand)}
+.ft-spark{width:44px;height:44px;border-radius:50%;border:1px solid #D6A34A;background:none;color:var(--terra);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ft-spark:hover,.ft-spark:focus-visible{background:rgba(214,163,74,.18)}
+.ft-spark svg{transition:transform .5s ease}.ft-spark.spin svg{transform:rotate(180deg) scale(1.15)}
 </style>
 
 <div class="proto" role="region" aria-label="Preview controls">
@@ -2344,6 +2347,8 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape' && inMega(e.target)) { const open = document.querySelector('#nav a[aria-expanded="true"]'); megaShow(''); if (open) open.focus(); }
 });
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#mega a')) megaShow(''); });
+// the note under the opening changes by itself every 5 seconds (paused while the page is hidden or the pointer is on it)
+setInterval(() => { const b = document.querySelector('.ft-spark'); if (b && !document.hidden && !b.closest('.ft-note').matches(':hover, :focus-within')) b.click(); }, 5000);
 window.addEventListener('hashchange', () => megaShow(''));
 function renderChrome() {
   const r = route(); const cur = (k) => (r === k || (k === 'shop' && ['candles', 'collection'].concat(Object.keys(SUBS)).includes(r)) || (k === 'shop' && r.startsWith('p-'))) ? ' aria-current="page"' : '';
@@ -4951,7 +4956,7 @@ function viewGiftHome() {
       <div class="gh-cta gh-rise d2"><a class="btn gh-shine" href="#gifting">${T('ghome.cta1')}</a><a class="btn ghost" href="#shop">${T('ghome.cta2')}</a></div>
     </div>
   </section>`; },
-    note: () => { if (!window.BTFest) return ''; const q = BTFest.quote(); return `  <section class="wrap ft-note" aria-label="Today’s note"><span class="eyebrow" id="ft-nk">${esc(q.k)}</span><blockquote id="ft-nq">${q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join('')}</blockquote><button type="button" class="linkbtn" data-act="ft-note">Another note</button></section>`; },
+    note: () => { if (!window.BTFest) return ''; const q = BTFest.quote(); return `  <section class="wrap ft-note" aria-label="Today’s note"><span class="eyebrow" id="ft-nk">${esc(q.k)}</span><blockquote id="ft-nq">${q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join('')}</blockquote><button type="button" class="ft-spark" data-act="ft-note" aria-label="Show another note" title="Another note">${hl('spark', 22)}</button></section>`; },
     welcome: () => '', // the welcome gift is a small pop-up (welcomePop), so the code is not repeated on the page
     cats: () => catTiles('gh-cats'),
     loved: () => { const top = pool.filter((p) => inStock(p)).slice(0, 4); return top.length ? `  <section class="wrap" aria-labelledby="gh-loved" style="padding-top:var(--s4);padding-bottom:var(--section)"><div class="section-head"><h2 id="gh-loved">${T('ghome.loved')}</h2><a href="#shop" style="font-weight:600">${T('home.seeAll').replace('{count}', P.length)}</a></div><div class="grid">${top.map(card).join('')}</div></section>` : ''; },
@@ -5491,7 +5496,7 @@ document.addEventListener('click', (e) => {
     case 'co-sum': { UI.co.sumOpen = !UI.co.sumOpen; const sd = document.querySelector('.checkout-side'); if (sd) { sd.classList.toggle('open', UI.co.sumOpen); const sbtn = sd.querySelector('.sum-toggle'); if (sbtn) sbtn.setAttribute('aria-expanded', UI.co.sumOpen ? 'true' : 'false'); } break; }
     case 'card-remove': UI.co.gcard = null; render(); break;
     case 'code-remove': UI.co.code = ''; UI.co.coupon = null; UI.co.codeErr = null; render(); break;
-    case 'ft-note': { const q = BTFest.nextQuote(); const b = $('#ft-nq'); if (b) { b.innerHTML = q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join(''); } const k = $('#ft-nk'); if (k) k.textContent = q.k; break; }
+    case 'ft-note': { { const sp = $('.ft-spark'); if (sp) { sp.classList.add('spin'); setTimeout(() => sp.classList.remove('spin'), 500); } } const q = BTFest.nextQuote(); const b = $('#ft-nq'); if (b) { b.innerHTML = q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join(''); } const k = $('#ft-nk'); if (k) k.textContent = q.k; break; }
     case 'ft-prev': UI.festPrev = d.v; if (route() === 'home') render(); else location.hash = '#home'; break;
     case 'ft-prev-stop': UI.festPrev = null; location.hash = '#admin'; render(); break;
     case 'ft-ask': UI.adm.ftAsk = d.v; render(); break;
