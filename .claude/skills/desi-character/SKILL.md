@@ -37,7 +37,7 @@ She loves: pouring, wrapping, writing gift notes, festivals, quiet evenings.
 ## Image prompt template
 > Flat 2D illustration of "Bindi", a friendly young Indian woman with warm brown skin, round face, big dark eyes, small smile, small maroon bindi, dark low side plait with a small gold flower, maroon kurta (#8F1834) with thin gold border (#D6A34A), cream dupatta (#F8F0E4) with gold edge, small gold jhumkas. [ACTION, e.g. tying a gold ribbon on a gift box]. [SCENE, e.g. Diwali evening, diyas glowing]. Cream background, soft rounded lines, gentle grain, warm light, lots of empty space on the [left/right] for text. Same character every time. No text in image.
 
-Save the first approved image as the reference and attach it to every later prompt ("match this character exactly").
+Save the first approved image as the reference and attach it to every later prompt ("match this character exactly"). Candidate v1 (awaiting owner approval): `bud-and-things/brand/character/bindi-reference-v1-draft.png`, Canva media id `MAHcxwDxESo`.
 
 ## Workflow
 1. Ask which post/occasion, which real product, and the format (Reel 9:16, post 4:5, story 9:16, banner, insert).
