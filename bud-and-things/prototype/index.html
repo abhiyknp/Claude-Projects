@@ -1,5 +1,10 @@
 <title>BUD &amp; THINGS by Ashi | Handmade Candles &amp; Jesmonite Trays in India</title>
+<script>/* first paint: the Silk look is set before anything is drawn, so the page never flashes the base colours */
+document.documentElement.setAttribute('data-skin', 'silk');
+</script>
 <style>
+/* first visit with nothing saved yet: the page stays blank for a moment until the shop's own settings arrive, so nobody sees the Coming soon page or old prices flash first */
+body.hold #app, body.hold .site-head, body.hold .site-foot, body.hold #offers-slot, body.hold .mobile-menu { visibility: hidden; }
 /* Layout: Atelier of Light. One plaster room; warm light carries the colour; square, quiet UI around a single scroll moment. Single light theme by brand choice. */
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair.woff2) format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Playfair Display'; src: url(assets/fonts/playfair-italic.woff2) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
@@ -25,8 +30,6 @@
   color-scheme: light;
 }
 /* Themes: Signature, Monsoon, Silk and Evening. Everyday, Festive and Gifting live on in abhiyknp/pixelpatra (kits/theme-kit). Product colours never change. */
-:root[data-skin="monsoon"] { --ivory: #EEF4F1; --plaster: #DDE9E4; --linen: #DCE8E2; --sand: #9FC0B5; --sand2: #C3D9D0; --card: #F8FBF9; --terra: #0E8077; --terra-ink: #0B6B63; --olive: #4F5E12; --choc: #0C2624; --choc2: #2E4A46; --line: #C5DAD2; --line2: #9DBFB3; --glow: #C9E265; --cta: #0B6B63; --on-cta: #F2FBF8; --ok: #2F5A2C; --ok-bg: #DCEBCF; --err-bg: #F3DAD3; --head-bg: rgba(238,244,241,.96); --sk-accent: #0B6B63; --sk-dark: #0C2624; --sk-glow: #C9E265; --sk-cta: #C9E265; --sk-on-cta: #0C2624; }
-:root[data-skin="evening"] { --ivory: #12142B; --plaster: #1A1D3A; --linen: #1D2040; --sand: #2E3260; --sand2: #252950; --card: #171A33; --caramel: #C99A6C; --terra: #E2B45C; --terra-ink: #E2B45C; --olive: #B9C38A; --choc: #F1EDE4; --choc2: #C2C0D6; --line: #2E3260; --line2: #3D4278; --glow: #7A5410; --cta: #E2B45C; --on-cta: #12142B; --ok: #B9D38A; --ok-bg: #24302A; --err-bg: #3A2236; --head-bg: rgba(18,20,43,.94); --sk-ink: #F1EDE4; --sk-ink2: #C2C0D6; --sk-accent: #E2B45C; --sk-dark: #12142B; --sk-glow: #E2B45C; --sk-cta: #E2B45C; --sk-on-cta: #12142B; color-scheme: dark; }
 
 /* Silk · Maroon & Gold: deep wine header, hero and footer over cream shop pages. Every text pair is at least 4.5:1. Gold is only ever used on maroon; on cream, labels use dark gold. The shiny logos replace the flat marks. */
 :root[data-skin="silk"] { --ivory: #F8F0E4; --plaster: #F1E4D0; --linen: #F1E4D0; --sand: #EEDFC4; --sand2: #F3E8D2; --card: #FFFFFF; --caramel: #D6A34A; --terra: #8F1834; --terra-ink: #7A1229; --olive: #7A1229; --choc: #150206; --choc2: #2E0412; --line: #E0CBB0; --line2: #C9A56F; --glow: #D6A34A; --cta: #8F1834; --on-cta: #F8F0E4; --ok: #3F5A2A; --ok-bg: #E6EBD2; --err-bg: #F5D9D9; --head-bg: #080102; --sk-ink: #150206; --sk-ink2: #2E0412; --sk-accent: #8F1834; --sk-light: #F3D79B; --sk-dark: #150206; --sk-glow: #D6A34A; --sk-cta: #D6A34A; --sk-on-cta: #080102; --sk-chip: rgba(248,240,228,.95); }
@@ -57,15 +60,11 @@
 :root[data-skin="silk"] .btn:not(.ghost):not(.light) { box-shadow: 0 4px 12px rgba(58,6,16,.22); }
 :root[data-skin="silk"] .card { box-shadow: 0 10px 28px -14px rgba(58,6,16,.4); }
 * { box-sizing: border-box; }
-/* Brand marks from the identity system, used as masks so they take each theme's colour */
-.mark { display: inline-block; background-color: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; flex-shrink: 0; }
-.mark.wordmark { -webkit-mask-image: url(assets/logo-wordmark.png); mask-image: url(assets/logo-wordmark.png); width: 200px; aspect-ratio: 1400 / 146; }
-/* the primary logo and sprig are full-colour artwork (olive leaf included), so they are images, not masks */
-.mark.lockup { background: url(assets/logo-primary.webp) center / contain no-repeat; width: min(430px, 36vw); aspect-ratio: 1800 / 1029; }
-.ink-light .mark.lockup, .dark-band .mark.lockup, :root[data-skin="evening"] .mark.lockup { background-image: url(assets/logo-primary-reverse.webp); }
-.mark.monogram { background: url(assets/logo-icon.webp) center / contain no-repeat; width: 40px; aspect-ratio: 160 / 167; }
-.mark.seal { -webkit-mask-image: url(assets/monogram-seal.png); mask-image: url(assets/monogram-seal.png); width: 64px; aspect-ratio: 500 / 489; }
-.mark.leafmark { -webkit-mask-image: url(assets/leaf.png); mask-image: url(assets/leaf.png); width: 40px; aspect-ratio: 400 / 418; color: var(--terra); }
+/* Brand marks: the maroon and gold logo and leaf, in every theme (full-colour artwork, so these are images, not masks) */
+.mark { display: inline-block; background-repeat: no-repeat; background-position: center; background-size: contain; }
+.mark.wordmark { background-image: url(assets/silk/logo-horizontal.webp); width: 200px; aspect-ratio: 1400 / 320; }
+.mark.lockup { background-image: url(assets/silk/logo-stacked.webp); width: min(430px, 36vw); aspect-ratio: 1240 / 944; }
+.mark.monogram { background-image: url(assets/silk/leaf.webp); width: 40px; aspect-ratio: 500 / 479; }
 .photo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .photo img { width: 100%; max-width: 100%; height: auto; display: block; aspect-ratio: 464 / 544; object-fit: cover; }
 .photo figcaption, .pack-grid figcaption { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--choc2); }
@@ -310,7 +309,6 @@ select, input[type="text"], input[type="email"], input[type="tel"], input[type="
 select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234B2E1E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 :root[data-skin="silk"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233A0610' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-:root[data-skin="evening"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23F1EDE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 label { font-size: 14px; font-weight: 600; }
 .empty { padding: clamp(24px, 5vw, 48px); background: var(--linen); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 
@@ -747,12 +745,37 @@ body.cs main { padding-bottom: 0; }
 .gh-strip .gh-marq { display: inline-flex; gap: 48px; padding: 9px 0; animation: gh-marq 26s linear infinite; }
 .gh-hero { display: grid; gap: 22px; padding-block: 20px 0; }
 .gh-hero .gh-ph { overflow: hidden; aspect-ratio: 1 / 1; max-width: 480px; width: 100%; justify-self: center; background: var(--sand); position: relative; }
-.gh-hero .gh-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gh-hero .gh-ph { border-radius: 18px !important; }
+.gh-hero .gh-ph img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; border-radius: inherit !important; }
 .gh-hero h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.02; margin: 0; }
 .gh-hero .gh-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .gh-hero .gh-cta .btn { flex: 1 1 200px; }
 .gh-badge { position: absolute; left: 12px; top: 12px; background: var(--card); color: var(--terra-ink); font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 999px; display: inline-flex; gap: 6px; align-items: center; }
 .gh-badge svg { transform-origin: 50% 90%; animation: gh-flick 1.6s ease-in-out infinite; }
+@media (max-width: 700px) {
+  /* phones: the photo beside the headline, the same width as one product card, so products show on the first screen */
+  .gh-hero { grid-template-columns: calc(50% - 6px) 1fr; gap: 12px; align-items: center; padding-block: 14px 0; }
+  .gh-hero .gh-ph { max-width: none; border-radius: 12px !important; }
+  .gh-hero .gh-badge, .gh-hero p { display: none; }
+  .gh-hero > div:last-child { gap: 10px !important; }
+  .gh-hero h1 { font-size: 25px; line-height: 1.1; }
+  .gh-hero .gh-cta .btn { flex: 1 1 100%; min-height: 42px; font-size: 14px; padding-inline: 10px; }
+  /* compact product cards: name, price and a round add button; the type and colours stay on the product page */
+  .grid > .card { gap: 4px; padding-bottom: 9px; border-radius: 12px; }
+  .grid > .card > :not(.tile) { margin-inline: 10px; }
+  .grid > .card .eyebrow, .grid > .card .swatches, .grid > .card .stars, .grid > .card .rating { display: none; }
+  .grid > .card { position: relative; }
+  .grid > .card .name { font-size: 16px; line-height: 1.25; min-height: 0 !important; display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .grid > .card .row .icon-btn[data-act="save"] { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .88); display: inline-flex; align-items: center; justify-content: center; z-index: 2; }
+  .grid > .card .badge { left: 8px; top: 8px; }
+  .grid > .card .row { gap: 4px; flex-wrap: nowrap; }
+  .grid > .card .row > * { flex: 0 1 auto !important; width: auto !important; }
+  .grid > .card .row > span:last-child { margin-left: auto; flex: none !important; }
+  .grid > .card .row .num { font-size: 15px; }
+  .grid > .card .row button[data-act="quick-add"] { font-size: 0 !important; width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; padding: 0 !important; flex: none !important; border-radius: 50% !important; background: var(--cta) !important; color: var(--on-cta) !important; border-color: var(--cta) !important; display: inline-flex !important; align-items: center; justify-content: center; letter-spacing: 0 !important; }
+  .grid > .card .row button[data-act="quick-add"]::before { content: '+'; font-size: 22px; line-height: 1; font-weight: 600; }
+  .grid { gap: 10px; }
+}
 @media (min-width: 900px) { .gh-hero { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; padding-block: 32px 0; } }
 .gh-rise { animation: gh-rise .7s cubic-bezier(.2,.8,.2,1) both; } .gh-rise.d1 { animation-delay: .12s; } .gh-rise.d2 { animation-delay: .24s; }
 .gh-shine { position: relative; overflow: hidden; }
@@ -850,9 +873,8 @@ body.app .why-band { padding-bottom: 96px; }
 .festive { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; min-height: 320px; overflow: hidden; background: var(--olive); color: var(--ivory); text-decoration: none; }
 .festive img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .festive-copy { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 40px; justify-content: center; }
-.festive-copy::after { content: ""; position: absolute; inset: 0; background: url(assets/pattern-leaf-ivory.png) right bottom / 220px auto; opacity: .1; pointer-events: none; }
+.festive-copy::after { content: ""; position: absolute; inset: 0; background: url(assets/pattern-leaf-gold.png) right bottom / 240px auto; opacity: .28; pointer-events: none; }
 .festive-copy .eyebrow { color: var(--glow); }
-:root[data-skin="signature"] .promo .eyebrow, :root[data-skin="signature"] .festive-copy .eyebrow, :root:not([data-skin]) .promo .eyebrow, :root:not([data-skin]) .festive-copy .eyebrow { color: #FFF8ED; }
 .festive-copy strong { font-family: var(--display); font-size: clamp(32px, 4vw, 50px); font-weight: 500; line-height: 1.04; }
 .festive:hover { color: var(--ivory); }
 .festive .btn.light { color: var(--choc); }
@@ -1196,16 +1218,48 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 /* type scale: 12 14 16 20 24 30 38 48 (about 1.2 to 1.25 between steps) */
 
 .gh-ph .badge,.gh-ph .pill,.gh-ph>span:not(.tile){white-space:nowrap}
-.cat-tile .tile.photo-tile img,.cat-tile .tile img{object-fit:cover!important}
+.cat-tile .tile.photo-tile img,.cat-tile .tile img{object-fit:contain!important}
 .note-card,.promo-choc,.promos .promo{border-radius:var(--r-petal)}
 .promo-choc{overflow:hidden}
 .pdp-main,.pdp-media>div:first-child{border-radius:var(--r-petal)}
 .facts>div,.trust>div,.pdp-pills>*{border-radius:var(--r-petal-s)}
 
-/* photos fill their frames: no cream bands inside arches, cards or tiles */
-.tile img,.tile .fill,.photo-tile img{object-fit:cover!important;object-position:50% 45%}
-.card>a.tile,.card>.tile{aspect-ratio:4/5;height:auto!important}
-.cat-tile .tile.photo-tile{height:auto!important;aspect-ratio:4/5}
+/* the opening carousel: swipe or tap through the pieces; each photo whole */
+.gh-carwrap { max-width: 480px; width: 100%; justify-self: center; }
+.gh-hero .gh-ph.gh-car { max-width: none; position: relative; }
+.car-track { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track > li { flex: 0 0 100%; scroll-snap-align: start; position: relative; min-width: 0; }
+.car-slide { position: absolute !important; inset: 0; border-radius: inherit; }
+.gh-hero .gh-car .car-slide img.fill { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+.car-cap { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); background: #150206; color: #F8F0E4; border-radius: 9px; padding: 5px 9px; font: 600 12px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
+.car-btn { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: var(--terra); font: 700 24px/1 var(--body); z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 0 3px; }
+.car-prev { left: 6px; } .car-next { right: 6px; }
+.car-dots { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 0; }
+.car-dots button { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.car-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 7px; background: rgba(143, 24, 52, .28); transition: width .25s, background .25s; }
+.car-dots button[aria-current="true"]::before { width: 18px; background: var(--terra); }
+@media (prefers-reduced-motion: reduce) { .car-track { scroll-behavior: auto; } .car-dots button::before { transition: none; } }
+.car-count { display: none; text-align: center; margin-top: 6px; font: 600 12px var(--body); color: var(--dusk); letter-spacing: .08em; }
+@media (max-width: 700px) { .car-btn { left: auto; } .car-prev { left: 4px; } .car-next { right: 4px; } .car-cap { padding: 4px 7px; } .car-dots { display: none; } .car-count { display: block; } }
+/* a customer's photo on a review: whole, never cut */
+.rv-photo { display: block; width: 100%; max-height: 260px; object-fit: contain; background: var(--linen); border-radius: 10px; margin: 8px 0 4px; }
+/* welcome pop-up: small, at the bottom, easy to close */
+.wpop { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900; max-width: 420px; margin-inline: auto; background: #150206; color: #F8F0E4; border: 1px solid #D6A34A; border-radius: 14px; padding: 16px 44px 14px 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); display: flex; flex-direction: column; gap: 6px; animation: wpop-in .35s ease both; }
+.wpop .eyebrow { color: #D6A34A; }
+.wpop strong { font-family: var(--display); font-size: 24px; line-height: 1.1; }
+.wpop .wpop-t { font-size: 14px; opacity: .85; } .wpop code { color: #F3D79B; font-weight: 700; }
+.wpop .wpop-acts { display: flex; gap: 10px; margin-top: 6px; } .wpop .wpop-acts .btn { flex: 1; min-height: 44px; }
+.wpop .btn { background: #D6A34A; color: #150206; border-color: #D6A34A; } .wpop .btn.ghost { background: none; color: #F3D79B; border-color: #D6A34A; }
+.wpop-x { position: absolute; right: 4px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: #D6A34A; font-size: 26px; cursor: pointer; }
+@keyframes wpop-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wpop { animation: none; } }
+/* photos are never cut: each one is shown whole; when the frame is a different shape it sits on a soft blur of itself (no bands, no crop) */
+.tile img,.tile .fill,.photo-tile img{object-fit:contain!important;object-position:50% 50%}
+.tile .fill{z-index:1}
+.tile.lb::before,.gh-ph.lb::before{content:'';position:absolute;inset:-18%;background:var(--ph) center/cover no-repeat;filter:blur(20px) saturate(1.1);opacity:.85;z-index:0;pointer-events:none}
+.card>a.tile,.card>.tile{aspect-ratio:1/1;height:auto!important}
+.cat-tile .tile.photo-tile{height:auto!important;aspect-ratio:1/1}
 .cat-tile .tile.photo-tile img{width:100%;height:100%;display:block}
 
 </style>
@@ -1404,8 +1458,14 @@ let S = defaults();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(defaults(), JSON.parse(raw)); } catch (e) { /* storage unavailable */ }
 if (S.account && window.BTDB && BTDB.on && !BTDB.customer()) S.account = null; // the sign-in ended (signed out elsewhere or expired)
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+// the checkout draft: what the shopper has typed is kept on their own device until the order is placed (3 days at most), so opening a link, reloading or a phone closing the tab does not wipe it. Card numbers are never kept.
+const CO_KEY = 'bt-co-draft';
+function coSave() { try { const c = UI.co; if (!c || c.step === 'done') return; const has = Object.values(c.contact || {}).some(Boolean) || Object.values(c.address || {}).some(Boolean) || (c.gift && c.gift.on); if (!has) { localStorage.removeItem(CO_KEY); return; } localStorage.setItem(CO_KEY, JSON.stringify({ t: Date.now(), step: c.step, contact: c.contact, address: c.address, gift: c.gift, optin: !!c.optin, agree: !!c.agree, method: c.method })); } catch (e) { /* private window */ } }
+function coClear() { try { localStorage.removeItem(CO_KEY); } catch (e) { /* private window */ } }
+function coLoad() { try { const d = JSON.parse(localStorage.getItem(CO_KEY) || 'null'); if (!d || !(Date.now() - d.t < 3 * 864e5)) { if (d) localStorage.removeItem(CO_KEY); return null; } return d; } catch (e) { return null; } }
 const coFresh = (contact, address) => ({ step: 'contact', contact: contact || {}, address: address || {}, errors: {}, method: 'qr', upi: '', card: {}, upiSent: false, appSheet: false, gift: { on: false, wrap: false, name: '', phone: '', note: '', date: '' }, code: '', codeErr: null, optin: false });
 const UI = { drawer: false, search: false, searchQ: '', menu: false, shop: { cat: 'all', type: 'all', occ: 'all', sort: 'featured' }, pdp: {}, finder: { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }, ritual: { preset: 'four-oclock', pick: {}, custom: { candle: 'chai-at-four', object: 'ghat-tray' } }, co: coFresh(), toast: null, review: {}, restock: null, orderSync: {}, invOf: {}, track: null, adm: { tab: 'start', rows: {}, edit: null, q: '' }, gh: { cat: 'all', open: false }, na: 'all', acct: {} };
+{ const d = coLoad(); if (d) { const c = UI.co; c.contact = d.contact || {}; c.address = d.address || {}; if (d.gift) c.gift = Object.assign(c.gift, d.gift); c.optin = !!d.optin; c.agree = !!d.agree; if (d.method) c.method = d.method; c.step = d.step === 'contact' ? 'contact' : 'address'; } }
 
 
 // ---------- editable content: site text and settings ----------
@@ -1490,6 +1550,10 @@ const TEXT = {
   'ghome.sub': ['Hand-poured candles and Jesmonite objects, wrapped and ready to give. Made in small batches by Ashi.', 'Gift home: text under the heading'],
   'ghome.cta1': ['Shop gifts', 'Gift home: first button'],
   'ghome.cta2': ['Shop all pieces', 'Gift home: second button'],
+  'ghome.loved': ['Most loved', 'Gift home: heading of the four pieces under the opening banner'],
+  'welcome.eyebrow': ['Your welcome gift', 'Welcome pop-up: small line above the title'],
+  'welcome.copy': ['Copy code', 'Welcome pop-up: copy button'],
+  'welcome.shop': ['Shop now', 'Welcome pop-up: shop button'],
   'ghome.unwrap': ['Tap to unwrap your gift', 'Gift home: gift card heading'],
   'ghome.unwrapSub': ['Everyone gets one. It works on your first order.', 'Gift home: gift card text'],
   'ghome.won': ['Use {welcomeCode} at checkout for {welcomeOff}% off your first order.', 'Gift home: unwrapped gift text'],
@@ -1626,7 +1690,7 @@ const SET_META = [
   ['exchangeDays', 'Replacement window (days)', 'num'], ['onlineOn', 'Offer online payment (Razorpay). Keep this off until Razorpay is live', 'bool'], ['upiQrOn', 'Offer manual UPI QR payment (the way customers pay while online payment is off)', 'bool'], ['upiId', 'UPI ID for the QR (for example name@bank)', 'text'], ['upiName', 'Name shown in the UPI app (up to 30 characters)', 'text'], ['codOn', 'Offer cash on delivery', 'bool'], ['codFee', 'Cash on delivery fee (₹)', 'num'],
   ['wrapFee', 'Gift wrap price (₹)', 'num'], ['ritualOff', 'Ritual saving: % off a candle and object bought together (0 for none)', 'num'],
   ['welcomeCode', 'Welcome code for newsletter sign-ups', 'text'], ['welcomeOff', 'Welcome code saving (%)', 'num'], ['repourPrice', 'Jar re-pour price (₹, 0 to hide)', 'num'], ['rewardPct', 'Bud Points: % of each paid order given back as points (1 point = ₹1; 0 to hide)', 'num'],
-  ['featured', 'Home: featured product ids', 'text'], ['giftPicks', 'Gifting: popular product ids', 'text'], ['homeRitual', 'Home: ritual pairing id', 'text'], ['newIn', 'Home: new arrival product ids', 'text'], ['spotlight', 'Home: spotlight product id', 'text'],
+  ['featured', 'Home: featured product ids', 'text'], ['heroSlides', 'Home: pieces in the opening picture carousel (product ids, up to 8, in order; empty = featured and new pieces)', 'text'], ['giftPicks', 'Gifting: popular product ids', 'text'], ['homeRitual', 'Home: ritual pairing id', 'text'], ['newIn', 'Home: new arrival product ids', 'text'], ['spotlight', 'Home: spotlight product id', 'text'],
   ['bizName', 'Policies: registered business name', 'text'], ['bizAddress', 'Invoices: full registered address, printed on bills only (without "India")', 'text'], ['siteAddress', 'Website: address shown on policy pages and pack details, area only (without "India")', 'text'], ['gstin', 'Policies: GSTIN', 'text'],
   ['grievanceName', 'Policies: grievance officer name', 'text'], ['grievancePhone', 'Policies: grievance officer phone', 'text'], ['courtCity', 'Policies: city whose courts have jurisdiction', 'text'], ['policyDate', 'Policies: last updated, e.g. 19 October 2026', 'text'],
   ['pickupPin', 'Pickup PIN code, where the courier collects parcels (turns on the live PIN check)', 'text'], ['shiprocketPickup', 'Shiprocket pickup location name, as in Shiprocket → Settings → Pickup addresses', 'text'], ['parcelKg', 'Usual parcel weight (kg)', 'num'], ['parcelL', 'Usual box length (cm)', 'num'], ['parcelB', 'Usual box width (cm)', 'num'], ['parcelH', 'Usual box height (cm)', 'num'],
@@ -1644,7 +1708,7 @@ const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
 const SET_DEFAULTS = { pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 0, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
-  featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
+  heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
   theme: 'silk', homeStyle: 'gift', comingSoon: true, homeHide: [], previewHash: '', soonPages: [], newSections: [] };
@@ -2071,6 +2135,24 @@ const HEART = (on) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${o
 const CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function cartLines() { return S.cart.filter((l) => skuMap[l.sku]).map((l) => ({ ...l, p: skuMap[l.sku].p, v: skuMap[l.sku].v, vi: skuMap[l.sku].i })).filter((l) => l.p); }
 function cartCount() { return S.cart.reduce((a, l) => a + l.qty, 0); }
+// a small confetti burst for good news (a code, gift card or Bud Points applied); skipped when the visitor asks for less motion
+function celebrate(el) {
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
+    const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9500';
+    const r = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = innerHeight * r; document.body.appendChild(cv); const cx = cv.getContext('2d'); cx.scale(r, r);
+    const b = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null; const ox = b && b.width ? b.left + b.width / 2 : innerWidth / 2; const oy = b && b.width ? b.top + b.height / 2 : innerHeight * .35;
+    const cols = ['#D6A34A', '#F3D79B', '#8F1834', '#F8F0E4', '#E8A1B2'];
+    const ps = Array.from({ length: 80 }, (_, i) => { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6; const v = 5 + Math.random() * 9; return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 5, h: 3 + Math.random() * 4, a: Math.random() * 6, va: (Math.random() - .5) * .45, c: cols[i % cols.length] }; });
+    const t0 = performance.now(); const LIFE = 2600;
+    (function frame(now) {
+      const age = now - t0; if (age > LIFE) { cv.remove(); return; }
+      cx.clearRect(0, 0, innerWidth, innerHeight); cx.globalAlpha = age > LIFE - 700 ? Math.max(0, (LIFE - age) / 700) : 1;
+      for (const q of ps) { q.vy += .26; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.a += q.va; cx.save(); cx.translate(q.x, q.y); cx.rotate(q.a); cx.fillStyle = q.c; cx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); cx.restore(); }
+      requestAnimationFrame(frame);
+    })(t0);
+  } catch (e) { /* the burst is only a treat */ }
+}
 function say(msg) { $('#live').textContent = msg; UI.toast = msg; renderOverlay(); clearTimeout(say.t); say.t = setTimeout(() => { UI.toast = null; renderOverlay(); }, 2800); }
 
 function addToCart(sku, qty, opts) {
@@ -3381,7 +3463,7 @@ function admHome() {
 }
 const saveHome = (order, hide) => { SET.homeOrder = order; SET.homeHide = hide; return Promise.all([dbPut('settings', { key: 'homeOrder', value: order }), dbPut('settings', { key: 'homeHide', value: hide })]); };
 function admHistory() {
-  const rows = admData('history'); if (!rows) return '<p class="muted">Loading…</p>';
+  const rows = admData('history'); if (!rows) return loadingRow;
   const nice = { site_text: 'Site text', settings: 'Setting', products: 'Product', pairings: 'Ritual' };
   const show = (v, tbl) => { if (v == null) return '(nothing)'; const x = tbl === 'products' || tbl === 'pairings' ? ((v.data && v.data.name) || v.id) + (v.live === false ? ' (draft)' : '') : typeof v.value === 'string' ? v.value : JSON.stringify(v.value); const t = String(x); return t.length > 90 ? t.slice(0, 90) + '…' : t; };
   return `<p class="muted">The last 200 changes to site text, settings, products and rituals. Press Put this back to undo one; the undo is itself saved here.${BTDB.on ? ' If this stays empty after you have saved changes, run schema.sql again in Supabase.' : ''}</p>
@@ -3493,9 +3575,6 @@ function admSettings() {
     <div class="form adm-card" id="ns-card"><h2 class="full" style="font-size:24px">New sections</h2><p class="muted full">Launching a new kind of product? Add a section here. It gets its own page and stays on Coming soon until you tick “Open to visitors”. Then add it to the menu in Menus &amp; FAQ (choose the page named s-…), and put products in it with the “New section” choice on the product form.</p>
       ${((UI.adm.draftNs || newSections()).map((x, i) => `<div class="lrow" style="grid-column:1/-1"><span class="field"><label for="ns-${i}-n">Section name</label><input id="ns-${i}-n" class="ns-n" data-act="adm-ns" value="${esc(x.name)}"></span><span class="field"><label for="ns-${i}-l">One line about it</label><input id="ns-${i}-l" class="ns-l" data-act="adm-ns" value="${esc(x.line || '')}"></span><label class="chk" style="display:flex;align-items:center;gap:10px;min-height:44px"><input id="ns-${i}-o" class="ns-o" type="checkbox" data-act="adm-ns" ${x.live ? 'checked' : ''}> Open to visitors</label><span class="muted" style="font-size:14px">${x.id ? 'Page: <code>s-' + esc(x.id) + '</code>' : 'Page name is made when you save'}</span><button class="btn small ghost" type="button" data-act="adm-ns-del" data-i="${i}">Remove</button></div>`).join(''))}
       <div class="full"><button class="btn small" type="button" data-act="adm-ns-add">Add a section</button></div></div>
-    <div class="form adm-card"><h2 class="full" style="font-size:24px">Site theme</h2><p class="muted full">The colours every visitor sees. Choosing a mood in the house still recolours the site for that visitor while they browse.</p>
-      <span class="field full"><label for="set-theme">Theme</label><select id="set-theme" data-act="adm-set" data-k="theme">${Object.entries(SKINS).map(([k, v]) => `<option value="${k}" ${k === skin('site') ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></span>
-      <p class="muted full">${esc(SKINS[skin('site')].use)}</p></div>
     <div class="form adm-card"><h2 class="full" style="font-size:24px">GST and invoices</h2>
       <p class="muted full">Leave this off until you are registered: invoices are then a <strong>bill of supply</strong> with no tax. Once registered, add your details and switch it on; new invoices become <strong>tax invoices</strong> that show the GST split (CGST and SGST in your state, IGST for other states). Prices on the site are treated as including GST. Ask your accountant to confirm the HSN codes and rates before you switch it on.</p>
       <label class="check full"><input type="checkbox" data-act="adm-set" data-k="gstOn" ${SET.gstOn ? 'checked' : ''}> I am registered for GST: make tax invoices</label>
@@ -3550,10 +3629,10 @@ function admReviews() {
       <span class="field"><label for="rf-prod">Piece</label><select id="rf-prod" data-act="adm-rf" data-k="prod"><option value="">Every piece</option>${P.map((p) => `<option value="${esc(p.id)}" ${f.prod === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></span></form>
     ${rows.length ? `<div class="adm-bar"><label class="check"><input type="checkbox" data-act="adm-rv-all" ${nSel && nSel === rows.length ? 'checked' : ''}> Select all ${rows.length} shown</label>${nSel ? `<span style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted">${nSel} selected</span><button class="btn small" type="button" data-act="adm-rv-bulk" data-v="publish">Publish</button><button class="btn small ghost" type="button" data-act="adm-rv-bulk" data-v="unpublish">Unpublish</button><button class="btn small ghost danger" type="button" data-act="adm-rv-bulk" data-v="delete">Delete</button></span>` : ''}</div>
       <div class="adm-stack">${rows.map(card).join('')}</div>` : `<p class="muted">${list.length ? 'Nothing here. Try another tab or filter.' : 'No reviews yet.'}</p>`}
-    <details class="adm-group"><summary>Add a review by hand</summary><form class="form" data-form="adm-rv-add" style="padding:18px" novalidate><p class="muted full" style="margin:0">For kind words sent on Instagram, WhatsApp or email. Copy them as written, and only with the customer’s permission.</p>
+    <details class="adm-group"${A.rvErr ? ' open' : ''}><summary>Add a review by hand</summary><form class="form" data-form="adm-rv-add" style="padding:18px" novalidate><p class="muted full" style="margin:0">For kind words sent on Instagram, WhatsApp or email. Copy them as written, and only with the customer’s permission.</p>
       <span class="field"><label for="ra-prod">Piece</label><select id="ra-prod">${P.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></span><span class="field"><label for="ra-name">Their name, as it should show</label><input id="ra-name" maxlength="60" placeholder="Name, city"></span>
       <span class="field"><label for="ra-rating">Stars</label><select id="ra-rating">${[5, 4, 3, 2, 1].map((n) => `<option value="${n}">${n}★</option>`).join('')}</select></span><span class="field"><label for="ra-src">Where it came from</label><select id="ra-src">${['Instagram', 'WhatsApp', 'Email', 'In person', 'Other'].map((v) => `<option>${v}</option>`).join('')}</select></span>
-      <span class="field full"><label for="ra-body">What they said</label><textarea id="ra-body" rows="3" maxlength="1500"></textarea></span><label class="check full"><input id="ra-pub" type="checkbox" checked> Publish it now</label>${A.rvErr ? `<span class="err full" role="alert">${esc(A.rvErr)}</span>` : ''}<span class="full"><button class="btn small" type="submit">Add the review</button></span></form></details>
+      <span class="field full"><label for="ra-body">What they said</label><textarea id="ra-body" rows="3" maxlength="1500"></textarea></span><span class="field full"><label for="ra-photo">Their photo <span class="hint">optional, only if they sent one and said yes</span></label><input id="ra-photo" type="file" accept="image/*"></span><label class="check full"><input id="ra-ok" type="checkbox"> I have their permission to show this${'' /* required */}, and their photo if added</label><label class="check full"><input id="ra-pub" type="checkbox" checked> Publish it now</label>${A.rvErr ? `<span class="err full" role="alert">${esc(A.rvErr)}</span>` : ''}<span class="full"><button class="btn small" type="submit">Add the review</button></span></form></details>
     <div class="form adm-card"><h3 class="full" style="font-size:24px">Asking and thanking</h3>${setF('reviewAskDays')}${setF('reviewPoints')}<p class="muted full" style="margin:0">The review request is an email with a button straight to the piece, sent once per order. Bud Points go to signed-in writers when you publish their review.</p></div>
     <div class="facts" style="border-top:0"><div><strong>Last 6 months</strong><span class="muted">${months.map(([m, n, a]) => `${m}: ${n}${n ? ' (' + a + '★)' : ''}`).join(' · ')}</span></div>
       <div><strong>Pieces with no published review · ${none.length}</strong><span class="muted">${none.length ? esc(none.slice(0, 12).map((p) => p.name).join(', ')) + (none.length > 12 ? '…' : '') : 'None: every piece has one.'}</span></div></div>`;
@@ -4141,7 +4220,6 @@ function newArrivals(id) {
 // banners for offers and rewards, and a seasonal one
 function promoBanners() {
   const b = [];
-  if (SET.welcomeCode && +SET.welcomeOff) b.push(`<div class="promo promo-choc"><span class="eyebrow">${T('promo.welcomeEyebrow')}</span><strong>${T('promo.welcomeTitle')}</strong><span>${T('promo.welcomeText')}</span><span class="promo-acts"><button type="button" class="code-chip" data-act="copy-code" data-v="${esc(SET.welcomeCode)}">${hl('copy', 16)} ${esc(SET.welcomeCode)}</button>${route() === 'shop' ? '' : `<a class="btn light small" href="#shop">${T('promo.welcomeBtn')}</a>`}</span></div>`); // no "Shop now" on the shop page itself
   if (+SET.ritualOff) b.push(`<div class="promo promo-terra"><span class="eyebrow">${T('promo.pairEyebrow')}</span><strong>${T('promo.pairTitle')}</strong><span>${T('promo.pairText')}</span><span class="promo-acts"><a class="btn light small" href="#ritual">${T('promo.pairBtn')}</a></span></div>`);
   return b.length ? `<section class="wrap promos" aria-label="Offers">${b.join('')}</section>` : '';
 }
@@ -4170,7 +4248,8 @@ function reviewCard(r, withProduct) {
   const p = byId[r.product_id];
   return `<blockquote class="review"><span class="stars" role="img" aria-label="${r.rating} out of 5"><span aria-hidden="true">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span></span><p>“${esc(r.body)}”</p>
     ${r.reply ? `<div class="rv-reply"><strong>${T('pdp.replyFrom')}</strong><p>${esc(r.reply)}</p></div>` : ''}
-    <footer class="muted">${r.verified ? `<span class="rv-badge">✓ ${T('pdp.verified')}</span> · ` : ''}${esc(r.name)}${withProduct && p ? ` · on <a href="#p-${p.id}">${esc(p.name)}</a>` : ''}${r.sample ? ' · <span class="sample-tag">Sample</span>' : r.created_at ? ' · ' + new Date(r.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : ''}</footer></blockquote>`;
+    ${r.photo ? `<img class="rv-photo" src="${esc(BTDB.fileUrl(r.photo, 700))}" alt="Photo shared by ${esc(r.name)}" loading="lazy">` : ''}
+    <footer class="muted">${r.verified ? `<span class="rv-badge">✓ ${T('pdp.verified')}</span> · ` : r.consent ? `<span class="rv-badge">Shared with permission</span> · ` : ''}${esc(r.name)}${withProduct && p ? ` · on <a href="#p-${p.id}">${esc(p.name)}</a>` : ''}${r.sample ? ' · <span class="sample-tag">Sample</span>' : r.created_at ? ' · ' + new Date(r.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : ''}</footer></blockquote>`;
 }
 function reviewSummary(list) {
   if (!list.length) return ''; const avg = list.reduce((a, r) => a + r.rating, 0) / list.length;
@@ -4190,6 +4269,7 @@ function productLD(p, rv) {
 }
 function homeReviews(id) {
   const list = reviewPool().slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).slice(0, 6);
+  if (!list.length) return ''; // no real reviews yet: the section stays hidden (never an empty promise)
   return `<section class="section wrap" aria-labelledby="${id}"><div class="section-head"><h2 id="${id}">${T('home.reviews')}</h2>${list.some((r) => r.sample) ? '<span class="muted" style="font-size:14px">Sample reviews in this preview; real ones replace them as customers write in.</span>' : ''}</div>
     ${list.length ? `${reviewSummary(list)}<div class="reviews">${list.map((r) => reviewCard(r, true)).join('')}</div>` : `<div class="empty"><strong>${T('home.reviewsEmpty')}</strong><a class="btn small" href="#shop">Browse the shop</a></div>`}</section>`;
 }
@@ -4413,7 +4493,7 @@ function profileBox() {
     <form data-form="profile" class="form" novalidate>
       <span class="field"><label for="pf-name">Full name</label><input id="pf-name" autocomplete="name" maxlength="80" value="${esc(P.name ?? pf.name)}"></span>
       <span class="field"><label for="pf-phone">Mobile number <span class="hint">for delivery</span></label>${pfx('pf-phone', P.err && P.err.phone ? 'aria-invalid="true"' : '', P.phone ?? pf.phone)}</span>
-      <span class="field full"><label>Email</label><input value="${esc(S.account.email)}" disabled></span>
+      <span class="field full"><label for="pf-email">Email <span class="hint">your sign-in</span></label><span style="display:flex;gap:8px;flex-wrap:wrap"><input id="pf-email" value="${esc(S.account.email)}" disabled aria-describedby="pf-email-note" style="flex:1 1 240px;min-width:0"><button class="btn small ghost" type="button" data-act="em-open">Change email</button></span><span class="hint" id="pf-email-note">You sign in with this email, and your orders and Bud Points are kept under it. To change it, we send a code to the new address first. Then your orders and points move over.</span></span>
       <div class="full"><strong>Saved addresses</strong>${pf.addresses.length ? `<ul class="order-list" style="margin-top:8px">${pf.addresses.map((a, i) => `<li><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 240px"><strong>${esc(a.label || (i ? 'Address ' + (i + 1) : 'Home'))}</strong>${i === 0 ? ' <span class="pill">Usual</span>' : ''}<br><span class="muted">${esc(addrLine(a))}, ${esc(a.state)}</span></span>${i ? `<button class="linkbtn" type="button" data-act="addr-first" data-i="${i}">Make usual</button>` : ''}<button class="linkbtn" type="button" data-act="addr-del" data-i="${i}">Remove</button></span></li>`).join('')}</ul>` : '<p class="muted">None yet. They are saved when you order, or add one below.</p>'}</div>
       ${pf.addresses.length < 5 ? `<details class="full"${P.err && P.err.addr ? ' open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Add an address</summary><div class="form" style="padding:0">
         <span class="field"><label for="pf-a-label">Label <span class="hint">Home, Work…</span></label><input id="pf-a-label" maxlength="30" value="${esc(P.a_label || '')}"></span>
@@ -4426,7 +4506,21 @@ function profileBox() {
         <p class="muted" style="margin:4px 0 8px">Order updates always go to ${esc(S.account.email)}.${chans.length ? ' You can add:' : ''}</p>
         ${chans.map(([k, l]) => `<label class="check"><input type="checkbox" id="pf-${k}" ${(P.prefs ? P.prefs[k] : pf.prefs[k]) ? 'checked' : ''}> ${l}</label>`).join('')}</fieldset>
       ${P.err && P.err.msg ? `<span class="err full" role="alert">${esc(P.err.msg)}</span>` : ''}
-      <span class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">${P.busy ? 'Saving…' : 'Save my details'}</button>${P.saved ? '<span class="ok-text" role="status">Saved.</span>' : ''}<button class="btn ghost" type="button" data-act="prof-export">Download my data</button><button class="btn ghost" type="button" data-act="prof-clear">Clear my saved details</button></span></form>`;
+      <span class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">${P.busy ? 'Saving…' : 'Save my details'}</button>${P.saved ? '<span class="ok-text" role="status">Saved.</span>' : ''}<button class="btn ghost" type="button" data-act="prof-export">Download my data</button><button class="btn ghost" type="button" data-act="prof-clear">Clear my saved details</button></span></form>${emailChangeBox()}`;
+}
+// change the sign-in email: the new address first, then the code we send to it; nothing moves until the code is right
+function emailChangeBox() {
+  const C = UI.chg; if (!C) return '';
+  const err = C.err ? `<span class="err" id="em-err" role="alert">${esc(C.err)}</span>` : '';
+  return `<form data-form="email-change" class="form adm-card" style="margin-top:24px;grid-template-columns:1fr" novalidate><h3 style="font-size:24px">Change your email</h3>
+    ${C.step === 'new' ? `<p class="muted">We will send a 6-digit code to the new address. Your orders and Bud Points move to it only after you enter the code.</p>
+      <span class="field"><label for="em-new">New email</label><input id="em-new" type="email" autocomplete="email" value="${esc(C.email || '')}" ${C.err ? 'aria-invalid="true" aria-describedby="em-err"' : ''}></span>${err}
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">${C.busy ? 'Sending…' : 'Send code'}</button><button class="btn ghost" type="button" data-act="em-cancel">Cancel</button></span>`
+    : `<p>We sent a code to <strong>${esc(C.email)}</strong>. <button class="linkbtn" type="button" data-act="em-back">Use a different email</button></p>
+      ${C.demo ? `<div class="status" role="status">Preview: no email is sent. Your code is <strong class="num">${esc(C.demo)}</strong>.</div>` : ''}
+      <span class="field"><label for="em-code">Code from the email</label><input id="em-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" ${C.err ? 'aria-invalid="true" aria-describedby="em-err"' : ''}></span>${err}
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">${C.busy ? 'Checking…' : 'Confirm new email'}</button><button class="btn ghost" type="button" data-act="em-cancel">Cancel</button></span>`}
+  </form>`;
 }
 function signInBox(next) {
   const A = UI.acct;
@@ -4485,7 +4579,6 @@ function viewAccount() {
 function arriveRange() { const n = String(SET.deliveryDays).match(/\d+/g) || ['4', '7']; const d = (k) => { const x = new Date(); x.setDate(x.getDate() + +k + 1); return x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }; return n.length > 1 ? d(n[0]) + ' and ' + d(n[1]) : d(n[0]); }
 function offersCard(p, v) {
   const o = [];
-  if (SET.welcomeCode && +SET.welcomeOff) o.push(`<li>${hl('tag', 20)}<span><strong>${esc(SET.welcomeOff)}% off your first order</strong> with code <button type="button" class="code-chip" data-act="copy-code" data-v="${esc(SET.welcomeCode)}">${esc(SET.welcomeCode)} ${hl('copy', 14)}</button></span></li>`);
   if (+SET.ritualOff && p.cat !== 'gifts') o.push(`<li>${hl('spark', 20)}<span><strong>Pair and save ${esc(SET.ritualOff)}%</strong> when you buy it with ${p.cat === 'candles' ? 'any Jesmonite object' : 'any candle'}. <a href="#ritual">Build a pair</a></span></li>`);
   if (+SET.freeOver) o.push(`<li>${hl('truck', 20)}<span><strong>Free shipping</strong> on orders over ${inr(SET.freeOver)}${v.price < +SET.freeOver ? `, ${inr(+SET.freeOver - v.price)} more to go` : ', and this one qualifies'}.</span></li>`);
   if (+SET.rewardPct && pts(v.price) >= 1) o.push(`<li>${hl('star', 20)}<span>${esc(fill(Tx('pdp.rewards')).replace('{points}', pts(v.price)).replace('{pointsValue}', inr(pts(v.price))))}</span></li>`);
@@ -4677,32 +4770,42 @@ function giftBoxesHTML(id) {
 
 // the gift-first home page: products, gifts and reasons to buy first, and no scroll intro
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
-const HOME_SECTIONS = [['hero', 'Opening banner'], ['note', 'Daily note'], ['welcome', 'Welcome gift'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
+const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
 function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
+// the opening carousel: the pieces the owner listed (Settings → Home), else the featured and new pieces, then the rest; only pieces with a photo, at most 8
+function heroSlides() {
+  const own = pickIds(SET.heroSlides).map((id) => byId[id]); const feat = pickIds(SET.featured).concat(pickIds(SET.newIn)).map((id) => byId[id]);
+  const order = (own.length ? own : feat.concat(P)).filter((p, i, a) => p && a.indexOf(p) === i);
+  return order.map((p) => { const m = coverOf(p, 0); const src = m ? mUrl(m) : p.img; return src ? { p, src } : null; }).filter(Boolean).slice(0, 8);
+}
 function viewGiftHome() {
   const G = UI.gh; const t = totals(); const sub = t.sub || 0; const free = +SET.freeOver || 0;
   const feat = idList('featured').map((id) => byId[id]);
   const pool = feat.concat(P.filter((p) => !feat.includes(p)));
   const cats = [['all', 'Best sellers']].concat(Object.keys(SUBS).map((k) => [k, SUBS[k].label]));
-  const list = pool.filter((p) => G.cat === 'all' || (SUBS[G.cat] ? inSub(p, G.cat) : p.cat === G.cat)).slice(0, 8);
+  // the first four of the best sellers are already shown under the opening banner (Most loved), so this list carries on after them
+  const list = pool.filter((p) => G.cat === 'all' || (SUBS[G.cat] ? inSub(p, G.cat) : p.cat === G.cat)).slice(G.cat === 'all' && homeOrder().includes('loved') ? 4 : 0).slice(0, 8);
   const pairs = PAIRINGS.filter((fo) => fo.items.every(([pid, vi]) => byId[pid] && byId[pid].variants[vi])).slice(0, 3);
   const hero = mediaFor('brand', { kind: 'photo', role: ['gift', 'packaging', 'lifestyle'] })[0];
   const pack = brandImgs('packaging', [[IMG.box, 'Handmade BUD & THINGS pieces.', 'Our packaging'], [IMG.tag, 'Handmade BUD & THINGS pieces.', 'Hang tag'], [IMG.card, 'Handmade BUD & THINGS pieces.', 'Care tag'], [IMG.seal, 'Handmade BUD & THINGS pieces.', 'Wax seals']]);
   const BLOCKS = {
-    hero: () => `  <section class="wrap gh-hero" aria-labelledby="gh-h">
-    <div class="gh-ph"><img src="${esc(hero ? mUrl(hero) : IMG.box)}" alt="${esc(hero ? hero.alt : 'Handmade BUD & THINGS pieces.')}">
-      <span class="gh-badge"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1C9 5 13 7 13 11.5A6 6 0 0 1 1 11.5C1 8 4 7 4 4c1.5 1 2 2.5 2 4C7 6 7 3 7 1z" fill="#C9A227"/></svg>${T('ghome.badge')}</span></div>
+    hero: () => { const slides = heroSlides(); const fallback = `<div class="gh-ph"><img src="${esc(hero ? mUrl(hero) : IMG.box)}" alt="${esc(hero ? hero.alt : 'Handmade BUD & THINGS pieces.')}"></div>`;
+      const car = slides.length ? `<div class="gh-carwrap"><div class="gh-ph gh-car" role="region" aria-roledescription="carousel" aria-label="Our pieces">
+        <ul class="car-track">${slides.map((x, i) => `<li role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="tile car-slide" href="#p-${x.p.id}" aria-label="${esc(x.p.name)}"><img class="fill" src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="car-cap">${esc(x.p.name)} · ${priceFrom(x.p)}</span></a></li>`).join('')}</ul>
+        ${slides.length > 1 ? `<button type="button" class="car-btn car-prev" data-act="car-prev" aria-label="Previous piece">‹</button><button type="button" class="car-btn car-next" data-act="car-next" aria-label="Next piece">›</button>` : ''}</div>
+        ${slides.length > 1 ? `<div class="car-dots" role="group" aria-label="Choose a piece">${slides.map((x, i) => `<button type="button" data-act="car-go" data-i="${i}" aria-label="Show ${esc(x.p.name)}" aria-current="${i === 0}"></button>`).join('')}</div><span class="car-count" aria-hidden="true">1 / ${slides.length}</span>` : ''}</div>` : '';
+      return `  <section class="wrap gh-hero" aria-labelledby="gh-h">
+    ${car || fallback}
     <div style="display:flex;flex-direction:column;gap:16px">
       <h1 id="gh-h" class="gh-rise">${T('ghome.title')}</h1>
       <p class="muted gh-rise d1" style="font-size:16px;max-width:520px">${T('ghome.sub')}</p>
       <div class="gh-cta gh-rise d2"><a class="btn gh-shine" href="#gifting">${T('ghome.cta1')}</a><a class="btn ghost" href="#shop">${T('ghome.cta2')}</a></div>
     </div>
-  </section>`,
+  </section>`; },
     note: () => { if (!window.BTFest) return ''; const q = BTFest.quote(); return `  <section class="wrap ft-note" aria-label="Today’s note"><span class="eyebrow" id="ft-nk">${esc(q.k)}</span><blockquote id="ft-nq">${q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join('')}</blockquote><button type="button" class="linkbtn" data-act="ft-note">Another note</button></section>`; },
-    welcome: () => `  ${SET.welcomeCode ? `<section class="wrap" style="padding-bottom:var(--section)" aria-label="Your welcome gift">${G.open
-    ? `<div class="gh-won" id="gh-won" tabindex="-1" role="status"><span class="eyebrow" style="color:var(--ivory)">${T('ghome.wonEyebrow')}</span><strong>${T('ghome.wonTitle')}</strong><span>${T('ghome.won').replace(esc(SET.welcomeCode), `<code>${esc(SET.welcomeCode)}</code>`)}</span></div>`
-    : `<button type="button" class="gh-unwrap gh-shine" data-act="gh-unwrap"><span class="gh-box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFF8ED" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg></span><span><strong>${T('ghome.unwrap')}</strong><span class="muted">${T('ghome.unwrapSub')}</span></span></button>`}</section>` : ''}`,
+    welcome: () => '', // the welcome gift is a small pop-up (welcomePop), so the code is not repeated on the page
     cats: () => catTiles('gh-cats'),
+    loved: () => { const top = pool.filter((p) => inStock(p)).slice(0, 4); return top.length ? `  <section class="wrap" aria-labelledby="gh-loved" style="padding-top:var(--s4);padding-bottom:var(--section)"><div class="section-head"><h2 id="gh-loved">${T('ghome.loved')}</h2><a href="#shop" style="font-weight:600">${T('home.seeAll').replace('{count}', P.length)}</a></div><div class="grid">${top.map(card).join('')}</div></section>` : ''; },
     boxes: () => giftBoxesHTML('gh-boxes-h'),
     new: () => newArrivals('gh-new'),
     promos: () => promoBanners(),
@@ -4774,7 +4877,7 @@ function viewFor(r, cs) {
 function render(nav) {
   const r = route(); let html; const cs = gated(); document.body.classList.toggle('cs', cs); document.body.classList.toggle('bare', /^(pay|bill|i|b)-/.test(r)); document.body.classList.toggle('framed', /[?&]frame=1/.test(location.search));
   document.body.classList.toggle('public', BTDB.on && !BTDB.owner()); // the preview bar is for the owner and the demo only
-  html = viewFor(r, cs);
+  html = viewFor(r, cs); if (r === 'checkout') coSave();
   const app = $('#app'); app.innerHTML = (BTDB.on && DB.state === 'error' && r !== 'admin' && !BTDB.owner() ? `<div class="wrap" style="padding-top:12px"><div class="status err" role="alert" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px">${T('err.load')}</span><button class="btn small" type="button" data-act="db-retry">Try again</button></div></div>` : '') + html;
   applyBrand(); applySeo(r);
   // the scrolling offers strip sits after the page's first banner, not glued under the menu
@@ -4786,6 +4889,7 @@ function render(nav) {
   if (r !== 'admin') { applyText(app, r); ['.site-head', '.site-foot', '#mobile-menu', '#offers-slot'].forEach((q) => applyText($(q), 'every page')); }
   if (!cs) { consentSync(); adsLoad(); }
   if (cs) { if (nav) window.scrollTo(0, 0); return; }
+  if (r === 'home') carInit();
   if (r === 'checkout' && UI.co.step === 'pay' && UI.co.method === 'qr') drawQR();
   drawMfaQR(); drawUpiQR();
   if (nav) { window.scrollTo(0, 0); const h = app.querySelector('h1[tabindex]'); if (h && r !== 'home') h.focus({ preventScroll: true }); }
@@ -4802,17 +4906,14 @@ const win = (p, w) => seg(p, w[0], w[1]) * (1 - seg(p, w[2], w[3]));
 function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
 const SKINS = {
-  signature: { name: 'Signature · Approved palette', use: 'The approved palette: ivory, sand, caramel, terracotta, olive and chocolate.', eyebrow: 'Collection 01 · Everyday Rituals', dark: true, wall: ['#C45A3A', '#8F4C33', '#7A3F2A'], floor: ['#4A3125', '#4B2E1E', '#33211A'], arch: ['#8F4C33', '#C45A3A', '#B36C49', '#C9A227'], plinth: '#FFF8ED', duskWall: '#2A1B14', duskFloor: '#1F140F', night: '#120B08', light: '255,236,210', type: '#FFF8ED', ink2: '#F3E6D6', fx: null },
-  monsoon: { name: 'Monsoon · Peacock & Moss', use: 'For June to September: a deep peacock room, moss light and soft rain, made for earthy scents like Monsoon Letters.', eyebrow: 'The monsoon edit', dark: true, wall: ['#0F4C4A', '#0D4341', '#0B3A38'], floor: ['#082B29', '#072624', '#06201F'], arch: ['#0C3F3D', '#11504D', '#16605C', '#1B706B'], plinth: '#DDE9E4', duskWall: '#06201F', duskFloor: '#041716', night: '#020C0B', light: '214,236,190', type: '#C9E265', ink2: '#CFE7DE', fx: 'rain' },
   silk: { name: 'Silk · Maroon & Gold', use: 'The maroon and gold look from the new logo: deep wine header, hero and footer, silk shine, cream shop pages with dark text. Every text pair passes 4.5:1.', eyebrow: 'Made with thought. Given with feeling.', dark: true, wall: ['#250310', '#1C0309', '#150206'], floor: ['#0A0103', '#080102', '#060102'], arch: ['#1C0309', '#2E0412', '#340614', '#8F1834'], plinth: '#F8F0E4', duskWall: '#080102', duskFloor: '#060102', night: '#0E0105', light: '243,215,155', type: '#D6A34A', ink2: '#F3D79B', fx: null },
-  evening: { name: 'Evening · Indigo & Brass', use: 'For night-time browsing and dark-mode phones: an indigo room, brass light and the candle already burning.', eyebrow: 'After dark', dark: true, lit: true, wall: ['#1B1F45', '#181B3D', '#141735'], floor: ['#0F1129', '#0D0F24', '#0B0C1F'], arch: ['#14173A', '#1C2050', '#242962', '#2C3274'], plinth: '#2E3260', duskWall: '#0B0C1F', duskFloor: '#07081A', night: '#05060F', light: '226,180,92', type: '#E2B45C', ink2: '#C2C0D6', fx: 'evening' }
 };
 const LEAF = new Image();
 const TINT = {};
 // the owner picks the site theme in Owner view → Settings; a mood chosen in the house recolours the site for that visitor
-const skin = (only) => { return (SKINS[SET.theme] ? SET.theme : 'silk'); };
+const skin = () => 'silk'; // the shop has one look: Silk, maroon and gold (the other themes now live in abhiyknp/pixelpatra, kits/theme-kit/from-bud-and-things)
 LEAF.onload = () => { for (const k in PIMG) delete PIMG[k]; render(); };
-LEAF.src = 'assets/leaf.png';
+LEAF.src = 'assets/silk/leaf.webp';
 
 function rp(ctx, x, y, w, h, r) { ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.closePath(); }
 function sil(o, x, y, s) {
@@ -4916,7 +5017,7 @@ function prodImg(p, vi) {
 
 // B · The Pour: sketched outlines fill with a marbled pour and a wax pour, then the pieces are lifted from their moulds.
 
-const MARKS = {}; const MARK_SRC = { wordmark: 'assets/logo-wordmark.png' };
+const MARKS = {}; const MARK_SRC = { wordmark: 'assets/silk/logo-horizontal.webp' };
 function tintMark(name, col) {
   const key = name + col; if (MARKS[key]) return MARKS[key];
   if (!MARKS['img:' + name]) { const im = new Image(); im.onload = () => { MARKS['ready:' + name] = true; }; im.src = MARK_SRC[name]; MARKS['img:' + name] = im; }
@@ -5009,7 +5110,7 @@ async function placeOrder(via) {
   S.orders.unshift(o); S.cart = []; save();
   if (!BTDB.on && o.status === 'Placed' && SET.invoiceAuto !== false) issueInvoice(o, 'invoice').catch(() => { /* GST details missing: the owner makes it by hand */ });
   if (o.status === 'Awaiting payment') track('order_saved', { order: id, value: t.total }); else track('purchase', { order: id, value: t.total, method: via, gift: !!o.gift });
-  UI.justPlaced = id; UI.co = coFresh(o.contact, o.gift ? {} : o.address);
+  UI.justPlaced = id; UI.co = coFresh(o.contact, o.gift ? {} : o.address); coClear();
   location.hash = 'order-' + id;
   if (o.status === 'Awaiting payment' && via === 'Online') payOnline(id);
 }
@@ -5170,9 +5271,15 @@ document.addEventListener('click', (e) => {
     case 'room-open': roomOpen(d.id, UI.pdp[d.id] ? UI.pdp[d.id].vi || 0 : 0); break;
     case 'room-close': roomClose(); break;
     case 'na-tab': UI.na = d.v; render(); break;
+    case 'car-prev': case 'car-next': { const tr = document.querySelector('.car-track'); if (tr) carGo(Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)) + (a === 'car-next' ? 1 : -1)); break; }
+    case 'car-go': carGo(+d.i); break;
+    case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
     case 'combo-add': { let n = 0; d.skus.split(',').forEach((sku) => { if (skuMap[sku] && addToCart(sku, 1, { quiet: true, source: 'combo' })) n++; }); if (n) { showAdded({ text: `The set (${n} piece${n > 1 ? 's' : ''})` }); renderChrome(); renderOverlay(); track('combo_add', { items: n }); } break; }
     case 'acct-change': UI.acct = { email: UI.acct.email, next: UI.acct.next }; render(); $('#acct-email')?.focus(); break;
+    case 'em-open': UI.chg = { step: 'new', email: '' }; render(); $('#em-new')?.focus(); $('#em-new')?.scrollIntoView({ block: 'center' }); break;
+    case 'em-cancel': UI.chg = null; render(); break;
+    case 'em-back': UI.chg = { step: 'new', email: UI.chg.email }; render(); $('#em-new')?.focus(); break;
     case 'acct-resend': acctSend(UI.acct.email, UI.acct.next); break;
     case 'use-addr': { const a = UI.prof && UI.prof.addresses[+d.i]; if (a) { UI.co.address = Object.assign({}, a); UI.co.errors = {}; render(); } break; }
     case 'addr-del': case 'addr-first': { const pf = UI.prof; if (!pf || !pf.addresses[+d.i]) break; const list = pf.addresses.slice(); const [addr] = list.splice(+d.i, 1); if (addr === undefined) break;
@@ -5201,7 +5308,7 @@ document.addEventListener('click', (e) => {
     case 'gh-unwrap': UI.gh.open = true; track('gift_unwrap', {}); render(); $('#gh-won')?.focus(); break;
     case 'gh-pair': { const fo = PAIRINGS.find((x) => x.id === d.v); if (!fo) break; let n = 0; fo.items.forEach(([pid, vi]) => { if (byId[pid] && addToCart(byId[pid].variants[vi].sku, 1, { quiet: true, source: 'ritual' })) n++; }); if (n) { showAdded({ text: `${n} piece${n > 1 ? 's' : ''} from ${fo.name}` }); renderChrome(); renderOverlay(); track('ritual_add', { pairing: fo.id, items: n, from: 'gift-home' }); } break; }
     case 'mode': S.mode = d.v; save(); renderChrome(); say(d.v === 'app' ? 'Showing the installed-app layout.' : 'Showing the website layout.'); break;
-    case 'reset': { const mode = S.mode, db = S.db; S = defaults(); S.mode = mode; if (db) S.db = db; save(); loadData(); UI.pdp = {}; UI.finder = { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }; UI.co = coFresh(); render(); say('Demo reset. Cart, saved items, orders and stock are back to the start.'); break; }
+    case 'reset': { const mode = S.mode, db = S.db; S = defaults(); S.mode = mode; if (db) S.db = db; save(); coClear(); loadData(); UI.pdp = {}; UI.finder = { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }; UI.co = coFresh(); render(); say('Demo reset. Cart, saved items, orders and stock are back to the start.'); break; }
     case 'menu': UI.menu = !UI.menu; renderChrome(); break;
     case 'menu-search': UI.menu = false; UI.search = true; renderChrome(); renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
     case 'search': UI.search = true; renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
@@ -5223,7 +5330,7 @@ document.addEventListener('click', (e) => {
     case 'reorder': { const o = S.orders.find((x) => x.id === d.id); if (!o) break; let n = 0; o.items.forEach((l) => { if (skuMap[l.sku] && stockOf(l.sku) > 0 && addToCart(l.sku, l.qty, { quiet: true, source: 'reorder' })) n++; }); if (n) { UI.drawer = true; UI.drawerMsg = n === o.items.length ? 'Your last order is back in the cart.' : `Added ${n} of ${o.items.length} pieces; the rest are sold out.`; renderOverlay(); track('reorder', { order: o.id }); setTimeout(() => $('#drawer-close')?.focus(), 0); } else say('Sorry, those pieces are sold out right now.'); break; }
     case 'walk-again': e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); track('walk_again', {}); break;
     case 'review-open': UI.review[d.id] = { open: true }; render(); setTimeout(() => $('#rv-name')?.focus(), 0); break;
-    case 'pts-use': UI.co.usePts = t.checked; render(); break;
+    case 'pts-use': UI.co.usePts = t.checked; if (t.checked) celebrate(t); render(); break;
     case 'pts-remove': UI.co.usePts = false; render(); break;
     case 'gc-amt': UI.gc.amt = +d.v; render(); break;
     case 'co-sum': { UI.co.sumOpen = !UI.co.sumOpen; const sd = document.querySelector('.checkout-side'); if (sd) { sd.classList.toggle('open', UI.co.sumOpen); const sbtn = sd.querySelector('.sum-toggle'); if (sbtn) sbtn.setAttribute('aria-expanded', UI.co.sumOpen ? 'true' : 'false'); } break; }
@@ -5392,7 +5499,7 @@ document.addEventListener('change', (e) => {
     admDo(async () => { await dbPut('settings', { key: d.k, value });
       // launch: the tester link ends by itself, so nobody needs to remember to make a new code
       if (launching) { await dbDel('settings', 'key', 'previewHash'); if (SET.previewCode) await dbDel('settings', 'key', 'previewCode'); SET.previewHash = ''; SET.previewCode = ''; try { localStorage.removeItem('bt-preview-code'); } catch (e) { /* link not kept */ } PV_OK = false; render(); }
-      renderChrome(); if (d.k === 'theme') render(); const l = $('#cs-link'); if (l) l.value = previewLink(); }, launching ? 'Saved. The shop is open. The old tester preview link has stopped working.' : 'Saved.'); }
+      renderChrome(); const l = $('#cs-link'); if (l) l.value = previewLink(); }, launching ? 'Saved. The shop is open. The old tester preview link has stopped working.' : 'Saved.'); }
   if (d.act === 'adm-pol') { const id = d.id; const box = t.closest('[data-pol]'); const body = box.querySelector('.pol-body').value; const ti = box.querySelector('.pol-title');
     admDo(async () => { if (ti) { const list = (SET.policyPages || []).map((x) => (x.id === id ? { id, title: ti.value.trim() || x.title, body } : x)); await savePolicies(list); } else { const k = 'legal.' + id; if (body === TEXT[k][0]) { if (k in TXT) await dbDel('site_text', 'key', k); } else await dbPut('site_text', { key: k, value: body }); } renderChrome(); }, 'Saved.'); }
   if (d.act === 'adm-pol-file') { const file = t.files && t.files[0]; if (!file) return; const box = t.closest('[data-pol]'); const ta = box.querySelector('.pol-body');
@@ -5414,6 +5521,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('input', (e) => {
   const ti = e.target;
+  if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; clearTimeout(coSave.t); coSave.t = setTimeout(coSave, 250); }
   if (ti.dataset && HOLD.has(ti.dataset.act) && route() === 'admin') { holdChange(ti); return; }
   if (ti.id === 'co-pin') {
     // a new, complete PIN replaces the city and state that came from a saved address (the PIN says where it is); a city or state the customer typed themselves is left alone
@@ -5492,13 +5600,13 @@ document.addEventListener('submit', (e) => {
   if (kind === 'code') { const v = $('#co-code').value.trim(); const bad = 'That code isn’t valid. Check the spelling, or leave it empty.'; const done = () => { render(); if (co.codeErr) $('#co-code')?.focus(); };
     if (!v) { co.codeErr = 'Enter a code.'; done(); return; }
     const cl = cartLines(); const base = cl.reduce((a, l) => a + l.v.price * l.qty, 0) - ritualSaving(cl);
-    checkCoupon(v, base).then((c) => { co.coupon = c; co.code = c.code; co.codeErr = null; track('code_applied', { code: c.code }); say('Code applied.'); done(); }, (err) => {
+    checkCoupon(v, base).then((c) => { co.coupon = c; co.code = c.code; co.codeErr = null; track('code_applied', { code: c.code }); say('Code applied.'); celebrate($('#co-code')); done(); }, (err) => {
       const m = String(err.message || '');
       if (/too_many/.test(m)) { co.codeErr = 'Too many tries from this connection. Please wait an hour, or message us.'; done(); return; }
       if (/coupon_/.test(m)) { co.codeErr = couponMsg(m); done(); return; }
       // not one of our codes: it may be a gift card
       if (!BTDB.on) { co.codeErr = bad; done(); return; }
-      BTDB.rpc('gift_card_balance', { card_code: v }).then((bal) => { if (+bal > 0) { co.gcard = { code: v.toUpperCase(), bal: +bal }; co.codeErr = null; track('gift_card_applied', {}); say('Gift card applied.'); } else co.codeErr = bal === 0 ? 'That gift card has been used up.' : bad; done(); },
+      BTDB.rpc('gift_card_balance', { card_code: v }).then((bal) => { if (+bal > 0) { co.gcard = { code: v.toUpperCase(), bal: +bal }; co.codeErr = null; track('gift_card_applied', {}); say('Gift card applied.'); celebrate($('#co-code')); } else co.codeErr = bal === 0 ? 'That gift card has been used up.' : bad; done(); },
         (e2) => { co.codeErr = /too_many/.test(e2.message) ? 'Too many tries from this connection. Please wait an hour, or message us.' : 'We couldn’t check that code right now. Please try again.'; done(); });
     });
     return; }
@@ -5552,8 +5660,11 @@ document.addEventListener('submit', (e) => {
   if (kind === 'adm-rv-reply') { const id = f.dataset.id; const v = $('#rr-' + CSS.escape(id)).value.trim(); admDo(async () => { await revPatch(id, { reply: v || null, replied_at: v ? new Date().toISOString() : null }); UI.adm.reply = null; render(); }, v ? 'Reply saved.' : 'Reply removed.'); return; }
   if (kind === 'adm-rv-add') {
     const row = { product_id: $('#ra-prod').value, name: $('#ra-name').value.trim().slice(0, 60), rating: +$('#ra-rating').value, body: $('#ra-body').value.trim().slice(0, 1500), source: $('#ra-src').value, published: $('#ra-pub').checked, created_at: new Date().toISOString() };
-    UI.adm.rvErr = !row.name ? 'Add the name to show with it.' : row.body.length < 3 ? 'Add what they said.' : null; if (UI.adm.rvErr) { render(); return; }
-    admDo(async () => { if (BTDB.on) { await BTDB.insert('reviews', row); UI.adm.rows = {}; } else { S.db = S.db || {}; S.db.reviews = S.db.reviews || []; S.db.reviews.unshift(Object.assign({ id: 'L' + Date.now() }, row)); save(); DATA.reviews = S.db.reviews.filter((x) => x.published); } render(); }, 'Review added.'); return;
+    UI.adm.rvErr = !row.name ? 'Add the name to show with it.' : row.body.length < 3 ? 'Add what they said.' : !$('#ra-ok').checked ? 'Tick that you have their permission. Only add words and photos people have agreed to share.' : null; if (UI.adm.rvErr) { render(); return; }
+    row.consent = row.source + ' · permission given ' + new Date().toISOString().slice(0, 10);
+    const file = $('#ra-photo') && $('#ra-photo').files[0];
+    admDo(async () => { if (file && BTDB.on) { if (!/^image\//.test(file.type) || file.size > 12e6) throw new Error('Choose a picture under 12 MB.'); row.photo = await BTDB.store('reviews/' + Date.now() + '-' + (slug(file.name.replace(/\.\w+$/, '')) || 'photo') + '.' + (file.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'), file); }
+      if (BTDB.on) { try { await BTDB.insert('reviews', row); } catch (e) { if (/photo|consent/i.test(String(e.message))) { delete row.photo; delete row.consent; await BTDB.insert('reviews', row); throw new Error('The review is added, but without the photo and the permission note. Run reviews-photo-2026-12-04.sql in Supabase to turn those on.'); } throw e; } UI.adm.rows = {}; } else { S.db = S.db || {}; S.db.reviews = S.db.reviews || []; S.db.reviews.unshift(Object.assign({ id: 'L' + Date.now() }, row)); save(); DATA.reviews = S.db.reviews.filter((x) => x.published); } render(); }, 'Review added.'); return;
   }
   if (kind === 'adm-cust-meta') {
     const contact = f.dataset.key; const row = { contact, tags: [...new Set($('#cm-tags').value.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean))].slice(0, 12), notes: $('#cm-notes').value.trim(), birthday: $('#cm-bday').value || null, updated_at: new Date().toISOString() };
@@ -5613,6 +5724,23 @@ document.addEventListener('submit', (e) => {
     saveProfile({ name: P.name, phone: ph, addresses, prefs }).then(() => { UI.profForm = { saved: true }; track('profile_save', {}); render(); }, (err) => { UI.profForm = Object.assign(P, { busy: false, err: { msg: /bad_profile:address/.test(err.message) ? 'That address doesn’t look right. Check the PIN code and state.' : /sign_in/.test(err.message) ? 'Please sign in again.' : 'We couldn’t save just now (' + err.message + ').' } }); render(); });
     return; }
   if (kind === 'acct-email') { const em = $('#acct-email').value.trim().toLowerCase(); if (!isEmail(em)) { UI.acct = { email: em, next: f.dataset.next, err: 'Enter an email like name@example.com.' }; render(); $('#acct-email')?.focus(); return; } if (!$('#acct-agree') || !$('#acct-agree').checked) { UI.acct = { email: em, next: f.dataset.next, err: 'Please tick the box to agree to the terms and privacy policy.' }; render(); $('#acct-agree')?.focus(); return; } acctSend(em, f.dataset.next); return; }
+  if (kind === 'email-change') { const C = UI.chg; if (!C || !S.account) return;
+    const fail = (m) => { C.busy = false; C.err = m; render(); $(C.step === 'new' ? '#em-new' : '#em-code')?.focus(); };
+    if (C.step === 'new') {
+      const ne = $('#em-new').value.trim().toLowerCase(); C.email = ne;
+      if (!isEmail(ne)) return fail('Enter a full email address, like name@example.com.');
+      if (ne === String(S.account.email).toLowerCase()) return fail('That is already your sign-in email.');
+      if (!BTDB.on) { C.step = 'code'; C.err = ''; C.demo = String(100000 + Math.floor(Math.random() * 900000)); render(); $('#em-code')?.focus(); return; }
+      C.busy = true; C.err = ''; render();
+      BTDB.startEmailChange(ne).then(() => { C.busy = false; C.step = 'code'; render(); $('#em-code')?.focus(); },
+        (e) => fail(/sign_in/.test(e.message) ? 'Your sign-in has ended. Please sign in again.' : /already|registered|exists/i.test(e.message) ? 'That email already has an account. Sign in with it instead, or use another email.' : /rate|too many|seconds/i.test(e.message) ? 'Please wait a minute before asking for another code.' : 'We could not send a code to that address. Check it and try again.'));
+      return; }
+    const code = $('#em-code').value.replace(/\D/g, ''); if (code.length < 6 || code.length > 10) return fail('Enter the code from the email.');
+    const finish = (ne) => { S.account.email = ne; save(); coClear(); UI.chg = null; UI.prof = null; UI.mine = null; UI.profForm = null; track('email_changed', {}); say('Your email is now ' + ne + '. Your orders and Bud Points are under it.'); render(); };
+    if (!BTDB.on) { if (code !== C.demo) return fail('That code doesn’t match. Check it and try again.'); finish(C.email); return; }
+    C.busy = true; C.err = ''; render();
+    BTDB.confirmEmailChange(C.email, code).then((r) => { if (r.done) finish(r.email); else fail('We could not finish the change here. Please write to us and we will change it for you.'); }, () => fail('That code didn’t work or has expired. Check it, or use a different email to get a new one.'));
+    return; }
   if (kind === 'acct-code') { const A = UI.acct; const code = $('#acct-code').value.replace(/\D/g, ''); if (code.length < 6 || code.length > 10) { A.err = 'Enter the code from the email.'; render(); $('#acct-code')?.focus(); return; }
     if (!BTDB.on) { if (code === A.demo) acctIn(A.email, f.dataset.next); else { A.err = 'That code doesn’t match. Check it and try again.'; render(); $('#acct-code')?.focus(); } return; }
     A.busy = true; render(); BTDB.verifyEmailCode(A.email, code).then(() => acctIn(A.email, f.dataset.next), () => { A.busy = false; A.err = 'That code didn’t work or has expired. Check it, or send a new one.'; render(); $('#acct-code')?.focus(); });
@@ -5652,16 +5780,61 @@ document.addEventListener('submit', (e) => {
     placeOrder('Card');
   }
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
+document.addEventListener('change', (e) => { const ti = e.target; if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; coSave(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.getElementById('welcome-pop')?.remove(); if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
+
+// photos are shown whole. When a photo is a different shape from its frame, the frame gets a soft blur of the same photo behind it.
+document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const f = im.closest('.tile, .gh-ph'); if (!f || !im.naturalWidth) return;
+  const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) return; const a = im.naturalWidth / im.naturalHeight, b = fr.width / fr.height;
+  if (Math.abs(a - b) / b > 0.04) { f.style.setProperty('--ph', 'url("' + im.currentSrc.replace(/"/g, '%22') + '")'); f.classList.add('lb'); } }, true);
+
+// the opening carousel: swipe (native scroll snap), arrows, dots; it moves by itself every 5 s until the visitor touches it, never for
+// visitors who ask for calm, never while hidden or off screen
+const CAR = { t: null };
+function carInit() {
+  clearInterval(CAR.t); CAR.t = null; const tr = document.querySelector('.car-track'); if (!tr || tr.dataset.bound) return; tr.dataset.bound = '1';
+  const n = tr.children.length; if (n < 2) return; const dots = [...document.querySelectorAll('.car-dots button')]; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stopped = calm, inView = true, hover = false;
+  const idx = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+  const cnt = document.querySelector('.car-count'); const mark = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); if (cnt) cnt.textContent = (i + 1) + ' / ' + n; };
+  tr.addEventListener('scroll', () => { clearTimeout(tr._s); tr._s = setTimeout(mark, 50); }, { passive: true });
+  const stop = () => { stopped = true; tr.parentElement.removeAttribute('aria-live'); };
+  ['pointerdown', 'keydown', 'focusin'].forEach((ev) => tr.parentElement.parentElement.addEventListener(ev, stop, { passive: true }));
+  tr.parentElement.addEventListener('mouseenter', () => { hover = true; }); tr.parentElement.addEventListener('mouseleave', () => { hover = false; });
+  try { new IntersectionObserver((en) => { inView = en[0].isIntersecting; }).observe(tr); } catch (e) { /* no observer: keep going */ }
+  CAR.t = setInterval(() => { if (stopped || hover || !inView || document.hidden || !document.contains(tr)) return; tr.scrollTo({ left: ((idx() + 1) % n) * tr.clientWidth, behavior: 'smooth' }); }, 5000);
+}
+function carGo(i) { const tr = document.querySelector('.car-track'); if (!tr) return; const n = tr.children.length; tr.scrollTo({ left: ((i % n) + n) % n * tr.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+
+// the welcome gift: one small pop-up at the bottom, once per visitor, after 15 seconds or the first scroll (whichever comes first).
+// It is the only place besides the offers strip where the code is pushed (checkout and the newsletter thank-you still show it).
+const WPOP = { done: false, timer: null };
+function welcomeReady() { const r = route(); return !WPOP.done && SET.welcomeCode && +SET.welcomeOff && homeOrder().includes('welcome') && !gated() && !BTDB.owner() && !/^(admin|checkout|cart|pay|bill|order|i|b|account|track)(-|$)/.test(r) && !(S.account) && !(S.orders && S.orders.length); }
+function welcomeShow() {
+  if (!welcomeReady() || document.getElementById('welcome-pop')) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* private window: it shows once per visit */ } WPOP.done = true;
+  const el = document.createElement('aside'); el.id = 'welcome-pop'; el.className = 'wpop'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Your welcome gift');
+  el.innerHTML = `<button type="button" class="wpop-x" data-act="welcome-close" aria-label="Close">&times;</button><span class="eyebrow">${T('welcome.eyebrow')}</span><strong>${T('ghome.wonTitle')}</strong><span class="wpop-t">${T('ghome.won').replace(esc(SET.welcomeCode), `<code>${esc(SET.welcomeCode)}</code>`)}</span>
+    <span class="wpop-acts"><button type="button" class="btn small" data-act="copy-code" data-v="${esc(SET.welcomeCode)}">${T('welcome.copy')}</button><a class="btn small ghost" href="#shop" data-act="welcome-close">${T('welcome.shop')}</a></span>`;
+  document.body.appendChild(el); track('welcome_pop', {});
+}
+function welcomeArm() {
+  if (WPOP.done || WPOP.timer) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } } catch (e) { /* ignore */ }
+  const go = () => { removeEventListener('scroll', onScroll); clearTimeout(WPOP.timer); WPOP.timer = null; welcomeShow(); if (!WPOP.done) setTimeout(welcomeArm, 3000); }; /* not ready yet (settings still arriving, or a page where it should not show): try again soon */ const onScroll = () => { if (scrollY > 40) go(); };
+  addEventListener('scroll', onScroll, { passive: true }); WPOP.timer = setTimeout(go, 15000);
+}
 
 // cart route opens page; keep track of checkout entry
 const origRender = render;
 render = function (nav) { if (route() === 'checkout' && nav && UI.co.step === 'contact' && cartCount()) track('checkout_start', { items: cartCount() }); origRender(nav); };
+welcomeArm();
 loadData();
 if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
 // the skip link must not change the page address, because the address is the route
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
 render(false);
+// first visit with nothing saved yet: hold the page blank until the shop's own settings arrive (5 s at most)
+{ let cached = false; try { cached = !!localStorage.getItem('bt-db-cache'); } catch (e) { /* private window */ }
+  if (BTDB.on && !cached && DB.state === 'loading') { document.body.classList.add('hold'); const t0 = performance.now(); const wait = () => { if (DB.state === 'loading' && performance.now() - t0 < 5000) setTimeout(wait, 60); else document.body.classList.remove('hold'); }; wait(); } }
 track('page_view', { page: pageName(route()) });
 })();
 </script>

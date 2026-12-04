@@ -16,7 +16,7 @@ Other projects go in their own repositories.
   and rewards. The owner edits all of it in **Owner view** (`#admin`), so day-to-day changes need no code.
 - **Edge Functions:** `pay` (Razorpay checkout and webhook), `delivery` (Shiprocket PIN check, courier booking
   and tracking) and `notify`.
-- **Brand:** the logo, monogram and pattern masters are in `brand/`. Design tokens, components, icons and print
+- **Brand:** the maroon and gold logo files are in `brand/logos/gold/`. Design tokens, components, icons and print
   and social templates are in `system/`. The default theme is Silk · Maroon & Gold.
 - **Audit and launch:** the audit reports are in `../../audit/`. The status of each finding is in
   `../../audit/26_MASTER_FINDINGS_REGISTER.md` and `../../audit/28_CLOSEOUT_STATUS.md`. The owner's launch list is in

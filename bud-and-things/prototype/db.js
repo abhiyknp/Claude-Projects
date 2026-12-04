@@ -119,6 +119,14 @@
     // are never owners (is_owner() checks the owners table). It lets them place orders and read their own orders and points.
     sendCode: (email) => req('POST', '/auth/v1/otp', { email, create_user: true }, null, key),
     verifyEmailCode: async (email, code) => { const d = await req('POST', '/auth/v1/verify', { type: 'email', email, token: String(code) }, null, key); keepCust(d); return cust; },
+    // a signed-in customer changes the email they sign in with: Supabase sends a code to the NEW address; once it is entered the
+    // address changes, and the database moves their orders and points to it (move_customer_email in schema.sql)
+    startEmailChange: async (email) => { const t = await custToken(); if (!t) { const e = new Error('sign_in'); e.status = 401; throw e; } return req('PUT', '/auth/v1/user', { email }, null, t); },
+    confirmEmailChange: async (email, code) => {
+      const d = await req('POST', '/auth/v1/verify', { type: 'email_change', email, token: String(code) }, null, key);
+      const done = !!(d && d.access_token && d.user && String(d.user.email || '').toLowerCase() === String(email).toLowerCase() && !d.user.new_email);
+      if (done) keepCust(d); return { done, email: done ? cust.email : null };
+    },
     customer: () => (cust ? cust.email : null),
     // functions only a signed-in customer may call: place_order and my_orders. "sign_in" means the session has ended.
     custRpc: async (fn, args) => { const t = await custToken(); if (!t) { const e = new Error('sign_in'); e.status = 401; throw e; } return req('POST', '/rest/v1/rpc/' + fn, args || {}, null, t); },

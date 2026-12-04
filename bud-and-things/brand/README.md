@@ -1,41 +1,19 @@
-# BUD & THINGS by Ashi: brand kit v1.0
+# BUD & THINGS by Ashi: brand kit
 
-Locked 16 October 2026 from the brand identity board. Open `brand-guidelines.html` for the visual guide.
+The brand is the **maroon and gold** logo and leaf (the Silk look). The first copper-leaf identity from October 2026 was dropped on 4 December 2026; its files are in git history only.
 
-- Every SVG is a master: lettering is converted to shapes, so no fonts are needed to open or print it.
-- PNGs are transparent (except backgrounds, social and favicon images) and sit in a `png/` folder next to their SVG, named `<asset>-<width>.png`.
-- Colourways: `colour` (for Ivory/Sand), `colour-reverse` (for Chocolate), `chocolate`, `terracotta`, `ivory`, `gold`, `olive`, `black`, `white`.
+## Logo files
+`logos/gold/` holds the owner's four current logos, as clean PNGs (the leaf mark, the horizontal logo, the round badge and the stacked logo), plus a smaller round badge used on printed labels and a maroon leaf variant. The site uses optimised copies in `prototype/assets/silk/` (logo-horizontal, logo-stacked, emblem, leaf) and `prototype/assets/email-logo.png`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`. Use only these.
 
-## Palette
+## Palette (Silk)
 | Name | HEX | Role |
 |---|---|---|
-| Ivory | #F8F0E4 | Base |
-| Sand | #EAD8C6 | Base |
-| Terracotta | #A55B3F | Primary accent |
-| Olive | #6B705C | Supporting |
-| Sage | #9A9F85 | Supporting |
-| Chocolate | #3D281E | Text / dark |
-| Gold | #C9A96A | Accent, sparingly |
+| Maroon | #8F1834 | Main colour, buttons |
+| Dark maroon | #7A1229 | Hover, text accents |
+| Gold | #D6A34A | Accent |
+| Cream | #F8F0E4 | Pages |
+| Ink | #150206 | Header, footer, text |
 
-Type: Playfair Display (headings, logo), Montserrat (body, UI). Files and licences in `fonts/`. CSS variables, JSON and Tailwind tokens in `tokens/`.
+Type: Playfair Display (headings, logo) and Montserrat (body, UI). Files and licences are in `fonts/`.
 
-## Folders
-- `logos/` primary, primary-short (no tagline), stacked, horizontal, tagline, wordmark, wordmark-by-ashi
-- `monograms/` primary-bandt (B&T), secondary-bt, encircled, minimal-b
-- `icons/leaf-mark/` colour, line, solid, simplified
-- `icons/supporting/` nature, ritual, home, flow, moments
-- `seals/` primary and secondary, one-colour inks and sticker discs
-- `patterns/` leaf, arches, terrazzo: seamless tiles and 2400 px swatches
-- `usage/` logo on each brand background
-- `digital/favicon/` favicon.svg, favicon.ico, Apple touch and app icons, site.webmanifest
-- `digital/social/` profile pictures, link preview, Facebook, X, LinkedIn, YouTube, Instagram post and story
-
-Website head snippet:
-```html
-<link rel="icon" href="/brand/digital/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/brand/digital/favicon/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/brand/digital/favicon/png/apple-touch-icon-180.png">
-<link rel="manifest" href="/brand/digital/favicon/site.webmanifest">
-```
-
-Minimum sizes: primary logo 30 mm / 180 px wide, horizontal 40 mm / 160 px, wordmark 25 mm / 120 px, monograms and seals 12 mm / 48 px, simplified leaf 4 mm / 16 px. Clear space: the height of the B in BUD on every side.
+`patterns/` and `tokens/` are older decorative patterns and design tokens; they are still used by a few offer cards. See `system/` for components.

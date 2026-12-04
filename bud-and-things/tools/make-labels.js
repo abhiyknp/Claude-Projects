@@ -35,7 +35,7 @@ const labelL = (r) => { const i = info(r); return `<div class="l L"><div class="
 // Minimal labels: only the mandatory legal-metrology facts (name, net quantity, MRP, packing month, maker and address, consumer care contact). Safety and care text is on the care card.
 // Designed layout: maroon monogram panel, scent line (from the approved shop copy), big weight and price, QR to the product page, legal strip.
 const BR = path.join(__dirname, '..', 'brand');
-const mono = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(BR, 'monograms', 'encircled', 'bud-and-things-monogram-encircled-gold.svg')).toString('base64');
+const mono = 'data:image/png;base64,' + fs.readFileSync(path.join(BR, 'logos', 'gold', 'bud-and-things-gold-round-badge-480.png')).toString('base64'); // the maroon and gold round badge
 const qrgen = require(path.join(__dirname, '..', 'prototype', 'vendor', 'qrcode', 'qrcode.js'));
 const qrSvg = (url) => { const q = qrgen(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 1, margin: 0, scalable: true }); };
 const smell = {};

@@ -185,6 +185,21 @@ Three switches, all in Owner view → Settings, all **off** until you turn them 
 
 **To switch on:** run `supabase/live-shipping.sql` in the SQL Editor (the short way; running all of `schema.sql` again does the same), redeploy `pay` and `delivery` (GitHub → Actions → Deploy shop functions → "pay and delivery"), make sure `pickupPin` is set, then try one order of each kind with a test payment before ticking **Live shipping rates**. Turn the two switches on separately.
 
+## Real reviews with a customer's photo (December 2026)
+
+Reviews stay hidden on the home page until there is a real one. In Owner view → Reviews → "Add a review by hand" you can copy kind words sent on Instagram or email. It now asks you to tick that you have the customer's permission, and takes an optional photo (shown whole on the page). Run `supabase/reviews-photo-2026-12-04.sql` once in the SQL editor to turn the photo and the permission note on; until then reviews are still added, without the photo.
+
+## Changing the sign-in email (December 2026)
+
+A signed-in customer can press **Change email** under My account → Your details. They type the new address, we send a code to it, and only when the code is right does the address change. The database then moves their orders, Bud Points, saved details, review marks, referral link and your notes about them to the new address (`move_customer_email` in `schema.sql`). Invoices and bills keep the address printed on them.
+
+Three one-time steps, all by the owner:
+1. Supabase → SQL Editor: run `supabase/change-email-2026-12-04.sql` (or `schema.sql` again). Safe to repeat.
+2. Supabase → Authentication → Sign In / Providers → Email: switch **Secure email change** OFF. With it on, Supabase also wants a second confirmation from the old address, which this page does not ask for (the customer would see "write to us").
+3. Supabase → Authentication → Email Templates → **Change Email Address**: show the code, not a link. Replace the body with the same style as your sign-in email, for example `<h2>Confirm your new email</h2><p>Your code is: <strong>{{ .Token }}</strong></p>`.
+
+Test it with your own two addresses: sign in as the first, change to the second, check that My orders still lists the old orders.
+
 ## Customer profiles (October 2026)
 
 Run `schema.sql` again. Signed-in customers get **Your details** on their account page: name, mobile, up to 5 saved addresses (one is the usual) and how they want to be reached. Checkout starts from these (name, mobile, and the usual address unless the order is a gift), and every order adds its address to the profile. "Clear my saved details" empties the profile and keeps past orders. "Download my data" gives the customer one JSON file with their profile, all their orders, Bud Points adjustments, reviews, sign-ups, restock requests and gift reminders (`export_my_data`, at most 5 a hour). Ashi's private notes and tags about a customer are not in it. A customer can only read and change their own profile (`my_profile`, `save_profile`, `forget_me`); Ashi can read all of them in the `profiles` table.
