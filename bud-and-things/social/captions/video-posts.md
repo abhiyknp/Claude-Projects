@@ -1,12 +1,12 @@
 # Captions for the Berry Blast and tealights videos and stills
 
-The Berry Blast captions work before and after launch. The tealights captions (`TLREEL`, `TLPOST`) and videos are now the **post-launch** versions ("Now open"). For a pre-launch version, build with `node video/make.js ... --state soon` and say "opening soon, join the list" in the caption. The laptop in the tealights video shows the old Coming soon page. The "Now open" wording frames it as where it began ("Something small began here"), which is true. Post only when the shop is really open, and re-shoot the screen with the live shop when you can. No prices are quoted here (pricing is under review); the caption says to check the site.
+The tealights captions (`TEALIGHTS-REEL`, `TEALIGHTS-POST`) and videos are now the **post-launch** versions ("Now open"). The laptop in the tealights video shows the old Coming soon page. The "Now open" wording frames it as where it began ("Something small began here"), which is true. Post only when the shop is really open, and re-shoot the screen with the live shop when you can. No prices are quoted here (pricing is under review); the caption says to check the site.
 
 Add music in Instagram's library when you post: the exported videos are silent on purpose. The Berry Blast frames show a book page, which is fine for a mood post, but avoid close-ups of the text.
 
 ---
 
-### BBREEL-IG · Reel · Berry Blast (`reel-berry-blast-moonlight.mp4`)
+### BERRY-REEL-IG · Reel · Berry Blast (`reel-berry-blast-moonlight.mp4`)
 ```text
 Meet me in the moonlight. 🕯️
 
@@ -19,7 +19,7 @@ Check the site for today's stock and price. Link in bio.
 #budandthings #byashi #handpouredcandles #scentedcandles #candlenight
 ```
 
-### BBREEL-YT · Short · Berry Blast
+### BERRY-REEL-YT · Short · Berry Blast
 ```text
 Meet me in the moonlight | Berry Blast hand-poured candle
 
@@ -27,7 +27,7 @@ A hand-poured candle with a berries scent, made in small batches by Ashi in Grea
 #handpouredcandles #candlenight #Shorts
 ```
 
-### BBPOST-IG · Single image · Berry Blast (`v-bb-post.png`)
+### BERRY-POST-IG · Single image · Berry Blast (`v-bb-post.png`)
 ```text
 Berry Blast. 🍓🕯️
 
@@ -40,7 +40,7 @@ Check the site for stock. Link in bio.
 #budandthings #byashi #handpouredcandles #scentedcandles #candlenight
 ```
 
-### TLREEL-IG · Reel · ribbon and tealights (`reel-tealights-ribbon.mp4`)
+### TEALIGHTS-REEL-IG · Reel · ribbon and tealights (`reel-tealights-ribbon.mp4`)
 ```text
 Something small began here. 🌱
 
@@ -51,7 +51,7 @@ We're open. Everything is on the site, link in bio.
 #budandthings #byashi #handpouredcandles #tealights #greaternoida
 ```
 
-### TLREEL-YT · Short · ribbon and tealights
+### TEALIGHTS-REEL-YT · Short · ribbon and tealights
 ```text
 Something small began here | BUD & THINGS by Ashi
 
@@ -59,25 +59,25 @@ Hand-poured tealights, made in small batches in Greater Noida. Now open: budandt
 #handpouredcandles #tealights #Shorts
 ```
 
-### TLPOST-IG · Single image · tealights (`v-tl-post.png`)
+### TEALIGHTS-POST-IG · Single image · tealights (`v-tl-post.png`)
 ```text
 Small lights, made by hand. 🕯️
 
-Hand-poured tealights in sunflower, rose and violet shapes, from our first pour. We're open.
+Hand-poured tealights in sunflower, rose and violet shapes, from our first batch. We're open.
 
 Link in bio.
 
 #budandthings #byashi #tealights #handpouredcandles #greaternoida
 ```
 
-### BBPIN-PIN · Pinterest · Berry Blast (`v-bb-pin.png`, 1000x1500)
+### BERRY-PIN · Pinterest · Berry Blast (`v-bb-pin.png`, 1000x1500)
 ```text
 Cosy candle night ideas: a hand-poured berry candle | India
 
 A hand-poured candle with a berries scent, made in small batches. Cosy night, quiet corner, candlelight. Keep dried grasses and paper away from the flame.
 ```
 
-### CINE-IG · Reel · the cinematic film (`cinematic-moonlight-and-ribbon.mp4`, built with `--state open`)
+### CINEMATIC-IG · Reel · the cinematic film (`cinematic-moonlight-and-ribbon.mp4`, built with `--state open`)
 ```text
 Meet me in the moonlight. 🕯️
 
@@ -91,7 +91,7 @@ Light your candles safely: keep dried grasses and paper away from the flame, and
 ```
 Post only once the shop is really open. Add a royalty-free track in Instagram.
 
-### CINE-YT · Short · the cinematic film
+### CINEMATIC-YT · Short · the cinematic film
 ```text
 Meet me in the moonlight | BUD & THINGS by Ashi
 

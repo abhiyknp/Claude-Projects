@@ -1,7 +1,6 @@
 # 10 · New Year: light one for the year
 
-**Post:** Mon 28 Dec · **Length:** 20 s · **Caption:** `1228-IG` · **Shorts:** `1228-YT`
-Re-cut for 31 Dec (`1231-IG`).
+**Post:** Mon 28 Dec; re-cut for Thu 31 Dec (`NYE-IG`) · **Length:** 20 s · **Caption:** `NY-RITUAL-IG` · **Shorts:** `NY-RITUAL-YT`
 
 **Hook (0 to 2 s):** A single tealight being lit. Text: **"A tiny New Year ritual."**
 

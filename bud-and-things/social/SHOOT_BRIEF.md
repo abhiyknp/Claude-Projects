@@ -2,12 +2,12 @@
 
 Why: the catalogue pictures are marked **temporary** and look rendered. Posting them as photos of the real pieces could mislead customers, so every graphic, Reel and Story needs real photos and clips. Send this page to whoever is shooting.
 
-**Deadline suggestion:** Tier A (below) by **Sat 21 Nov**, Tier B by **Wed 25 Nov**. Tier A alone is enough to post the first 9 grid posts.
+**Deadline suggestion:** Tier A (below) by **Tue 8 Dec**, Tier B by **Sat 12 Dec**. Tier A alone covers the first two weeks of the calendar. Capacity is 5 to 10 pieces a week, so shoot a piece when you pour or finish it.
 
 ## Rules for every shot
 
 1. **Only what really ships.** Same colour, same size, same finish. No filters, no colour edits, no AI or stock backgrounds. If a prop is in the picture that is not included (a plant, a tray, a book), that is fine, but do not use it in a way that suggests it comes with the product.
-2. **Check stock first.** Shoot pieces that are in stock in the Owner view. Do **not** shoot BlueBerry Swirl, Strawberry Cream or Cocoa Bites until they are poured again.
+2. **Shoot what you really have.** The site shows 99 of everything, so use your own count. Do **not** shoot BlueBerry Swirl, Strawberry Cream or Cocoa Bites until they are poured again.
 3. **Natural window light**, to one side, no flash, no ring light. Daytime, not at dusk. Steady phone (tripod or a stack of books).
 4. **One background:** plain cream, linen or light wood. Wipe glass and trays; trim the wick to about 5 mm; remove fingerprints, dust and wax drips.
 5. **Nothing private in frame:** no address, phone number or labels on parcels, no society or building name, no vehicle number plates, no view of the building through the window. Only a hand-written note with **no real name or address** on it.
@@ -21,7 +21,7 @@ Why: the catalogue pictures are marked **temporary** and look rendered. Posting 
 - Shoot each product **three ways:** (a) **hero**, straight on or slightly above, centred; (b) **lit**, close, with the flame in focus (candles only); (c) **in the hand**, to show size.
 - **File name = the product's SKU in lower case.** Example: `bnt-prd-cg-002.jpg` for Vanilla Gold (hero). Extra views: add a suffix, `bnt-prd-cg-002-lit.jpg`, `bnt-prd-cg-002-hand.jpg`. The graphics tool picks up the plain SKU name automatically.
 
-### Tier A: needed for the first 9 posts (shoot first)
+### Tier A: needed for the first two weeks of the calendar (shoot first)
 
 | File name | Product | Shots |
 |---|---|---|
@@ -32,6 +32,8 @@ Why: the catalogue pictures are marked **temporary** and look rendered. Posting 
 | `bnt-prd-jt-002.jpg` | Ivory Gilt (tray) | hero |
 | `bnt-prd-jt-003.jpg` | Cloud Marble (dish) | hero |
 | `bnt-prd-cg-011.jpg` | Dessert Jar | hero, lit |
+| `bnt-prd-mc-013.jpg` | Christmas Tree candle | hero, lit, in a hand |
+| `bnt-prd-st-001.jpg`, `bnt-prd-st-002.jpg`, `bnt-prd-st-003.jpg` | Float & Bloom Trio, Moulded Six, Mini Bubble Trio | the box open, the box closed |
 | `bnt-prd-mc-003.jpg` | Ladoo-shaped candle | hero, in a hand next to real ladoos (**not for eating**), lit |
 | `bnt-prd-mc-002.jpg` | Sunflower Float | hero |
 | `bnt-prd-tl-004.jpg` | Love Note (tealight) | hero, plus `tealights-row.jpg`: a row of all tealights in stock, lit |
@@ -41,7 +43,7 @@ Why: the catalogue pictures are marked **temporary** and look rendered. Posting 
 
 ### Tier B: everything else in stock
 
-`bnt-prd-cg-006` Angle & Amber · `bnt-prd-cg-007` Berry Blast · `bnt-prd-cg-009` Petal & Pour · `bnt-prd-cg-010` Sunlit Gel · `bnt-prd-mc-001` Mini Bubble (yellow) · `bnt-prd-mc-004` Blooming Rose (purple) · `bnt-prd-mc-005` Mini Bubble (baby pink) · `bnt-prd-mc-006` Mini Bubble (pink) · `bnt-prd-mc-007` Sunflower Float (orange) · `bnt-prd-mc-008` Purple Haze · `bnt-prd-mc-009` Blooming Rose (red) · `bnt-prd-jt-004` Little Hearts · `bnt-prd-jt-005` Holi Bloom · `bnt-prd-tl-002` Midnight Sunflower · `bnt-prd-tl-006` Rosé Whirl · `bnt-prd-diy-001` Paint Your Starfish.
+`bnt-prd-cg-006` Angel & Amber · `bnt-prd-cg-007` Berry Blast · `bnt-prd-cg-009` Petal & Pour · `bnt-prd-cg-010` Sunlit Gel · `bnt-prd-mc-001` Mini Bubble (yellow) · `bnt-prd-mc-004` Blooming Rose (purple) · `bnt-prd-mc-005` Mini Bubble (baby pink) · `bnt-prd-mc-006` Mini Bubble (pink) · `bnt-prd-mc-007` Sunflower Float (orange) · `bnt-prd-mc-008` Purple Haze · `bnt-prd-mc-009` Blooming Rose (red) · `bnt-prd-jt-004` Little Hearts · `bnt-prd-jt-005` Holi Bloom · `bnt-prd-tl-002` Midnight Sunflower · `bnt-prd-tl-006` Rosé Whirl · `bnt-prd-diy-001` Paint Your Starfish · `bnt-prd-mc-014` Teddy · `bnt-prd-mc-015` Classic Pillar · `bnt-prd-st-004`, `bnt-prd-st-005` Starfish sets.
 Shoot hero only. Several items share a name in different colours (Mini Bubble, Sunflower Float, Blooming Rose): each colour has its own SKU file.
 
 ## Clips (video) specs

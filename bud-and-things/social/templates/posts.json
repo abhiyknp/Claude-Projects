@@ -38,9 +38,9 @@
   {
     "id": "p04-announce",
     "template": "04-post-announce",
-    "kicker": "Opening day",
-    "title": "We open\n*20 November*",
-    "sub": "Hand-poured candles and Jesmonite objects, made in small batches by Ashi."
+    "kicker": "Now open",
+    "title": "Made with thought. *Given with feeling.*",
+    "sub": "Hand-poured candles and Jesmonite objects, wrapped with a note. Link in bio."
   },
   {
     "id": "s01-product",
@@ -126,8 +126,8 @@
     "id": "s01-slide5",
     "template": "04-post-announce",
     "kicker": "Made with thought",
-    "title": "Opening *soon*",
-    "sub": "Follow along while the shop gets ready. Link in bio to join the list."
+    "title": "Now *open*",
+    "sub": "Hand-poured candles and Jesmonite objects, wrapped with a note. Link in bio."
   },
   {
     "id": "v-bb-post",

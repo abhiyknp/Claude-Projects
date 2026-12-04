@@ -14,9 +14,9 @@ Hi [name]! A small thing I've been working on: I've started BUD & THINGS, hand-p
 
 Would you follow the page and tell me which one you like best? It helps me a lot: [handle]
 
-The shop opens soon, you can join the list at budandthings.com. Thank you 🤍
+The shop is open at budandthings.com. Thank you 🤍
 ```
-*Why it works:* it asks for one small thing, not a purchase. After the shop is open, send a second short message to the same people with the link.
+*Why it works:* it asks for one small thing, not a purchase. A week later, send a second short message with one piece you think they'd like.
 
 ## 2 · Pitch to a nano creator (Instagram DM, 3 to 5 a week)
 
@@ -47,11 +47,11 @@ Would you like to do a small swap: you share a photo of my [candle or dish] with
 ```text
 Hi [name], I'm Ashi from BUD & THINGS, hand-poured candles and Jesmonite gifts from ₹99, wrapped with a hand-written note. 🎁
 
-For Secret Santa or team gifts, I can put together a mix at a budget per person, such as ₹100, ₹200 or ₹300. I make everything by hand in small batches, so I need the number of gifts and the date a few weeks ahead.
+For Secret Santa or team gifts (small teams only for now, because I make everything by hand), I can put together a mix at a budget per person, such as ₹100, ₹200 or ₹300. I make everything by hand in small batches, so I need the number of gifts and the date a few weeks ahead.
 
 Would you like me to suggest a set for your team? I'll send options and prices first.
 ```
-Only agree to a quantity you can make. Confirm lead time honestly.
+**Capacity is 5 to 10 pieces a week.** Only agree to a quantity you can make, and give the real date. Hold this message until you decide to take team orders.
 
 ## 5 · College society or hostel group (one message to one admin, with permission)
 

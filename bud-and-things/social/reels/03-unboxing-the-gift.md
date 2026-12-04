@@ -1,6 +1,6 @@
 # 03 · Unboxing the gift order
 
-**Post:** Sat 5 Dec · **Length:** 25 s · **Caption:** `1205-IG` · **Shorts:** `1205-YT`
+**Post:** Sat 5 Dec · **Length:** 25 s · **Caption:** `GIFT-WRAP-IG` · **Shorts:** `GIFT-WRAP-YT`
 
 **Hook (0 to 2 s):** A hand pulls a ribbon on a wrapped parcel. Text: **"This is what arrives."**
 

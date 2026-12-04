@@ -1,6 +1,6 @@
 # 08 · Pick a scent by mood
 
-**Post:** Wed 9 Dec · **Length:** 25 s · **Caption:** `1209-IG` · **Shorts:** `1209-YT`
+**Post:** Thu 10 Dec · **Length:** 25 s · **Caption:** `SCENT-MOOD-IG` · **Shorts:** `SCENT-MOOD-YT`
 
 **Hook (0 to 2 s):** Three candles in a row, one lit. Text: **"What's your mood tonight?"**
 

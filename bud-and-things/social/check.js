@@ -20,21 +20,23 @@ for (const b of all) {
 }
 console.log(`captions: ${all.length} blocks checked`);
 
-// calendar: every referenced ID exists; every day 17 Nov to 31 Dec present
+// calendar: every ID used exists; every Instagram caption is on the calendar or the bench (no orphans); every day 4 Dec to 3 Jan present
 const cal = rd('CALENDAR.md');
-const used = [...cal.matchAll(/`((?:\d{4}-(?:IG|YT|PIN))|FB-C\d)`/g)].map((m) => m[1]);
+const used = new Set([...cal.matchAll(/`([A-Z0-9][A-Z0-9-]*-(?:IG|YT|PIN))`/g)].map((m) => m[1]));
 for (const u of used) if (!ids.has(u)) err(`calendar references missing caption ${u}`);
-const days = [...cal.matchAll(/^\| \*{0,2}(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d+) (Nov|Dec)\*{0,2} \|/gm)].map((m) => m[2] + m[1]);
-const want = []; for (let d = 14; d <= 30; d++) want.push('Nov' + d); for (let d = 1; d <= 31; d++) want.push('Dec' + d);
+for (const id of ids) if (id.endsWith('-IG') && !used.has(id)) err(`caption ${id} is not on the calendar or bench (orphan)`);
+const days = [...cal.matchAll(/^\| (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d+) (Dec|Jan) \|/gm)].map((m) => m[2] + m[1]);
+const want = []; for (let d = 4; d <= 31; d++) want.push('Dec' + d); for (let d = 1; d <= 3; d++) want.push('Jan' + d);
 for (const w of want) if (!days.includes(w)) err(`calendar missing day ${w}`);
-const IGrows = [...cal.matchAll(/`(\d{4})-IG`/g)].map((m) => m[1]);
-console.log(`calendar: ${days.length} days, ${new Set(IGrows).size} caption IDs`);
+console.log(`calendar: ${days.length} days, ${used.size} caption IDs`);
 
-// stories file: one row per day 1117..1231, status <700, channel <300
-const st = rd('captions/stories-status.md'); const rows = [...st.matchAll(/^\| (\d{4}) \| (.*?) \| (.*?) \| (.*?) \|$/gm)];
-const dd = []; for (let d = 17; d <= 30; d++) dd.push('11' + d); for (let d = 1; d <= 31; d++) dd.push('12' + String(d).padStart(2, '0'));
-for (const d of dd) if (!rows.find((r) => r[1] === d)) err(`stories-status missing ${d}`);
-for (const r of rows) { if (r[3].length > 700) err(`${r[1]} status too long`); if (r[4].length > 300) err(`${r[1]} channel too long`); }
+// placeholders: only the last-order caption, calendar and stories may contain {LAST_ORDER_DATE}
+for (const b of all) if (/\{[A-Z_]+\}/.test(b.body) && b.id !== 'LAST-ORDER-IG') err(`${b.id}: unfilled placeholder`);
+
+// stories file: one row per day, status < 700, channel < 300, channel only on Tue and Fri
+const st = rd('captions/stories-status.md'); const rows = [...st.matchAll(/^\| ((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d+ (?:Dec|Jan)) \| (.*?) \| (.*?) \| (.*?) \|$/gm)];
+for (const w of want) { const lab = w.replace(/(Dec|Jan)(\d+)/, '$2 $1'); if (!rows.find((r) => r[1].endsWith(' ' + lab))) err(`stories-status missing ${lab}`); }
+for (const r of rows) { if (r[3].length > 700) err(`${r[1]} status too long`); if (r[4].length > 300) err(`${r[1]} channel too long`); if (r[4] !== 'n/a' && !/^(Tue|Fri)/.test(r[1])) err(`${r[1]}: Channel posts only on Tue and Fri`); }
 console.log(`stories-status: ${rows.length} days`);
 
 // account setup: bio 150, name 64
@@ -42,7 +44,7 @@ const acct = rd('ACCOUNT_SETUP.md');
 for (const m of acct.matchAll(/^### (BIO-\d|NAME-\d)[^\n]*\n```text\n([\s\S]*?)```/gm)) { const t = m[2].trimEnd(), lim = m[1].startsWith('BIO') ? 150 : 64, len = [...t].length; if (len > lim) err(`${m[1]}: ${len} chars > ${lim}`); else console.log(`${m[1]}: ${len}/${lim}`); }
 
 // reels
-for (let i = 1; i <= 10; i++) { const f = fs.readdirSync(path.join(R, 'reels')).find((x) => x.startsWith(String(i).padStart(2, '0') + '-')); if (!f) { err(`reel ${i} missing`); continue; }
+for (let i = 2; i <= 10; i++) { const f = fs.readdirSync(path.join(R, 'reels')).find((x) => x.startsWith(String(i).padStart(2, '0') + '-')); if (!f) { err(`reel ${i} missing`); continue; }
   const t = rd('reels/' + f); for (const k of ['**Hook (0 to 2 s)', '| # | Time | Shot', 'Audio mood', 'CTA', 'Honesty checks']) if (!t.includes(k)) err(`${f}: missing "${k}"`); }
 
 // banned claims and private details across authored copy (not the rules that list them)

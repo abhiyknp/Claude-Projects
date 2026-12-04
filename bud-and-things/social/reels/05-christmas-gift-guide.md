@@ -1,6 +1,6 @@
 # 05 · Christmas gift guide
 
-**Post:** Tue 1 Dec · **Length:** 30 s · **Caption:** `1201-IG` · **Shorts:** `1201-YT`
+**Post:** Tue 15 Dec · **Length:** 30 s · **Caption:** `SECRET-SANTA-REEL-IG` · **Shorts:** `SECRET-SANTA-REEL-YT`
 
 **Hook (0 to 2 s):** Four wrapped gifts slide into frame. Text: **"Secret Santa under ₹300?"**
 

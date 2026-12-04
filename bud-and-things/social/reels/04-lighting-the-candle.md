@@ -1,7 +1,6 @@
 # 04 · The lighting moment
 
-**Post:** Sat 21 Nov · **Length:** 15 s · **Caption:** `1121-IG` · **Shorts:** `1121-YT`
-Re-cut for Christmas on Sat 19 Dec (`1219-IG`).
+**Post:** bench; re-cut for Thu 24 Dec (`XMAS-EVE-IG`) · **Length:** 15 s · **Caption:** `LIGHTING-IG` · **Shorts:** `LIGHTING-YT`
 
 **Hook (0 to 2 s):** Darkness, then a match strike lights up the frame. Text: **"The best second of any candle."**
 

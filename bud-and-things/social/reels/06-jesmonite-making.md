@@ -1,6 +1,6 @@
 # 06 · Making a Jesmonite dish
 
-**Post:** Wed 25 Nov · **Length:** 25 s · **Caption:** `1125-IG` · **Shorts:** `1125-YT`
+**Post:** Sat 2 Jan · **Length:** 25 s · **Caption:** `JESMONITE-REEL-IG` · **Shorts:** `JESMONITE-REEL-YT`
 
 **Hook (0 to 2 s):** Finished dish pulled out of its mould. Text: **"A dish, made from powder and water."**
 (Only say "powder and water" if that fits how you make it. Jesmonite is mixed from a powder and a liquid; film your real mix.)

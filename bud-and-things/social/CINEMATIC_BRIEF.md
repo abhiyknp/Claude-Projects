@@ -103,11 +103,11 @@ Locked-off shot of a window at dawn, pale gold light slowly spreading across a c
 - **Master:** 22 to 25 s, 9:16, silent plus a separate music cue.
 - **Cut-downs:** 6 s (flame and title), 9 s, 15 s, for Reels, Shorts and WhatsApp Status.
 - **Stills:** 5 frames for posts, a Story and a Pinterest pin (the template pipeline already exists).
-- **Teaser Story:** the chain-lighting shot with "Opening soon".
+- **Teaser Story:** the chain-lighting shot with "New this week".
 
 ## 9. Timing
 
-This film is meant for **after launch and after the first 1 to 2 Reels**. Build it with the default `--state open` ("Now open · Link in bio", and the ribbon scene reads "Something small began here", which is true because the laptop screen shows the old Coming soon page: it becomes the origin story). Only post it once the shop is really open. Use `--state soon` if you ever need the pre-launch wording.
+This film is on the calendar for **Sat 19 Dec** (after the conversion-focused Reels). Build it with the default `--state open` ("Now open · Link in bio", and the ribbon scene reads "Something small began here", which is true because the laptop screen shows the old Coming soon page: it becomes the origin story). Only post it once the shop is really open.
 
 ## 10. What is in this commit
 

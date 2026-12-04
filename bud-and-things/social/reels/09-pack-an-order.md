@@ -1,6 +1,6 @@
 # 09 · Pack an order with me
 
-**Post:** Thu 3 Dec · **Length:** 25 s · **Caption:** `1203-IG` · **Shorts:** `1203-YT`
+**Post:** bench · **Length:** 25 s · **Caption:** `PACK-ORDER-IG` · **Shorts:** `PACK-ORDER-YT`
 
 **Hook (0 to 2 s):** Overhead of a clean table with a candle and ribbon. Text: **"Pack an order with me."**
 

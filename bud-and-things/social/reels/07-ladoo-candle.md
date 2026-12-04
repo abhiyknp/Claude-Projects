@@ -1,6 +1,6 @@
 # 07 · The ladoo candle
 
-**Post:** Sat 28 Nov · **Length:** 15 s · **Caption:** `1128-IG` · **Shorts:** `1128-YT`
+**Post:** Thu 17 Dec · **Length:** 15 s · **Caption:** `LADOO-IG` · **Shorts:** `LADOO-YT`
 
 **Hook (0 to 2 s):** Hand holds the candle up to the camera like a sweet. Text: **"Mithai. But you light it."**
 

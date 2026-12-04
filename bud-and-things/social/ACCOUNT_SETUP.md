@@ -1,6 +1,6 @@
-# Instagram account setup: from an empty business account to ready (about 90 minutes, one sitting)
+# Instagram profile checklist (about 90 minutes, one sitting)
 
-You already have a business account and nothing else. Do these in order. Tick each box. Assets referred to are in `account-assets/`.
+The account is live with a few posts. Tick each box and fix what is missing. Assets are in `account-assets/`.
 
 ## Step 1 · Handle and name (10 min)
 
@@ -37,14 +37,14 @@ By Ashi · Greater Noida
 👇 Order
 ```
 
-### BIO-3 (soft, before the shop opens)
+### BIO-3 (uses the brand line)
 ```text
-Hand-poured candles & Jesmonite objects
-Opening soon · join the list 👇
+Made with Thought. Given with Feeling. 🕯️
+Handmade candles & gifts from ₹99
 By Ashi · Greater Noida
+👇 Shop
 ```
 
-- [ ] **Use BIO-3 until the shop can take orders, then switch to BIO-1.** (A bio that says "Shop" while the site shows Coming soon loses people.)
 - [ ] **Category:** choose *Gift Shop* (or *Handmade & Artisan*, whichever Instagram offers).
 - [ ] **Link:** `https://budandthings.com`. While Coming soon is on, that page collects emails and gives the welcome code, so the link already does its job.
   Instagram lets you add several links. Second link, once the shop WhatsApp number is set in the Owner view: a WhatsApp chat link to the *shop* number (use `https://wa.me/91<shop number>`; do not use a personal number).
@@ -93,9 +93,9 @@ The ladoo candle is not for eating. Only for lighting.
 Anything wrong when it arrives? Message us, we'll sort it. Full policy is on the site.
 ```
 
-## Step 6 · First 9 posts (the grid)
+## Step 6 · Pinned posts (3)
 
-A new profile with 0 posts rarely converts a visitor. Post the nine in `ROLLOUT.md` **before** you message anyone. Nothing is posted yet, so nothing needs deleting.
+Pin these three, in this order: **what can I buy** (`LADDER-IG`), **how to order** (`HOW-TO-ORDER-IG`), **who we are** (your 24 Nov carousel, or `OUR-STORY-IG` if you prefer the new one).
 
 ## Step 7 · Check like a stranger (5 min)
 
@@ -106,4 +106,4 @@ Open your profile on a friend's phone (not logged in). Ask: do I know what this 
 - [ ] Link works and opens the site
 - [ ] Highlights have covers and at least 3 have content
 - [ ] No phone number, address, building name or personal name anywhere
-- [ ] 9 posts, with real photos of what you ship
+- [ ] 3 pinned posts, and real photos of what you ship

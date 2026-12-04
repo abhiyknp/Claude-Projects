@@ -1,66 +1,15 @@
 # Instagram captions (feed, carousels, Reels)
 
-Limit: 2,200 characters per caption. Every caption here is well under 700. Paste exactly as written. English with light Hinglish. Check stock and prices on the day (CALENDAR.md gates).
+Limit: 2,200 characters per caption. Every caption here is well under 700. Paste exactly as written. English with light Hinglish. Prices are the website's, as of 4 Dec 2026. Check stock and prices on the day (CALENDAR.md gates).
 
 **Offer line.** Add this as the last line before the hashtags *only while the welcome code is live in the Owner view*; if it is not live, leave it out:
 `New here? Use HELLO10 for 10% off your first order.`
 
-**Delivery time.** Captions `1214-IG` and `1215`'s Channel line quote "4 to 7 days", the delivery time in the site settings. Check it is still what the Owner view says. No post gives an order-by date.
+**Delivery time and shipping.** Captions that mention "4 to 7 days", "shipping ₹79, free over ₹699" or "wrap ₹99" must match the Owner view. Check them before posting. **Last order date:** use `LAST-ORDER-IG` only after you have the tested date (see PLAN.md).
 
 ---
 
-### 1117-IG · Reel 02 · pouring
-```text
-Watch a candle become a candle. 🕯️
-
-Melt. Colour. Scent. Wick. Pour. Then the hardest part: we wait.
-
-Every BUD & THINGS candle is hand-poured by me, Ashi, in small batches in Greater Noida. The shop opens Friday 20 November.
-
-Save this to see it open. Which scent should I pour next? Tell me below.
-
-#budandthings #byashi #candlemaking #handpouredcandles #makersgram
-```
-
-### 1118-IG · Carousel · first pour
-```text
-What's in the first pour? Here it is, from ₹99.
-
-Moulded candles from ₹99 · Tealight packs of 6 ₹149 · Jesmonite dishes ₹199 · Trays ₹229 · Dessert Jar ₹249 · Glass candles ₹329 · Murphy candles ₹449 to ₹549.
-
-All made by hand, in small batches. When something is gone, it's gone until the next pour.
-
-Opens Friday 20 November. Swipe, then tell me your favourite.
-
-#budandthings #byashi #handpouredcandles #jesmonite #giftideas
-```
-Slides: 1 template 04 (cover "Opening 20 Nov") · 2 template 03 (candles) · 3 template 03 (objects) · 4 template 01 (one hero product) · 5 "Link in bio" quote.
-
-### 1119-IG · Single image · tomorrow
-```text
-Tomorrow. 🤍
-
-BUD & THINGS opens on Friday 20 November. Hand-poured candles and Jesmonite objects, made in small batches, wrapped and ready to give.
-
-Set a reminder, and save the shop's WhatsApp number to see the daily Status. Kal milte hain.
-
-#budandthings #byashi #handpouredcandles #jesmonite #giftideas
-```
-
-### 1120-IG · Reel 01 · launch
-```text
-The shop is open. 🕯️
-
-BUD & THINGS by Ashi: hand-poured candles and Jesmonite objects, made in small batches and ready to give. Prices start at ₹99.
-
-Everything is made by hand, so there are only a few of each. Link in bio.
-
-Which one would you light first? Tell me below.
-
-#budandthings #byashi #handpouredcandles #jesmonite #giftideas
-```
-
-### 1121-IG · Reel 04 · lighting
+### LIGHTING-IG · Reel 04 · lighting
 ```text
 The best second of any candle. 🕯️
 
@@ -71,32 +20,7 @@ Save this for your next candle night. Link in bio.
 #budandthings #byashi #candlecare #handpouredcandles #candlelover
 ```
 
-### 1123-IG · Carousel · mood
-```text
-Which candle is your mood tonight?
-
-Coffee · Vanilla · Rose · Nargis · White Oud · Berries. Swipe to see each.
-
-Not sure? Comment a number and I'll tell you which one I'd pick for you. Aapka mood, hamari pasand. 😄
-
-(Stock changes as I pour, so check the site for what is available today.)
-
-#budandthings #byashi #scentedcandles #handpouredcandles #giftideas
-```
-Slides: 1 quote cover · 2 to 7 template 01, one scent each. Use only products in stock.
-
-### 1124-IG · Single image · Kartik Purnima and Gurpurab
-```text
-Light a small light tonight. 🪔
-
-Wishing everyone celebrating Kartik Purnima, Dev Deepawali and Gurpurab a warm, bright day.
-
-A pack of six tealights is ₹149. Light one on a dish by the window. Diwali ke baad bhi roshni chalti rahe.
-
-#budandthings #byashi #kartikpurnima #devdeepawali #festivelights
-```
-
-### 1125-IG · Reel 06 · Jesmonite
+### JESMONITE-REEL-IG · Reel 06 · Jesmonite
 ```text
 A dish, made from powder and liquid.
 
@@ -107,7 +31,7 @@ Not for food. Made for the small things you put down at the end of the day. What
 #budandthings #byashi #jesmonite #trinkettray #handmadehome
 ```
 
-### 1126-IG · Carousel · care
+### CARE-IG · Carousel · care
 ```text
 How to burn a candle properly. Save this. 🕯️
 
@@ -123,20 +47,7 @@ Questions? Ask in the comments, I read them all.
 ```
 Slides: 1 template 02 cover (title) · 2 to 5 one step each (template 02) · last "Save this".
 
-### 1127-IG · Single image · honest pricing
-```text
-No countdown clocks here.
-
-The price is the price. If something is sold out, it says so. If it's a small batch, that's because I pour them one at a time.
-
-Ek simple si baat: pyaar se banaya, imaandari se becha.
-
-Today, shop what's here at budandthings.com (link in bio).
-
-#budandthings #byashi #supportsmallbusiness #handpouredcandles #giftideas
-```
-
-### 1128-IG · Reel 07 · ladoo candle
+### LADOO-IG · Reel 07 · ladoo candle
 ```text
 Mithai. But you light it. 🪔
 
@@ -147,7 +58,7 @@ A tiny gift for any festival or any friend. Tag the person who would try to eat 
 #budandthings #byashi #handpouredcandles #giftideas #festivegifting
 ```
 
-### 1130-IG · Carousel · gifts by budget
+### GIFT-BUDGET-IG · Carousel · gifts by budget
 ```text
 Gifts by budget, all made by hand.
 
@@ -164,7 +75,7 @@ Save this for the next birthday you forget. 😄
 ```
 Slides: 1 template 02 cover · 2 to 4 template 01 or 03.
 
-### 1201-IG · Reel 05 · Christmas gift guide
+### SECRET-SANTA-REEL-IG · Reel 05 · Christmas gift guide
 ```text
 Secret Santa under ₹300? Done. 🎁
 
@@ -175,7 +86,7 @@ Save this for your office Secret Santa, and tell me who you're gifting. Link in 
 #budandthings #byashi #secretsanta #christmasgifts #christmasgiftideas
 ```
 
-### 1202-IG · Carousel · Secret Santa under ₹200
+### SECRET-SANTA-LIST-IG · Carousel · Secret Santa under ₹200
 ```text
 Secret Santa under ₹200: five picks.
 
@@ -192,7 +103,7 @@ Small, thoughtful, easy to wrap. The best kind of Secret Santa gift. 🎅
 #budandthings #byashi #secretsanta #secretsantaideas #christmasgifts
 ```
 
-### 1203-IG · Reel 09 · pack an order
+### PACK-ORDER-IG · Reel 09 · pack an order
 ```text
 Pack an order with me. 📦
 
@@ -204,7 +115,7 @@ Link in bio, I'll pack yours too.
 ```
 (If you filmed a real order with permission, replace the second line with "Thank you to the customer who let me film this.")
 
-### 1204-IG · Single image · trays
+### TRAYS-IG · Single image · trays
 ```text
 Where the keys and rings land. 🗝️
 
@@ -215,7 +126,7 @@ A gift for the person who has everything but a place to put it.
 #budandthings #byashi #jesmonite #trinkettray #handmadehome
 ```
 
-### 1205-IG · Reel 03 · unboxing
+### GIFT-WRAP-IG · Reel 03 · unboxing
 ```text
 This is what arrives. 🎀
 
@@ -227,7 +138,7 @@ Sending one to someone? Link in bio. Your message goes in the note, and no price
 ```
 (Keep "no prices inside" only if that is what you do for gift orders.)
 
-### 1207-IG · Carousel · team gifting
+### TEAM-GIFTS-IG · Carousel · team gifting
 ```text
 Gifting the whole team?
 
@@ -239,7 +150,7 @@ I make everything by hand in small batches, so please tell me early. Message us 
 ```
 Confirm real capacity and lead times before posting.
 
-### 1208-IG · Single image · Daisy Pop
+### DAISY-POP-IG · Single image · Daisy Pop
 ```text
 Daisy Pop: a flower that lights. 🌼
 
@@ -251,7 +162,7 @@ One of a few. Check the site for today's stock.
 ```
 Check that Daisy Pop is in stock on the day.
 
-### 1209-IG · Reel 08 · scent by mood
+### SCENT-MOOD-IG · Reel 08 · scent by mood
 ```text
 What's your mood tonight? 🕯️
 
@@ -262,7 +173,7 @@ Coffee · Vanilla · Rose · White Oud · Nargis. Comment your number and I'll t
 #budandthings #byashi #scentedcandles #handpouredcandles #candlelover
 ```
 
-### 1210-IG · Carousel · customer love (real only)
+### CUSTOMER-LOVE-IG · Carousel · customer love (real only)
 ```text
 In your words. 🤍
 
@@ -272,9 +183,9 @@ Swipe. If you've ordered, I'd love to hear what you thought.
 
 #budandthings #byashi #thankyou #smallbusinessindia #handpouredcandles
 ```
-**Only if you have real messages with permission.** Fallback: `FB-C1` below.
+**Only if you have real messages with permission.** Fallback: `FAQ-IG` below.
 
-### 1211-IG · Single image · the note
+### NOTE-IG · Single image · the note
 ```text
 A note, in my handwriting. ✍️
 
@@ -285,7 +196,7 @@ Gift wrap is ₹99. We can send it straight to them. Link in bio.
 #budandthings #byashi #giftideas #handwrittennote #thoughtfulgifts
 ```
 
-### 1212-IG · Remix of Reel 02 · tealights
+### TEALIGHTS-IG · Remix of Reel 02 · tealights
 ```text
 Tealights are the smallest pour. 🕯️
 
@@ -296,18 +207,7 @@ Link in bio.
 #budandthings #byashi #tealights #handpouredcandles #candlemaking
 ```
 
-### 1214-IG · Single image · order early
-```text
-Order early for Christmas. 🎄
-
-Delivery takes 4 to 7 days, and everything here is made in small batches, so the earlier you order, the more time your gift has.
-
-Add the note and gift wrap at checkout. Link in bio.
-
-#budandthings #byashi #christmasgifts #giftideas #christmasgiftideas
-```
-
-### 1215-IG · Single image · Iced Latte
+### ICED-LATTE-IG · Single image · Iced Latte
 ```text
 Iced Latte: a candle that smells like coffee. ☕
 
@@ -319,7 +219,7 @@ Tell me in the comments: is your friend a latte, a cappuccino or a masala chai p
 ```
 Check stock on the day.
 
-### 1216-IG · Single image · gift cards
+### GIFT-CARDS-IG · Single image · gift cards
 ```text
 Can't choose? Give a gift card. 💌
 
@@ -331,18 +231,7 @@ Link in bio.
 ```
 Check the gift card page and how it is delivered before posting.
 
-### 1217-IG · Single image · tell me who it's for
-```text
-Tell me who it's for. 🎁
-
-Mum, a friend, your boss, a cousin who has everything. Comment or DM me who it's for and your budget, and I'll suggest something.
-
-Gift wrap is ₹99 and your note is included. Ek naam batao, baaki mujh par chhodo.
-
-#budandthings #byashi #giftideas #thoughtfulgifts #christmasgifts
-```
-
-### 1218-IG · Single image · Christmas table
+### XMAS-TABLE-IG · Single image · Christmas table
 ```text
 A Christmas table, in small lights. 🎄
 
@@ -353,16 +242,7 @@ Ek chhoti si roshni, bahut sa pyaar.
 #budandthings #byashi #christmasgifts #tealights #festivegifting
 ```
 
-### 1219-IG · Remix of Reel 04 · Christmas
-```text
-The best second of Christmas. 🕯️
-
-The match, the flame, the room going quiet. Light yours tonight, and remember: let the first burn reach the edges.
-
-#budandthings #byashi #christmasgifts #candlelover #handpouredcandles
-```
-
-### 1221-IG · Single image · solstice
+### SOLSTICE-IG · Single image · solstice
 ```text
 The longest night of the year. 🌙
 
@@ -373,7 +253,7 @@ Happy winter solstice.
 #budandthings #byashi #wintersolstice #tealights #handpouredcandles
 ```
 
-### 1222-IG · Carousel · Christmas table
+### XMAS-TABLE-3-IG · Carousel · Christmas table
 ```text
 Three ways to light a Christmas table. 🎄
 
@@ -386,19 +266,7 @@ Swipe for each. Which would you make?
 #budandthings #byashi #christmasgifts #christmasgiftideas #festivegifting
 ```
 
-### 1223-IG · Single image · New Year gifts
-```text
-New Year gifts, still possible. ✨
-
-Not everyone remembers a gift for 1 January. You do. Tealight packs from ₹149, dishes from ₹199, candles from ₹99.
-
-Link in bio.
-
-#budandthings #byashi #newyear2027 #newyearsgift #giftideas
-```
-Say nothing about delivery by a specific date unless confirmed.
-
-### 1224-IG · Reel remix · Christmas Eve
+### XMAS-EVE-IG · Reel remix · Christmas Eve
 ```text
 Light one tonight. 🕯️
 
@@ -407,7 +275,7 @@ Merry Christmas Eve from all of us at BUD & THINGS. May the night be warm, and t
 #budandthings #byashi #christmaseve #candlenight #handpouredcandles
 ```
 
-### 1225-IG · Single image · Christmas Day
+### XMAS-DAY-IG · Single image · Christmas Day
 ```text
 Merry Christmas. 🎄
 
@@ -417,7 +285,7 @@ Thank you for being here for the first weeks of BUD & THINGS. See you tomorrow, 
 ```
 No product push today.
 
-### 1226-IG · Single image · thank you
+### THANKS-IG · Single image · thank you
 ```text
 Thank you. 🤍
 
@@ -427,9 +295,9 @@ I'm so grateful. More small things coming in 2027.
 
 #budandthings #byashi #thankyou #smallbusinessindia #handpouredcandles
 ```
-**Only if true for you.** Fallback: `FB-C2` below. Add real numbers (orders, pours) only if you have them.
+**Only if true for you.** Fallback: `MAKER-NOTE-IG` below. Add real numbers (orders, pours) only if you have them.
 
-### 1228-IG · Reel 10 · New Year ritual
+### NY-RITUAL-IG · Reel 10 · New Year ritual
 ```text
 A tiny New Year ritual. 🕯️
 
@@ -440,7 +308,7 @@ Three tealights from a ₹149 pack of six, in a dish. That's all. Send this to s
 #budandthings #byashi #newyearritual #newyear2027 #tealights
 ```
 
-### 1229-IG · Carousel · the season in the studio
+### SEASON-IG · Carousel · the season in the studio
 ```text
 The season, in the studio. 🕯️
 
@@ -452,7 +320,7 @@ Pours, dishes, wrapping tables, handwritten notes. A few of the moments that mad
 ```
 Delete the bracketed line before posting.
 
-### 1230-IG · Single image · party gifts
+### PARTY-IG · Single image · party gifts
 ```text
 Party host gift? Start at ₹99. 🎉
 
@@ -463,7 +331,7 @@ Link in bio.
 #budandthings #byashi #newyear2027 #giftideas #thoughtfulgifts
 ```
 
-### 1231-IG · Reel remix · New Year's Eve
+### NYE-IG · Reel remix · New Year's Eve
 ```text
 Light one for the year ahead. ✨
 
@@ -474,9 +342,34 @@ Thank you for this first season of BUD & THINGS. Happy New Year, from my table t
 
 ---
 
-## First-9 grid captions (no launch date in them, safe whenever the shop opens)
+## Profile and pinned posts
 
-### S01-IG · Carousel · why BUD
+### POUR-IG · Reel · pouring
+```text
+Watch a candle become a candle. 🕯️
+
+Melt. Colour. Scent. Wick. Pour. Then the hardest part: we wait.
+
+Every BUD & THINGS candle is hand-poured in small batches in Greater Noida.
+
+Save this for your next candle night. Which scent should we pour next? Tell me below.
+
+#budandthings #byashi #candlemaking #handpouredcandles #satisfyingvideos
+```
+
+### LAST-ORDER-IG · Single image · last order date (fill the date, then post)
+```text
+Order by {LAST_ORDER_DATE} for Christmas. 🎄
+
+We pack by hand and send with care. Order by {LAST_ORDER_DATE} and your gift should reach you before Christmas (delivery takes 4 to 7 days). After that, gift cards are the easy answer.
+
+Add your note and gift wrap at checkout. Link in bio.
+
+#budandthings #byashi #christmasgifts #giftideas #festivegifting
+```
+**Replace `{LAST_ORDER_DATE}` (twice) with the date you tested, before posting.** Do not post it until you have a tested date. The checker blocks this file if the placeholder is still in a block other than this one.
+
+### OUR-STORY-IG · Carousel · why BUD
 ```text
 Why BUD? 🌱
 
@@ -484,26 +377,13 @@ A bud is something small that's just beginning to grow. "& Things" keeps the doo
 
 We're starting small: hand-poured candles and Jesmonite objects, made in small batches by me, Ashi, in Greater Noida. Made with thought, given with feeling.
 
-Follow along while the shop gets ready. Link in bio to join the list.
+The shop is open at budandthings.com. Link in bio.
 
 #budandthings #byashi #handpouredcandles #jesmonite #greaternoida
 ```
-Slides: 1 template 02 cover ("Why *BUD*?") · 2 "A bud is a small beginning" · 3 "& Things: room to grow" · 4 "Candles and Jesmonite, to start" · 5 template 04 ("Opening soon").
+Slides: 1 template 02 cover ("Why *BUD*?") · 2 "A bud is a small beginning" · 3 "& Things: room to grow" · 4 "Candles and Jesmonite, to start" · 5 template 04 ("Now open").
 
-### S02-IG · Reel 02 · pouring
-```text
-Watch a candle become a candle. 🕯️
-
-Melt. Colour. Scent. Wick. Pour. Then the hardest part: we wait.
-
-Every BUD & THINGS candle is hand-poured by me in small batches in Greater Noida. Save this, and follow to see the shop open.
-
-Which scent should I pour next? Tell me below.
-
-#budandthings #byashi #candlemaking #handpouredcandles #satisfyingvideos
-```
-
-### S03-IG · Single image · Vanilla Gold
+### VANILLA-GOLD-IG · Single image · Vanilla Gold
 ```text
 Vanilla Gold. 🤍
 
@@ -515,9 +395,9 @@ Made in small batches, so there are only a few. Link in bio.
 ```
 Check Vanilla Gold is in stock on the day; if it is not, use another in-stock glass candle.
 
-### S04-IG · Carousel · the price ladder
+### LADDER-IG · Carousel · the price ladder
 ```text
-What's in the first pour? From ₹99.
+What can you get at BUD & THINGS? From ₹99.
 
 Moulded candles from ₹99 · Tealight packs of 6 ₹149 · Jesmonite dishes ₹199 · Trays ₹229 · Dessert Jar ₹249 · Glass candles ₹329 · Murphy candles ₹449 to ₹549.
 
@@ -529,7 +409,7 @@ Slides: 1 template 04 · 2 template 03 (candles) · 3 template 03 (objects) · 4
 
 ## December additions: new products and "how to order" (prices as on the site on 4 Dec 2026)
 
-### N01-IG · Single image or Reel · Christmas Tree candle
+### XMAS-TREE-IG · Single image or Reel · Christmas Tree candle
 ```text
 A Christmas tree you can light. 🎄
 
@@ -540,7 +420,7 @@ A hand-moulded Christmas tree candle in green, white oud scent. A little somethi
 #budandthings #byashi #christmasgifts #secretsanta #handmadegifts
 ```
 
-### N02-IG · Carousel · gift sets
+### GIFT-SETS-IG · Carousel · gift sets
 ```text
 Gifts that come in threes. 🎁
 
@@ -554,7 +434,7 @@ Pick a set, add your note at checkout. Shipping is ₹79, and free over ₹699. 
 ```
 Check the shipping figures in the Owner view before posting.
 
-### N03-IG · Reel or image · Teddy
+### TEDDY-IG · Reel or image · Teddy
 ```text
 Meet Teddy. 🧸
 
@@ -566,7 +446,7 @@ Check the site for the price. Link in bio.
 ```
 The price on the catalogue (₹99) and in the product sheet (₹129) differ, so this caption does not quote it. Confirm and add it.
 
-### N04-IG · Single image · Paint Your Starfish
+### STARFISH-IG · Single image · Paint Your Starfish
 ```text
 Paint your own starfish. 🎨
 
@@ -577,7 +457,7 @@ Link in bio.
 #budandthings #byashi #diygifts #giftideas #paintingtime
 ```
 
-### N05-IG · Single image or carousel · How to order (pin this one)
+### HOW-TO-ORDER-IG · Single image or carousel · How to order (pin this one)
 ```text
 How to order from BUD & THINGS, in 4 steps. 🤍
 
@@ -594,7 +474,7 @@ Check the delivery time, shipping and payment methods in the Owner view first.
 
 ## Fallbacks for Customer Love slots
 
-### FB-C1 · Carousel · "Questions I get most"
+### FAQ-IG · Carousel · "Questions I get most"
 ```text
 Questions I get most. ❓
 
@@ -605,7 +485,7 @@ Got a question? Drop it below and I'll add it to the next one.
 #budandthings #byashi #candlecare #smallbusinessindia #handpouredcandles
 ```
 
-### FB-C2 · Single image · Maker's note
+### MAKER-NOTE-IG · Single image · Maker's note
 ```text
 A small note from my table. ✍️
 
