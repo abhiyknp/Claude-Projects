@@ -1343,11 +1343,11 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .ft-spark:hover,.ft-spark:focus-visible{background:rgba(214,163,74,.18)}
 .ft-spark svg{transition:transform .5s ease}.ft-spark.spin svg{transform:rotate(180deg) scale(1.15)}
 /* masonry: cards stack in columns, each as tall as its photo */
-.grid:has(> .card){display:block;column-count:4;column-gap:22px}
-.grid:has(> .card) > .card{break-inside:avoid;margin:0 0 28px;display:flex;flex-direction:column}
-.grid:has(> .card) > .card > .tile{aspect-ratio:1/1}
-@media (max-width:1000px){.grid:has(> .card){column-count:3}}
-@media (max-width:700px){.grid:has(> .card){column-count:2;column-gap:10px}.grid:has(> .card) > .card{margin-bottom:12px}}
+#app:has(.gh-hero) .grid:has(> .card){display:block;column-count:4;column-gap:22px}
+#app:has(.gh-hero) .grid:has(> .card) > .card{break-inside:avoid;margin:0 0 28px;display:flex;flex-direction:column}
+#app:has(.gh-hero) .grid:has(> .card) > .card > .tile{aspect-ratio:1/1}
+@media (max-width:1000px){#app:has(.gh-hero) .grid:has(> .card){column-count:3}}
+@media (max-width:700px){#app:has(.gh-hero) .grid:has(> .card){column-count:2;column-gap:10px}#app:has(.gh-hero) .grid:has(> .card) > .card{margin-bottom:12px}}
 </style>
 
 <div class="proto" role="region" aria-label="Preview controls">
@@ -5957,7 +5957,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document
 
 // photos are shown whole. When a photo is a different shape from its frame, the frame gets a soft blur of the same photo behind it.
 document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const f = im.closest('.tile, .gh-ph'); if (!f || !im.naturalWidth) return;
-  if (f.matches('.card > .tile') && !im.classList.contains('hover-ph')) { const r = im.naturalWidth / im.naturalHeight; f.style.aspectRatio = String(Math.min(1.35, Math.max(0.72, r))); } // masonry: the card is as tall as its photo (within limits)
+  if (f.matches('.card > .tile') && f.closest('#app') && f.closest('#app').querySelector('.gh-hero') && !im.classList.contains('hover-ph')) { const r = im.naturalWidth / im.naturalHeight; f.style.aspectRatio = String(Math.min(1.35, Math.max(0.72, r))); } // masonry: the card is as tall as its photo (within limits)
   const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) return; const a = im.naturalWidth / im.naturalHeight, b = fr.width / fr.height;
   if (Math.abs(a - b) / b > 0.04) { f.style.setProperty('--ph', 'url("' + im.currentSrc.replace(/"/g, '%22') + '")'); f.classList.add('lb'); } }, true);
 
