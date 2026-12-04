@@ -4454,7 +4454,7 @@ function profileBox() {
     <form data-form="profile" class="form" novalidate>
       <span class="field"><label for="pf-name">Full name</label><input id="pf-name" autocomplete="name" maxlength="80" value="${esc(P.name ?? pf.name)}"></span>
       <span class="field"><label for="pf-phone">Mobile number <span class="hint">for delivery</span></label>${pfx('pf-phone', P.err && P.err.phone ? 'aria-invalid="true"' : '', P.phone ?? pf.phone)}</span>
-      <span class="field full"><label for="pf-email">Email <span class="hint">your sign-in</span></label><input id="pf-email" value="${esc(S.account.email)}" disabled aria-describedby="pf-email-note"><span class="hint" id="pf-email-note">You sign in with this email, and your orders and Bud Points are kept under it, so it can’t be edited here. To change it, <a href="#help">write to us</a>.</span></span>
+      <span class="field full"><label for="pf-email">Email <span class="hint">your sign-in</span></label><span style="display:flex;gap:8px;flex-wrap:wrap"><input id="pf-email" value="${esc(S.account.email)}" disabled aria-describedby="pf-email-note" style="flex:1 1 240px;min-width:0"><button class="btn small ghost" type="button" data-act="em-open">Change email</button></span><span class="hint" id="pf-email-note">You sign in with this email, and your orders and Bud Points are kept under it. To change it, we send a code to the new address first. Then your orders and points move over.</span></span>
       <div class="full"><strong>Saved addresses</strong>${pf.addresses.length ? `<ul class="order-list" style="margin-top:8px">${pf.addresses.map((a, i) => `<li><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 240px"><strong>${esc(a.label || (i ? 'Address ' + (i + 1) : 'Home'))}</strong>${i === 0 ? ' <span class="pill">Usual</span>' : ''}<br><span class="muted">${esc(addrLine(a))}, ${esc(a.state)}</span></span>${i ? `<button class="linkbtn" type="button" data-act="addr-first" data-i="${i}">Make usual</button>` : ''}<button class="linkbtn" type="button" data-act="addr-del" data-i="${i}">Remove</button></span></li>`).join('')}</ul>` : '<p class="muted">None yet. They are saved when you order, or add one below.</p>'}</div>
       ${pf.addresses.length < 5 ? `<details class="full"${P.err && P.err.addr ? ' open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Add an address</summary><div class="form" style="padding:0">
         <span class="field"><label for="pf-a-label">Label <span class="hint">Home, Work…</span></label><input id="pf-a-label" maxlength="30" value="${esc(P.a_label || '')}"></span>
@@ -4467,7 +4467,21 @@ function profileBox() {
         <p class="muted" style="margin:4px 0 8px">Order updates always go to ${esc(S.account.email)}.${chans.length ? ' You can add:' : ''}</p>
         ${chans.map(([k, l]) => `<label class="check"><input type="checkbox" id="pf-${k}" ${(P.prefs ? P.prefs[k] : pf.prefs[k]) ? 'checked' : ''}> ${l}</label>`).join('')}</fieldset>
       ${P.err && P.err.msg ? `<span class="err full" role="alert">${esc(P.err.msg)}</span>` : ''}
-      <span class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">${P.busy ? 'Saving…' : 'Save my details'}</button>${P.saved ? '<span class="ok-text" role="status">Saved.</span>' : ''}<button class="btn ghost" type="button" data-act="prof-export">Download my data</button><button class="btn ghost" type="button" data-act="prof-clear">Clear my saved details</button></span></form>`;
+      <span class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">${P.busy ? 'Saving…' : 'Save my details'}</button>${P.saved ? '<span class="ok-text" role="status">Saved.</span>' : ''}<button class="btn ghost" type="button" data-act="prof-export">Download my data</button><button class="btn ghost" type="button" data-act="prof-clear">Clear my saved details</button></span></form>${emailChangeBox()}`;
+}
+// change the sign-in email: the new address first, then the code we send to it; nothing moves until the code is right
+function emailChangeBox() {
+  const C = UI.chg; if (!C) return '';
+  const err = C.err ? `<span class="err" id="em-err" role="alert">${esc(C.err)}</span>` : '';
+  return `<form data-form="email-change" class="form adm-card" style="margin-top:24px;grid-template-columns:1fr" novalidate><h3 style="font-size:24px">Change your email</h3>
+    ${C.step === 'new' ? `<p class="muted">We will send a 6-digit code to the new address. Your orders and Bud Points move to it only after you enter the code.</p>
+      <span class="field"><label for="em-new">New email</label><input id="em-new" type="email" autocomplete="email" value="${esc(C.email || '')}" ${C.err ? 'aria-invalid="true" aria-describedby="em-err"' : ''}></span>${err}
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">${C.busy ? 'Sending…' : 'Send code'}</button><button class="btn ghost" type="button" data-act="em-cancel">Cancel</button></span>`
+    : `<p>We sent a code to <strong>${esc(C.email)}</strong>. <button class="linkbtn" type="button" data-act="em-back">Use a different email</button></p>
+      ${C.demo ? `<div class="status" role="status">Preview: no email is sent. Your code is <strong class="num">${esc(C.demo)}</strong>.</div>` : ''}
+      <span class="field"><label for="em-code">Code from the email</label><input id="em-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" ${C.err ? 'aria-invalid="true" aria-describedby="em-err"' : ''}></span>${err}
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">${C.busy ? 'Checking…' : 'Confirm new email'}</button><button class="btn ghost" type="button" data-act="em-cancel">Cancel</button></span>`}
+  </form>`;
 }
 function signInBox(next) {
   const A = UI.acct;
@@ -5214,6 +5228,9 @@ document.addEventListener('click', (e) => {
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
     case 'combo-add': { let n = 0; d.skus.split(',').forEach((sku) => { if (skuMap[sku] && addToCart(sku, 1, { quiet: true, source: 'combo' })) n++; }); if (n) { showAdded({ text: `The set (${n} piece${n > 1 ? 's' : ''})` }); renderChrome(); renderOverlay(); track('combo_add', { items: n }); } break; }
     case 'acct-change': UI.acct = { email: UI.acct.email, next: UI.acct.next }; render(); $('#acct-email')?.focus(); break;
+    case 'em-open': UI.chg = { step: 'new', email: '' }; render(); $('#em-new')?.focus(); $('#em-new')?.scrollIntoView({ block: 'center' }); break;
+    case 'em-cancel': UI.chg = null; render(); break;
+    case 'em-back': UI.chg = { step: 'new', email: UI.chg.email }; render(); $('#em-new')?.focus(); break;
     case 'acct-resend': acctSend(UI.acct.email, UI.acct.next); break;
     case 'use-addr': { const a = UI.prof && UI.prof.addresses[+d.i]; if (a) { UI.co.address = Object.assign({}, a); UI.co.errors = {}; render(); } break; }
     case 'addr-del': case 'addr-first': { const pf = UI.prof; if (!pf || !pf.addresses[+d.i]) break; const list = pf.addresses.slice(); const [addr] = list.splice(+d.i, 1); if (addr === undefined) break;
@@ -5655,6 +5672,23 @@ document.addEventListener('submit', (e) => {
     saveProfile({ name: P.name, phone: ph, addresses, prefs }).then(() => { UI.profForm = { saved: true }; track('profile_save', {}); render(); }, (err) => { UI.profForm = Object.assign(P, { busy: false, err: { msg: /bad_profile:address/.test(err.message) ? 'That address doesn’t look right. Check the PIN code and state.' : /sign_in/.test(err.message) ? 'Please sign in again.' : 'We couldn’t save just now (' + err.message + ').' } }); render(); });
     return; }
   if (kind === 'acct-email') { const em = $('#acct-email').value.trim().toLowerCase(); if (!isEmail(em)) { UI.acct = { email: em, next: f.dataset.next, err: 'Enter an email like name@example.com.' }; render(); $('#acct-email')?.focus(); return; } if (!$('#acct-agree') || !$('#acct-agree').checked) { UI.acct = { email: em, next: f.dataset.next, err: 'Please tick the box to agree to the terms and privacy policy.' }; render(); $('#acct-agree')?.focus(); return; } acctSend(em, f.dataset.next); return; }
+  if (kind === 'email-change') { const C = UI.chg; if (!C || !S.account) return;
+    const fail = (m) => { C.busy = false; C.err = m; render(); $(C.step === 'new' ? '#em-new' : '#em-code')?.focus(); };
+    if (C.step === 'new') {
+      const ne = $('#em-new').value.trim().toLowerCase(); C.email = ne;
+      if (!isEmail(ne)) return fail('Enter a full email address, like name@example.com.');
+      if (ne === String(S.account.email).toLowerCase()) return fail('That is already your sign-in email.');
+      if (!BTDB.on) { C.step = 'code'; C.err = ''; C.demo = String(100000 + Math.floor(Math.random() * 900000)); render(); $('#em-code')?.focus(); return; }
+      C.busy = true; C.err = ''; render();
+      BTDB.startEmailChange(ne).then(() => { C.busy = false; C.step = 'code'; render(); $('#em-code')?.focus(); },
+        (e) => fail(/sign_in/.test(e.message) ? 'Your sign-in has ended. Please sign in again.' : /already|registered|exists/i.test(e.message) ? 'That email already has an account. Sign in with it instead, or use another email.' : /rate|too many|seconds/i.test(e.message) ? 'Please wait a minute before asking for another code.' : 'We could not send a code to that address. Check it and try again.'));
+      return; }
+    const code = $('#em-code').value.replace(/\D/g, ''); if (code.length < 6 || code.length > 10) return fail('Enter the code from the email.');
+    const finish = (ne) => { S.account.email = ne; save(); coClear(); UI.chg = null; UI.prof = null; UI.mine = null; UI.profForm = null; track('email_changed', {}); say('Your email is now ' + ne + '. Your orders and Bud Points are under it.'); render(); };
+    if (!BTDB.on) { if (code !== C.demo) return fail('That code doesn’t match. Check it and try again.'); finish(C.email); return; }
+    C.busy = true; C.err = ''; render();
+    BTDB.confirmEmailChange(C.email, code).then((r) => { if (r.done) finish(r.email); else fail('We could not finish the change here. Please write to us and we will change it for you.'); }, () => fail('That code didn’t work or has expired. Check it, or use a different email to get a new one.'));
+    return; }
   if (kind === 'acct-code') { const A = UI.acct; const code = $('#acct-code').value.replace(/\D/g, ''); if (code.length < 6 || code.length > 10) { A.err = 'Enter the code from the email.'; render(); $('#acct-code')?.focus(); return; }
     if (!BTDB.on) { if (code === A.demo) acctIn(A.email, f.dataset.next); else { A.err = 'That code doesn’t match. Check it and try again.'; render(); $('#acct-code')?.focus(); } return; }
     A.busy = true; render(); BTDB.verifyEmailCode(A.email, code).then(() => acctIn(A.email, f.dataset.next), () => { A.busy = false; A.err = 'That code didn’t work or has expired. Check it, or send a new one.'; render(); $('#acct-code')?.focus(); });

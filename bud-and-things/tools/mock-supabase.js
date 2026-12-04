@@ -15,6 +15,8 @@ const TOKENS = { aal1: jwt('aal1'), aal2: jwt('aal2') };
 const custJwt = (email) => ['x', Buffer.from(JSON.stringify({ email, role: 'authenticated', customer: true })).toString('base64url'), 'sig'].join('.');
 const custOf = (auth) => { try { const p = JSON.parse(Buffer.from(auth.replace(/^Bearer /, '').split('.')[1], 'base64url').toString()); return p.customer ? String(p.email).toLowerCase() : null; } catch (e) { return null; } };
 const CUST_CODE = '111111';
+const PENDING_EMAIL = {};
+function moveEmail(o, n) { T.orders.forEach((x) => { if (String(x.data.email || '').toLowerCase() === o) { x.data.email = n; if (x.data.contact) x.data.contact.email = n; } }); (T.points_log || []).forEach((x) => { if (x.email === o) x.email = n; }); (T.profiles || []).forEach((x) => { if (x.email === o) x.email = n; }); }
 const custSession = (email) => ({ access_token: custJwt(email), refresh_token: 'r.' + Buffer.from(email).toString('base64url'), expires_in: 3600, token_type: 'bearer', user: { email } });
 const PAYLAG = {};
 const TWO_STEP = process.env.TWO_STEP === '1'; // matches ownerTwoStep in config.js; off until launch
@@ -162,13 +164,16 @@ function eventStats(days) {
     views: count(e.filter((x) => x.name === 'product_view'), (x) => x.data.id), adds: count(e.filter((x) => x.name === 'add_to_cart'), (x) => x.data.sku), pages: count(e.filter((x) => x.name === 'page_view'), (x) => x.page || 'home'), detail };
 }
 http.createServer((req, res) => {
-  if (req.method === 'OPTIONS') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE', 'Access-Control-Allow-Headers': 'apikey,authorization,content-type,prefer,x-upsert' }); return res.end(); }
+  if (req.method === 'OPTIONS') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE', 'Access-Control-Allow-Headers': 'apikey,authorization,content-type,prefer,x-upsert' }); return res.end(); }
   const chunks = []; req.on('data', (c) => chunks.push(c)); req.on('end', () => {
     const raw = Buffer.concat(chunks); const u = new URL(req.url, 'http://x'); const q = u.searchParams;
     const auth = req.headers.authorization || ''; const own = auth === 'Bearer ' + TOKENS.aal2 || (!TWO_STEP && auth === 'Bearer ' + TOKENS.aal1); const signedIn = own || auth === 'Bearer ' + TOKENS.aal1;
     const json = () => (raw.length ? JSON.parse(raw.toString()) : null);
     try {
       if (u.pathname === '/auth/v1/otp') { const b = json(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email || '') ? send(res, 200, {}) : send(res, 400, { msg: 'Unable to validate email address' }); }
+      // email change: PUT /auth/v1/user starts it (a code goes to the new address); verify type email_change finishes it and moves the customer's data, as move_customer_email does
+      if (u.pathname === '/auth/v1/user' && req.method === 'PUT') { const em = custOf(auth); if (!em) return send(res, 401, { msg: 'Invalid token' }); const b = json(); const ne = String(b.email || '').toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ne)) return send(res, 422, { msg: 'Unable to validate email address: invalid format' }); if (ne === 'taken@example.com') return send(res, 422, { msg: 'A user with this email address has already been registered' }); PENDING_EMAIL[em] = ne; return send(res, 200, { email: em, new_email: ne }); }
+      if (u.pathname === '/auth/v1/verify' && json().type === 'email_change') { const b = json(); const ne = String(b.email).toLowerCase(); const old = Object.keys(PENDING_EMAIL).find((k) => PENDING_EMAIL[k] === ne); if (b.token !== CUST_CODE || !old) return send(res, 403, { msg: 'Token has expired or is invalid' }); delete PENDING_EMAIL[old]; moveEmail(old, ne); return send(res, 200, custSession(ne)); }
       if (u.pathname === '/auth/v1/verify') { const b = json(); return b.token === CUST_CODE ? send(res, 200, custSession(String(b.email).toLowerCase())) : send(res, 403, { msg: 'Token has expired or is invalid' }); }
       if (u.pathname === '/auth/v1/logout') return send(res, 204);
       if (u.pathname === '/auth/v1/token' && q.get('grant_type') === 'refresh_token') { const b = json(); try { return send(res, 200, custSession(Buffer.from(String(b.refresh_token).slice(2), 'base64url').toString())); } catch (e) { return send(res, 400, { error: 'invalid_grant' }); } }

@@ -27,6 +27,7 @@ Never write a secret's value in this file. Names only.
 | 2026-11-16 | `_shared/util.ts`: requests with no visitor address now use their own, stricter limit bucket | Redeploy `pay` and `delivery` |
 | 2026-11-22 | Live shipping rates and automatic courier booking: new `ship_quotes` table and `place_order` changes in `schema.sql`; new `_shared/shiprocket.ts`, `delivery` action `quote`, `pay` books after payment | Run `supabase/live-shipping.sql` (or `schema.sql` again), then redeploy `pay` and `delivery`. The switches (`shipAuto`, `autoBook`) stay off until tested. See `supabase/README.md`, "Live shipping rates" |
 | 2026-11-17 | Owner two-step on: `ownerTwoStep: true` (site) and `owner_two_step()` returns `true` (`schema.sql`) | Done 2026-11-17 (owner-reported): code scanned, `owner_two_step()` returns `true`, sign-in tested |
+| 2026-12-04 | Change sign-in email: `move_customer_email` trigger on `auth.users` (`schema.sql`, `change-email-2026-12-04.sql`) | Owner: run `change-email-2026-12-04.sql`; switch Secure email change OFF; edit the Change Email Address template to show `{{ .Token }}` (see `supabase/README.md`, "Changing the sign-in email") |
 
 ## Status of those two changes (2026-11-16)
 - `orders_awb` index: **not yet run.** Optional; it only speeds up the courier tracking lookup once there are many orders. Safe to run any time: `create index if not exists orders_awb on orders ((data -> 'parcel' ->> 'awb'));`
