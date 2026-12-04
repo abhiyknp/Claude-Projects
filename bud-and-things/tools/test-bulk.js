@@ -1,0 +1,70 @@
+// The Bulk page: no WhatsApp anywhere, the form holds to the owner's minimum and lead time, a good enquiry is saved (and emails are
+// queued), and the owner sees it in Owner view → Enquiries and moves it along. Needs a preview server (tools/preview.sh).
+const { spawn } = require('child_process'); const path = require('path');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+const DB = 'http://localhost:54321';
+(async () => {
+  const mock = spawn('node', [path.join(__dirname, 'mock-supabase.js')], { stdio: 'ignore' });
+  await new Promise((r) => setTimeout(r, 1500));
+  const b = await chromium.launch(); let fails = 0; const errs = [];
+  const ok = (l, c, extra) => { console.log(l, c ? 'ok' : 'FAIL' + (extra ? ' (' + extra + ')' : '')); if (!c) fails++; };
+  const url = process.env.BT_URL || 'http://localhost:8765/page.html';
+  const CFG = "window.BT_CONFIG = { supabase: { url: '" + DB + "', anonKey: 'anon' } };";
+  const tok = (await (await fetch(DB + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'anon' }, body: JSON.stringify({ email: 'hello@budandthings.com', password: 'demo' }) })).json()).access_token;
+  const H = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, apikey: 'anon', Prefer: 'resolution=merge-duplicates' };
+  const post = (t, rows) => fetch(DB + '/rest/v1/' + t, { method: 'POST', headers: H, body: JSON.stringify(rows) });
+  const html = require('fs').readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8');
+  const pieces = html.split('\n').filter((l) => /^\s*\{"id": "bnt-prd-/.test(l)).map((l) => JSON.parse(l.trim().replace(/,$/, '')));
+  await post('products', pieces.map((x, i) => { const d = { ...x }; delete d.id; return { id: x.id, data: d, sort: i * 10, live: true }; }));
+  await post('stock', pieces.flatMap((x) => (x.variants || []).map((v) => ({ sku: v.sku, qty: 50 }))));
+  await post('settings', [{ key: 'comingSoon', value: false }, { key: 'email', value: 'hello@budandthings.com' }, { key: 'instagram', value: 'budandthings' }, { key: 'whatsapp', value: '9876543210' }]);
+  const rows = async () => (await (await fetch(DB + '/rest/v1/enquiries?select=*', { headers: { Authorization: 'Bearer ' + tok, apikey: 'anon' } })).json());
+  const iso = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const newCtx = async (o) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...(o || {}) }); await c.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CFG })); await c.addInitScript(() => { try { localStorage.setItem('bt-welcome-seen', '1'); localStorage.setItem('bt-adm-mode', 'simple'); } catch (e) { /* ok */ } }); return c; };
+  const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) { const el = p.locator('#bk-' + k); if (k === 'type' || k === 'card') await el.selectOption({ label: v }); else await el.fill(String(v)); } };
+  try {
+    let c = await newCtx(); let p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(url + '#bulk'); await p.waitForTimeout(4500);
+    const t = await p.evaluate(() => ({ text: document.querySelector('#app').innerText, wa: !!document.querySelector('#app a[href*="wa.me"], #app a[href*="whatsapp"]'), side: document.documentElement.scrollWidth > innerWidth + 1, min: !!document.getElementById('bulk-form'), facts: document.querySelector('.bk-facts') && document.querySelector('.bk-facts').innerText }));
+    ok('the Bulk page has no WhatsApp text or link (even with a WhatsApp number saved)', !/whatsapp/i.test(t.text) && !t.wa, (t.text.match(/.{0,40}whatsapp.{0,40}/i) || [''])[0]);
+    ok('it shows the minimum and the lead time from Settings (50 pieces, 30 days)', /From 50 pieces/.test(t.facts || '') && /30 days lead time/.test(t.facts || ''), t.facts);
+    ok('no sideways scroll at 390 px', !t.side);
+    ok('the Email us and Instagram buttons are there', (await p.locator('.bk-contact a').count()) === 2);
+    const good = { name: 'Asha Rao', company: 'Rao & Co', email: 'Asha@Example.com', phone: '9876543210', type: 'Corporate gifts', qty: 60, date: iso(40), budget: 499, city: 'Noida', pin: '201318', card: 'A printed note', msg: 'Diwali hampers for the office.' };
+    await fill(p, { ...good, email: 'nope' }); await p.click('#bulk-form button[type=submit]'); await p.waitForTimeout(300);
+    ok('a bad email is refused', /email we should reply to/i.test(await p.locator('#bulk-form .err').innerText().catch(() => '')));
+    await fill(p, { ...good, qty: 10 }); await p.click('#bulk-form button[type=submit]'); await p.waitForTimeout(300);
+    ok('under the minimum is refused with the number', /50 pieces or more/.test(await p.locator('#bulk-form .err').innerText().catch(() => '')));
+    await fill(p, { ...good, date: iso(10) }); await p.click('#bulk-form button[type=submit]'); await p.waitForTimeout(300);
+    ok('a date inside the lead time is refused', /at least 30 days/.test(await p.locator('#bulk-form .err').innerText().catch(() => '')));
+    ok('nothing was saved by the refused tries', (await rows()).length === 0);
+    await fill(p, good); await p.click('#bulk-form button[type=submit]'); await p.waitForTimeout(1500);
+    const saved = await rows();
+    ok('a good enquiry is saved as New, with the email tidied', saved.length === 1 && saved[0].status === 'New' && saved[0].email === 'asha@example.com' && saved[0].qty === 60 && saved[0].phone === '+919876543210' && saved[0].kind === 'Corporate gifts', JSON.stringify(saved[0] || {}).slice(0, 220));
+    const done = await p.locator('.bk-form').innerText();
+    if (process.env.DBG) console.log('DONE TEXT:', done);
+    ok('the page says thank you with the email and quantity, and promises a reply by email', /Thank you, Asha/.test(done) && /60 pieces/.test(done) && /asha@example\.com/.test(done) && /by email/.test(done));
+    ok('still no WhatsApp after sending', !/whatsapp/i.test(await p.locator('#app').innerText()));
+    await c.close();
+    // the owner
+    c = await newCtx(); const o = await c.newPage(); o.on('pageerror', (e) => errs.push(e.message));
+    await o.goto(url + '#admin'); await o.waitForTimeout(1200);
+    await o.fill('#own-email', 'hello@budandthings.com'); await o.fill('#own-pass', 'demo'); await o.click('form[data-form="owner-signin"] button[type=submit]'); await o.waitForTimeout(1800);
+    ok('the Start tab shows 1 new bulk enquiry', /1 new/.test(await o.locator('.adm-tiles').innerText()));
+    await o.click('[data-act="adm-tab"][data-v="enquiries"]'); await o.waitForTimeout(700);
+    const list = await o.locator('#app').innerText();
+    ok('the Enquiries tab lists it with the details', /Asha Rao/.test(list) && /Rao & Co/.test(list) && /60 pieces/.test(list) && /Noida 201318/.test(list) && /A printed note/.test(list));
+    ok('there is a Reply by email link to the sender', await o.locator('a.btn[href^="mailto:asha@example.com"]').count() === 1);
+    await o.fill('textarea[data-act="enq-note"]', 'Sent quote 12 Dec'); await o.locator('textarea[data-act="enq-note"]').blur(); await o.waitForTimeout(800);
+    await o.selectOption('select[data-act="enq-status"]', 'Quoted'); await o.waitForTimeout(800);
+    const after = (await rows())[0];
+    ok('the status and the note are saved', after.status === 'Quoted' && after.note === 'Sent quote 12 Dec', JSON.stringify({ s: after.status, n: after.note }));
+    await o.click('[data-act="enq-filter"][data-v="New"]'); await o.waitForTimeout(400);
+    ok('the New filter no longer shows it', !/Asha Rao/.test(await o.locator('#app').innerText()));
+    await o.click('[data-act="enq-filter"][data-v="Quoted"]'); await o.waitForTimeout(400);
+    ok('the Quoted filter does', /Asha Rao/.test(await o.locator('#app').innerText()));
+    ok('no page errors', errs.length === 0, errs.join(' | '));
+    await c.close();
+  } finally { await b.close(); mock.kill(); }
+  if (fails) process.exit(1); console.log('Bulk page checks passed.');
+})();
