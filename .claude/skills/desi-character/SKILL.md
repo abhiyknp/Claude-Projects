@@ -3,7 +3,7 @@ name: desi-character
 description: The BUD & THINGS desi mascot "Bindi" — one fixed, friendly Indian character in maroon and gold for Instagram Reels, festive banners, stories and packaging inserts. Use whenever making social posts, Reels ideas, image or video prompts, banners or inserts that should feature the brand character, so she looks the same every time.
 ---
 
-# Bindi — the BUD & THINGS character (DRAFT, owner to approve)
+# Bindi — the BUD & THINGS character (LOCKED by the owner 2026-12-04: do not change her look without the owner)
 
 One recurring character so every post feels like the same brand. She is a
 **brand illustration, not a real person**, and never stands in for Ashi or for a customer.
@@ -43,3 +43,6 @@ Save the first approved image as the reference and attach it to every later prom
 1. Ask which post/occasion, which real product, and the format (Reel 9:16, post 4:5, story 9:16, banner, insert).
 2. Write the caption/hook and her one line; write the image prompt from the template.
 3. Owner generates/approves; keep approved images in `bud-and-things/brand/character/`.
+
+## Occasion ideas (after Diwali)
+Christmas & Secret Santa · New Year (resolutions, "new year, new corner") · wedding season (favours, shagun with a candle) · Lohri / Makar Sankranti / Pongal (bonfire warmth, kite colours) · Republic Day (no flag misuse; just "made in India by hand") · Basant Panchami (yellow) · Valentine's & Galentine's · Women's Day (celebrate makers) · Holi (Holi Bloom dish, colour pours) · exam season / self-care · Mother's Day · housewarming and birthdays all year.
