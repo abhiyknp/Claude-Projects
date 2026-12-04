@@ -3,6 +3,8 @@ name: desi-character
 description: The BUD & THINGS desi mascot "Bindi" — one fixed, friendly Indian character in maroon and gold for Instagram Reels, festive banners, stories and packaging inserts. Use whenever making social posts, Reels ideas, image or video prompts, banners or inserts that should feature the brand character, so she looks the same every time.
 ---
 
+> **Name not final.** "Bindi" is a working name; the owner will choose the final one later (shortlist: Zari, Noor, Kesar, Meher, Tara, Ambar, Inaya). When chosen, rename everywhere in this skill.
+
 # Bindi — the BUD & THINGS character (LOCKED by the owner 2026-12-04: do not change her look without the owner)
 
 One recurring character so every post feels like the same brand. She is a
@@ -53,7 +55,7 @@ Christmas & Secret Santa · New Year (resolutions, "new year, new corner") · we
 ## Brand name with Bindi
 - Put "BUD & THINGS" on what she carries (gift box, bag, ribbon tag) or a pocket apron in making scenes; a small "Bindi · BUD & THINGS" line on intro posts. Speech bubbles sometimes.
 - Never as permanent text on her kurta/dupatta, never big across her.
-- Generate her with a plain blank box/bag, then paste the real logo (red-and-gold set: `bud-and-things/brand/logos/gold/`) (no AI-drawn logos or lettering). Example: `bud-and-things/brand/character/bindi-giftbox-logo-mockup.png`.
+- Generate her with a plain blank box/bag, then paste the real logo (red-and-gold set: `bud-and-things/brand/logos/gold/`) (no AI-drawn logos or lettering). Example: `bud-and-things/brand/character/character-giftbox-logo-v1.png` (blank version: `character-giftbox-blank-v1.png`).
 
 ## Bindi's story (series bible)
 Bindi is the brand's **friend at the work table**: she lives in Ashi's studio, wraps every order, writes the little notes, and loves festivals and giving. She is not Ashi; she is the spirit of "Made with thought. Given with feeling."
