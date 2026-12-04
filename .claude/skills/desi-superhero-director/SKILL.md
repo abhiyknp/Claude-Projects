@@ -96,7 +96,7 @@ If a clip fails the same way twice, change the shot (simpler action, fewer peopl
 ---
 
 ## BUD & THINGS notes (added for this repo; these win over the text above)
-- Source: public skill by deenukhan/desi-superhero-director, uploaded by the owner 2026-12-04. Only `SKILL.md` was supplied: the `references/` and `scripts/` files it mentions are **not here**. Work from this file; ask the owner for them if needed.
+- Source: public skill by deenukhan/desi-superhero-director, uploaded by the owner 2026-12-04. Full folder (references, scripts, evals) added from the owner's zip the same day; all files read and checked (instructions only; the two scripts just run ffmpeg).
 - For BUD & THINGS, the hero is the brand character from `.claude/skills/desi-character` (look locked; name not final). Tone: **premium and warm**, not slapstick; no parody of any real superhero or other creator's work.
 - Real products only: show real candles and Jesmonite pieces from photos/footage; never AI-generate products, never make product claims (burn time, safety, "eco").
 - No fire gags: candles only lit safely, never near hair, fabric, people or animals.
