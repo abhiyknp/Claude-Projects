@@ -36,6 +36,15 @@ const DB = 'http://localhost:54321';
     ok('the last-used look is applied from the first paint', (await p.evaluate(() => document.documentElement.dataset.skin)) === 'evening');
     await c.close();
 
+    // 1b. a first visit on a slow connection: the Coming soon page must never show once the loader has gone (the shop is open in the database)
+    c = await newCtx(); await c.route('**/rest/v1/**', async (r) => { await new Promise((x) => setTimeout(x, 1500)); r.continue(); });
+    await c.addInitScript(() => { window.__seen = []; setInterval(() => { try { window.__seen.push([!document.getElementById('boot') || document.getElementById('boot').classList.contains('boot-done'), document.body && document.body.classList.contains('cs')]); } catch (e) { /* early */ } }, 40); });
+    p = await c.newPage(); await p.goto(url + '#shop'); await p.waitForTimeout(4500);
+    const seen = await p.evaluate(() => window.__seen);
+    ok('slow first visit: the Coming soon page never shows after the loader is lifted', seen.length > 20 && !seen.some(([gone, cs]) => gone && cs), 'samples ' + seen.length);
+    ok('slow first visit: the loader waited for the settings (it was still up at 1 s)', seen.slice(0, 25).every(([gone]) => !gone));
+    await c.close();
+
     // 2. checkout details survive another page and a reload
     c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');

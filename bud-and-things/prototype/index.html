@@ -4454,7 +4454,7 @@ function profileBox() {
     <form data-form="profile" class="form" novalidate>
       <span class="field"><label for="pf-name">Full name</label><input id="pf-name" autocomplete="name" maxlength="80" value="${esc(P.name ?? pf.name)}"></span>
       <span class="field"><label for="pf-phone">Mobile number <span class="hint">for delivery</span></label>${pfx('pf-phone', P.err && P.err.phone ? 'aria-invalid="true"' : '', P.phone ?? pf.phone)}</span>
-      <span class="field full"><label>Email</label><input value="${esc(S.account.email)}" disabled></span>
+      <span class="field full"><label for="pf-email">Email <span class="hint">your sign-in</span></label><input id="pf-email" value="${esc(S.account.email)}" disabled aria-describedby="pf-email-note"><span class="hint" id="pf-email-note">You sign in with this email, and your orders and Bud Points are kept under it, so it can’t be edited here. To change it, <a href="#help">write to us</a>.</span></span>
       <div class="full"><strong>Saved addresses</strong>${pf.addresses.length ? `<ul class="order-list" style="margin-top:8px">${pf.addresses.map((a, i) => `<li><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 240px"><strong>${esc(a.label || (i ? 'Address ' + (i + 1) : 'Home'))}</strong>${i === 0 ? ' <span class="pill">Usual</span>' : ''}<br><span class="muted">${esc(addrLine(a))}, ${esc(a.state)}</span></span>${i ? `<button class="linkbtn" type="button" data-act="addr-first" data-i="${i}">Make usual</button>` : ''}<button class="linkbtn" type="button" data-act="addr-del" data-i="${i}">Remove</button></span></li>`).join('')}</ul>` : '<p class="muted">None yet. They are saved when you order, or add one below.</p>'}</div>
       ${pf.addresses.length < 5 ? `<details class="full"${P.err && P.err.addr ? ' open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Add an address</summary><div class="form" style="padding:0">
         <span class="field"><label for="pf-a-label">Label <span class="hint">Home, Work…</span></label><input id="pf-a-label" maxlength="30" value="${esc(P.a_label || '')}"></span>
@@ -5705,8 +5705,12 @@ if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
 // the skip link must not change the page address, because the address is the route
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
 render(false);
-// the leaf cover goes once the first screen is drawn and the fonts are ready (at most 1.5 s more)
-Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1500))]).then(() => { const b = document.getElementById('boot'); if (b) { b.classList.add('boot-done'); setTimeout(() => b.remove(), 500); } });
+// the leaf cover goes once the first screen is drawn, the fonts are ready and, for a first visit with nothing saved yet, the shop's own
+// settings have arrived (so nobody sees the Coming soon page or old prices flash before the real ones); never later than 5 s
+{ let cached = false; try { cached = !!localStorage.getItem('bt-db-cache'); } catch (e) { /* private window */ } const t0 = performance.now();
+  const lift = () => { const b = document.getElementById('boot'); if (b) { b.classList.add('boot-done'); setTimeout(() => b.remove(), 500); } };
+  const wait = () => { if (BTDB.on && !cached && DB.state === 'loading' && performance.now() - t0 < 5000) setTimeout(wait, 60); else Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1500))]).then(lift); };
+  wait(); }
 track('page_view', { page: pageName(route()) });
 })();
 </script>
