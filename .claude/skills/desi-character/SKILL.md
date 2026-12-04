@@ -87,3 +87,6 @@ Bindi is the brand's **friend at the work table**: she lives in Ashi's studio, w
 
 ## Premium standard (owner rule)
 Work like a critic: editorial layout, generous empty space, one headline, no placeholders ("Meet ___"), no clutter or emoji walls, no discount talk in character posts. Fonts: Playfair Display + Montserrat (`bud-and-things/brand/fonts/`). If in doubt, cut.
+
+## Leaf hunt (every festival)
+Reward = a coupon, not points (owner decision 2026-12-04): first 10 correct commenters get a one-time code (e.g. LEAF50, ₹50 off, 30 days), sent by DM. State the rule and end date in the caption. Leaf placed in the edit.
