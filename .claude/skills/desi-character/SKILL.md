@@ -55,7 +55,7 @@ Christmas & Secret Santa · New Year (resolutions, "new year, new corner") · we
 ## Brand name with Bindi
 - Put "BUD & THINGS" on what she carries (gift box, bag, ribbon tag) or a pocket apron in making scenes; a small "Bindi · BUD & THINGS" line on intro posts. Speech bubbles sometimes.
 - Never as permanent text on her kurta/dupatta, never big across her.
-- Generate her with a plain blank box/bag, then paste the real logo (red-and-gold set: `bud-and-things/brand/logos/gold/`) (no AI-drawn logos or lettering). Example: `bud-and-things/brand/character/character-giftbox-logo-v1.png` (blank version: `character-giftbox-blank-v1.png`).
+- Generate her with a plain blank box/bag, then paste the real logo (red-and-gold set: `bud-and-things/brand/logos/gold/`) (no AI-drawn logos or lettering). Current reference: `bud-and-things/brand/character/character-giftbox-logo-v2.png` (real leaf in plait + logo on box; blank box version `character-giftbox-blank-v2.png`).
 
 ## Bindi's story (series bible)
 Bindi is the brand's **friend at the work table**: she lives in Ashi's studio, wraps every order, writes the little notes, and loves festivals and giving. She is not Ashi; she is the spirit of "Made with thought. Given with feeling."
