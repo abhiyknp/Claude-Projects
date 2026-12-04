@@ -1286,6 +1286,18 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .pdp-main,.pdp-media>div:first-child{border-radius:var(--r-petal)}
 .facts>div,.trust>div,.pdp-pills>*{border-radius:var(--r-petal-s)}
 
+/* a customer's photo on a review: whole, never cut */
+.rv-photo { display: block; width: 100%; max-height: 260px; object-fit: contain; background: var(--linen); border-radius: 10px; margin: 8px 0 4px; }
+/* welcome pop-up: small, at the bottom, easy to close */
+.wpop { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900; max-width: 420px; margin-inline: auto; background: #150206; color: #F8F0E4; border: 1px solid #D6A34A; border-radius: 14px; padding: 16px 44px 14px 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); display: flex; flex-direction: column; gap: 6px; animation: wpop-in .35s ease both; }
+.wpop .eyebrow { color: #D6A34A; }
+.wpop strong { font-family: var(--display); font-size: 24px; line-height: 1.1; }
+.wpop .wpop-t { font-size: 14px; opacity: .85; } .wpop code { color: #F3D79B; font-weight: 700; }
+.wpop .wpop-acts { display: flex; gap: 10px; margin-top: 6px; } .wpop .wpop-acts .btn { flex: 1; min-height: 44px; }
+.wpop .btn { background: #D6A34A; color: #150206; border-color: #D6A34A; } .wpop .btn.ghost { background: none; color: #F3D79B; border-color: #D6A34A; }
+.wpop-x { position: absolute; right: 4px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: #D6A34A; font-size: 26px; cursor: pointer; }
+@keyframes wpop-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wpop { animation: none; } }
 /* photos are never cut: each one is shown whole; when the frame is a different shape it sits on a soft blur of itself (no bands, no crop) */
 .tile img,.tile .fill,.photo-tile img{object-fit:contain!important;object-position:50% 50%}
 .tile .fill{z-index:1}
@@ -1583,6 +1595,9 @@ const TEXT = {
   'ghome.cta1': ['Shop gifts', 'Gift home: first button'],
   'ghome.cta2': ['Shop all pieces', 'Gift home: second button'],
   'ghome.loved': ['Most loved', 'Gift home: heading of the four pieces under the opening banner'],
+  'welcome.eyebrow': ['Your welcome gift', 'Welcome pop-up: small line above the title'],
+  'welcome.copy': ['Copy code', 'Welcome pop-up: copy button'],
+  'welcome.shop': ['Shop now', 'Welcome pop-up: shop button'],
   'ghome.unwrap': ['Tap to unwrap your gift', 'Gift home: gift card heading'],
   'ghome.unwrapSub': ['Everyone gets one. It works on your first order.', 'Gift home: gift card text'],
   'ghome.won': ['Use {welcomeCode} at checkout for {welcomeOff}% off your first order.', 'Gift home: unwrapped gift text'],
@@ -3119,7 +3134,7 @@ function admProducts() {
   const A = UI.adm; const rows = prodRows();
   if (A.edit != null) return admProductForm(A.edit === '' ? null : rows.find((r) => r.id === A.edit));
   return `<div class="adm-bar"><p class="muted">Turn a product off to take it off the site without losing it. Lower numbers show first.</p><button class="btn small" type="button" data-act="adm-edit" data-id="">Add a product</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Options and prices</th><th>Photos</th><th>Order</th><th>On the site</th><th></th></tr></thead><tbody>${rows.map((r) => { const d = r.data || {}; const n = DATA.media.filter((m) => m.product_id === r.id).length; return `<tr><td><strong>${esc(d.name || r.id)}</strong><br><span class="muted num">${esc(r.id)}</span>${marketGaps(d).length ? `<br><span class="muted" style="font-size:14px">Marketplace: add ${esc(marketGaps(d).join(', '))}</span>` : ''}</td><td>${d.cat === 'candles' ? 'Candles' : 'Jesmonite'}</td><td class="num">${(d.variants || []).map((v) => esc(v.label) + ' · ' + inr(v.price)).join('<br>')}</td><td class="num">${n}</td><td class="num">${r.sort || 0}</td><td>${pill(r.live !== false, 'Published', 'Draft')}</td><td><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" type="button" data-act="adm-edit" data-id="${esc(r.id)}">Edit</button>${r.live !== false ? `<a class="btn small ghost" href="#p-${esc(r.id)}">View</a>` : ''}</span></td></tr>`; }).join('')}</tbody></table></div>`;
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Options and prices</th><th>Photos</th><th>Order</th><th>On the site</th><th></th></tr></thead><tbody>${rows.map((r) => { const d = r.data || {}; const n = DATA.media.filter((m) => m.product_id === r.id).length; return `<tr><td><strong>${esc(d.name || r.id)}</strong><br><span class="muted num">${esc(r.id)}</span>${marketGaps(d).length ? `<br><span class="muted" style="font-size:14px">Marketplace: add ${esc(marketGaps(d).join(', '))}</span>` : ''}</td><td>${d.cat === 'candles' ? 'Candles' : 'Jesmonite'}</td><td class="num">${(d.variants || []).map((v) => esc(v.label) + ' · ' + inr(v.price)).join('<br>')}</td><td class="num">${n ? n : '<span class="pill Packed" title="The shop shows a temporary photo from the product sheet until you add a real one">Temporary photo</span>'}</td><td class="num">${r.sort || 0}</td><td>${pill(r.live !== false, 'Published', 'Draft')}</td><td><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" type="button" data-act="adm-edit" data-id="${esc(r.id)}">Edit</button>${r.live !== false ? `<a class="btn small ghost" href="#p-${esc(r.id)}">View</a>` : ''}</span></td></tr>`; }).join('')}</tbody></table></div>`;
 }
 // ---------- import products from a sheet (Excel file, Google Sheet link or .csv; the reading rules are in import.js) ----------
 const IMP_TABS = 'Glass Candles, Moulded Candles, Tealight Candles, Jesmonite Tray, DIY Items';
@@ -3456,7 +3471,8 @@ function admToday() {
   let waiting = 0; try { waiting = (admData('orders') || []).filter((o) => o.status === 'Placed').length; } catch (e) { /* not loaded yet */ }
   const sc = B ? B.scenes.filter((s) => s.m >= 0).map((s) => ({ s, n: daysTo(s.m, s.d) })).sort((a, b) => a.n - b.n)[0] : null;
   const occ = sc && sc.n <= 45 ? `<div class="ft-cel"><small>${sc.n === 0 ? 'Today' : 'Coming up'}</small>${sc.n === 0 ? `Today is ${esc(sc.s.name)}. Wishing you a bright day.` : `${esc(sc.s.name)} is ${sc.n} days away.`} <button class="linkbtn" type="button" data-act="adm-tab" data-v="festive">${SET.festiveScene ? 'Festive looks' : 'Preview the look'}</button></div>` : '';
-  const tiles = [['orders', 'See and pack orders', waiting ? waiting + ' waiting' : 'Nothing waiting', waiting], ['products', 'Add or change a product', 'Name, price, photos'], ['stock', 'Update stock', 'How many are left'], ['media', 'Change a photo', 'Pictures and videos'], ['text', 'Change words on the site', 'Any line you can read'], ['festive', 'Festive looks', SET.festiveScene ? 'One is on' : 'Off for now'], ['settings', 'Shop details', 'Contact, shipping, payment'], ['guide', 'Help and guide', 'Plain-English steps']];
+  let tmp = 0; try { tmp = prodRows().filter((r) => r.live !== false && !(DATA.media || []).some((m) => m.product_id === r.id && m.published !== false && m.kind !== 'video')).length; } catch (e) { /* not loaded yet */ }
+  const tiles = [['orders', 'See and pack orders', waiting ? waiting + ' waiting' : 'Nothing waiting', waiting], ['products', 'Add or change a product', 'Name, price, photos'], ['stock', 'Update stock', 'How many are left'], ['media', tmp ? 'Add real photos' : 'Change a photo', tmp ? tmp + ' product' + (tmp === 1 ? ' still shows' : 's still show') + ' a temporary photo' : 'Pictures and videos', tmp], ['text', 'Change words on the site', 'Any line you can read'], ['festive', 'Festive looks', SET.festiveScene ? 'One is on' : 'Off for now'], ['settings', 'Shop details', 'Contact, shipping, payment'], ['guide', 'Help and guide', 'Plain-English steps']];
   return `<div class="adm-today"><div class="adm-card"><span class="eyebrow">${g}</span><h2 style="font-size:24px;margin:4px 0 6px">What would you like to do?</h2><p class="muted" style="margin:0 0 12px;font-style:italic">${esc(B ? B.ownerNote() : '')}</p>${occ}
     <div class="adm-tiles">${tiles.map(([k, a, b, n]) => `<button type="button" data-act="adm-tab" data-v="${k}"><strong>${a}${n ? ` <span class="nb">${n}</span>` : ''}</strong><span>${b}</span></button>`).join('')}</div></div></div>`;
 }
@@ -3661,10 +3677,10 @@ function admReviews() {
       <span class="field"><label for="rf-prod">Piece</label><select id="rf-prod" data-act="adm-rf" data-k="prod"><option value="">Every piece</option>${P.map((p) => `<option value="${esc(p.id)}" ${f.prod === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></span></form>
     ${rows.length ? `<div class="adm-bar"><label class="check"><input type="checkbox" data-act="adm-rv-all" ${nSel && nSel === rows.length ? 'checked' : ''}> Select all ${rows.length} shown</label>${nSel ? `<span style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted">${nSel} selected</span><button class="btn small" type="button" data-act="adm-rv-bulk" data-v="publish">Publish</button><button class="btn small ghost" type="button" data-act="adm-rv-bulk" data-v="unpublish">Unpublish</button><button class="btn small ghost danger" type="button" data-act="adm-rv-bulk" data-v="delete">Delete</button></span>` : ''}</div>
       <div class="adm-stack">${rows.map(card).join('')}</div>` : `<p class="muted">${list.length ? 'Nothing here. Try another tab or filter.' : 'No reviews yet.'}</p>`}
-    <details class="adm-group"><summary>Add a review by hand</summary><form class="form" data-form="adm-rv-add" style="padding:18px" novalidate><p class="muted full" style="margin:0">For kind words sent on Instagram, WhatsApp or email. Copy them as written, and only with the customer’s permission.</p>
+    <details class="adm-group"${A.rvErr ? ' open' : ''}><summary>Add a review by hand</summary><form class="form" data-form="adm-rv-add" style="padding:18px" novalidate><p class="muted full" style="margin:0">For kind words sent on Instagram, WhatsApp or email. Copy them as written, and only with the customer’s permission.</p>
       <span class="field"><label for="ra-prod">Piece</label><select id="ra-prod">${P.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></span><span class="field"><label for="ra-name">Their name, as it should show</label><input id="ra-name" maxlength="60" placeholder="Name, city"></span>
       <span class="field"><label for="ra-rating">Stars</label><select id="ra-rating">${[5, 4, 3, 2, 1].map((n) => `<option value="${n}">${n}★</option>`).join('')}</select></span><span class="field"><label for="ra-src">Where it came from</label><select id="ra-src">${['Instagram', 'WhatsApp', 'Email', 'In person', 'Other'].map((v) => `<option>${v}</option>`).join('')}</select></span>
-      <span class="field full"><label for="ra-body">What they said</label><textarea id="ra-body" rows="3" maxlength="1500"></textarea></span><label class="check full"><input id="ra-pub" type="checkbox" checked> Publish it now</label>${A.rvErr ? `<span class="err full" role="alert">${esc(A.rvErr)}</span>` : ''}<span class="full"><button class="btn small" type="submit">Add the review</button></span></form></details>
+      <span class="field full"><label for="ra-body">What they said</label><textarea id="ra-body" rows="3" maxlength="1500"></textarea></span><span class="field full"><label for="ra-photo">Their photo <span class="hint">optional, only if they sent one and said yes</span></label><input id="ra-photo" type="file" accept="image/*"></span><label class="check full"><input id="ra-ok" type="checkbox"> I have their permission to show this${'' /* required */}, and their photo if added</label><label class="check full"><input id="ra-pub" type="checkbox" checked> Publish it now</label>${A.rvErr ? `<span class="err full" role="alert">${esc(A.rvErr)}</span>` : ''}<span class="full"><button class="btn small" type="submit">Add the review</button></span></form></details>
     <div class="form adm-card"><h3 class="full" style="font-size:24px">Asking and thanking</h3>${setF('reviewAskDays')}${setF('reviewPoints')}<p class="muted full" style="margin:0">The review request is an email with a button straight to the piece, sent once per order. Bud Points go to signed-in writers when you publish their review.</p></div>
     <div class="facts" style="border-top:0"><div><strong>Last 6 months</strong><span class="muted">${months.map(([m, n, a]) => `${m}: ${n}${n ? ' (' + a + '★)' : ''}`).join(' · ')}</span></div>
       <div><strong>Pieces with no published review · ${none.length}</strong><span class="muted">${none.length ? esc(none.slice(0, 12).map((p) => p.name).join(', ')) + (none.length > 12 ? '…' : '') : 'None: every piece has one.'}</span></div></div>`;
@@ -4252,7 +4268,6 @@ function newArrivals(id) {
 // banners for offers and rewards, and a seasonal one
 function promoBanners() {
   const b = [];
-  if (SET.welcomeCode && +SET.welcomeOff) b.push(`<div class="promo promo-choc"><span class="eyebrow">${T('promo.welcomeEyebrow')}</span><strong>${T('promo.welcomeTitle')}</strong><span>${T('promo.welcomeText')}</span><span class="promo-acts"><button type="button" class="code-chip" data-act="copy-code" data-v="${esc(SET.welcomeCode)}">${hl('copy', 16)} ${esc(SET.welcomeCode)}</button>${route() === 'shop' ? '' : `<a class="btn light small" href="#shop">${T('promo.welcomeBtn')}</a>`}</span></div>`); // no "Shop now" on the shop page itself
   if (+SET.ritualOff) b.push(`<div class="promo promo-terra"><span class="eyebrow">${T('promo.pairEyebrow')}</span><strong>${T('promo.pairTitle')}</strong><span>${T('promo.pairText')}</span><span class="promo-acts"><a class="btn light small" href="#ritual">${T('promo.pairBtn')}</a></span></div>`);
   return b.length ? `<section class="wrap promos" aria-label="Offers">${b.join('')}</section>` : '';
 }
@@ -4281,7 +4296,8 @@ function reviewCard(r, withProduct) {
   const p = byId[r.product_id];
   return `<blockquote class="review"><span class="stars" role="img" aria-label="${r.rating} out of 5"><span aria-hidden="true">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span></span><p>“${esc(r.body)}”</p>
     ${r.reply ? `<div class="rv-reply"><strong>${T('pdp.replyFrom')}</strong><p>${esc(r.reply)}</p></div>` : ''}
-    <footer class="muted">${r.verified ? `<span class="rv-badge">✓ ${T('pdp.verified')}</span> · ` : ''}${esc(r.name)}${withProduct && p ? ` · on <a href="#p-${p.id}">${esc(p.name)}</a>` : ''}${r.sample ? ' · <span class="sample-tag">Sample</span>' : r.created_at ? ' · ' + new Date(r.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : ''}</footer></blockquote>`;
+    ${r.photo ? `<img class="rv-photo" src="${esc(BTDB.fileUrl(r.photo, 700))}" alt="Photo shared by ${esc(r.name)}" loading="lazy">` : ''}
+    <footer class="muted">${r.verified ? `<span class="rv-badge">✓ ${T('pdp.verified')}</span> · ` : r.consent ? `<span class="rv-badge">Shared with permission</span> · ` : ''}${esc(r.name)}${withProduct && p ? ` · on <a href="#p-${p.id}">${esc(p.name)}</a>` : ''}${r.sample ? ' · <span class="sample-tag">Sample</span>' : r.created_at ? ' · ' + new Date(r.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : ''}</footer></blockquote>`;
 }
 function reviewSummary(list) {
   if (!list.length) return ''; const avg = list.reduce((a, r) => a + r.rating, 0) / list.length;
@@ -4301,6 +4317,7 @@ function productLD(p, rv) {
 }
 function homeReviews(id) {
   const list = reviewPool().slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).slice(0, 6);
+  if (!list.length) return ''; // no real reviews yet: the section stays hidden (never an empty promise)
   return `<section class="section wrap" aria-labelledby="${id}"><div class="section-head"><h2 id="${id}">${T('home.reviews')}</h2>${list.some((r) => r.sample) ? '<span class="muted" style="font-size:14px">Sample reviews in this preview; real ones replace them as customers write in.</span>' : ''}</div>
     ${list.length ? `${reviewSummary(list)}<div class="reviews">${list.map((r) => reviewCard(r, true)).join('')}</div>` : `<div class="empty"><strong>${T('home.reviewsEmpty')}</strong><a class="btn small" href="#shop">Browse the shop</a></div>`}</section>`;
 }
@@ -4610,7 +4627,6 @@ function viewAccount() {
 function arriveRange() { const n = String(SET.deliveryDays).match(/\d+/g) || ['4', '7']; const d = (k) => { const x = new Date(); x.setDate(x.getDate() + +k + 1); return x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }; return n.length > 1 ? d(n[0]) + ' and ' + d(n[1]) : d(n[0]); }
 function offersCard(p, v) {
   const o = [];
-  if (SET.welcomeCode && +SET.welcomeOff) o.push(`<li>${hl('tag', 20)}<span><strong>${esc(SET.welcomeOff)}% off your first order</strong> with code <button type="button" class="code-chip" data-act="copy-code" data-v="${esc(SET.welcomeCode)}">${esc(SET.welcomeCode)} ${hl('copy', 14)}</button></span></li>`);
   if (+SET.ritualOff && p.cat !== 'gifts') o.push(`<li>${hl('spark', 20)}<span><strong>Pair and save ${esc(SET.ritualOff)}%</strong> when you buy it with ${p.cat === 'candles' ? 'any Jesmonite object' : 'any candle'}. <a href="#ritual">Build a pair</a></span></li>`);
   if (+SET.freeOver) o.push(`<li>${hl('truck', 20)}<span><strong>Free shipping</strong> on orders over ${inr(SET.freeOver)}${v.price < +SET.freeOver ? `, ${inr(+SET.freeOver - v.price)} more to go` : ', and this one qualifies'}.</span></li>`);
   if (+SET.rewardPct && pts(v.price) >= 1) o.push(`<li>${hl('star', 20)}<span>${esc(fill(Tx('pdp.rewards')).replace('{points}', pts(v.price)).replace('{pointsValue}', inr(pts(v.price))))}</span></li>`);
@@ -4802,7 +4818,7 @@ function giftBoxesHTML(id) {
 
 // the gift-first home page: products, gifts and reasons to buy first, and no scroll intro
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
-const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
+const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
 function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
 function viewGiftHome() {
   const G = UI.gh; const t = totals(); const sub = t.sub || 0; const free = +SET.freeOver || 0;
@@ -4825,9 +4841,7 @@ function viewGiftHome() {
     </div>
   </section>`,
     note: () => { if (!window.BTFest) return ''; const q = BTFest.quote(); return `  <section class="wrap ft-note" aria-label="Today’s note"><span class="eyebrow" id="ft-nk">${esc(q.k)}</span><blockquote id="ft-nq">${q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join('')}</blockquote><button type="button" class="linkbtn" data-act="ft-note">Another note</button></section>`; },
-    welcome: () => `  ${SET.welcomeCode ? `<section class="wrap" style="padding-bottom:var(--section)" aria-label="Your welcome gift">${G.open
-    ? `<div class="gh-won" id="gh-won" tabindex="-1" role="status"><span class="eyebrow" style="color:var(--ivory)">${T('ghome.wonEyebrow')}</span><strong>${T('ghome.wonTitle')}</strong><span>${T('ghome.won').replace(esc(SET.welcomeCode), `<code>${esc(SET.welcomeCode)}</code>`)}</span></div>`
-    : `<button type="button" class="gh-unwrap gh-shine" data-act="gh-unwrap"><span class="gh-box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFF8ED" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg></span><span><strong>${T('ghome.unwrap')}</strong><span class="muted">${T('ghome.unwrapSub')}</span></span></button>`}</section>` : ''}`,
+    welcome: () => '', // the welcome gift is a small pop-up (welcomePop), so the code is not repeated on the page
     cats: () => catTiles('gh-cats'),
     loved: () => { const top = pool.filter((p) => inStock(p)).slice(0, 4); return top.length ? `  <section class="wrap" aria-labelledby="gh-loved" style="padding-top:var(--s4);padding-bottom:var(--section)"><div class="section-head"><h2 id="gh-loved">${T('ghome.loved')}</h2><a href="#shop" style="font-weight:600">${T('home.seeAll').replace('{count}', P.length)}</a></div><div class="grid">${top.map(card).join('')}</div></section>` : ''; },
     boxes: () => giftBoxesHTML('gh-boxes-h'),
@@ -5297,6 +5311,7 @@ document.addEventListener('click', (e) => {
     case 'room-open': roomOpen(d.id, UI.pdp[d.id] ? UI.pdp[d.id].vi || 0 : 0); break;
     case 'room-close': roomClose(); break;
     case 'na-tab': UI.na = d.v; render(); break;
+    case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
     case 'combo-add': { let n = 0; d.skus.split(',').forEach((sku) => { if (skuMap[sku] && addToCart(sku, 1, { quiet: true, source: 'combo' })) n++; }); if (n) { showAdded({ text: `The set (${n} piece${n > 1 ? 's' : ''})` }); renderChrome(); renderOverlay(); track('combo_add', { items: n }); } break; }
     case 'acct-change': UI.acct = { email: UI.acct.email, next: UI.acct.next }; render(); $('#acct-email')?.focus(); break;
@@ -5683,8 +5698,11 @@ document.addEventListener('submit', (e) => {
   if (kind === 'adm-rv-reply') { const id = f.dataset.id; const v = $('#rr-' + CSS.escape(id)).value.trim(); admDo(async () => { await revPatch(id, { reply: v || null, replied_at: v ? new Date().toISOString() : null }); UI.adm.reply = null; render(); }, v ? 'Reply saved.' : 'Reply removed.'); return; }
   if (kind === 'adm-rv-add') {
     const row = { product_id: $('#ra-prod').value, name: $('#ra-name').value.trim().slice(0, 60), rating: +$('#ra-rating').value, body: $('#ra-body').value.trim().slice(0, 1500), source: $('#ra-src').value, published: $('#ra-pub').checked, created_at: new Date().toISOString() };
-    UI.adm.rvErr = !row.name ? 'Add the name to show with it.' : row.body.length < 3 ? 'Add what they said.' : null; if (UI.adm.rvErr) { render(); return; }
-    admDo(async () => { if (BTDB.on) { await BTDB.insert('reviews', row); UI.adm.rows = {}; } else { S.db = S.db || {}; S.db.reviews = S.db.reviews || []; S.db.reviews.unshift(Object.assign({ id: 'L' + Date.now() }, row)); save(); DATA.reviews = S.db.reviews.filter((x) => x.published); } render(); }, 'Review added.'); return;
+    UI.adm.rvErr = !row.name ? 'Add the name to show with it.' : row.body.length < 3 ? 'Add what they said.' : !$('#ra-ok').checked ? 'Tick that you have their permission. Only add words and photos people have agreed to share.' : null; if (UI.adm.rvErr) { render(); return; }
+    row.consent = row.source + ' · permission given ' + new Date().toISOString().slice(0, 10);
+    const file = $('#ra-photo') && $('#ra-photo').files[0];
+    admDo(async () => { if (file && BTDB.on) { if (!/^image\//.test(file.type) || file.size > 12e6) throw new Error('Choose a picture under 12 MB.'); row.photo = await BTDB.store('reviews/' + Date.now() + '-' + (slug(file.name.replace(/\.\w+$/, '')) || 'photo') + '.' + (file.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'), file); }
+      if (BTDB.on) { try { await BTDB.insert('reviews', row); } catch (e) { if (/photo|consent/i.test(String(e.message))) { delete row.photo; delete row.consent; await BTDB.insert('reviews', row); throw new Error('The review is added, but without the photo and the permission note. Run reviews-photo-2026-12-04.sql in Supabase to turn those on.'); } throw e; } UI.adm.rows = {}; } else { S.db = S.db || {}; S.db.reviews = S.db.reviews || []; S.db.reviews.unshift(Object.assign({ id: 'L' + Date.now() }, row)); save(); DATA.reviews = S.db.reviews.filter((x) => x.published); } render(); }, 'Review added.'); return;
   }
   if (kind === 'adm-cust-meta') {
     const contact = f.dataset.key; const row = { contact, tags: [...new Set($('#cm-tags').value.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean))].slice(0, 12), notes: $('#cm-notes').value.trim(), birthday: $('#cm-bday').value || null, updated_at: new Date().toISOString() };
@@ -5801,17 +5819,35 @@ document.addEventListener('submit', (e) => {
   }
 });
 document.addEventListener('change', (e) => { const ti = e.target; if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; coSave(); } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.getElementById('welcome-pop')?.remove(); if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
 
 // photos are shown whole. When a photo is a different shape from its frame, the frame gets a soft blur of the same photo behind it.
 document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const f = im.closest('.tile, .gh-ph'); if (!f || !im.naturalWidth) return;
   const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) return; const a = im.naturalWidth / im.naturalHeight, b = fr.width / fr.height;
   if (Math.abs(a - b) / b > 0.04) { f.style.setProperty('--ph', 'url("' + im.currentSrc.replace(/"/g, '%22') + '")'); f.classList.add('lb'); } }, true);
 
+// the welcome gift: one small pop-up at the bottom, once per visitor, after 15 seconds or the first scroll (whichever comes first).
+// It is the only place besides the offers strip where the code is pushed (checkout and the newsletter thank-you still show it).
+const WPOP = { done: false, timer: null };
+function welcomeReady() { const r = route(); return !WPOP.done && SET.welcomeCode && +SET.welcomeOff && homeOrder().includes('welcome') && !gated() && !BTDB.owner() && !/^(admin|checkout|cart|pay|bill|order|i|b|account|track)(-|$)/.test(r) && !(S.account) && !(S.orders && S.orders.length); }
+function welcomeShow() {
+  if (!welcomeReady() || document.getElementById('welcome-pop')) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* private window: it shows once per visit */ } WPOP.done = true;
+  const el = document.createElement('aside'); el.id = 'welcome-pop'; el.className = 'wpop'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Your welcome gift');
+  el.innerHTML = `<button type="button" class="wpop-x" data-act="welcome-close" aria-label="Close">&times;</button><span class="eyebrow">${T('welcome.eyebrow')}</span><strong>${T('ghome.wonTitle')}</strong><span class="wpop-t">${T('ghome.won').replace(esc(SET.welcomeCode), `<code>${esc(SET.welcomeCode)}</code>`)}</span>
+    <span class="wpop-acts"><button type="button" class="btn small" data-act="copy-code" data-v="${esc(SET.welcomeCode)}">${T('welcome.copy')}</button><a class="btn small ghost" href="#shop" data-act="welcome-close">${T('welcome.shop')}</a></span>`;
+  document.body.appendChild(el); track('welcome_pop', {});
+}
+function welcomeArm() {
+  if (WPOP.done || WPOP.timer) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } } catch (e) { /* ignore */ }
+  const go = () => { removeEventListener('scroll', onScroll); clearTimeout(WPOP.timer); WPOP.timer = null; welcomeShow(); if (!WPOP.done) setTimeout(welcomeArm, 3000); }; /* not ready yet (settings still arriving, or a page where it should not show): try again soon */ const onScroll = () => { if (scrollY > 40) go(); };
+  addEventListener('scroll', onScroll, { passive: true }); WPOP.timer = setTimeout(go, 15000);
+}
+
 // cart route opens page; keep track of checkout entry
 const origRender = render;
 render = function (nav) { if (route() === 'checkout' && nav && UI.co.step === 'contact' && cartCount()) track('checkout_start', { items: cartCount() }); origRender(nav); };
 if (window.__bootSet) __bootSet(66);
+welcomeArm();
 loadData();
 if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
 // the skip link must not change the page address, because the address is the route

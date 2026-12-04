@@ -111,6 +111,9 @@ alter table reviews add column if not exists reply text;
 alter table reviews add column if not exists replied_at timestamptz;
 alter table reviews add column if not exists featured boolean not null default false;
 alter table reviews add column if not exists source text;
+-- a customer's photo on a review and a note that they agreed to share it (added by the owner by hand; visitors cannot set them)
+alter table reviews add column if not exists photo text;
+alter table reviews add column if not exists consent text;
 -- who wrote a review (when they were signed in). Kept apart from reviews, which anyone can read once published.
 create table if not exists review_authors (review_id uuid primary key references reviews (id) on delete cascade, email text not null, created_at timestamptz not null default now());
 create index if not exists review_authors_email on review_authors (email);
@@ -276,7 +279,7 @@ create policy "owner" on review_authors for select using (is_owner());
 create policy "owner" on customer_meta for all using (is_owner()) with check (is_owner());
 create policy "owner" on events for select using (is_owner());
 -- visitors may send a review (held until the owner publishes it), sign up, or ask to hear about a restock
-create policy "visitor" on reviews for insert with check (not published and length(name) between 1 and 60 and length(body) between 1 and 1500 and length(product_id) < 60);
+create policy "visitor" on reviews for insert with check (not published and photo is null and consent is null and length(name) between 1 and 60 and length(body) between 1 and 1500 and length(product_id) < 60);
 create policy "visitor" on subscribers for insert with check (length(contact) between 5 and 120 and length(coalesce(source, '')) <= 40);
 create policy "visitor" on restock_requests for insert with check (length(contact) between 5 and 120 and length(sku) < 60);
 create policy "visitor" on reminders for insert with check (length(contact) between 5 and 120 and length(occasion) <= 30 and length(coalesce(for_name, '')) <= 60);

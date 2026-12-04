@@ -8,6 +8,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
   const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   const open = async (ctx, tag) => {
     const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('bt-welcome-seen', '1'); /* the welcome pop-up is tested in test-home-polish.js */ } catch (e) { /* ok */ } });
     p.on('pageerror', (e) => errs.push(tag + ' ' + e.message));
     await p.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG = {};' }));
     await p.goto(url + '#home'); await p.waitForTimeout(900); return p;

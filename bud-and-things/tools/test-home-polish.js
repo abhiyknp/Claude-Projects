@@ -1,0 +1,64 @@
+// The home page on a phone: products on the first screen, photos never cropped, the welcome code in one strip and one small pop-up
+// only, no countdown, no snow for visitors who ask for calm; Most loved shows price and add. Needs a preview server (tools/preview.sh).
+const { spawn } = require('child_process'); const path = require('path');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+const DB = 'http://localhost:54321';
+(async () => {
+  const mock = spawn('node', [path.join(__dirname, 'mock-supabase.js')], { stdio: 'ignore' });
+  await new Promise((r) => setTimeout(r, 1500));
+  const b = await chromium.launch(); let fails = 0; const errs = [];
+  const ok = (l, c, extra) => { console.log(l, c ? 'ok' : 'FAIL' + (extra ? ' (' + extra + ')' : '')); if (!c) fails++; };
+  const url = process.env.BT_URL || 'http://localhost:8765/page.html';
+  const CFG = "window.BT_CONFIG = { supabase: { url: '" + DB + "', anonKey: 'anon' } };";
+  const tok = (await (await fetch(DB + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'anon' }, body: JSON.stringify({ email: 'hello@budandthings.com', password: 'demo' }) })).json()).access_token;
+  const post = (t, rows) => fetch(DB + '/rest/v1/' + t, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, apikey: 'anon', Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify(rows) });
+  const html = require('fs').readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8');
+  const pieces = html.split('\n').filter((l) => /^\s*\{"id": "bnt-prd-/.test(l)).map((l) => JSON.parse(l.trim().replace(/,$/, '')));
+  await post('products', pieces.map((x, i) => { const d = { ...x }; delete d.id; return { id: x.id, data: d, sort: i * 10, live: true }; }));
+  await post('stock', pieces.flatMap((x) => (x.variants || []).map((v) => ({ sku: v.sku, qty: 50 }))));
+  await post('settings', [{ key: 'comingSoon', value: false }, { key: 'welcomeCode', value: 'HELLO10' }, { key: 'welcomeOff', value: 10 }, { key: 'festiveOn', value: true }]);
+  const newCtx = async (o) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...(o || {}) }); await c.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CFG })); return c; };
+  try {
+    let c = await newCtx(); let p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(url); await p.waitForTimeout(5000);
+    const m = await p.evaluate(() => {
+      const q = document.querySelector('.grid > .card'); const r = q ? q.getBoundingClientRect() : null; const add = q && q.querySelector('button[data-act="quick-add"]'); const ar = add ? add.getBoundingClientRect() : null;
+      const imgs = [...document.querySelectorAll('.tile img.fill, .gh-ph img')].filter((i) => i.getBoundingClientRect().width > 0);
+      const text = document.querySelector('#app').innerText; const clone = document.querySelector('#app').cloneNode(true); clone.querySelectorAll('.gh-strip').forEach((e) => e.remove()); const rest = clone.textContent;
+      return { sideways: document.documentElement.scrollWidth > innerWidth + 1, firstCardBottom: r && r.bottom, addInView: !!(ar && ar.bottom < innerHeight && ar.height >= 40), lovedHead: /Most loved/.test(text), cover: imgs.filter((i) => getComputedStyle(i).objectFit === 'cover').length, imgs: imgs.length,
+        helloInPage: (rest.match(/HELLO10/g) || []).length, unwrap: /Tap to unwrap/.test(text), clock: !!(document.getElementById('ft-clock') && document.getElementById('ft-clock').offsetParent), snow: !!document.querySelector('.ft-wcv'), stripH: (document.getElementById('ft-strap') || {}).offsetHeight || 0 };
+    });
+    ok('no sideways scroll at 390 px', !m.sideways);
+    ok('Most loved is on the home page', m.lovedHead);
+    ok('the first product shows its price and a big enough Add button on the first screen', m.addInView, 'bottom ' + m.firstCardBottom);
+    ok('no photo is cut: none of them uses object-fit cover', m.imgs > 0 && m.cover === 0, m.cover + ' of ' + m.imgs);
+    ok('the welcome gift card and the Tap-to-unwrap block are gone from the page', !m.unwrap && m.helloInPage === 0, 'HELLO10 on the page outside the strip ' + m.helloInPage);
+    ok('no countdown is shown', !m.clock);
+    ok('the festive banner is one thin line', m.stripH === 0 || m.stripH <= 56, 'height ' + m.stripH);
+    const strip = await p.evaluate(() => { const e = document.querySelector('.gh-strip'); return e ? e.textContent : 'NO STRIP; offers-slot=' + (document.getElementById('offers-slot') || {}).innerHTML; });
+    ok('the offers strip still carries the welcome code (the one place on the page)', /HELLO10/.test(strip), strip.slice(0, 80));
+    ok('no pop-up before a scroll or 15 s', (await p.locator('#welcome-pop').count()) === 0);
+    await p.mouse.wheel(0, 500); await p.waitForTimeout(900);
+    ok('the first scroll opens the small welcome pop-up with the code', (await p.locator('#welcome-pop').count()) === 1 && /HELLO10/.test(await p.locator('#welcome-pop').innerText()));
+    await p.click('#welcome-pop .wpop-x'); await p.waitForTimeout(300);
+    ok('the pop-up closes', (await p.locator('#welcome-pop').count()) === 0);
+    await p.reload(); await p.waitForTimeout(4500); await p.mouse.wheel(0, 500); await p.waitForTimeout(900);
+    ok('and does not come back for the same visitor', (await p.locator('#welcome-pop').count()) === 0);
+    await c.close();
+    // 15 seconds with no scroll
+    c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(16500);
+    ok('after 15 s without scrolling the pop-up opens', (await p.locator('#welcome-pop').count()) === 1);
+    await c.close();
+    // visitors who ask for calm: no snow, no motion on the pop-up
+    c = await newCtx({ reducedMotion: 'reduce' }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(5000);
+    ok('reduced motion: no snow canvas', await p.evaluate(() => !document.querySelector('.ft-wcv') || !document.querySelector('.ft-wcv').offsetParent));
+    await c.close();
+    // the shop page and a product page: photos whole there too
+    c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForTimeout(3500);
+    ok('#shop: no photo uses cover', await p.evaluate(() => [...document.querySelectorAll('.tile img.fill')].filter((i) => getComputedStyle(i).objectFit === 'cover').length === 0));
+    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForTimeout(3000);
+    ok('a product page: the main photo is whole', await p.evaluate(() => [...document.querySelectorAll('.pdp-media img, .tile img')].filter((i) => i.getBoundingClientRect().width > 100).every((i) => getComputedStyle(i).objectFit !== 'cover')));
+    ok('no page errors', errs.length === 0, errs.join(' | '));
+  } finally { await b.close(); mock.kill(); }
+  if (fails) process.exit(1); console.log('Home polish checks passed.');
+})();
