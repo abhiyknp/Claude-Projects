@@ -10,8 +10,8 @@ One recurring character so every post feels like the same brand. She is a
 
 ## Fixed look (never change these)
 - Young Indian woman, warm brown skin, round friendly face, big dark eyes, small smile.
-- Small maroon bindi. Dark hair in a low side plait with one small gold flower.
-- Maroon kurta (#8F1834) with a thin gold border (#D6A34A); cream dupatta (#F8F0E4) with gold edge.
+- Small maroon bindi. Dark hair in a low side plait with a small BUD & THINGS leaf sprig (three pointed red-and-gold leaves, gold outline), approved 2026-12-04.
+- Maroon kurta (#8F1834) with a thin gold border (#D6A34A); cream dupatta (#F8F0E4) with a gold edge and a fine small gold leaf pattern.
 - Small gold jhumkas. No other jewellery.
 - Style: flat 2D illustration, soft rounded lines, gentle grain, no 3D, no photo-real.
 - Backgrounds: cream #F8F0E4 or dark maroon #7A1229. Outline/text colour ink #150206.
@@ -35,9 +35,9 @@ She loves: pouring, wrapping, writing gift notes, festivals, quiet evenings.
 - Label AI-made images if a platform requires it (Instagram "AI info").
 
 ## Image prompt template
-> Flat 2D illustration of "Bindi", a friendly young Indian woman with warm brown skin, round face, big dark eyes, small smile, small maroon bindi, dark low side plait with a small gold flower, maroon kurta (#8F1834) with thin gold border (#D6A34A), cream dupatta (#F8F0E4) with gold edge, small gold jhumkas. [ACTION, e.g. tying a gold ribbon on a gift box]. [SCENE, e.g. Diwali evening, diyas glowing]. Cream background, soft rounded lines, gentle grain, warm light, lots of empty space on the [left/right] for text. Same character every time. No text in image.
+> Flat 2D illustration of "Bindi", a friendly young Indian woman with warm brown skin, round face, big dark eyes, small smile, small maroon bindi, dark low side plait with a small red-and-gold three-leaf sprig, maroon kurta (#8F1834) with thin gold border (#D6A34A), cream dupatta (#F8F0E4) with gold edge and tiny gold leaf pattern, small gold jhumkas. [ACTION, e.g. tying a gold ribbon on a gift box]. [SCENE, e.g. Diwali evening, diyas glowing]. Cream background, soft rounded lines, gentle grain, warm light, lots of empty space on the [left/right] for text. Same character every time. No text in image.
 
-Save the first approved image as the reference and attach it to every later prompt ("match this character exactly"). Candidate v1 (awaiting owner approval): `bud-and-things/brand/character/bindi-reference-v1-draft.png`, Canva media id `MAHcxwDxESo`.
+Save the first approved image as the reference and attach it to every later prompt ("match this character exactly"). Candidates awaiting owner approval: v1 `bud-and-things/brand/character/bindi-reference-v1-draft.png` (Canva `MAHcxwDxESo`); v2 with leaf `bindi-reference-v2-leaf-draft.png` (Canva `MAHcx5S1t2k`).
 
 ## Workflow
 1. Ask which post/occasion, which real product, and the format (Reel 9:16, post 4:5, story 9:16, banner, insert).
@@ -46,3 +46,6 @@ Save the first approved image as the reference and attach it to every later prom
 
 ## Occasion ideas (after Diwali)
 Christmas & Secret Santa · New Year (resolutions, "new year, new corner") · wedding season (favours, shagun with a candle) · Lohri / Makar Sankranti / Pongal (bonfire warmth, kite colours) · Republic Day (no flag misuse; just "made in India by hand") · Basant Panchami (yellow) · Valentine's & Galentine's · Women's Day (celebrate makers) · Holi (Holi Bloom dish, colour pours) · exam season / self-care · Mother's Day · housewarming and birthdays all year.
+
+## Signature Reel end card (leaf to flame)
+2 s, 9:16, cream background: the BUD & THINGS leaf logo unfolds from the stem (0–0.8 s), the top leaf gently flickers like a candle flame with a soft gold glow (0.8–1.6 s), "BUD & THINGS" in Cormorant Garamond fades in below (1.2–2 s). Bindi may appear small at the side cupping her hands under the flame. Use the real logo file from `bud-and-things/brand/logos/`; never redraw the logo with AI.
