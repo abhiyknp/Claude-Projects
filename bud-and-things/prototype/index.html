@@ -2204,7 +2204,7 @@ function pvRender(r) {
   }
   ['phone', 'laptop'].forEach((d) => { const b = box.querySelector('#pv-b-' + d); b.setAttribute('aria-pressed', String((A.pvDev || 'laptop') === d)); });
 }
-function pvRefresh() { const f = document.getElementById('pv-frame'); if (f && f.contentWindow) { try { f.contentWindow.location.reload(); } catch (e) { f.src = f.src; } } }
+function pvRefresh() { const f = document.getElementById('pv-frame'); if (f && f.contentWindow) { try { f.contentWindow.location.reload(); } catch (e) { f.src = f.src; /* eslint-disable-line no-self-assign */ } } }
 function pvGo(page) { const f = document.getElementById('pv-frame'); if (f && f.contentWindow) { try { f.contentWindow.location.hash = page; } catch (e) { /* ignore */ } } }
 window.addEventListener('offline', () => say('You are offline. Some things may not load until you are back online.'));
 window.addEventListener('online', () => { say('Back online.'); if (DB.state === 'error') { DB.state = 'loading'; loadData(); } });
@@ -5125,7 +5125,6 @@ function sil(o, x, y, s) {
   else if (o.k === 'pillar') P.rect(x - w / 2, y - h, w, h);
   else if (o.k === 'tray' || o.k === 'plate' || o.k === 'pebbles') P.ellipse(x, y - 8 * s, w / 2, 20 * s, 0, 0, TAU);
   else if (o.k === 'archtray') { const r = w / 2; P.moveTo(x - r, y); P.lineTo(x - r, y - h + r); P.arc(x, y - h + r, r, Math.PI, 0); P.lineTo(x + r, y); P.closePath(); }
-  else if (o.k === 'tray') P.ellipse(x, y - 9 * s, w / 2, 22 * s, 0, 0, TAU);
   else if (o.k === 'dish') { const rx = w / 2; P.moveTo(x - rx, y - h); P.quadraticCurveTo(x - rx * .9, y + 2 * s, x, y); P.quadraticCurveTo(x + rx * .9, y + 2 * s, x + rx, y - h); P.ellipse(x, y - h, rx, 12 * s, 0, 0, Math.PI, true); P.closePath(); }
   else if (o.k === 'arch') { const r = w / 2; P.moveTo(x - r, y); P.lineTo(x - r, y - h + r); P.arc(x, y - h + r, r, Math.PI, 0); P.lineTo(x + r, y); P.closePath(); P.moveTo(x + 22 * s, y - h * .42); P.arc(x, y - h * .42, 22 * s, 0, TAU); }
   return P;
@@ -5166,7 +5165,6 @@ function drawObj(ctx, o, x, y, s, sun) {
     const rx = w / 2, ry = 20 * s, d = 9 * s;
     ctx.fillStyle = shade(c, .78); ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI); ctx.lineTo(x - rx, y - d); ctx.ellipse(x, y - d, rx, ry, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill();
     ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y - d, rx, ry, 0, 0, TAU); ctx.fill();
-    if (false) { ctx.save(); ctx.beginPath(); ctx.ellipse(x, y - d, rx, ry, 0, 0, TAU); ctx.clip(); ctx.globalAlpha *= .35; ctx.translate(x, y - d); ctx.scale(1, ry / rx); ctx.drawImage(LC.marble, -rx * 1.4, -rx * 1.4, rx * 2.8, rx * 2.8); ctx.restore(); }
     ctx.fillStyle = 'rgba(58,41,32,.1)'; ctx.beginPath(); ctx.ellipse(x, y - d + 2 * s, rx * .84, ry * .72, 0, 0, TAU); ctx.fill();
   } else if (o.k === 'dish') {
     ctx.fillStyle = side(ctx, x - w / 2, x + w / 2, c, sun); ctx.fill(sil(o, x, y, s));
@@ -6054,6 +6052,7 @@ function welcomeArm() {
 
 // cart route opens page; keep track of checkout entry
 const origRender = render;
+// eslint-disable-next-line no-func-assign
 render = function (nav) { if (route() === 'checkout' && nav && UI.co.step === 'contact' && cartCount()) track('checkout_start', { items: cartCount() }); origRender(nav); };
 welcomeArm();
 loadData();

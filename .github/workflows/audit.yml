@@ -36,6 +36,11 @@ jobs:
         run: node bud-and-things/tools/scan-secrets.js
       - name: Check scripts parse and vendored libraries match their notes
         run: node bud-and-things/tools/check-syntax.js
+      - name: Lint (real mistakes only: undefined names, duplicate keys, unreachable code)
+        run: |
+          mkdir -p "$RUNNER_TEMP/lint" && cd "$RUNNER_TEMP/lint"
+          npm init -y >/dev/null && npm i eslint@9.17.0 globals@15.14.0 >/dev/null
+          cd "$GITHUB_WORKSPACE" && ESLINT_PATH="$RUNNER_TEMP/lint/node_modules/eslint" node bud-and-things/tools/lint.js
       - name: Install a browser
         run: |
           mkdir -p "$RUNNER_TEMP/audit" && cd "$RUNNER_TEMP/audit"
