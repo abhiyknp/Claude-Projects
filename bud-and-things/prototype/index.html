@@ -1352,6 +1352,28 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .disc:has(.disc-ph){display:flex;flex-direction:column;min-height:0;background:var(--velvet,none) center / cover, radial-gradient(ellipse at 50% 35%, #3a0610, #150206 70%)}
 .disc:has(.disc-ph) .disc-ph{position:relative;inset:auto;background:none;padding:30px 0 6px}
 .disc:has(.disc-ph) .disc-copy{position:relative;inset:auto;padding:10px 22px 24px;background:none}
+/* occasion pages */
+.occ-hero{background:var(--velvet,none) center / cover, radial-gradient(ellipse at 50% 20%, #3a0610, #150206 70%);color:#F8F0E4;padding-block:clamp(36px,6vw,72px)}
+.occ-hero .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.occ-hero .eyebrow{color:#D6A34A}.occ-hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.04;color:#F8F0E4;max-width:18ch}
+.occ-lead{font-size:clamp(16px,1.6vw,20px);max-width:56ch;margin:0;color:#F3E4CF}.occ-date{margin:0;color:#D6A34A;font-weight:600;letter-spacing:.04em}
+.occ-hero .btn{background:#D6A34A;color:#150206;border-color:#D6A34A;margin-top:6px}
+.occ-hero-in{display:grid!important;grid-template-columns:1fr;gap:24px;align-items:center}
+.occ-hero-txt{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.occ-hero-ph{display:none;border-radius:var(--r-arch);overflow:hidden;aspect-ratio:4/5;width:min(340px,100%);justify-self:center;border:1px solid rgba(214,163,74,.6);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+@media (min-width:900px){.occ-hero-in{grid-template-columns:1.2fr .8fr}.occ-hero-ph{display:block}}
+.occ-sec{padding-block:var(--section-sm) 0}
+.occ-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.occ-steps li{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r-petal)}
+.occ-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:start}.occ-steps li .occ-n{grid-row:span 2}
+.occ-n{width:34px;height:34px;border-radius:50%;background:#D6A34A;color:#150206;font:700 16px var(--body);display:grid;place-items:center}
+.occ-card-note{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:center}
+.occ-paper{margin:0;padding:26px 24px;background:#fffdf8;border:1px solid #E7D5B0;border-radius:6px;box-shadow:0 14px 34px rgba(60,30,20,.14);transform:rotate(-1.2deg)}
+.occ-paper blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.35;color:#3a0610}
+.occ-paper figcaption{margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--choc2)}
+.occ-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin-bottom:22px}
+.occ-card{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r-petal);text-decoration:none;background:var(--velvet,none) center / cover, radial-gradient(ellipse at 50% 20%, #3a0610, #150206 70%);color:#F8F0E4}
+.occ-card .eyebrow{color:#D6A34A}.occ-card strong{font:500 26px var(--display)}.occ-card .go{color:#D6A34A;font-weight:700;margin-top:4px}
 /* round-6: photo strips take the photo's edge colour; menu accordion; footer, why, news, hero text */
 .cat-label span{text-wrap:balance}
 .gh-hero .gh-ph{border-radius:var(--r-arch)!important}
@@ -2075,6 +2097,7 @@ function setMeta(attr, name, val) {
 function applySeo(r) {
   let title = Tx('seo.title'); let desc = Tx('seo.desc'); let ogt = title;
   if (r.startsWith('p-') && byId[r.slice(2)]) { const p = byId[r.slice(2)]; ogt = p.name; title = p.name + Tx('seo.suffix'); desc = descOf(p) || desc; }
+  else if (r.startsWith('occ-') && occList().some((o) => o.id === r.slice(4) && occShown(o))) { const o = occList().find((x) => x.id === r.slice(4)); ogt = 'Gifts for ' + o.name; title = ogt + Tx('seo.suffix'); desc = o.lead || desc; }
   else if (r.startsWith('journal-') && journal().some((j) => j.id === r.slice(8))) { const j = journal().find((x) => x.id === r.slice(8)); ogt = j.title; title = j.title + Tx('seo.suffix'); desc = j.lead || desc; }
   else if (r !== 'home' && TEXT['seo.t.' + r] && Tx('seo.t.' + r)) { ogt = Tx('seo.t.' + r); title = ogt + Tx('seo.suffix'); desc = Tx('seo.d.' + r) || desc; }
   document.title = title;
@@ -3044,6 +3067,8 @@ function viewGifting() {
   const picks = idList('giftPicks').map((id) => byId[id]);
   const gimg = brandImgs('gift', [[IMG.tag, 'Handmade BUD & THINGS pieces.', '']]);
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><span class="eyebrow">Gifting</span><h1 tabindex="-1">${T('gift.title')}</h1><p class="muted" style="max-width:620px">${T('gift.sub')}</p></div>
+    ${occUpcoming().length ? `<div class="section-head"><h2>Coming up</h2></div>${occCards(occUpcoming().slice(0, 3))}` : ''}
+    ${occList().some(occShown) ? `<div class="gh-chips" style="flex-wrap:wrap;margin:6px 0 28px" role="group" aria-label="Gifting by occasion">${occList().filter(occShown).map(occChip).join('')}</div>` : ''}
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px">${occLive().map(([k, l]) => `<a class="chip" href="#shop" data-act="occasion" data-v="${k}">${l}</a>`).join('')}</div>
     <div class="split" style="margin-bottom:48px"><figure class="photo" style="margin:0"><img src="${esc(gimg[0][0])}" alt="${esc(gimg[0][1] || '')}" loading="lazy"><figcaption>${esc(gimg[0][2] || '')}</figcaption></figure>
       <div style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:clamp(30px,3.4vw,44px)">${T('gift.h2')}</h2><p class="muted">${T('gift.text')}</p>
@@ -3053,7 +3078,7 @@ function viewGifting() {
 }
 
 // ---------- owner view: the control panel for everything kept in the database ----------
-const ADM_TABS = [['start', 'Launch checklist'], ['orders', 'Orders'], ['invoices', 'Invoices'], ['products', 'Products'], ['import', 'Import from sheet'], ['pairings', 'Rituals'], ['media', 'Photos & videos'], ['text', 'Site text'], ['lists', 'Menus & FAQ'], ['policies', 'Policy pages'], ['journal', 'Journal'], ['filters', 'Filters & quiz'], ['homepage', 'Home page'], ['festive', 'Festive looks'], ['history', 'History'], ['guide', 'Owner guide'], ['stock', 'Stock'], ['settings', 'Settings'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['people', 'Sign-ups'], ['coupons', 'Coupons'], ['rewards', 'Rewards'], ['cards', 'Gift cards'], ['events', 'Analytics'], ['setup', 'Setup']];
+const ADM_TABS = [['start', 'Launch checklist'], ['orders', 'Orders'], ['invoices', 'Invoices'], ['products', 'Products'], ['import', 'Import from sheet'], ['pairings', 'Rituals'], ['media', 'Photos & videos'], ['text', 'Site text'], ['lists', 'Menus & FAQ'], ['policies', 'Policy pages'], ['journal', 'Journal'], ['occasions', 'Occasion pages'], ['filters', 'Filters & quiz'], ['homepage', 'Home page'], ['festive', 'Festive looks'], ['history', 'History'], ['guide', 'Owner guide'], ['stock', 'Stock'], ['settings', 'Settings'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['people', 'Sign-ups'], ['coupons', 'Coupons'], ['rewards', 'Rewards'], ['cards', 'Gift cards'], ['events', 'Analytics'], ['setup', 'Setup']];
 const ARTS = [['jar', 'Candle jar'], ['pillar', 'Pillar candle'], ['tray', 'Tray'], ['dish', 'Ring dish'], ['archtray', 'Arched catch-all'], ['pebbles', 'Coasters'], ['arch', 'Sculptural arch'], ['plate', 'Candle plate']];
 // what each product needs before it can go live with real photography (see the photo checklist doc)
 const NEED = { candles: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['lit', 'photo', 'Lit, close'], ['detail', 'photo', 'Label and lid'], ['loop', 'video', 'Flame loop']], other: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['hand', 'photo', 'In the hand'], ['detail', 'photo', 'Texture'], ['loop', 'video', 'Turntable loop']], brand: [['packaging', 'photo', 'Packaging'], ['gift', 'photo', 'Gift card and wrap'], ['unboxing', 'video', 'Unboxing'], ['founder', 'photo', 'Ashi'], ['process', 'photo', 'Pouring and casting'], ['story', 'photo', 'Home page story band'], ['logo-wide', 'photo', 'Logo, wide (header)'], ['logo-stack', 'photo', 'Logo, stacked (footer)'], ['logo-leaf', 'photo', 'Logo, leaf only (phone header)'], ['favicon', 'photo', 'Browser tab icon'], ['share', 'photo', 'Link preview picture'], ['signature', 'photo', 'Signature and seal (invoices)']] };
@@ -3121,7 +3146,7 @@ function viewAdmin() {
       ${A.err ? `<span class="err full" role="alert">${esc(A.err)}</span>` : ''}<span class="full"><button class="btn" type="submit">Sign in</button></span></form></div>`;
   }
   const tabs = admTabsHTML(A);
-  const body = { start: admStart, orders: admOrders, products: admProducts, import: admImport, pairings: admPairings, media: admMedia, text: admText, lists: admLists, policies: admPolicies, journal: admJournal, filters: admFilters, homepage: admHome, festive: admFestive, history: admHistory, guide: admGuide, stock: admStock, settings: admSettings, reviews: admReviews, enquiries: admEnquiries, people: admPeople, invoices: admInvoices, coupons: admCoupons, rewards: admRewards, cards: admCards, events: admEvents, setup: admSetup }[A.tab] || admOrders;
+  const body = { start: admStart, orders: admOrders, products: admProducts, import: admImport, pairings: admPairings, media: admMedia, text: admText, lists: admLists, policies: admPolicies, journal: admJournal, occasions: admOccasions, filters: admFilters, homepage: admHome, festive: admFestive, history: admHistory, guide: admGuide, stock: admStock, settings: admSettings, reviews: admReviews, enquiries: admEnquiries, people: admPeople, invoices: admInvoices, coupons: admCoupons, rewards: admRewards, cards: admCards, events: admEvents, setup: admSetup }[A.tab] || admOrders;
   const gaps = LEGAL_KEYS.concat(['email']).filter((k) => k !== 'gstin' && !String(SET[k] || '').trim()).map((k) => (SET_META.find((m) => m[0] === k) || [k, k])[1]);
   const gapNote = gaps.length ? `<div class="status adm-banner" role="status"><strong>Empty, so hidden from customers:</strong> ${gaps.map(esc).join('; ')}. Fill them in Settings. You see “[to add]” on the policy and product pages until you do.</div>` : '';
   const loadErr = BTDB.on && A.err ? `<div class="status err adm-banner" role="alert">Some of this couldn’t load: ${esc(A.err)}. If you just updated the site, run schema.sql again in Supabase.</div>` : '';
@@ -3590,9 +3615,9 @@ function admToday() {
   return `<div class="adm-today"><div class="adm-card"><span class="eyebrow">${g}</span><h2 style="font-size:24px;margin:4px 0 6px">What would you like to do?</h2><p class="muted" style="margin:0 0 12px;font-style:italic">${esc(B ? B.ownerNote() : '')}</p>${occ}
     <div class="adm-tiles">${tiles.map(([k, a, b, n]) => `<button type="button" data-act="adm-tab" data-v="${k}"><strong>${a}${n ? ` <span class="nb">${n}</span>` : ''}</strong><span>${b}</span></button>`).join('')}</div></div></div>`;
 }
-const ADM_SIMPLE = ['start', 'orders', 'enquiries', 'products', 'stock', 'media', 'festive', 'settings', 'guide'];
-const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews', 'enquiries']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'lists', 'policies', 'journal', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
-const TAB_HELP = { start: 'Your starting point: quick jumps, what is coming up, and the launch checklist.', orders: 'New orders, packing, shipping and delays. Move an order along one step at a time.', invoices: 'Bills and tax invoices for paid orders.', products: 'Add or change products, prices, scents and sizes.', import: 'Bring many products in at once from a spreadsheet.', pairings: 'Ready-made sets of products shown together.', media: 'Photos and videos for products and the whole site.', text: 'Every line of words on the site. Click, type, done.', lists: 'Menus, footer links and the questions people ask.', policies: 'Privacy, terms, shipping and refund pages.', journal: 'Stories and articles.', filters: 'The filters and the Find Your Feeling quiz.', homepage: 'Choose which sections show on the Home page and in what order.', festive: 'Seasonal looks for the Home page. Preview first, then apply when you are ready.', history: 'Every change that was saved, with a way to put it back.', guide: 'Plain-English steps for common jobs.', stock: 'How many of each piece are left. Change a number and leave the box to save.', settings: 'Shop details: contact, shipping, payment, tax and switches.', reviews: 'Read, publish or hide customer reviews.', people: 'Newsletter and restock sign-ups.', coupons: 'Discount codes.', rewards: 'Bud Points and referrals.', cards: 'Gift cards sold and used.', events: 'What visitors do on the site.', setup: 'Technical set-up: database, payments, courier, email.' };
+const ADM_SIMPLE = ['start', 'orders', 'enquiries', 'products', 'stock', 'media', 'festive', 'occasions', 'settings', 'guide'];
+const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews', 'enquiries']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'lists', 'policies', 'journal', 'occasions', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
+const TAB_HELP = { occasions: 'One page for each festival or life moment. Pages stay hidden until you switch on Show on the website.', start: 'Your starting point: quick jumps, what is coming up, and the launch checklist.', orders: 'New orders, packing, shipping and delays. Move an order along one step at a time.', invoices: 'Bills and tax invoices for paid orders.', products: 'Add or change products, prices, scents and sizes.', import: 'Bring many products in at once from a spreadsheet.', pairings: 'Ready-made sets of products shown together.', media: 'Photos and videos for products and the whole site.', text: 'Every line of words on the site. Click, type, done.', lists: 'Menus, footer links and the questions people ask.', policies: 'Privacy, terms, shipping and refund pages.', journal: 'Stories and articles.', filters: 'The filters and the Find Your Feeling quiz.', homepage: 'Choose which sections show on the Home page and in what order.', festive: 'Seasonal looks for the Home page. Preview first, then apply when you are ready.', history: 'Every change that was saved, with a way to put it back.', guide: 'Plain-English steps for common jobs.', stock: 'How many of each piece are left. Change a number and leave the box to save.', settings: 'Shop details: contact, shipping, payment, tax and switches.', reviews: 'Read, publish or hide customer reviews.', people: 'Newsletter and restock sign-ups.', coupons: 'Discount codes.', rewards: 'Bud Points and referrals.', cards: 'Gift cards sold and used.', events: 'What visitors do on the site.', setup: 'Technical set-up: database, payments, courier, email.' };
 function admTabsHTML(A) {
   let mode = A.mode; if (!mode) { try { mode = localStorage.getItem('bt-adm-mode'); } catch (e) { /* private window */ } mode = mode === 'full' ? 'full' : 'simple'; A.mode = mode; }
   const label = Object.fromEntries(ADM_TABS); const btn = (k) => `<button type="button" role="tab" aria-selected="${A.tab === k}" data-act="adm-tab" data-v="${k}">${label[k]}</button>`;
@@ -4471,6 +4496,90 @@ const postArt = (j) => j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">`
 function journalCards(n) {
   return `<div class="journal">${journal().slice(0, n || journal().length).map((j) => `<a class="post" href="#journal-${j.id}">${postArt(j) ? `<span class="tile${j.img ? ' photo-tile' : ' alt'}">${postArt(j)}</span>` : ''}<span class="eyebrow">${esc(j.eyebrow)} · ${j.mins} min read</span><strong>${esc(j.title)}</strong><span class="muted">${esc(j.lead)}</span></a>`).join('')}</div>`;
 }
+// ---------- occasion pages: one page for each festival or life moment (built-in list; the owner edits it in Owner view → Occasion pages) ----------
+// Pages stay hidden from customers until the owner switches "Show on the website" on, after approving the words. Festival dates for 2027 are to be confirmed by the owner.
+const OCC_STEPS = [['Choose', 'Pick the pieces that suit the person. Each is hand-poured or hand-cast.'], ['Add a note', 'Write a few words, up to 200 characters. We put them on a card in the parcel.'], ['We wrap and send', 'Gift wrap if you like, sent straight to them, with no prices in the parcel. Choose the day it should arrive by.']];
+const OCC_DEFAULT = [
+  { id: 'christmas', name: 'Christmas', kind: 'festival', on: '2026-12-25', dateText: '25 December', win: [['2026-11-25', '2026-12-26']], headline: 'Gifts that glow under the tree.', lead: 'Hand-poured candles and hand-cast Jesmonite pieces, wrapped by hand with your note inside.', note: 'Merry Christmas! May your evenings glow. With love, Meera', pieces: 'bnt-prd-cg-006, bnt-prd-cg-004, bnt-prd-tl-004, bnt-prd-jt-004, bnt-prd-mc-009, bnt-prd-cg-011' },
+  { id: 'new-year', name: 'New Year', kind: 'festival', on: '2027-01-01', dateText: '1 January', win: [['2026-12-15', '2027-01-03']], headline: 'A new year, one small flame.', lead: 'Begin the year with something made slowly. Pieces to give, or to keep for your own first quiet evening.', note: 'Wishing you a calm, bright year ahead. Happy New Year!', pieces: 'bnt-prd-cg-002, bnt-prd-jt-002, bnt-prd-cg-010, bnt-prd-tl-001, bnt-prd-cg-001, bnt-prd-jt-003' },
+  { id: 'valentines-day', name: 'Valentine’s Day', kind: 'festival', on: '2027-02-14', dateText: '14 February', win: [['2027-01-25', '2027-02-15']], headline: 'Say it softly.', lead: 'A candle and a dish for the person you love, wrapped by hand, with your own words on a card.', note: 'For you, always. Light it when you think of me.', pieces: 'bnt-prd-jt-004, bnt-prd-cg-006, bnt-prd-tl-004, bnt-prd-mc-006, bnt-prd-cg-004, bnt-prd-jt-001' },
+  { id: 'womens-day', name: 'Women’s Day', kind: 'festival', on: '2027-03-08', dateText: '8 March', win: [['2027-02-20', '2027-03-09']], headline: 'For the women who hold it all together.', lead: 'Small, thoughtful pieces to say thank you. Add a note in your own words.', note: 'Thank you for everything you do. Happy Women’s Day!', pieces: 'bnt-prd-jt-001, bnt-prd-cg-009, bnt-prd-mc-004, bnt-prd-tl-006, bnt-prd-cg-008, bnt-prd-jt-002' },
+  { id: 'holi', name: 'Holi', kind: 'festival', on: '2027-03-22', dateText: '22 March (to be confirmed)', win: [['2027-03-05', '2027-03-23']], headline: 'Colour for the table.', lead: 'Bright, cheerful pieces for the festival of colours, to give to the people you celebrate with.', note: 'Wishing you a very happy, colourful Holi!', pieces: 'bnt-prd-jt-005, bnt-prd-tl-003, bnt-prd-mc-007, bnt-prd-cg-008, bnt-prd-mc-003, bnt-prd-tl-001' },
+  { id: 'eid', name: 'Eid', kind: 'festival', on: '2027-03-10', dateText: 'Eid al-Fitr about 10 March and Eid al-Adha about 17 May (they follow the moon)', win: [['2027-02-22', '2027-03-11'], ['2027-05-01', '2027-05-18']], headline: 'Warm wishes, beautifully wrapped.', lead: 'Gifts to share at Eid: soft light, quiet colours and a card in your own words.', note: 'Eid Mubarak! Wishing you and your family joy and peace.', pieces: 'bnt-prd-jt-002, bnt-prd-cg-002, bnt-prd-jt-003, bnt-prd-cg-009, bnt-prd-tl-005, bnt-prd-mc-005' },
+  { id: 'mothers-day', name: 'Mother’s Day', kind: 'festival', on: '2027-05-09', dateText: '9 May', win: [['2027-04-20', '2027-05-10']], headline: 'For the one who made it feel like home.', lead: 'Something she can light, set on a shelf or keep by her bed. Wrapped by hand, with your note inside.', note: 'Thank you for everything, Maa. Happy Mother’s Day.', pieces: 'bnt-prd-jt-001, bnt-prd-cg-004, bnt-prd-cg-009, bnt-prd-mc-004, bnt-prd-tl-006, bnt-prd-jt-002' },
+  { id: 'wedding', name: 'Wedding', kind: 'moment', headline: 'For a new home, together.', lead: 'Pieces for a couple to light on their first evenings, wrapped for gifting.', note: 'Congratulations to you both. Wishing you a home full of light.', pieces: 'bnt-prd-jt-002, bnt-prd-cg-002, bnt-prd-jt-003, bnt-prd-cg-006, bnt-prd-tl-004, bnt-prd-cg-010' },
+  { id: 'anniversary', name: 'Anniversary', kind: 'moment', headline: 'Another year, still glowing.', lead: 'A quiet gift for the two of you, with a card for your own few words.', note: 'Happy anniversary. Here is to every year ahead.', pieces: 'bnt-prd-cg-006, bnt-prd-jt-004, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-tl-004, bnt-prd-mc-009' },
+  { id: 'birthday', name: 'Birthday', kind: 'moment', headline: 'Small, happy, hand-made.', lead: 'Cheerful pieces for a birthday, easy to wrap and easy to love.', note: 'Happy birthday! Make a wish and light a candle.', pieces: 'bnt-prd-cg-011, bnt-prd-mc-001, bnt-prd-cg-008, bnt-prd-jt-005, bnt-prd-tl-001, bnt-prd-diy-001' },
+  { id: 'housewarming', name: 'Housewarming', kind: 'moment', headline: 'Welcome to the new home.', lead: 'Something to put on the first shelf and light on the first evening.', note: 'Congratulations on your new home. May it fill with light.', pieces: 'bnt-prd-jt-003, bnt-prd-cg-001, bnt-prd-cg-010, bnt-prd-jt-002, bnt-prd-tl-001, bnt-prd-cg-002' },
+  { id: 'new-baby', name: 'New baby', kind: 'moment', headline: 'A gentle welcome.', lead: 'Soft colours for a new family, wrapped with a note for the parents.', note: 'Welcome to the world, little one. Love to all of you.', pieces: 'bnt-prd-mc-005, bnt-prd-tl-006, bnt-prd-cg-004, bnt-prd-jt-001, bnt-prd-mc-006, bnt-prd-cg-009' },
+  { id: 'get-well', name: 'Get well', kind: 'moment', headline: 'Thinking of you.', lead: 'A small, bright thing to sit by the bed while someone rests.', note: 'Thinking of you. Get well soon.', pieces: 'bnt-prd-cg-008, bnt-prd-cg-010, bnt-prd-tl-001, bnt-prd-mc-002, bnt-prd-cg-002, bnt-prd-jt-003' },
+  { id: 'thank-you', name: 'Thank you', kind: 'moment', headline: 'Just to say thank you.', lead: 'For a teacher, a neighbour, a friend or a host: a small gift with your own words.', note: 'Thank you, truly. It meant a lot.', pieces: 'bnt-prd-cg-002, bnt-prd-tl-003, bnt-prd-jt-005, bnt-prd-mc-001, bnt-prd-cg-011, bnt-prd-jt-004' }
+];
+const occList = () => (Array.isArray(SET.occList) && SET.occList.every((o) => o && o.id && o.name) ? SET.occList : OCC_DEFAULT);
+const occShown = (o) => !BTDB.on || !!o.live || BTDB.owner(); // customers see a page only after the owner switches it on
+const occDay = (iso) => new Date(iso + 'T00:00:00').getTime();
+// the next season window of an occasion that is on now or starts within 6 weeks (null if none)
+function occSoon(o) {
+  const t = new Date().setHours(0, 0, 0, 0); let best = null;
+  (o.win || []).forEach(([a, b]) => { const s = occDay(a), e = occDay(b); if (e >= t && s - t <= 42 * 864e5 && (!best || s < best)) best = s; });
+  return best;
+}
+const occUpcoming = () => occList().filter(occShown).map((o) => [o, occSoon(o)]).filter(([, s]) => s != null).sort((a, b) => a[1] - b[1]).map(([o]) => o);
+const occChip = (o) => `<a class="chip" href="#occ-${esc(o.id)}">${esc(o.name)}</a>`;
+function occCards(list) {
+  return `<div class="occ-cards">${list.map((o) => `<a class="occ-card" href="#occ-${esc(o.id)}"><span class="eyebrow">${esc(o.dateText || 'All year')}</span><strong>${esc(o.name)}</strong><span>${esc(o.headline)}</span><span class="go">See the pieces →</span></a>`).join('')}</div>`;
+}
+function viewOccasion(id) {
+  const o = occList().find((x) => x.id === id); if (!o || !occShown(o)) return viewNotFound('page');
+  const pcs = pickIds(o.pieces).slice(0, 6).map((x) => byId[x]); const draft = BTDB.on && !o.live;
+  const left = o.on ? Math.ceil((occDay(o.on) - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
+  const others = occList().filter((x) => x.id !== o.id && occShown(x));
+  return `<div class="occ">${draft ? '<div class="status adm-banner" role="status"><strong>Draft.</strong> Only you can see this page. Switch on “Show on the website” in Owner view → Occasion pages when the words are right.</div>' : ''}
+    <section class="occ-hero" aria-labelledby="occ-h"><div class="wrap occ-hero-in"><div class="occ-hero-txt"><span class="eyebrow">Gifting · ${esc(o.name)}</span><h1 id="occ-h" tabindex="-1">${esc(o.headline)}</h1><p class="occ-lead">${esc(o.lead)}</p>
+      ${o.dateText ? `<p class="occ-date">${esc(o.dateText)}${left != null && left >= 0 && left <= 60 ? ` · ${left === 0 ? 'today' : left === 1 ? 'tomorrow' : left + ' days to go'}` : ''}</p>` : ''}
+      <button class="btn gh-shine" type="button" data-act="occ-scroll">See the pieces</button></div>${pcs[0] ? `<a class="occ-hero-ph tile photo-tile" href="#p-${esc(pcs[0].id)}" aria-label="${esc(pcs[0].name)}">${tileArt(pcs[0], 0, 1.2)}</a>` : ''}</div></section>
+    <section class="wrap occ-sec" id="occ-pieces" aria-labelledby="occ-p"><div class="section-head"><h2 id="occ-p">Chosen for ${esc(o.name)}</h2><a href="#shop" style="font-weight:600">See everything →</a></div>
+      ${pcs.length ? `<div class="grid">${pcs.map(card).join('')}</div>` : '<p class="muted">The pieces for this page are being chosen.</p>'}</section>
+    <section class="wrap occ-sec" aria-labelledby="occ-s"><div class="section-head"><h2 id="occ-s">How gifting works</h2></div>
+      <ol class="occ-steps">${OCC_STEPS.map(([h, t], i) => `<li><span class="occ-n" aria-hidden="true">${i + 1}</span><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ol></section>
+    <section class="wrap occ-sec" aria-labelledby="occ-c"><div class="occ-card-note"><div><span class="eyebrow">Your words</span><h2 id="occ-c" style="font-size:clamp(26px,3vw,36px)">A printed note, in the parcel.</h2><p class="muted">Write up to 200 characters at checkout. We print it on a card and place it in the parcel. Here is an example:</p></div>
+      <figure class="occ-paper"><blockquote>${esc(o.note || '')}</blockquote><figcaption>Printed note, example</figcaption></figure></div></section>
+    <section class="wrap occ-sec" aria-labelledby="occ-o"><div class="section-head"><h2 id="occ-o">More occasions</h2></div><div class="gh-chips" style="flex-wrap:wrap">${others.map(occChip).join('')}</div>
+      <p class="muted" style="margin-top:22px">Gifting 10 or more? <a href="#bulk">See corporate &amp; bulk gifts</a>. Questions? Message us on Instagram <a href="https://www.instagram.com/budandthings_official/" target="_blank" rel="noopener">@budandthings_official</a> or email <a href="mailto:hello@budandthings.com">hello@budandthings.com</a>.</p></section></div>`;
+}
+
+// Owner view → Occasion pages: edit the words, dates, pieces and whether each page is shown to customers
+function occBox(o, i, n) {
+  const id = 'oc-' + i; const win = (o.win || []).map(([a, b]) => a + ' to ' + b).join('; ');
+  return `<details class="adm-card" data-occ="${esc(o.id)}" ${UI.adm.ocOpen === o.id ? 'open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px"><strong>${esc(o.name)}</strong><span class="muted">${o.live ? 'shown on the website' : 'hidden (draft)'}${o.kind === 'moment' ? ' · all year' : ''}</span></summary>
+    <span class="field"><label for="${id}-n">Name</label><input id="${id}-n" class="o-name" data-act="adm-oc" value="${esc(o.name)}"></span>
+    <span class="field"><label for="${id}-d">Date, in words <span class="hint">shown on the page, for example 25 December</span></label><input id="${id}-d" class="o-datet" data-act="adm-oc" value="${esc(o.dateText || '')}"></span>
+    <span class="field"><label for="${id}-on">Day of the festival <span class="hint">for the “days to go” line</span></label><input id="${id}-on" class="o-on" type="date" data-act="adm-oc" value="${esc(o.on || '')}"></span>
+    <span class="field"><label for="${id}-w">Show first on the home and Gifting pages <span class="hint">from to, like 2026-11-25 to 2026-12-26; separate two with a semicolon; leave empty for all-year</span></label><input id="${id}-w" class="o-win" data-act="adm-oc" value="${esc(win)}"></span>
+    <span class="field full"><label for="${id}-h">Headline</label><input id="${id}-h" class="o-head" data-act="adm-oc" value="${esc(o.headline || '')}"></span>
+    <span class="field full"><label for="${id}-l">Lead line</label><input id="${id}-l" class="o-lead" data-act="adm-oc" value="${esc(o.lead || '')}"></span>
+    <span class="field full"><label for="${id}-p">The six pieces <span class="hint">product names in the web address, comma separated</span></label><input id="${id}-p" class="o-pieces" list="prod-ids" data-act="adm-oc" value="${esc(o.pieces || '')}"></span>
+    <span class="field full"><label for="${id}-t">Example printed note</label><input id="${id}-t" class="o-note" maxlength="200" data-act="adm-oc" value="${esc(o.note || '')}"></span>
+    <label class="check"><input type="checkbox" class="o-live" data-act="adm-oc" ${o.live ? 'checked' : ''}> Show on the website <span class="hint">(leave off until you have approved the words)</span></label>
+    <span class="full" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small ghost" href="#occ-${esc(o.id)}">View page</a>
+      <button class="btn small ghost" type="button" data-act="adm-oc-move" data-i="${i}" data-v="-1" aria-label="Move ${esc(o.name)} earlier" ${i === 0 ? 'disabled' : ''}>↑</button><button class="btn small ghost" type="button" data-act="adm-oc-move" data-i="${i}" data-v="1" aria-label="Move ${esc(o.name)} later" ${i === n - 1 ? 'disabled' : ''}>↓</button><button class="btn small ghost danger" type="button" data-act="adm-oc-del" data-i="${i}">Remove</button></span></details>`;
+}
+function admOccasions() {
+  const list = occList();
+  return `<p class="muted">One page for each festival or moment, all with the same design. Pages stay hidden from customers until you switch on “Show on the website”. Festival dates for 2027 are to be confirmed by you. Edit a box, then click outside it to save.</p><datalist id="prod-ids">${prodRows().map((r) => `<option value="${esc(r.id)}"></option>`).join('')}</datalist>
+    <div id="ls-occ">${list.map((o, i) => occBox(o, i, list.length)).join('')}</div>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" data-act="adm-oc-add">Add an occasion</button>${Array.isArray(SET.occList) ? '<button class="linkbtn" type="button" data-act="adm-oc-reset">Put back the original list</button>' : ''}</p>`;
+}
+function readOcc() {
+  const box = document.getElementById('ls-occ'); if (!box) return occList().map((o) => Object.assign({}, o));
+  const prev = Object.fromEntries(occList().map((o) => [o.id, o]));
+  return [...box.querySelectorAll('[data-occ]')].map((d) => { const g = (c) => d.querySelector('.' + c).value.trim(); const id = d.dataset.occ;
+    const win = g('o-win').split(';').map((x) => x.trim().split(/\s+to\s+/)).filter((w) => w.length === 2 && /^\d{4}-\d{2}-\d{2}$/.test(w[0]) && /^\d{4}-\d{2}-\d{2}$/.test(w[1]));
+    const o = { id, name: g('o-name') || 'New occasion', kind: (prev[id] || {}).kind || (win.length ? 'festival' : 'moment'), headline: g('o-head'), lead: g('o-lead'), dateText: g('o-datet'), pieces: g('o-pieces'), note: g('o-note'), live: d.querySelector('.o-live').checked };
+    if (g('o-on')) o.on = g('o-on'); if (win.length) o.win = win; return o; });
+}
+const saveOcc = (list) => dbPut('settings', { key: 'occList', value: list });
+
 function homeJournal(id) {
   return `<section class="section wrap" aria-labelledby="${id}" style="padding-top:0"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><h2 id="${id}">${T('home.journal')}</h2><span class="muted">${T('home.journalSub')}</span></div><a href="#journal" style="font-weight:600">All stories →</a></div>${journalCards(3)}</section>`;
 }
@@ -5019,7 +5128,7 @@ function viewGiftHome() {
     feel: () => `  <section class="band" aria-labelledby="gh-feel"><div class="wrap"><div style="flex:1 1 360px"><span class="eyebrow">${T('home.feelEyebrow')}</span><h2 id="gh-feel">${T('home.feel')}</h2></div>
     <div class="opts" role="group" aria-label="Choose a feeling">${MOODS.map(([k, l]) => `<button type="button" data-act="home-mood" data-v="${k}">${ICON[MOOD_ICON[k]]}<span>${l}</span></button>`).join('')}</div></div></section>`,
     occasions: () => `  <section class="section wrap" aria-labelledby="gh-occ"><div class="section-head"><h2 id="gh-occ">${T('home.moment')}</h2></div>
-    <div class="gh-chips">${occLive().map(([k, l]) => `<a class="chip" href="#shop" data-act="occasion" data-v="${k}">${l}</a>`).join('')}</div></section>`,
+    <div class="gh-chips">${occUpcoming().slice(0, 3).map(occChip).join('')}${occLive().map(([k, l]) => `<a class="chip" href="#shop" data-act="occasion" data-v="${k}">${l}</a>`).join('')}</div></section>`,
     rituals: () => `  ${pairs.length ? `<section style="background:var(--linen)" aria-labelledby="gh-pairs"><div class="wrap section"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><h2 id="gh-pairs">${T('ghome.pairs')}</h2><span class="muted">${T('ghome.pairsSub')}</span></div><a href="#ritual" style="font-weight:600">Make your own →</a></div>
     <div class="gh-pairs">${pairs.map((fo) => { const rp = ritualPrice(fo.items.map(([pid, vi]) => [byId[pid], vi])); return `<div class="gh-pair"><span class="tiles">${fo.items.map(([pid, vi]) => `<span class="tile">${tileArt(byId[pid], vi, .7)}</span>`).join('')}</span>
       <span style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0"><strong style="font-family:var(--display);font-size:24px;line-height:1.05">${esc(fo.name)}</strong><span class="muted" style="font-size:14px">${fo.items.map(([pid]) => esc(byId[pid].name)).join(' + ')}</span>
@@ -5070,6 +5179,7 @@ function viewFor(r, cs) {
   else if (r === 'under-999') html = viewShop('under-999');
   else if (r === 'why') html = viewWhy();
   else if (r === 'journal' || r.startsWith('journal-')) html = viewJournal(r.slice(8));
+  else if (r.startsWith('occ-')) html = viewOccasion(r.slice(4));
   else if (legalMap()[r]) html = viewLegal(r);
   else if (r === 'track') html = viewTrack();
   else if (r === 'account') html = viewAccount();
@@ -5433,7 +5543,7 @@ document.addEventListener('click', (e) => {
   if (held) {
     if (['adm-tab', 'adm-goto', 'adm-find-go', 'adm-edit', 'adm-media-for'].includes(a) && !confirm('You have unsaved changes. Leave without saving them?')) return;
     if (['adm-tab', 'adm-goto', 'adm-find-go', 'adm-edit', 'adm-media-for'].includes(a)) UI.adm.pending = new Map();
-    else if (/^(adm-list-|adm-jr-|adm-tags-|adm-pol-add|adm-pol-del|adm-home-|adm-undo|cs-make|adm-text-reset|adm-ov-reset|adm-quiz-reset)/.test(a)) flushHeld();
+    else if (/^(adm-list-|adm-jr-|adm-oc-|adm-tags-|adm-pol-add|adm-pol-del|adm-home-|adm-undo|cs-make|adm-text-reset|adm-ov-reset|adm-quiz-reset)/.test(a)) flushHeld();
   }
   switch (a) {
     case 'adm-save-all': { const n = flushHeld(); if (n) say('Saving ' + n + (n === 1 ? ' change…' : ' changes…')); break; }
@@ -5456,6 +5566,11 @@ document.addEventListener('click', (e) => {
     case 'adm-jr-add': { const list = readJournal(); let n = list.length + 1; while (list.some((x) => x.id === 'story-' + n)) n++; list.push({ id: 'story-' + n, eyebrow: 'From the studio', title: 'New story', mins: 2, lead: '', body: [['', 'Write your story here.']], links: [] }); UI.adm.jrOpen = 'story-' + n; admDo(async () => { await saveJournal(list); render(); }, 'Story added.'); break; }
     case 'adm-jr-del': { const list = readJournal(); list.splice(+d.i, 1); admDo(async () => { await saveJournal(list); render(); }, 'Story removed.'); break; }
     case 'adm-jr-move': { const list = readJournal(); const i = +d.i, to = i + (+d.v); if (to < 0 || to >= list.length) break; const [m] = list.splice(i, 1); list.splice(to, 0, m); UI.adm.jrOpen = m.id; admDo(async () => { await saveJournal(list); render(); }, 'Saved.'); break; }
+    case 'adm-oc-add': { const list = readOcc(); let n = list.length + 1; while (list.some((x) => x.id === 'occasion-' + n)) n++; list.push({ id: 'occasion-' + n, name: 'New occasion', kind: 'moment', headline: '', lead: '', pieces: '', note: '', live: false }); UI.adm.ocOpen = 'occasion-' + n; admDo(async () => { await saveOcc(list); render(); }, 'Occasion added.'); break; }
+    case 'adm-oc-del': { const list = readOcc(); list.splice(+d.i, 1); admDo(async () => { await saveOcc(list); render(); }, 'Occasion removed.'); break; }
+    case 'adm-oc-move': { const list = readOcc(); const i = +d.i, to = i + (+d.v); if (to < 0 || to >= list.length) break; const [m] = list.splice(i, 1); list.splice(to, 0, m); UI.adm.ocOpen = m.id; admDo(async () => { await saveOcc(list); render(); }, 'Saved.'); break; }
+    case 'adm-oc-reset': admDo(async () => { await dbDel('settings', 'key', 'occList'); render(); }, 'Back to the original list.'); break;
+    case 'occ-scroll': { const el = document.getElementById('occ-pieces'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); break; }
     case 'adm-jr-reset': admDo(async () => { await dbDel('settings', 'key', 'journalList'); render(); }, 'Back to the original stories.'); break;
     case 'adm-tags-add': { const v = readTags(d.k); v.push([tagKey('new choice', v), 'New choice']); admDo(async () => { await saveTags(d.k, v); render(); }, 'Added. Rename it.'); break; }
     case 'adm-tags-del': { const v = readTags(d.k); if (v.length < 2) { say('Keep at least one choice.'); break; } v.splice(+d.i, 1); admDo(async () => { await saveTags(d.k, v); render(); }, 'Removed. Products keep their tag, it just stops showing.'); break; }
@@ -5655,8 +5770,8 @@ document.addEventListener('drop', (e) => {
   admDo(async () => { await dbPut('media', same.map((m, i) => Object.assign({}, m, { sort: i * 10 }))); render(); }, 'Order saved.');
 });
 // ---------- Owner view: edits wait for the Save button ----------
-const HOLD = new Set(['adm-ns', 'adm-set', 'adm-text', 'adm-ov', 'adm-list', 'adm-pol', 'adm-jr', 'adm-tags', 'adm-quiz', 'stock']);
-const WHOLE = { 'adm-ns': () => '', 'adm-list': (d) => d.k, 'adm-tags': (d) => d.k, 'adm-pol': (d) => d.id, 'adm-jr': () => '', 'adm-quiz': () => '' };
+const HOLD = new Set(['adm-ns', 'adm-set', 'adm-text', 'adm-ov', 'adm-list', 'adm-pol', 'adm-jr', 'adm-oc', 'adm-tags', 'adm-quiz', 'stock']);
+const WHOLE = { 'adm-ns': () => '', 'adm-list': (d) => d.k, 'adm-tags': (d) => d.k, 'adm-pol': (d) => d.id, 'adm-jr': () => '', 'adm-oc': () => '', 'adm-quiz': () => '' };
 const heldKey = (t) => t.id || (t.dataset.act + '|' + (t.dataset.k || ''));
 const heldFind = (key) => document.getElementById(key) || (key.includes('|') ? document.querySelector(`[data-act="${key.split('|')[0]}"][data-k="${key.split('|')[1]}"]`) : null);
 const heldVal = (t) => (t.type === 'checkbox' ? t.checked : t.value);
@@ -5713,6 +5828,7 @@ document.addEventListener('change', (e) => {
   if (d.act === 'adm-pol-file') { const file = t.files && t.files[0]; if (!file) return; const box = t.closest('[data-pol]'); const ta = box.querySelector('.pol-body');
     fileToPolicyText(file).then((txt) => { if (!txt) throw new Error('The file has no text.'); ta.value = txt; ta.dispatchEvent(new Event('change', { bubbles: true })); }).catch((err) => say('Couldn’t read the file: ' + err.message)); t.value = ''; }
   if (d.act === 'adm-jr') { admDo(async () => { await saveJournal(readJournal()); renderChrome(); }, 'Saved.'); }
+  if (d.act === 'adm-oc') { admDo(async () => { await saveOcc(readOcc()); renderChrome(); }, 'Saved.'); }
   if (d.act === 'adm-jr-file') { const file = t.files && t.files[0]; if (!file) return; const ta = t.closest('[data-story]').querySelector('.j-body');
     fileToPolicyText(file).then((txt) => { if (!txt) throw new Error('The file has no text.'); ta.value = txt; ta.dispatchEvent(new Event('change', { bubbles: true })); }).catch((err) => say('Couldn’t read the file: ' + err.message)); t.value = ''; }
   if (d.act === 'adm-tags') { const k = d.k; admDo(async () => { await saveTags(k, readTags(k)); }, 'Saved.'); }
