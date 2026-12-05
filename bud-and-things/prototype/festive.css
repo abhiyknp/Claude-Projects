@@ -328,3 +328,9 @@ body.ft-world #ft-foot:after{content:"";position:absolute;left:0;right:0;top:-1p
   #ft-strap .ft-soff{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
   #ft-strap .ft-scta{display:inline-flex!important;flex:none;min-height:32px;padding:0 10px;font-size:12px}
 }
+/* the festive character never covers the hero buttons and never blocks a tap */
+.ft-santa,.ft-sleigh{pointer-events:none}
+.ft-santa{top:auto!important;bottom:6px!important;right:0!important;width:min(9vw,110px)!important;opacity:.95}
+@media (max-width:700px){.ft-santa{display:none!important}}
+
+.ft-gimg{object-fit:contain!important;background:#fff}

@@ -51,6 +51,7 @@ jobs:
           sh bud-and-things/tools/test-backup-export.sh
           node bud-and-things/tools/test-build-fallback.js
           node bud-and-things/tools/test-functions.js
+          node bud-and-things/tools/test-emails.js
           node bud-and-things/tools/test-csp.js
           sh bud-and-things/tools/test-sql.sh
       - name: Run the shop flow test
@@ -78,3 +79,4 @@ jobs:
           PLAYWRIGHT_PATH="$RUNNER_TEMP/audit/node_modules/playwright" node bud-and-things/tools/test-home-polish.js
           PLAYWRIGHT_PATH="$RUNNER_TEMP/audit/node_modules/playwright" node bud-and-things/tools/test-reviews-photos.js
           PLAYWRIGHT_PATH="$RUNNER_TEMP/audit/node_modules/playwright" node bud-and-things/tools/test-bulk.js
+          PLAYWRIGHT_PATH="$RUNNER_TEMP/audit/node_modules/playwright" node bud-and-things/tools/test-signin.js

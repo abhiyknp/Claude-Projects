@@ -46,7 +46,7 @@ const DB = 'http://localhost:54321';
     await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');
     await p.goto(url + '#checkout'); await p.waitForTimeout(600);
     await p.fill('#acct-email', 'draft@example.com'); await p.check('#acct-agree'); await p.click('form[data-form="acct-email"] button[type="submit"]'); await p.waitForTimeout(500);
-    await p.fill('#acct-code', '111111'); await p.click('form[data-form="acct-code"] button[type="submit"]'); await p.waitForTimeout(900);
+    await p.fill('#acct-code', '111111'); /* the code opens by itself on the last digit; the door shows for a moment */ await p.waitForTimeout(1900); await p.waitForTimeout(900);
     await p.fill('#co-name', 'Meera Rao'); await p.fill('#co-phone', '9876543210'); // typed, not submitted
     await p.evaluate(() => { location.hash = '#faq'; }); await p.waitForTimeout(500); await p.evaluate(() => { location.hash = '#checkout'; }); await p.waitForTimeout(600);
     ok('typed contact details are still there after opening another page', (await p.inputValue('#co-name').catch(() => '')) === 'Meera Rao' && /9876543210/.test(await p.inputValue('#co-phone').catch(() => '')));
@@ -69,7 +69,7 @@ const DB = 'http://localhost:54321';
     await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');
     await p.goto(url + '#checkout'); await p.waitForTimeout(600);
     await p.fill('#acct-email', 'calm@example.com'); await p.check('#acct-agree'); await p.click('form[data-form="acct-email"] button[type="submit"]'); await p.waitForTimeout(500);
-    await p.fill('#acct-code', '111111'); await p.click('form[data-form="acct-code"] button[type="submit"]'); await p.waitForTimeout(900);
+    await p.fill('#acct-code', '111111'); /* the code opens by itself on the last digit; the door shows for a moment */ await p.waitForTimeout(1900); await p.waitForTimeout(900);
     await p.fill('#co-name', 'Calm Visitor'); await p.fill('#co-phone', '9876543211'); await p.check('#co-agree'); await p.click('form[data-form="contact"] button[type="submit"]'); await p.waitForTimeout(600);
     await p.fill('#co-line1', '1 Quiet Road'); await p.fill('#co-pin', '208024'); await p.fill('#co-city', 'Kanpur'); await p.selectOption('#co-state', 'Uttar Pradesh'); await p.click('form[data-form="address"] button[type="submit"]'); await p.waitForTimeout(800);
     await p.locator('.sum-toggle').first().click().catch(() => {}); await p.waitForTimeout(300);

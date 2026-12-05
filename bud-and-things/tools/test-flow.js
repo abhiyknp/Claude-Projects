@@ -28,11 +28,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     if (!(await pg.$('.drawer'))) throw new Error('View cart did not open the cart');
     await pg.click('.drawer a[href="#checkout"]'); await pg.waitForTimeout(100);
     // checkout asks for sign-in first; the preview shows the emailed code on screen
-    console.log(w, 'checkout gate:', (await pg.textContent('.signin h2')).trim());
+    console.log(w, 'checkout gate:', (await pg.textContent('.so-h')).trim());
     await pg.fill('#acct-email', 'meera@example.com'); await pg.check('#acct-agree'); await pg.click('form[data-form="acct-email"] button[type="submit"]'); await pg.waitForTimeout(100);
-    await pg.fill('#acct-code', '000000'); await pg.click('form[data-form="acct-code"] button[type="submit"]'); await pg.waitForTimeout(100);
+    await pg.fill('#acct-code', '000000'); /* it opens by itself on the 6th digit */ await pg.waitForTimeout(300);
     console.log(w, 'wrong code:', (await pg.textContent('#acct-err')).trim());
-    await pg.fill('#acct-code', (await pg.textContent('.signin .status strong')).trim()); await pg.click('form[data-form="acct-code"] button[type="submit"]'); await pg.waitForTimeout(150);
+    await pg.fill('#acct-code', (await pg.textContent('.so-demo strong')).trim()); await pg.waitForTimeout(1900);
     await pg.click('form[data-form="contact"] button[type="submit"]');
     console.log(w, 'contact errors:', await pg.$$eval('.err', (e) => e.map((x) => x.textContent)));
     await pg.fill('#co-name', 'Meera Rao'); await pg.fill('#co-phone', '9876543210');

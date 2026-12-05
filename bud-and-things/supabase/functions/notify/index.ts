@@ -10,6 +10,7 @@
 // once a provider is set up (WHATSAPP_URL / SMS_URL / PUSH_URL below); until then those messages are given up
 // quietly and the email still goes. Set up: see "Messages to customers" in supabase/README.md.
 import { env, dbReady, db, setting, same, reply, cors, nameLabel } from '../_shared/util.ts';
+import { luxuryEmail } from '../_shared/email.ts';
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
 const inr = (n: unknown) => '₹' + Number(n || 0).toLocaleString('en-IN');
@@ -76,18 +77,19 @@ const attachment = (inv: any) => ({ filename: String(inv.id).replace(/[^A-Za-z0-
   content: btoa(String.fromCharCode(...new TextEncoder().encode(`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(inv.id)}</title></head><body style="margin:0;padding:24px;font-family:Arial,sans-serif;color:#2b1d14;max-width:820px">${invoiceTable(inv)}</body></html>`))) });
 
 // the page: ivory paper, chocolate text, terracotta button (the brand palette), plain enough for any inbox
-function html(m: Msg, site: string, tail: string) {
-  const body = m.lines.filter(Boolean).map((l, i) => `<p style="margin:0 0 14px;font-size:${i ? 15 : 17}px;line-height:1.6">${esc(l)}</p>`).join('');
-  const btn = m.button ? `<p style="margin:24px 0"><a href="${esc(m.button[1])}" style="background:#8B1A3A;color:#F8F0E4;text-decoration:none;padding:12px 22px;display:inline-block;font-size:14px;letter-spacing:.04em">${esc(m.button[0])}</a></p>` : '';
-  return `<div style="background:#F8F0E4;padding:28px 12px"><div style="max-width:520px;margin:0 auto;background:#fff;padding:32px 28px;font-family:Georgia,'Times New Roman',serif;color:#3D281E">
-<div style="margin:-32px -28px 24px;background:#150206;padding:18px 24px;text-align:center">${site ? `<img src="${esc(site.replace(/\/$/, ''))}/assets/email-logo.png" alt="BUD &amp; THINGS by Ashi" width="220" style="display:inline-block;width:220px;max-width:100%;height:auto;border:0">` : `<span style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#D6A34A">BUD &amp; THINGS</span>`}</div>${body}${m.extra ? `<div style="margin:20px 0 0;border-top:1px solid #e6dccb;padding-top:16px">${m.extra}</div>` : ''}${btn}
-<p style="margin:28px 0 0;font-size:12px;color:#6B705C;line-height:1.5">${esc(tail)}${site ? ` <a href="${esc(site)}" style="color:#6B705C">${esc(site.replace(/^https?:\/\//, ''))}</a>` : ''}</p></div></div>`;
+// every email wears the same luxury look (see _shared/email.ts); the event decides the small gold line, the band of pieces and the signature
+const EYEBROW: Record<string, string> = { welcome: 'Welcome', confirmed: 'Order confirmed', shipped: 'On its way', delivered: 'Delivered', delayed: 'A small delay', cancelled: 'Order cancelled', refund: 'Your refund', review_ask: 'Your thoughts', restock: 'Back in stock', reminder: 'A gentle reminder', enquiry_ack: 'Bulk and custom orders', enquiry: 'New enquiry', new_order: 'New order', low_review: 'A review is waiting', weekly: 'Your week', refund_due: 'Refund needed' };
+const WITH_HERO = new Set(['welcome', 'confirmed', 'shipped', 'delivered', 'restock', 'reminder', 'enquiry_ack', 'review_ask']);
+const WITH_SIGN = new Set(['welcome', 'confirmed', 'shipped', 'delivered', 'delayed', 'cancelled', 'refund', 'review_ask', 'restock', 'reminder', 'enquiry_ack']);
+function html(m: Msg, site: string, tail: string, ev: string, brand: { instagram: string; email: string }) {
+  const first = m.lines.filter(Boolean)[0] || '';
+  return luxuryEmail({ site, preheader: first.slice(0, 110), eyebrow: EYEBROW[ev], title: m.subject, lines: m.lines, extraHtml: m.extra, button: m.button, hero: WITH_HERO.has(ev), sign: WITH_SIGN.has(ev), tail, instagram: brand.instagram, email: brand.email });
 }
 
-async function sendEmail(to: string, m: Msg, site: string, from: string, replyTo: string, tail: string) {
+async function sendEmail(to: string, m: Msg, site: string, from: string, replyTo: string, tail: string, ev = '') {
   if (!env('RESEND_API_KEY')) throw new Error('no_provider:email');
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env('RESEND_API_KEY'), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], reply_to: replyTo, subject: m.subject, html: html(m, site, tail), ...(m.attach ? { attachments: [m.attach] } : {}), text: m.lines.filter(Boolean).join('\n\n') + (m.button ? '\n\n' + m.button[1] : '') }) });
+    body: JSON.stringify({ from, to: [to], reply_to: replyTo, subject: m.subject, html: html(m, site, tail, ev, { instagram: String(await setting('instagram', 'budandthings_official')), email: replyTo }), ...(m.attach ? { attachments: [m.attach] } : {}), text: m.lines.filter(Boolean).join('\n\n') + (m.button ? '\n\n' + m.button[1] : '') }) });
   if (!r.ok) throw new Error('resend ' + r.status + ' ' + (await r.text()).slice(0, 300));
 }
 // SMS, WhatsApp and push: one JSON call to whatever the provider adapter is (a small function or the provider's own
@@ -112,7 +114,7 @@ export async function sendQueued(limit = 30) {
       if (m && n.event === 'confirmed' && n.channel === 'email' && n.order_id && (await setting('invoiceEmail', true)) !== false) {
         try { const inv = await invoiceFor(n.order_id); if (inv) { m.extra = invoiceTable(inv); m.attach = attachment(inv); m.lines.push('Your invoice ' + inv.id + ' is below and attached.'); } } catch (e) { console.error('invoice_email', e); }
       }
-      if (!m) { err = 'unknown_event'; giveUp = true; } else if (n.channel === 'email') await sendEmail(n.recipient, m, site, from, shop, tail); else await sendOther(n, m);
+      if (!m) { err = 'unknown_event'; giveUp = true; } else if (n.channel === 'email') await sendEmail(n.recipient, m, site, from, shop, tail, n.event); else await sendOther(n, m);
     } catch (e) { err = String((e as Error).message || e); giveUp = /^no_provider/.test(err) || /resend 4(00|01|03|22)/.test(err); }
     await db('/rest/v1/rpc/finish_note', { note_id: n.id, ok: !err, err, give_up: giveUp });
     if (err) failed++; else sent++;

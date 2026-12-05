@@ -185,6 +185,15 @@ Three switches, all in Owner view → Settings, all **off** until you turn them 
 
 **To switch on:** run `supabase/live-shipping.sql` in the SQL Editor (the short way; running all of `schema.sql` again does the same), redeploy `pay` and `delivery` (GitHub → Actions → Deploy shop functions → "pay and delivery"), make sure `pickupPin` is set, then try one order of each kind with a test payment before ticking **Live shipping rates**. Turn the two switches on separately.
 
+## Sign-in code and emails in the shop's luxury look (December 2026)
+
+The sign-in page now has a welcome card, then "We sent you a key": the code goes into gold tiles that fill as you type or paste, it opens by itself on the last digit, there is a 30-second "send a new code" countdown, and "The door is open" before the page carries on. Every shop email (orders, shipping, welcome, bulk enquiries and the rest) uses one design: a dark header with the gold logo, a band of pieces, an ivory letter, a signed close and a dark footer with the tagline, shop links, Instagram and the shop email.
+
+Owner steps:
+1. **Code length.** Supabase → Authentication → Sign In / Providers → Email → "Email OTP Length": set it to **6**. In Owner view → Settings set "Sign-in code: number of digits" to the same number (it is 6 by default). If they ever differ, people can still type the longer code and use "Open the door".
+2. **Sign-in emails.** Supabase → Authentication → Email Templates. For each template, paste the matching file from `supabase/email-templates/` and the subject from `SUBJECTS.md`: Magic link, Confirm sign up, Change email address, Reauthentication, Reset password and Invite user. Rebuild them any time with `node --experimental-strip-types bud-and-things/tools/build-email-templates.mjs`.
+3. **Shop emails.** Redeploy the `notify` function (GitHub → Actions → Deploy functions). The logo, band, signature and leaf pictures are on the site in `assets/email-*`.
+
 ## Bulk, wedding and corporate enquiries (December 2026)
 
 The Bulk page (`#bulk`) has a form: type of order, pieces (at least the minimum in Settings, 50), needed-by date (at least the lead time in Settings, 30 days after today), budget, city and PIN, what goes on the card, and a message. There is no WhatsApp on that page; people reach you by email or Instagram. Each enquiry is saved (Owner view → Enquiries, with a status New, Quoted, Won or Lost and your own note), emailed to your shop inbox, and the sender gets a thank-you email.
