@@ -1377,7 +1377,12 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
   .gh-hero{align-items:stretch}
   .gh-hero > div:last-child{justify-content:space-between;padding-block:4px 0}
   .gh-hero .ft-spacer{height:0!important}
-  .gh-hero .ft-sit{display:none!important}
+  /* the festive character is smaller on phones and perches on the button's right end, beside the short last line of the headline */
+  .gh-hero .ft-sit{left:auto!important;right:6px!important;width:56px!important;height:52px!important}
+  .gh-hero .ft-sit img{height:56px!important;width:auto!important}
+}
+@media (max-width:380px){
+  .gh-hero .ft-sit{right:0!important;width:44px!important;height:42px!important}.gh-hero .ft-sit img{height:46px!important}
 }
 /* round-5 fixes: cart drawer, numerals, hat */
 .drawer-foot{padding:10px 16px 14px;gap:6px}.drawer-foot .totals{gap:4px;font-size:15px}.drawer-foot .totals .grand{font-size:18px;padding-top:4px}.drawer-foot .btn{min-height:44px}
