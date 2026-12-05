@@ -1348,19 +1348,13 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 #app:has(.gh-hero) .grid:has(> .card) > .card > .tile{aspect-ratio:1/1}
 @media (max-width:1000px){#app:has(.gh-hero) .grid:has(> .card){column-count:3}}
 @media (max-width:700px){#app:has(.gh-hero) .grid:has(> .card){column-count:2;column-gap:10px}#app:has(.gh-hero) .grid:has(> .card) > .card{margin-bottom:12px}}
-/* the BUD & THINGS loader: the leaf is poured once, then glows, on a dimmed page, until the data is ready. The video's black is made see-through (see BTL). */
-#btl{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;align-content:center;gap:10px;background:rgba(11,2,4,.55);opacity:0;animation:btl-in .25s ease forwards}
-#btl.first{background:rgba(11,2,4,.9)}
+/* the BUD & THINGS loader: just the leaf, being poured, on a dimmed page, until the data is ready. The video's black melts away (screen blend). */
+#btl{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgba(11,2,4,.93);opacity:0;animation:btl-in .25s ease forwards}
 #btl.out{animation:btl-out .35s ease forwards}
-#btl .btl-stage{position:relative;width:150px;aspect-ratio:300/258}@media (max-width:700px){#btl .btl-stage{width:112px}}
-#btl canvas{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 12%,#000 88%,transparent 100%)}
-#btl canvas.glow{animation:btl-glow 1.8s ease-in-out infinite}
-#btl .btl-ph{position:absolute;inset:0;display:grid;place-items:center;color:#D6A34A;transition:opacity .3s}#btl .btl-ph svg{width:46%;height:auto;animation:btl-glow 1.8s ease-in-out infinite}
+#btl canvas{display:block;width:min(300px,64vw);height:auto;-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%)}
 #btl video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
-#btl .btl-msg{margin:0;color:#F3D79B;font:600 14px var(--body);text-align:center;max-width:300px;min-height:20px}
-#btl .btl-acts{display:flex;gap:10px}#btl .btl-acts .btn{min-height:44px;background:#D6A34A;color:#150206;border-color:#D6A34A}#btl .btl-acts .btn.ghost{background:none;color:#F3D79B}
-@keyframes btl-in{to{opacity:1}}@keyframes btl-out{from{opacity:1}to{opacity:0}}@keyframes btl-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
-@media (prefers-reduced-motion:reduce){#btl,#btl.out{animation:none;opacity:1}#btl.out{opacity:0}#btl canvas.glow,#btl .btl-ph svg{animation:none}}
+@keyframes btl-in{to{opacity:1}}@keyframes btl-out{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#btl,#btl.out{animation:none;opacity:1}#btl.out{opacity:0}}
 </style>
 
 <div class="proto" role="region" aria-label="Preview controls">
@@ -6017,28 +6011,21 @@ loadData();
 if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
 // the skip link must not change the page address, because the address is the route
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
-// ---- loader (BTL): the leaf poured once, then glowing, on a dimmed page. At once on a first visit; later only if something takes more than 0.7 s ----
+// ---- loader (BTL): the leaf being poured on a dimmed page. Shows only while something takes more than a moment (at once on a first visit) ----
 const BTL = (() => {
-  let n = 0, timer = null, el = null, since = 0, cap = null, slow = null, first = false; const boot = performance.now();
+  let n = 0, timer = null, el = null, since = 0, cap = null; const boot = performance.now();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const show = (isFirst) => { if (el) return; first = !!isFirst; el = document.createElement('div'); el.id = 'btl'; el.className = first ? 'first' : ''; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); el.setAttribute('aria-label', 'Loading');
-    // a small leaf drawn in the page itself shows at once, before the video has arrived
-    el.innerHTML = `<div class="btl-stage"><span class="btl-ph" aria-hidden="true">${hl('leaf', 64)}</span><canvas width="300" height="258" aria-hidden="true"></canvas><video muted playsinline preload="auto" src="assets/loader/pour.mp4" aria-hidden="true"></video></div><p class="btl-msg"></p><div class="btl-acts" hidden></div>`;
-    document.body.appendChild(el); since = performance.now();
-    const cv = el.querySelector('canvas'), v = el.querySelector('video'), ph = el.querySelector('.btl-ph'), cx = cv.getContext('2d', { willReadFrequently: true }); const gone = () => !el || !el.contains(cv);
-    // the video's black is turned see-through as it is drawn, so only the leaf sits on the dimmed page
-    const paint = (src) => { cx.drawImage(src, 0, 0, 300, 258); const im = cx.getImageData(0, 0, 300, 258), d = im.data; for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]); if (m < 14) { d[i + 3] = 0; continue; } const k = 255 / m; d[i] = d[i] * k; d[i + 1] = d[i + 1] * k; d[i + 2] = d[i + 2] * k; d[i + 3] = Math.min(255, (m - 10) * 1.25); } cx.putImageData(im, 0, 0); ph.style.opacity = 0; };
-    const still = new Image(); still.onload = () => { if (!gone() && v.paused) paint(still); }; still.src = 'assets/loader/poster.jpg';
-    if (calm) cv.classList.add('glow'); // reduced motion: the finished leaf, softly glowing, no pouring
-    else { v.addEventListener('ended', () => cv.classList.add('glow')); /* poured once, then it rests and glows */
-      const tick = () => { if (gone() || v.ended) return; if (v.readyState >= 2) paint(v); (v.requestVideoFrameCallback ? v.requestVideoFrameCallback.bind(v) : requestAnimationFrame)(tick); }; v.play().then(tick).catch(() => cv.classList.add('glow')); }
-    const msg = el.querySelector('.btl-msg'), acts = el.querySelector('.btl-acts');
-    slow = setTimeout(() => { if (!gone()) msg.textContent = 'Still working… one moment.'; }, 6000);
-    cap = setTimeout(() => { if (gone()) return; msg.textContent = 'This is taking longer than usual.'; acts.hidden = false; acts.innerHTML = '<button type="button" class="btn small" data-btl="retry">Try again</button><button type="button" class="btn small ghost" data-btl="close">Close</button>'; }, 15000); };
-  const hide = () => { clearTimeout(cap); clearTimeout(slow); if (!el) return; const d = el; el = null; setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 360); }, Math.max(0, (first ? 900 : 500) - (performance.now() - since))); };
-  const begin = (now) => { n++; if (n === 1) { clearTimeout(timer); if (now) show(true); else timer = setTimeout(() => show(false), 700); } };
+  const show = () => { if (el) return; el = document.createElement('div'); el.id = 'btl'; el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Loading');
+    el.innerHTML = '<canvas width="300" height="258"></canvas><video muted playsinline loop preload="auto" src="assets/loader/pour.mp4" aria-hidden="true"></video>'; document.body.appendChild(el); since = performance.now();
+    // the video's black is turned into see-through (transparent) as it is drawn, so only the leaf sits on the dimmed page
+    const cv = el.querySelector('canvas'), v = el.querySelector('video'), cx = cv.getContext('2d', { willReadFrequently: true }); const gone = () => !el || !el.contains(cv);
+    const paint = (src) => { cx.drawImage(src, 0, 0, 300, 258); const im = cx.getImageData(0, 0, 300, 258), d = im.data; for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]); if (m < 14) { d[i + 3] = 0; continue; } const a = Math.min(255, (m - 10) * 1.25), k = 255 / m; d[i] = d[i] * k; d[i + 1] = d[i + 1] * k; d[i + 2] = d[i + 2] * k; d[i + 3] = a; } cx.putImageData(im, 0, 0); };
+    const still = new Image(); still.onload = () => { if (!gone() && v.paused) { cx.clearRect(0, 0, 300, 258); paint(still); } }; still.src = 'assets/loader/poster.jpg';
+    if (!calm) { const tick = () => { if (gone()) return; if (v.readyState >= 2) paint(v); (v.requestVideoFrameCallback ? v.requestVideoFrameCallback.bind(v) : requestAnimationFrame)(tick); }; v.play().then(tick).catch(() => { /* autoplay blocked: the still stays */ }); }
+    clearTimeout(cap); cap = setTimeout(hide, 15000); /* never stays longer than this */ };
+  const hide = () => { clearTimeout(cap); if (!el) return; const d = el; el = null; setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 360); }, Math.max(0, 900 - (performance.now() - since))); };
+  const begin = (now) => { n++; if (n === 1) { clearTimeout(timer); if (now) show(); else timer = setTimeout(show, 450); } };
   const end = () => { n = Math.max(0, n - 1); if (!n) { clearTimeout(timer); hide(); } };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-btl]'); if (!b) return; if (b.dataset.btl === 'retry') location.reload(); else { n = 0; hide(); } });
   const wrap = window.fetch.bind(window);
   window.fetch = function (u, o) {
     const url = String((u && u.url) || u), m = String((o && o.method) || (u && u.method) || 'GET').toUpperCase();
