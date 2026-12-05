@@ -5,10 +5,10 @@ One row per day. **Stories:** 2 to 4 frames; templates 05, 06 and the stills in 
 | Date | Stories | WhatsApp Status | Channel (Tue, Fri) |
 |---|---|---|---|
 | Fri 4 Dec | Hand-written note close-up, 'Who would you write to?' | A note in my handwriting. | Add a hand-written note at checkout, wrapped by hand. budandthings.com |
-| Sat 5 Dec | Wrapped gift clip, 'Your note, my handwriting' | This is what arrives. | n/a |
+| Sat 5 Dec | Care carousel share, "Save this" | How to burn a candle properly. | n/a |
 | Sun 6 Dec | Question sticker: 'Who are you gifting?', then replies | Who are you gifting this year? Reply, I'll suggest. | n/a |
-| Mon 7 Dec | Care tip frames: first burn, trim the wick to 5 mm, never unattended | How to burn a candle properly. | n/a |
-| Tue 8 Dec | Berry Blast Reel share, poll 'Would you light it?' | Meet me in the moonlight. | New Reel on Instagram: Berry Blast by moonlight. |
+| Mon 7 Dec | Berry Blast still, poll "Which would you light first?" | Meet me in the moonlight. | n/a |
+| Tue 8 Dec | Wrapped gift Reel share, "Your note, my handwriting" | This is what arrives. | New Reel on Instagram: what arrives in a BUD & THINGS parcel. |
 | Wed 9 Dec | Poll: 'Which would you light first?' (two candles) | Which would you light first? | n/a |
 | Thu 10 Dec | Scent mood quiz | What's your mood tonight? Reply with a number. | n/a |
 | Fri 11 Dec | Tray styled, 'What lives on your tray?' | Where the keys and rings land. | A tray for rings, keys and earrings. Made by hand. budandthings.com |

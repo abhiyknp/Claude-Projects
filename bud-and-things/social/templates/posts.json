@@ -203,5 +203,82 @@
     "pos": "50",
     "kicker": "Pick one",
     "title": "Which would you *light first?*"
+  },
+  {
+    "id": "care-1",
+    "template": "02-post-quote",
+    "kicker": "Save this",
+    "title": "How to burn a candle *properly.*",
+    "sub": "Swipe. Five small habits that make it last and keep it safe."
+  },
+  {
+    "id": "care-2",
+    "template": "02-post-quote",
+    "kicker": "Step 1 · First burn",
+    "title": "Let the wax melt *right to the edges.*",
+    "sub": "About 2 hours the first time. It helps the candle burn evenly after that."
+  },
+  {
+    "id": "care-3",
+    "template": "02-post-quote",
+    "kicker": "Step 2 · The wick",
+    "title": "Trim the wick to *5 mm.*",
+    "sub": "Before every light."
+  },
+  {
+    "id": "care-4",
+    "template": "02-post-quote",
+    "kicker": "Step 3 · Stay close",
+    "title": "Never leave a burning candle *unattended.*",
+    "sub": "Blow it out when you leave the room."
+  },
+  {
+    "id": "care-5",
+    "template": "02-post-quote",
+    "kicker": "Step 4 · Keep it safe",
+    "title": "Away from children, pets and *anything flammable.*",
+    "sub": "Dried grasses, paper, curtains. Give it space."
+  },
+  {
+    "id": "care-6",
+    "template": "02-post-quote",
+    "kicker": "Step 5 · The surface",
+    "title": "Always on a *heatproof surface.*",
+    "sub": "Then enjoy the glow. Save this for your next candle night."
+  },
+  {
+    "id": "order-1",
+    "template": "02-post-quote",
+    "kicker": "How to order",
+    "title": "Four steps, *no stress.*",
+    "sub": "Swipe. You can do it all on your phone."
+  },
+  {
+    "id": "order-2",
+    "template": "02-post-quote",
+    "kicker": "Step 1",
+    "title": "Pick your *piece.*",
+    "sub": "Browse budandthings.com. The link is in our bio."
+  },
+  {
+    "id": "order-3",
+    "template": "02-post-quote",
+    "kicker": "Step 2",
+    "title": "Add a *note* and wrap.",
+    "sub": "Choose a gift note and gift wrap at checkout (wrap ₹99). Sent straight to them if you like."
+  },
+  {
+    "id": "order-4",
+    "template": "02-post-quote",
+    "kicker": "Step 3",
+    "title": "Sign in and *pay.*",
+    "sub": "A one-time code arrives by email. Pay online with UPI, cards or net banking."
+  },
+  {
+    "id": "order-5",
+    "template": "02-post-quote",
+    "kicker": "Step 4",
+    "title": "We pack it *by hand.*",
+    "sub": "Delivery takes 4 to 7 days. Shipping ₹79, free over ₹699. Track your order on the site."
   }
 ]

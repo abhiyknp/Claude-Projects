@@ -12,11 +12,11 @@ The only calendar. **Focus: engagement and recognition, not sales** (see [PLAN.m
 | Date | Post | Series | Hook | Caption ID | Closer (replace the last line) | Asset needed |
 |---|---|---|---|---|---|---|
 | Fri 4 Dec | Single | Gift the feeling | "A note, in my handwriting." | `NOTE-IG` | "Who would you write a note to? Tell me." | Photo of a note (no name) |
-| Sat 5 Dec | Reel | Gift the feeling | "This is what arrives." | `GIFT-WRAP-IG` | "Send this to someone you'd wrap a gift for." | Wrapped order clips (`clip-08`) |
+| Sat 5 Dec | **Carousel (feed)** | Little Lights | "How to burn a candle properly." | `CARE-IG` | "Save this for your next candle night." | **Ready:** `ready/care-carousel/` (6 slides + caption) |
 | Sun 6 Dec | Stories | Ask Ashi | "Who are you gifting?" | Stories line | Question sticker | Template 06 |
-| Mon 7 Dec | Carousel | Little Lights | "How to burn a candle properly." | `CARE-IG` | "Save this for your next candle night." | Template 02, 5 slides |
-| Tue 8 Dec | Reel | Little Lights | "Meet me in the moonlight." | `BERRY-REEL-IG` | "Send this to someone who loves candlelight." | `reel-berry-blast-moonlight.mp4`. Skip if already posted |
-| Wed 9 Dec | Single (pin) + Stories | Pick one | "How to order, in 4 steps." | `HOW-TO-ORDER-IG` | None. Pin it as a quiet help post. Stories: poll "Which would you light first?" | Template 02 |
+| Mon 7 Dec | **Single image (feed)** | Little Lights | "Meet me in the moonlight." | `BERRY-POST-IG` | "Which would you light first?" | **Ready:** `ready/video-stills/v-bb-post.png` |
+| Tue 8 Dec | Reel | Gift the feeling | "This is what arrives." | `GIFT-WRAP-IG` | "Send this to someone you'd wrap a gift for." | Wrapped order clips (`clip-08`) |
+| Wed 9 Dec | Carousel (pin) + Stories | Pick one | "How to order, in 4 steps." | `HOW-TO-ORDER-IG` | None. Pin it as a quiet help post. Stories: poll "Which would you light first?" | **Ready:** `ready/how-to-order/` (5 slides + caption) |
 | Thu 10 Dec | Reel | Gift the feeling | "What's your mood tonight?" | `SCENT-MOOD-IG` | "Comment your number and I'll tell you which one." | Candles you have |
 | Fri 11 Dec | Single | Gift the feeling | "Where the keys and rings land." | `TRAYS-IG` | "Tell me what lives on your tray." | Template 01 or photo |
 | Sat 12 Dec | Reel | Made by us | "A Christmas tree you can light." | `XMAS-TREE-IG` | "Send this to a friend who loves Christmas decor." | Christmas Tree candle footage |
@@ -58,6 +58,7 @@ The only calendar. **Focus: engagement and recognition, not sales** (see [PLAN.m
 | Caption ID | Use for |
 |---|---|
 | `OUR-STORY-IG` | A pinned "Our story" post. Skip it if your 24 Nov carousel already says this |
+| `BERRY-REEL-IG` | The Berry Blast Reel (`reel-berry-blast-moonlight.mp4`). Use it if it is not one of the 3 Reels you already posted |
 | `POUR-IG` | The pouring Reel (Made by us) |
 | `PACK-ORDER-IG` | Pack an order with me (Made by us) |
 | `TEALIGHTS-IG`, `TEALIGHTS-REEL-IG`, `TEALIGHTS-POST-IG`, `BERRY-POST-IG` | Posts built from the team's clips and stills |
