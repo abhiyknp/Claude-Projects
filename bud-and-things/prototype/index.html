@@ -1342,12 +1342,20 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .ft-spark{width:44px;height:44px;border-radius:50%;border:1px solid #D6A34A;background:none;color:var(--terra);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ft-spark:hover,.ft-spark:focus-visible{background:rgba(214,163,74,.18)}
 .ft-spark svg{transition:transform .5s ease}.ft-spark.spin svg{transform:rotate(180deg) scale(1.15)}
-/* masonry: cards stack in columns, each as tall as its photo */
-#app:has(.gh-hero) .grid:has(> .card){display:block;column-count:4;column-gap:22px}
-#app:has(.gh-hero) .grid:has(> .card) > .card{break-inside:avoid;margin:0 0 28px;display:flex;flex-direction:column}
+/* masonry (home page): each card is as tall as its photo; JS gives every card a row span so there are no holes */
+#app:has(.gh-hero) .grid:has(> .card){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:8px;grid-auto-flow:dense;column-gap:22px;row-gap:0;--mg:28}
+#app:has(.gh-hero) .grid:has(> .card) > .card{align-self:start;display:flex;flex-direction:column}
 #app:has(.gh-hero) .grid:has(> .card) > .card > .tile{aspect-ratio:1/1}
-@media (max-width:1000px){#app:has(.gh-hero) .grid:has(> .card){column-count:3}}
-@media (max-width:700px){#app:has(.gh-hero) .grid:has(> .card){column-count:2;column-gap:10px}#app:has(.gh-hero) .grid:has(> .card) > .card{margin-bottom:12px}}
+@media (max-width:1000px){#app:has(.gh-hero) .grid:has(> .card){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){#app:has(.gh-hero) .grid:has(> .card){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;--mg:12}}
+/* brand panels with the logo badge: the badge and the words sit one above the other, so long words can never run over the badge */
+.disc:has(.disc-ph){display:flex;flex-direction:column;min-height:0;background:var(--velvet,none) center / cover, radial-gradient(ellipse at 50% 35%, #3a0610, #150206 70%)}
+.disc:has(.disc-ph) .disc-ph{position:relative;inset:auto;background:none;padding:30px 0 6px}
+.disc:has(.disc-ph) .disc-copy{position:relative;inset:auto;padding:10px 22px 24px;background:none}
+/* round-5 fixes: cart drawer, numerals, hat */
+.drawer-foot{padding:10px 16px 14px;gap:6px}.drawer-foot .totals{gap:4px;font-size:15px}.drawer-foot .totals .grand{font-size:18px;padding-top:4px}.drawer-foot .btn{min-height:44px}
+.drawer-body{min-height:40%}
+h1,h2,h3,.page-head h1,.section-head h2,.num{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 </style>
 
 <div class="proto" role="region" aria-label="Preview controls">
@@ -2393,7 +2401,7 @@ function renderOverlay() {
       <div class="drawer-body">${UI.drawerMsg ? `<div class="status ok" role="status" style="margin-top:12px">${esc(UI.drawerMsg)}</div>` : ''}${shipBar(t)}
       ${lines.length ? lines.map(lineItem).join('') + cartSuggest() : `<div class="empty" style="margin-top:16px"><strong>Your cart is empty.</strong><span class="muted">Start with a candle or a Jesmonite piece.</span><a class="btn small" href="#shop" data-act="close-cart">Browse the shop</a></div>`}
       </div>
-      ${lines.length ? `<div class="drawer-foot">${totalsHTML(t)}<a class="btn" href="#checkout" data-act="close-cart">${S.account ? 'Checkout' : 'Sign in to checkout'}</a><span class="hint" style="text-align:center">${T('cart.gift')}</span><button class="btn ghost" type="button" data-act="close-cart">Keep browsing</button></div>` : ''}
+      ${lines.length ? `<div class="drawer-foot">${totalsHTML(t)}<a class="btn" href="#checkout" data-act="close-cart">${S.account ? 'Checkout' : 'Sign in to checkout'}</a><button class="btn ghost small" type="button" data-act="close-cart">Keep browsing</button></div>` : ''}
     </aside>`;
   }
   if (UI.added && !UI.drawer) {
@@ -2629,7 +2637,7 @@ function viewProduct(id) {
   if (!st.viewed) { st.viewed = true; track('product_view', { id }); }
   const stockNote = left === 0 ? '<span class="pill out">Sold out</span>' : left <= 3 ? `<span class="pill low">Only ${left} left in this batch</span>` : '<span class="pill">In stock</span>';
   const own = mediaFor(id, { variant: v.label }).filter((m) => m.role !== 'packshot' || !m.variant || m.variant === v.label);
-  const packs = brandImgs('packaging', [[IMG.box, 'Our packaging', 'Our packaging'], [IMG.tag, 'Hang tag', 'Hang tag'], [IMG.seal, 'Wax seals', 'Wax seals']]);
+  const packs = brandImgs('packaging', []); // real packaging photos only; none uploaded means nothing is shown
   const gal = own.length ? own.map((m) => ({ m, label: m.alt || m.role })) : p.img ? [{ src: p.img, label: p.name }] : [{ render: true, label: p.name + ', ' + v.label }].concat((p.cat === 'candles' ? [[IMG.jar, 'Label and lid direction']] : []).concat(packs.map((x) => [x[0], x[2]])).slice(0, 3).map(([src, label]) => ({ src, label })));
   const gi = Math.min(st.img || 0, gal.length - 1); const g = gal[gi];
   const main = g.render ? `<div class="tile" style="background:var(--linen)">${art(p, st.vi, 2.1)}<span class="hint" style="position:absolute;right:14px;bottom:10px;letter-spacing:.12em;text-transform:uppercase;font-size:12px">Render · product photo to come</span></div>`
@@ -2675,7 +2683,7 @@ function viewProduct(id) {
       <fieldset class="field rating"><legend>Your rating</legend><span>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rv-rating" value="${n}" ${+R.rating === n ? 'checked' : ''}> ${n}★</label>`).join('')}</span></fieldset>
       <span class="field full"><label for="rv-body">Your review</label><textarea id="rv-body" rows="4" maxlength="1500">${esc(R.body || '')}</textarea></span>${BTDB.on && !BTDB.customer() ? `<p class="muted full" style="margin:0;font-size:14px">${T('pdp.reviewVerify')}</p>` : ''}${R.err ? `<span class="err full" role="alert">${esc(R.err)}</span>` : ''}<span class="full"><button class="btn" type="submit">Send review</button></span></form>` : `<button class="btn ghost" type="button" data-act="review-open" data-id="${id}">Write a review</button>`}</section>
   ${mediaFor('brand', { role: 'packaging', kind: 'photo' }).length ? `<section class="section" aria-labelledby="box-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="box-h">How it arrives</h2><span class="muted" style="font-size:14px">Approved packaging direction; final pieces may differ.</span></div>
-    <div class="pack-grid">${brandImgs('packaging', [[IMG.box, 'BUD & THINGS packaging.', 'Our packaging'], [IMG.tag, 'Hang tag with the tagline.', 'Hang tag'], [IMG.card, 'Candle care tag.', 'Care tag'], [IMG.seal, 'Handmade BUD & THINGS pieces.', 'Wax seals']]).slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>` : ''}
+    <div class="pack-grid">${brandImgs('packaging', []).slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>` : ''}
   ${similar(p)}</div>`;
 }
 
@@ -4947,7 +4955,7 @@ function viewGiftHome() {
   const list = pool.filter((p) => G.cat === 'all' || (SUBS[G.cat] ? inSub(p, G.cat) : p.cat === G.cat)).slice(G.cat === 'all' && homeOrder().includes('loved') ? 4 : 0).slice(0, 4);
   const pairs = PAIRINGS.filter((fo) => fo.items.every(([pid, vi]) => byId[pid] && byId[pid].variants[vi])).slice(0, 3);
   const hero = mediaFor('brand', { kind: 'photo', role: ['gift', 'packaging', 'lifestyle'] })[0];
-  const pack = brandImgs('packaging', [[IMG.box, 'Handmade BUD & THINGS pieces.', 'Our packaging'], [IMG.tag, 'Handmade BUD & THINGS pieces.', 'Hang tag'], [IMG.card, 'Handmade BUD & THINGS pieces.', 'Care tag'], [IMG.seal, 'Handmade BUD & THINGS pieces.', 'Wax seals']]);
+  const pack = brandImgs('packaging', []); // the home section is hidden until real packaging photos are uploaded (Owner view → Photos & videos)
   const BLOCKS = {
     hero: () => { const slides = heroSlides(); const fallback = `<div class="gh-ph"><img src="${esc(hero ? mUrl(hero) : IMG.box)}" alt="${esc(hero ? hero.alt : 'Handmade BUD & THINGS pieces.')}"></div>`;
       const car = slides.length ? `<div class="gh-carwrap"><div class="gh-ph gh-car" role="region" aria-roledescription="carousel" aria-label="Our pieces">
@@ -4984,7 +4992,7 @@ function viewGiftHome() {
       <span style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="num" style="font-weight:600">${rp.save ? `<s class="muted">${inr(rp.sum)}</s> ` : ''}${inr(rp.sum - rp.save)}</span><button class="btn small" type="button" data-act="gh-pair" data-v="${fo.id}">Add the pair</button></span></span></div>`; }).join('')}</div></div></section>` : ''}`,
     spotlight: () => spotlight('gh-spot'),
     reviews: () => homeReviews('gh-rev'),
-    packaging: () => `  <section class="wrap" aria-labelledby="gh-arrive" style="padding-bottom:var(--section)"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${T('home.arriveEyebrow')}</span><h2 id="gh-arrive">${T('home.arrive')}</h2></div></div>
+    packaging: () => !pack.length ? '' : `  <section class="wrap" aria-labelledby="gh-arrive" style="padding-bottom:var(--section)"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${T('home.arriveEyebrow')}</span><h2 id="gh-arrive">${T('home.arrive')}</h2></div></div>
     <div class="pack-grid">${pack.slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>`,
     story: () => storyBand('gh-story'),
     journal: () => homeJournal('gh-jr'),
@@ -5954,6 +5962,14 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('change', (e) => { const ti = e.target; if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; coSave(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.getElementById('welcome-pop')?.remove(); if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
+
+// masonry on the home page: give each card a row span from its real height (re-run when photos load, the window changes or the page re-renders)
+{ let queued = 0; const seen = new WeakSet(); let ro = null;
+  const run = () => { queued = 0; document.querySelectorAll('#app .grid').forEach((g) => { if (getComputedStyle(g).gridAutoRows !== '8px') return; const gap = parseFloat(getComputedStyle(g).getPropertyValue('--mg')) || 28;
+    g.querySelectorAll(':scope > .card').forEach((c) => { c.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((c.getBoundingClientRect().height + gap) / 8)); if (ro && !seen.has(c)) { seen.add(c); ro.observe(c); } }); }); };
+  const q = () => { if (!queued) queued = requestAnimationFrame(run); };
+  if (window.ResizeObserver) ro = new ResizeObserver(q);
+  new MutationObserver(q).observe(document.getElementById('app'), { childList: true, subtree: true }); addEventListener('resize', q); document.addEventListener('load', q, true); q(); }
 
 // photos are shown whole. When a photo is a different shape from its frame, the frame gets a soft blur of the same photo behind it.
 document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const f = im.closest('.tile, .gh-ph'); if (!f || !im.naturalWidth) return;
