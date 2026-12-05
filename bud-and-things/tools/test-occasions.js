@@ -24,7 +24,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html
     await p.goto(url + '#occ-christmas'); await p.waitForTimeout(1500);
     ok(w + ' christmas: headline', /glow under the tree/.test(await p.textContent('#occ-h')));
     ok(w + ' christmas: six pieces', (await p.$$('#occ-pieces .card')).length === 6);
-    ok(w + ' christmas: three steps and the printed note', (await p.$$('.occ-steps li')).length === 3 && !!(await p.$('.occ-paper blockquote')));
+    ok(w + ' christmas: three steps and the printed note', (await p.$$('.occ-steps li')).length === 3 && !!(await p.$('.occ-letter blockquote')));
     ok(w + ' christmas: other occasions listed', (await p.$$('.occ-sec .chip')).length >= 10);
     ok(w + ' christmas: email shown, no WhatsApp', !!(await p.$('.occ a[href^="mailto:hello@budandthings.com"]')) && !(await p.$('.occ a[href*="wa.me"]')));
     ok(w + ' christmas: no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

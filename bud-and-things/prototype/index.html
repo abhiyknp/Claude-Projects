@@ -1367,10 +1367,20 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .occ-steps li{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r-petal)}
 .occ-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:start}.occ-steps li .occ-n{grid-row:span 2}
 .occ-n{width:34px;height:34px;border-radius:50%;background:#D6A34A;color:#150206;font:700 16px var(--body);display:grid;place-items:center}
-.occ-card-note{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:center}
-.occ-paper{margin:0;padding:26px 24px;background:#fffdf8;border:1px solid #E7D5B0;border-radius:6px;box-shadow:0 14px 34px rgba(60,30,20,.14);transform:rotate(-1.2deg)}
-.occ-paper blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.35;color:#3a0610}
-.occ-paper figcaption{margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--choc2)}
+.occ-words{display:grid;gap:clamp(22px,4vw,56px);grid-template-columns:1fr;align-items:center;padding:clamp(24px,4vw,48px);border-radius:var(--r-petal);background:var(--velvet,none) center / cover, radial-gradient(ellipse at 20% 0%, #3a0610, #150206 72%);color:#F8F0E4;border:1px solid rgba(214,163,74,.55)}
+@media (min-width:860px){.occ-words{grid-template-columns:1fr 1fr}}
+.occ-words-copy{display:flex;flex-direction:column;gap:14px}
+.occ-words .eyebrow{color:#D6A34A}
+.occ-words h2{font-size:clamp(26px,3vw,38px);line-height:1.12;color:#F8F0E4;margin:0;max-width:20ch}
+.occ-words p{margin:0;color:#F3E4CF;font-size:16px;max-width:46ch}
+.occ-facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.occ-facts li{display:flex;align-items:center;gap:12px;color:#F8F0E4;font-size:15px}
+.occ-facts svg{flex:none;color:#D6A34A}
+.occ-letter{position:relative;margin:0;padding:clamp(26px,3.4vw,40px) clamp(24px,3vw,36px) 20px;background:#FFFDF8;border-radius:4px;box-shadow:0 0 0 1px #E7D5B0 inset,0 0 0 8px #FFFDF8 inset,0 0 0 9px rgba(214,163,74,.7) inset,0 26px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:22px;min-height:230px}
+.occ-letter-mark{color:#8F1834;display:inline-flex;align-items:center;gap:10px}.occ-letter-mark::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(214,163,74,.8),transparent)}
+.occ-letter blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(22px,2.3vw,28px);line-height:1.4;color:#3a0610;text-wrap:balance}
+.occ-letter figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid rgba(214,163,74,.55);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7A1229}
+.occ-letter figcaption span:first-child{font-weight:700}
 .occ-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin-bottom:22px}
 .occ-card{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r-petal);text-decoration:none;background:var(--velvet,none) center / cover, radial-gradient(ellipse at 50% 20%, #3a0610, #150206 70%);color:#F8F0E4}
 .occ-card .eyebrow{color:#D6A34A}.occ-card strong{font:500 26px var(--display)}.occ-card .go{color:#D6A34A;font-weight:700;margin-top:4px}
@@ -4542,8 +4552,11 @@ function viewOccasion(id) {
       ${pcs.length ? `<div class="grid">${pcs.map(card).join('')}</div>` : '<p class="muted">The pieces for this page are being chosen.</p>'}</section>
     <section class="wrap occ-sec" aria-labelledby="occ-s"><div class="section-head"><h2 id="occ-s">How gifting works</h2></div>
       <ol class="occ-steps">${OCC_STEPS.map(([h, t], i) => `<li><span class="occ-n" aria-hidden="true">${i + 1}</span><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ol></section>
-    <section class="wrap occ-sec" aria-labelledby="occ-c"><div class="occ-card-note"><div><span class="eyebrow">Your words</span><h2 id="occ-c" style="font-size:clamp(26px,3vw,36px)">A printed note, in the parcel.</h2><p class="muted">Write up to 200 characters at checkout. We print it on a card and place it in the parcel. Here is an example:</p></div>
-      <figure class="occ-paper"><blockquote>${esc(o.note || '')}</blockquote><figcaption>Printed note, example</figcaption></figure></div></section>
+    <section class="wrap occ-sec" aria-labelledby="occ-c"><div class="occ-words">
+      <div class="occ-words-copy"><span class="eyebrow">Your words</span><h2 id="occ-c">A note in your own words, printed on a card.</h2>
+        <p>Write it at checkout, up to 200 characters. We print it on a card and place it in the parcel, so it is the first thing they read.</p>
+        <ul class="occ-facts"><li>${hl('note', 20)}<span>Up to 200 characters</span></li><li>${hl('gift', 20)}<span>Sent straight to them, no prices in the parcel</span></li></ul></div>
+      <figure class="occ-letter"><span class="occ-letter-mark" aria-hidden="true">${hl('leaf', 26)}</span><blockquote>${esc(o.note || '')}</blockquote><figcaption><span>BUD &amp; THINGS</span><span>Printed note, example</span></figcaption></figure></div></section>
     <section class="wrap occ-sec" aria-labelledby="occ-o"><div class="section-head"><h2 id="occ-o">More occasions</h2></div><div class="gh-chips" style="flex-wrap:wrap">${others.map(occChip).join('')}</div>
       <p class="muted" style="margin-top:22px">Gifting 10 or more? <a href="#bulk">See corporate &amp; bulk gifts</a>. Questions? Message us on Instagram <a href="https://www.instagram.com/budandthings_official/" target="_blank" rel="noopener">@budandthings_official</a> or email <a href="mailto:hello@budandthings.com">hello@budandthings.com</a>.</p></section></div>`;
 }
