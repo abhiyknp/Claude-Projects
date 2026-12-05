@@ -16,6 +16,7 @@ Taken from `../../audit/legal/TODO.md`, `../../audit/26_MASTER_FINDINGS_REGISTER
 | T-005 | Add lint and a vendor CVE check to CI | F-10, F-17 | |
 | T-006 | Sitemap lists products after launch | F-20 | When Coming soon is turned off |
 | T-007 | Re-run the independent audit after the CA replies and the owner steps are done | audit | |
+| T-009 | Later: sell on Amazon Handmade, Etsy India or a quick-delivery app. Start only once real photos, labels and stock are steady. Keep budandthings.com as the main home for loyal buyers (Bud Points) | owner 2026-12-04 | Not before launch |
 
 ## Needs the owner
 | ID | Task | Source |
@@ -29,3 +30,5 @@ Taken from `../../audit/legal/TODO.md`, `../../audit/26_MASTER_FINDINGS_REGISTER
 | O-007 | Raise HSTS to 6 months after a week with no problems | F-06/F-18 |
 | O-008 | Fragrance SDS and IFRA certificate, product liability insurance quote, trademark | legal TODO |
 | O-009 | Final product photos to replace the temporary sheet images; original logo files | README |
+| O-010 | **After the video work.** Personalisation: (1) name/initial on the gift card first; (2) then Jesmonite trays: initial pressed or painted, or custom colour; make 3-4 samples, photograph, time them; (3) price from real time and material cost (e.g. +₹49-99); (4) rules: up to 10 letters, no returns on personalised items (CA to confirm wording), 2-3 extra days. Then Claude adds a "Personalise" box, extra charge, order note and per-product switch in Owner view | owner 2026-12-04 |
+| O-011 | **After the video work.** "Made by Ashi": (1) 15-30 s vertical daylight phone video of Ashi pouring or unmoulding (hands, wax, finished piece; also a Reel); (2) one real photo of Ashi at work + 3-4 honest lines (who she is, why she started, what small batch means). Then Claude adds a "Made by Ashi" strip near the top of the home page (silent looping video, lines, link to Our Story) | owner 2026-12-04 |
