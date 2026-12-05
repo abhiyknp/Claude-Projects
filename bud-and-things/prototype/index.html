@@ -1352,6 +1352,33 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .disc:has(.disc-ph){display:flex;flex-direction:column;min-height:0;background:var(--velvet,none) center / cover, radial-gradient(ellipse at 50% 35%, #3a0610, #150206 70%)}
 .disc:has(.disc-ph) .disc-ph{position:relative;inset:auto;background:none;padding:30px 0 6px}
 .disc:has(.disc-ph) .disc-copy{position:relative;inset:auto;padding:10px 22px 24px;background:none}
+/* round-6: photo strips take the photo's edge colour; menu accordion; footer, why, news, hero text */
+.cat-label span{text-wrap:balance}
+.gh-hero .gh-ph{border-radius:var(--r-arch)!important}
+.mm-sec{border-bottom:1px solid rgba(214,163,74,.25)}
+.mm-sec summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;cursor:pointer;list-style:none;font:500 24px var(--display);color:inherit}
+.mm-sec summary::-webkit-details-marker{display:none}
+.mm-chev{width:10px;height:10px;border-right:2px solid #D6A34A;border-bottom:2px solid #D6A34A;transform:rotate(45deg);transition:transform .2s}
+.mm-sec[open] .mm-chev{transform:rotate(-135deg)}
+.mm-sec .mm-grid{grid-template-columns:1fr;gap:0;padding-bottom:8px}
+.mm-sec .mm-grid a{min-height:46px;font-size:17px}
+#search-q{box-shadow:none}#search-q:focus,#search-q:focus-visible{outline:2px solid #D6A34A;outline-offset:2px;border-color:#D6A34A}
+@media (max-width:700px){
+  .site-foot nav{gap:0}.site-foot .cols{gap:18px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}.site-foot .foot-brand{grid-column:1/-1}
+  .site-foot nav a{min-height:44px;display:flex;align-items:center;font-size:15px}
+  .why-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none}.why-grid::-webkit-scrollbar{display:none}
+  .why-grid li{flex:0 0 80%;scroll-snap-align:start}
+  .why-band .section-head{align-items:center}
+  .gh-chips,.gh-chips[style]{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .news-in{text-align:left;align-items:stretch}.news-in h2{font-size:30px!important}.news-in form .btn{width:100%;justify-content:center}
+  .spot .btn{width:100%;justify-content:center}
+  .journal .post .tile{aspect-ratio:16/10}
+  /* the words beside the opening photo: the headline lines up with the top of the photo, the buttons with its bottom */
+  .gh-hero{align-items:stretch}
+  .gh-hero > div:last-child{justify-content:space-between;padding-block:4px 0}
+  .gh-hero .ft-spacer{height:0!important}
+  .gh-hero .ft-sit{display:none!important}
+}
 /* round-5 fixes: cart drawer, numerals, hat */
 .drawer-foot{padding:10px 16px 14px;gap:6px}.drawer-foot .totals{gap:4px;font-size:15px}.drawer-foot .totals .grand{font-size:18px;padding-top:4px}.drawer-foot .btn{min-height:44px}
 .drawer-body{min-height:40%}
@@ -2341,7 +2368,8 @@ function mobileMenu() {
   const wa = SET.whatsapp ? waLink('Hello, I have a question') : '';
   return `<div class="mm"><button class="mm-search" type="button" data-act="menu-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg> Search candles and objects</button>
     <div class="mm-quick"><a href="#track">${hl('truck', 20)}<span>Track your order</span></a><a href="#account">${hl('user', 20)}<span>${S.account ? 'Your account' : 'Sign in'}</span></a></div>
-    ${Object.entries(MEGA).map(([k, m]) => `<section class="mm-sec"><h2>${esc((listOf('navList').find((x) => x[0] === k) || [k, { shop: 'Shop', gifting: 'Gifting', story: 'Our Story', help: 'Help' }[k]])[1])}</h2><ul class="mm-grid">${m.cols.flatMap(([, ls]) => ls).filter(([lk], i, a) => a.findIndex((y) => y[0] === lk) === i).map(([lk, l]) => `<li>${linkA(lk, l)}</li>`).join('')}</ul></section>`).join('')}
+    ${Object.entries(MEGA).map(([k, m], i) => { const skip = { gifting: [], story: ['faq'], help: ['track'] }[k] || []; const title = (listOf('navList').find((x) => x[0] === k) || [k, { shop: 'Shop', gifting: 'Gifting', story: 'Our Story', help: 'Help' }[k]])[1];
+      return `<details class="mm-sec"${i === 0 ? ' open' : ''}><summary>${esc(title)}<span class="mm-chev" aria-hidden="true"></span></summary><ul class="mm-grid">${m.cols.flatMap(([, ls]) => ls).filter(([lk], j, arr) => !skip.includes(lk) && arr.findIndex((y) => y[0] === lk) === j).map(([lk, l]) => `<li>${linkA(lk, l)}</li>`).join('')}</ul></details>`; }).join('')}
     ${wa ? `<a class="mm-wa" href="${esc(wa)}" target="_blank" rel="noopener">${hl('note', 20)} Message us on WhatsApp</a>` : ''}</div>`;
 }
 let megaT = 0;
@@ -2427,7 +2455,7 @@ function renderOverlay() {
 }
 function lockPage() { document.documentElement.classList.toggle('lock', !!(UI.menu || UI.search || UI.drawer)); }
 function searchResults(q, res) {
-  if (!q) return '<p class="muted">Search by name, scent or type.</p>';
+  if (!q) return '<p class="muted">Search by name, scent or type.</p><div class="gh-chips" style="flex-wrap:wrap" role="group" aria-label="Or look in">' + Object.keys(SUBS).filter((k) => P.some((x) => inSub(x, k))).map((k) => `<a class="chip" href="#${k}" data-act="close-search">${esc(SUBS[k].label)}</a>`).join('') + '</div>';
   if (!res.length) return `<div class="empty"><strong>No match for “${esc(q)}”.</strong><span class="muted">Try a name (latte, sunflower), a type (tray, tealight) or a scent.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="#feeling" data-act="close-search">Find Your Feeling</a><a class="btn small ghost" href="#shop" data-act="close-search">See all products</a></span></div>`;
   return res.map((p, i) => `<a class="result" href="#p-${p.id}" data-act="close-search"><span class="tile${i % 2 ? ' alt' : ''}">${art(p, 0, .36)}</span><span><strong>${esc(p.name)}</strong><br><span class="muted" style="font-size:14px">${esc(p.type)} · ${priceFrom(p)}</span></span></a>`).join('');
 }
@@ -4353,7 +4381,7 @@ function catTiles(id) {
     return ['#' + k, SUBS[k].label, list.length + ' ' + SUBS[k].noun, im, ''];
   }).filter(Boolean);
   return `<section class="wrap section" aria-labelledby="${id}"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><h2 id="${id}">${T('home.cats')}</h2><span class="muted">${T('home.catsSub')}</span></div><a href="#shop" style="font-weight:600">Shop all ${P.length} →</a></div>
-    <div class="cat-tiles" style="--cols:${Math.min(tiles.length, 4)}">${tiles.map(([h, l, s, im, alt]) => `<a class="cat-tile" href="${h}"><span class="tile${alt ? ' alt' : ''}${/<img src/.test(im) ? ' photo-tile' : ''}">${im}</span><span class="cat-label"><strong>${l}</strong><span>${esc(s)} →</span></span></a>`).join('')}</div></section>`;
+    <div class="cat-tiles" style="--cols:${Math.min(tiles.length, 4)}">${tiles.map(([h, l, s, im, alt]) => `<a class="cat-tile" href="${h}"><span class="tile${alt ? ' alt' : ''}${/<img src/.test(im) ? ' photo-tile' : ''}">${im}</span><span class="cat-label"><strong>${l}</strong><span>${esc(s)}&nbsp;→</span></span></a>`).join('')}</div></section>`;
 }
 
 function newArrivals(id) {
@@ -4457,7 +4485,7 @@ function storyBand(id) {
   return `<section class="story-band" aria-labelledby="${id}"><div class="wrap section"><div class="split">
     <div class="story-band-ph">${m ? mediaEl(m) : `<img src="${IMG.jar}" alt="Handmade BUD &amp; THINGS pieces." loading="lazy"><img class="inset" src="${IMG.seal}" alt="Handmade BUD &amp; THINGS pieces." loading="lazy">`}</div>
     <div style="display:flex;flex-direction:column;gap:18px"><span class="eyebrow">Our Story</span><h2 id="${id}" style="font-size:clamp(34px,4vw,52px)">${T('home.storyBand')}</h2><p class="muted" style="font-size:16px;max-width:540px">${T('home.storyBandText')}</p>
-      <span class="signature">— Ashi</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#story">Read our story</a><a class="btn ghost" href="#journal">From the journal</a></span></div></div></div></section>`;
+      <span class="signature">— Ashi</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#story">Read our story</a>${homeOrder().includes('journal') ? '' : '<a class="btn ghost" href="#journal">From the journal</a>'}</span></div></div></div></section>`;
 }
 
 // Read Our Story · Why from us · 3D walk-through
@@ -4939,7 +4967,7 @@ function giftBoxesHTML(id) {
 // the gift-first home page: products, gifts and reasons to buy first, and no scroll intro
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
 const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
-function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
+function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : ['rituals']; /* the ready-made pairs stay hidden until they have real photos (backlog T-011) */ return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
 // the opening carousel: the pieces the owner listed (Settings → Home), else the featured and new pieces, then the rest; only pieces with a photo, at most 8
 function heroSlides() {
   const own = pickIds(SET.heroSlides).map((id) => byId[id]); const feat = pickIds(SET.featured).concat(pickIds(SET.newIn)).map((id) => byId[id]);
@@ -4998,7 +5026,7 @@ function viewGiftHome() {
     journal: () => homeJournal('gh-jr'),
     discover: () => discover('gh-disc'),
     festive: () => festiveBanner(),
-    news: () => `  <section class="section wrap" aria-labelledby="gh-news"><div class="intro" style="gap:14px"><h2 id="gh-news" style="font-size:38px">${T('home.news')}</h2><p class="muted" style="font-family:var(--body);font-size:16px">${T('home.newsText')}</p>
+    news: () => `  <section class="section wrap" aria-labelledby="gh-news"><div class="intro news-in" style="gap:14px"><h2 id="gh-news" style="font-size:38px">${T('home.news')}</h2><p class="muted" style="font-family:var(--body);font-size:16px">${T('home.newsText')}</p>
     <form data-form="news" style="width:100%;max-width:520px;display:flex;flex-wrap:wrap;gap:10px;text-align:left" novalidate><label for="news-email" style="flex:1 1 100%">Email</label><input id="news-email" type="email" autocomplete="email" placeholder="name@example.com" style="flex:1 1 240px"><button class="btn" type="submit">Join the list</button><span id="news-msg" style="flex:1 1 100%"></span></form></div></section>`
   };
   return homeOrder().map((id) => (BLOCKS[id] ? BLOCKS[id]() : '')).join('\n');
@@ -5971,11 +5999,17 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document
   if (window.ResizeObserver) ro = new ResizeObserver(q);
   new MutationObserver(q).observe(document.getElementById('app'), { childList: true, subtree: true }); addEventListener('resize', q); document.addEventListener('load', q, true); q(); }
 
-// photos are shown whole. When a photo is a different shape from its frame, the frame gets a soft blur of the same photo behind it.
-document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG') return; const f = im.closest('.tile, .gh-ph'); if (!f || !im.naturalWidth) return;
-  if (f.matches('.card > .tile') && f.closest('#app') && f.closest('#app').querySelector('.gh-hero') && !im.classList.contains('hover-ph')) { const r = im.naturalWidth / im.naturalHeight; f.style.aspectRatio = String(Math.min(1.35, Math.max(0.72, r))); } // masonry: the card is as tall as its photo (within limits)
-  const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) return; const a = im.naturalWidth / im.naturalHeight, b = fr.width / fr.height;
-  if (Math.abs(a - b) / b > 0.04) { f.style.setProperty('--ph', 'url("' + im.currentSrc.replace(/"/g, '%22') + '")'); f.classList.add('lb'); } }, true);
+// photos are shown whole. When a photo is a different shape from its frame, the empty strips take the photo's own edge colour, so they melt into the picture (no blur, no crop)
+document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG' || !im.naturalWidth || im.classList.contains('hover-ph')) return;
+  const f = im.closest('.tile, .gh-ph');
+  if (f && f.matches('.card > .tile') && f.closest('#app') && f.closest('#app').querySelector('.gh-hero')) { const r = im.naturalWidth / im.naturalHeight; f.style.aspectRatio = String(Math.min(1.35, Math.max(0.72, r))); } // masonry: the card is as tall as its photo (within limits)
+  const bx = im.getBoundingClientRect(); if (!bx.width || !bx.height || getComputedStyle(im).objectFit !== 'contain') return; const a = im.naturalWidth / im.naturalHeight, b = bx.width / bx.height;
+  if (Math.abs(a - b) / b <= 0.03) return;
+  try { const nw = im.naturalWidth, nh = im.naturalHeight; const side = a < b; // narrower photo: strips at the sides; wider photo: strips above and below
+    const px = (sx, sy, sw, sh) => { const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, sx, sy, sw, sh, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; }; // the true outer 2 px of the picture, averaged
+    const c1 = side ? px(0, 0, 2, nh) : px(0, 0, nw, 2), c2 = side ? px(nw - 2, 0, 2, nh) : px(0, nh - 2, nw, 2);
+    im.style.background = `linear-gradient(${side ? '90deg' : '180deg'}, ${c1} 50%, ${c2} 50%)`;
+  } catch (err) { /* a picture from another site cannot be read: it keeps the plain tint */ } }, true);
 
 // the opening carousel: swipe (native scroll snap), arrows, dots; it moves by itself every 5 s until the visitor touches it, never for
 // visitors who ask for calm, never while hidden or off screen
