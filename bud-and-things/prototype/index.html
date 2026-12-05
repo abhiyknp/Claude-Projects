@@ -1348,16 +1348,6 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 #app:has(.gh-hero) .grid:has(> .card) > .card > .tile{aspect-ratio:1/1}
 @media (max-width:1000px){#app:has(.gh-hero) .grid:has(> .card){column-count:3}}
 @media (max-width:700px){#app:has(.gh-hero) .grid:has(> .card){column-count:2;column-gap:10px}#app:has(.gh-hero) .grid:has(> .card) > .card{margin-bottom:12px}}
-/* the BUD & THINGS loader: the leaf fills with molten gold. Full-screen on a first visit; a small card whenever the shop is waiting (sign-in, payment, saving) */
-#btl{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgba(11,2,4,.72);opacity:0;animation:btl-in .25s ease forwards}
-#btl.out{animation:btl-out .3s ease forwards}
-#btl .btl-card{background:#000;border:1px solid rgba(214,163,74,.55);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);width:min(220px,56vw)}
-#btl video{display:block;width:100%;height:auto}
-#btl.btl-intro{background:#000}
-#btl.btl-intro .btl-card{border:0;border-radius:0;box-shadow:none;width:min(960px,100vw)}
-#btl .btl-skip{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 18px;border:1px solid #D6A34A;border-radius:999px;background:rgba(0,0,0,.4);color:#F3D79B;font:600 14px var(--body);cursor:pointer}
-@keyframes btl-in{to{opacity:1}}@keyframes btl-out{from{opacity:1}to{opacity:0}}
-@media (prefers-reduced-motion:reduce){#btl,#btl.out{animation:none;opacity:1}#btl.out{opacity:0}}
 </style>
 
 <div class="proto" role="region" aria-label="Preview controls">
@@ -5994,7 +5984,7 @@ function carGo(i) { const tr = document.querySelector('.car-track'); if (!tr) re
 const WPOP = { done: false, timer: null };
 function welcomeReady() { const r = route(); return !WPOP.done && SET.welcomeCode && +SET.welcomeOff && homeOrder().includes('welcome') && !gated() && !BTDB.owner() && !/^(admin|checkout|cart|pay|bill|order|i|b|account|track)(-|$)/.test(r) && !(S.account) && !(S.orders && S.orders.length); }
 function welcomeShow() {
-  if (document.querySelector('#btl.btl-intro') || !welcomeReady() || document.getElementById('welcome-pop')) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* private window: it shows once per visit */ } WPOP.done = true;
+  if (!welcomeReady() || document.getElementById('welcome-pop')) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* private window: it shows once per visit */ } WPOP.done = true;
   const el = document.createElement('aside'); el.id = 'welcome-pop'; el.className = 'wpop'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Your welcome gift');
   el.innerHTML = `<button type="button" class="wpop-x" data-act="welcome-close" aria-label="Close">&times;</button><span class="eyebrow">${T('welcome.eyebrow')}</span><strong>${T('ghome.wonTitle')}</strong><span class="wpop-t">${T('ghome.won').replace(esc(SET.welcomeCode), `<code>${esc(SET.welcomeCode)}</code>`)}</span>
     <span class="wpop-acts"><button type="button" class="btn small" data-act="copy-code" data-v="${esc(SET.welcomeCode)}">${T('welcome.copy')}</button><a class="btn small ghost" href="#shop" data-act="welcome-close">${T('welcome.shop')}</a></span>`;
@@ -6014,37 +6004,6 @@ loadData();
 if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
 // the skip link must not change the page address, because the address is the route
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
-// ---- loader (BTL): shows only when something takes more than a moment; never blocks the page for long ----
-const BTL = (() => {
-  let n = 0, timer = null, el = null, since = 0; const boot = performance.now();
-  const mk = (cls, inner) => { const d = document.createElement('div'); d.id = 'btl'; d.className = cls; d.setAttribute('role', 'status'); d.setAttribute('aria-label', 'Loading'); d.innerHTML = inner; document.body.appendChild(d); return d; };
-  const vid = (src, loop) => `<div class="btl-card"><video muted playsinline ${loop ? 'loop' : ''} autoplay preload="auto" poster="assets/loader/poster.jpg" src="assets/loader/${src}" aria-hidden="true"></video></div>`;
-  const close = (d, ms) => { d.classList.add('out'); setTimeout(() => { d.remove(); if (el === d) el = null; }, ms || 320); };
-  const show = () => { if (el) return; el = mk('btl-wait', vid('wait.mp4', true)); since = performance.now(); };
-  const hide = () => { if (!el) return; const d = el; setTimeout(() => close(d), Math.max(0, 700 - (performance.now() - since))); };
-  const begin = () => { n++; if (n === 1 && !el) { clearTimeout(timer); timer = setTimeout(show, 450); } };
-  const end = () => { n = Math.max(0, n - 1); if (!n) { clearTimeout(timer); hide(); } };
-  const wrap = window.fetch.bind(window);
-  window.fetch = function (u, o) {
-    const url = String((u && u.url) || u), m = String((o && o.method) || (u && u.method) || 'GET').toUpperCase();
-    const mine = /\/(rest|auth|functions|storage)\/v1\/|api\.cloudinary\.com/.test(url) && !/\/rest\/v1\/events/.test(url) && !(o && o.keepalive);
-    // reads count only while the page is first opening; later background refreshes stay quiet
-    if (!mine || (m === 'GET' && performance.now() - boot > 8000)) return wrap(u, o);
-    begin(); return wrap(u, o).finally(end);
-  };
-  // first visit: the whole animation once, skippable; the page is already loading behind it
-  const intro = () => {
-    let seen = false; try { seen = !!localStorage.getItem('bt-intro-seen'); localStorage.setItem('bt-intro-seen', '1'); } catch (e) { /* private window: plays each visit */ }
-    if (seen || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]nointro/.test(location.search)) return;
-    const d = mk('btl-intro', vid('intro.mp4', false) + '<button type="button" class="btl-skip">Skip</button>'); d.id = 'btl'; const v = d.querySelector('video'); let gone = false;
-    const done = () => { if (gone) return; gone = true; d.classList.add('out'); setTimeout(() => d.remove(), 360); };
-    v.addEventListener('ended', () => setTimeout(done, 350)); v.addEventListener('error', done); d.querySelector('.btl-skip').addEventListener('click', done); setTimeout(done, 7000);
-    v.play && v.play().catch(done);
-  };
-  return { intro };
-})();
-BTL.intro();
-
 render(false);
 // first visit with nothing saved yet: hold the page blank until the shop's own settings arrive (5 s at most)
 { let cached = false; try { cached = !!localStorage.getItem('bt-db-cache'); } catch (e) { /* private window */ }
