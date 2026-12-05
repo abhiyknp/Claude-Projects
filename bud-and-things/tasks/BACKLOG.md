@@ -6,22 +6,16 @@ Taken from `../../audit/legal/TODO.md`, `../../audit/26_MASTER_FINDINGS_REGISTER
 ## Claude can do (code or docs)
 | ID | Task | Source | Notes |
 |---|---|---|---|
+| T-012 | **Festival dates table:** the page works out Christmas, New Year, Valentine's, Women's Day, Mother's Day and Eid by itself every year. Hindu festivals (Holi now; Diwali, Rakhi, Navratri and the rest in Round 2) follow a lunar calendar, so their dates sit in `FEST_TABLE` in `prototype/index.html`. Add each new year's dates from a panchang once a year (Holi 2028 is missing). Until a year is added the page says "date to be confirmed". | Owner request 2026-12-05 | Claude, once a year |
 | T-011 | **Owner to supply photos:** real photos of each ready-made pair (candle + object together) for the home "Ready-to-give pairs" section. It is hidden for now; when the photos are in, switch it on in Owner view → Settings → Home. | Owner request 2026-12-05 | Owner |
 | T-010 | **Owner to supply photos:** real packaging photos (box, hang tag, care card, wax seal, wrapped gift) for the home page "How it arrives" section and the product page. Until they are uploaded in Owner view → Photos & videos (role Packaging) the section stays hidden. Also: a better photo for Cocoa Bites (replace the indoor one), and a photo of its own for each journal story. | Owner request 2026-12-05 | Owner | 
 | T-008 | **Priority next:** staging environment: build and test every change on a staging site first (own test database and Razorpay test mode), then publish to budandthings.com only after the owner approves. Plan and owner steps: `active/T-008-staging-environment.md` | owner request 2026-12-04 | Start once launch week has settled |
 | T-009 | Gifting pages for every occasion and festival: 26 pages in two rounds. Round 1 (about 20 Dec 2026 to 20 Jun 2027, 15 pages): Christmas, New Year, Valentine's, Women's Day, Holi, Eid, Mother's Day, Father's Day and the all-year life moments. Round 2 (the six months after): Rakhi, Friendship Day, Ganesh Chaturthi, Teacher's Day, Navratri and Dussehra, Karwa Chauth, Dhanteras, Diwali, Bhai Dooj, Halloween, Thanksgiving. Plan: `active/T-009-occasion-pages.md` | owner request 2026-12-04 | Design approved; build next |
 | T-001 | Mobile load time fix for the live home page. 2026-11-18: measured on an emulated slow phone, first screen was about 3.7 s because the Coming soon screen was drawn by the 510 KB app script. Fix 1 done in `tools/prerender-soon.js` (draws that screen into the built page: about 1.5 s, same look); fix 2 (load Owner-view code only on `#admin`) not done | F-19 | Needs the owner's phone Lighthouse result to confirm on a real phone |
 | T-002 | Update policies and Pack details after the CA answers | F-14, legal TODO | Waiting on the CA |
-| T-003 | ~~Review marketing text for risky claims~~ | legal TODO | Done 2026-11-16. Changed: the "less soot" line and "free replacement" now says "if something arrives damaged". Kept: the 48-hour / 30-day complaint promise (it matches the grievance rules for online sellers; confirm with the CA) and the "Ships within 24 hours" setting (already "only while it is true"). Saved site text in the database can still hold the old wording: check Owner view → Site text |
-| T-004 | ~~Phone-number check on the payment verify step~~ | F-04 | Decided not to change (see register F-04): the return-from-bank page may not know the phone, so a strict check could stop real payments being confirmed. Reopen only with a live test |
 | T-005 | Add lint and a vendor CVE check to CI | F-10, F-17 | |
 | T-006 | Sitemap lists products after launch | F-20 | When Coming soon is turned off |
 | T-007 | Re-run the independent audit after the CA replies and the owner steps are done | audit | |
-
-## Merged since (2026-11-16)
-- PR #117 (docs, rate-limit fallback, AWB index, CI, function tests), #118 (false site-check failures), #119 (empty details hidden from customers, zero Bud Points line hidden).
-- Owner view Launch checklist now also tracks online payment, UPI ID and the shop contact email.
-- Drafted: CA questions (PDF v2), four licence enquiry letters with a tracker, data breach plan.
 
 ## Needs the owner
 | ID | Task | Source |
