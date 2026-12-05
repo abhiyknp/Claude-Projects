@@ -52,8 +52,8 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html
       const pieces = html.split('\n').filter((l) => /^\s*\{"id": "bnt-prd-/.test(l)).map((l) => JSON.parse(l.trim().replace(/,$/, '')));
       await post('products', pieces.map((x, i) => { const d = { ...x }; delete d.id; return { id: x.id, data: d, sort: i * 10, live: true }; })); await post('stock', pieces.flatMap((x) => (x.variants || []).map((v) => ({ sku: v.sku, qty: 50 })))); await post('settings', [{ key: 'comingSoon', value: false }]);
       const open = async (hash) => { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); await quiet(ctx, "window.BT_CONFIG={supabase:{url:'" + DB + "',anonKey:'anon'}};"); const p = await ctx.newPage(); await p.goto(url + hash); await p.waitForTimeout(2500); return [p, ctx]; };
-      let [p, ctx] = await open('#occ-christmas'); ok('database: a draft occasion is "not found" for customers', /find that page/i.test(await p.textContent('#app'))); await ctx.close();
-      [p, ctx] = await open('#gifting'); ok('database: Gifting shows no occasion until one is switched on', !(await p.$('.occ-card')) && !(await p.$('.gh-chips .chip[href^="#occ-"]'))); await ctx.close();
+      let [p, ctx] = await open('#occ-holi'); ok('database: a draft occasion is "not found" for customers', /find that page/i.test(await p.textContent('#app'))); await ctx.close();
+      [p, ctx] = await open('#gifting'); ok('database: Gifting lists only the two switched on (Christmas and New Year)', (await p.$$('.gh-chips .chip[href^="#occ-"]')).length === 2); await ctx.close();
       await post('settings', [{ key: 'occList', value: occ.map((o) => ({ ...o, live: o.id === 'christmas' })) }]);
       [p, ctx] = await open('#occ-christmas'); ok('database: once switched on, the page opens', /glow under the tree/.test(await p.textContent('#occ-h'))); await ctx.close();
       [p, ctx] = await open('#occ-holi'); ok('database: the others stay hidden', /find that page/i.test(await p.textContent('#app'))); await ctx.close();
