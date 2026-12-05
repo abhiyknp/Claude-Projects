@@ -36,6 +36,7 @@ Dropped on request: Graduation, Retirement, and the regional festivals (Baisakhi
 - Owner view → Occasion pages: edit name, dates, headline, lead, the six pieces, the example note, and **Show on the website** (off by default, so nothing is public until approved). Saved in the `occList` setting; no SQL needed.
 - Gifting page shows the occasions coming up in the next six weeks first, then every occasion; the home page "Moments" chips lead with them.
 - Test: `tools/test-occasions.js` (in CI).
+- Dates are worked out by the page each year (fixed days, 2nd Sunday of May, Eid from the Islamic calendar plus a day for India). Hindu lunar festivals come from `FEST_TABLE` (T-012). The owner can switch any occasion to dates set by hand.
 - Owner to confirm: the words, the pieces chosen for each, and the dates. Holi 22 March 2027, Eid al-Fitr about 10 March 2027 and Eid al-Adha about 17 May 2027 (they follow the moon), Mother's Day 9 May 2027.
 
 ## Result

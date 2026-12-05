@@ -4510,13 +4510,13 @@ function journalCards(n) {
 // Pages stay hidden from customers until the owner switches "Show on the website" on, after approving the words. Festival dates for 2027 are to be confirmed by the owner.
 const OCC_STEPS = [['Choose', 'Pick the pieces that suit the person. Each is hand-poured or hand-cast.'], ['Add a note', 'Write a few words, up to 200 characters. We put them on a card in the parcel.'], ['We wrap and send', 'Gift wrap if you like, sent straight to them, with no prices in the parcel. Choose the day it should arrive by.']];
 const OCC_DEFAULT = [
-  { id: 'christmas', name: 'Christmas', kind: 'festival', on: '2026-12-25', dateText: '25 December', win: [['2026-11-25', '2026-12-26']], headline: 'Gifts that glow under the tree.', lead: 'Hand-poured candles and hand-cast Jesmonite pieces, wrapped by hand with your note inside.', note: 'Merry Christmas! May your evenings glow. With love, Meera', pieces: 'bnt-prd-cg-006, bnt-prd-cg-004, bnt-prd-tl-004, bnt-prd-jt-004, bnt-prd-mc-009, bnt-prd-cg-011' },
-  { id: 'new-year', name: 'New Year', kind: 'festival', on: '2027-01-01', dateText: '1 January', win: [['2026-12-15', '2027-01-03']], headline: 'A new year, one small flame.', lead: 'Begin the year with something made slowly. Pieces to give, or to keep for your own first quiet evening.', note: 'Wishing you a calm, bright year ahead. Happy New Year!', pieces: 'bnt-prd-cg-002, bnt-prd-jt-002, bnt-prd-cg-010, bnt-prd-tl-001, bnt-prd-cg-001, bnt-prd-jt-003' },
-  { id: 'valentines-day', name: 'Valentine’s Day', kind: 'festival', on: '2027-02-14', dateText: '14 February', win: [['2027-01-25', '2027-02-15']], headline: 'Say it softly.', lead: 'A candle and a dish for the person you love, wrapped by hand, with your own words on a card.', note: 'For you, always. Light it when you think of me.', pieces: 'bnt-prd-jt-004, bnt-prd-cg-006, bnt-prd-tl-004, bnt-prd-mc-006, bnt-prd-cg-004, bnt-prd-jt-001' },
-  { id: 'womens-day', name: 'Women’s Day', kind: 'festival', on: '2027-03-08', dateText: '8 March', win: [['2027-02-20', '2027-03-09']], headline: 'For the women who hold it all together.', lead: 'Small, thoughtful pieces to say thank you. Add a note in your own words.', note: 'Thank you for everything you do. Happy Women’s Day!', pieces: 'bnt-prd-jt-001, bnt-prd-cg-009, bnt-prd-mc-004, bnt-prd-tl-006, bnt-prd-cg-008, bnt-prd-jt-002' },
-  { id: 'holi', name: 'Holi', kind: 'festival', on: '2027-03-22', dateText: '22 March (to be confirmed)', win: [['2027-03-05', '2027-03-23']], headline: 'Colour for the table.', lead: 'Bright, cheerful pieces for the festival of colours, to give to the people you celebrate with.', note: 'Wishing you a very happy, colourful Holi!', pieces: 'bnt-prd-jt-005, bnt-prd-tl-003, bnt-prd-mc-007, bnt-prd-cg-008, bnt-prd-mc-003, bnt-prd-tl-001' },
-  { id: 'eid', name: 'Eid', kind: 'festival', on: '2027-03-10', dateText: 'Eid al-Fitr about 10 March and Eid al-Adha about 17 May (they follow the moon)', win: [['2027-02-22', '2027-03-11'], ['2027-05-01', '2027-05-18']], headline: 'Warm wishes, beautifully wrapped.', lead: 'Gifts to share at Eid: soft light, quiet colours and a card in your own words.', note: 'Eid Mubarak! Wishing you and your family joy and peace.', pieces: 'bnt-prd-jt-002, bnt-prd-cg-002, bnt-prd-jt-003, bnt-prd-cg-009, bnt-prd-tl-005, bnt-prd-mc-005' },
-  { id: 'mothers-day', name: 'Mother’s Day', kind: 'festival', on: '2027-05-09', dateText: '9 May', win: [['2027-04-20', '2027-05-10']], headline: 'For the one who made it feel like home.', lead: 'Something she can light, set on a shelf or keep by her bed. Wrapped by hand, with your note inside.', note: 'Thank you for everything, Maa. Happy Mother’s Day.', pieces: 'bnt-prd-jt-001, bnt-prd-cg-004, bnt-prd-cg-009, bnt-prd-mc-004, bnt-prd-tl-006, bnt-prd-jt-002' },
+  { id: 'christmas', rule: { t: 'fixed', m: 12, d: 25, lead: 30 }, name: 'Christmas', kind: 'festival', on: '2026-12-25', dateText: '25 December', win: [['2026-11-25', '2026-12-26']], headline: 'Gifts that glow under the tree.', lead: 'Hand-poured candles and hand-cast Jesmonite pieces, wrapped by hand with your note inside.', note: 'Merry Christmas! May your evenings glow. With love, Meera', pieces: 'bnt-prd-cg-006, bnt-prd-cg-004, bnt-prd-tl-004, bnt-prd-jt-004, bnt-prd-mc-009, bnt-prd-cg-011' },
+  { id: 'new-year', rule: { t: 'fixed', m: 1, d: 1, lead: 18 }, name: 'New Year', kind: 'festival', on: '2027-01-01', dateText: '1 January', win: [['2026-12-15', '2027-01-03']], headline: 'A new year, one small flame.', lead: 'Begin the year with something made slowly. Pieces to give, or to keep for your own first quiet evening.', note: 'Wishing you a calm, bright year ahead. Happy New Year!', pieces: 'bnt-prd-cg-002, bnt-prd-jt-002, bnt-prd-cg-010, bnt-prd-tl-001, bnt-prd-cg-001, bnt-prd-jt-003' },
+  { id: 'valentines-day', rule: { t: 'fixed', m: 2, d: 14, lead: 21 }, name: 'Valentine’s Day', kind: 'festival', on: '2027-02-14', dateText: '14 February', win: [['2027-01-25', '2027-02-15']], headline: 'Say it softly.', lead: 'A candle and a dish for the person you love, wrapped by hand, with your own words on a card.', note: 'For you, always. Light it when you think of me.', pieces: 'bnt-prd-jt-004, bnt-prd-cg-006, bnt-prd-tl-004, bnt-prd-mc-006, bnt-prd-cg-004, bnt-prd-jt-001' },
+  { id: 'womens-day', rule: { t: 'fixed', m: 3, d: 8, lead: 18 }, name: 'Women’s Day', kind: 'festival', on: '2027-03-08', dateText: '8 March', win: [['2027-02-20', '2027-03-09']], headline: 'For the women who hold it all together.', lead: 'Small, thoughtful pieces to say thank you. Add a note in your own words.', note: 'Thank you for everything you do. Happy Women’s Day!', pieces: 'bnt-prd-jt-001, bnt-prd-cg-009, bnt-prd-mc-004, bnt-prd-tl-006, bnt-prd-cg-008, bnt-prd-jt-002' },
+  { id: 'holi', rule: { t: 'table', k: 'holi', lead: 18 }, name: 'Holi', kind: 'festival', on: '2027-03-22', dateText: '22 March (to be confirmed)', win: [['2027-03-05', '2027-03-23']], headline: 'Colour for the table.', lead: 'Bright, cheerful pieces for the festival of colours, to give to the people you celebrate with.', note: 'Wishing you a very happy, colourful Holi!', pieces: 'bnt-prd-jt-005, bnt-prd-tl-003, bnt-prd-mc-007, bnt-prd-cg-008, bnt-prd-mc-003, bnt-prd-tl-001' },
+  { id: 'eid', rule: { t: 'islamic', list: [[10, 1], [12, 10]], off: 1, lead: 18 }, name: 'Eid', kind: 'festival', on: '2027-03-10', dateText: 'Eid al-Fitr about 10 March and Eid al-Adha about 17 May (they follow the moon)', win: [['2027-02-22', '2027-03-11'], ['2027-05-01', '2027-05-18']], headline: 'Warm wishes, beautifully wrapped.', lead: 'Gifts to share at Eid: soft light, quiet colours and a card in your own words.', note: 'Eid Mubarak! Wishing you and your family joy and peace.', pieces: 'bnt-prd-jt-002, bnt-prd-cg-002, bnt-prd-jt-003, bnt-prd-cg-009, bnt-prd-tl-005, bnt-prd-mc-005' },
+  { id: 'mothers-day', rule: { t: 'nth', m: 5, wd: 0, n: 2, lead: 20 }, name: 'Mother’s Day', kind: 'festival', on: '2027-05-09', dateText: '9 May', win: [['2027-04-20', '2027-05-10']], headline: 'For the one who made it feel like home.', lead: 'Something she can light, set on a shelf or keep by her bed. Wrapped by hand, with your note inside.', note: 'Thank you for everything, Maa. Happy Mother’s Day.', pieces: 'bnt-prd-jt-001, bnt-prd-cg-004, bnt-prd-cg-009, bnt-prd-mc-004, bnt-prd-tl-006, bnt-prd-jt-002' },
   { id: 'wedding', name: 'Wedding', kind: 'moment', headline: 'For a new home, together.', lead: 'Pieces for a couple to light on their first evenings, wrapped for gifting.', note: 'Congratulations to you both. Wishing you a home full of light.', pieces: 'bnt-prd-jt-002, bnt-prd-cg-002, bnt-prd-jt-003, bnt-prd-cg-006, bnt-prd-tl-004, bnt-prd-cg-010' },
   { id: 'anniversary', name: 'Anniversary', kind: 'moment', headline: 'Another year, still glowing.', lead: 'A quiet gift for the two of you, with a card for your own few words.', note: 'Happy anniversary. Here is to every year ahead.', pieces: 'bnt-prd-cg-006, bnt-prd-jt-004, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-tl-004, bnt-prd-mc-009' },
   { id: 'birthday', name: 'Birthday', kind: 'moment', headline: 'Small, happy, hand-made.', lead: 'Cheerful pieces for a birthday, easy to wrap and easy to love.', note: 'Happy birthday! Make a wish and light a candle.', pieces: 'bnt-prd-cg-011, bnt-prd-mc-001, bnt-prd-cg-008, bnt-prd-jt-005, bnt-prd-tl-001, bnt-prd-diy-001' },
@@ -4525,28 +4525,60 @@ const OCC_DEFAULT = [
   { id: 'get-well', name: 'Get well', kind: 'moment', headline: 'Thinking of you.', lead: 'A small, bright thing to sit by the bed while someone rests.', note: 'Thinking of you. Get well soon.', pieces: 'bnt-prd-cg-008, bnt-prd-cg-010, bnt-prd-tl-001, bnt-prd-mc-002, bnt-prd-cg-002, bnt-prd-jt-003' },
   { id: 'thank-you', name: 'Thank you', kind: 'moment', headline: 'Just to say thank you.', lead: 'For a teacher, a neighbour, a friend or a host: a small gift with your own words.', note: 'Thank you, truly. It meant a lot.', pieces: 'bnt-prd-cg-002, bnt-prd-tl-003, bnt-prd-jt-005, bnt-prd-mc-001, bnt-prd-cg-011, bnt-prd-jt-004' }
 ];
+
+// ---- festival dates, worked out by the page itself, so they are right every year without anyone editing them ----
+// fixed days and "the 2nd Sunday of May" are exact. Eid follows the Islamic calendar (worked out with the browser's own calendar tables, plus a day for India, where the moon is
+// sighted a day after Saudi Arabia; the real day can still differ by one, so the page says "about"). Holi, Diwali and the other Hindu festivals follow a lunar calendar that cannot be
+// worked out from a formula; they come from this table, which the owner or Claude fills in once a year from a panchang (a missing year is shown as "date to be confirmed").
+const FEST_TABLE = { holi: { 2027: '2027-03-22' } };
+const isoOf = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function islamicDays(year, hm, hd, off) { // the dates in this Gregorian year that are day hd of Hijri month hm
+  let f; try { f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }); } catch (e) { return []; }
+  const out = []; for (let d = new Date(year, 0, 1, 12); d.getFullYear() === year; d.setDate(d.getDate() + 1)) { const p = f.formatToParts(d); const m = +p.find((x) => x.type === 'month').value, dd = +p.find((x) => x.type === 'day').value; if (m === hm && dd === hd) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (off || 0)); x.lab = hm === 10 ? 'Eid al-Fitr' : 'Eid al-Adha'; out.push(x); } }
+  return out;
+}
+function occRuleDays(r, y) { // the festival days (Date objects) of year y
+  if (r.t === 'fixed') return [new Date(y, r.m - 1, r.d)];
+  if (r.t === 'nth') { const first = new Date(y, r.m - 1, 1); const day = 1 + ((r.wd - first.getDay() + 7) % 7) + (r.n - 1) * 7; return [new Date(y, r.m - 1, day)]; }
+  if (r.t === 'islamic') return r.list.flatMap(([m, d]) => islamicDays(y, m, d, r.off));
+  if (r.t === 'table') { const v = (FEST_TABLE[r.k] || {})[y]; return v ? [new Date(v + 'T12:00:00')] : []; }
+  return [];
+}
+const occMonthDay = (d) => d.getDate() + ' ' + d.toLocaleDateString('en-GB', { month: 'long' });
+// what the page shows for an occasion: the days now and next (automatic, unless the owner set the dates by hand)
+function occInfo(o) {
+  if (!o.rule || o.manual) return { on: o.on || '', dateText: o.dateText || '', win: o.win || [], auto: false };
+  const t = new Date().setHours(0, 0, 0, 0), y = new Date().getFullYear(); const lead = (o.rule.lead || 18) * 864e5;
+  const days = [y - 1, y, y + 1].flatMap((yy) => occRuleDays(o.rule, yy)).sort((a, b) => a - b);
+  const next = days.find((d) => d.getTime() + 864e5 >= t) || null; if (!next) return { on: '', dateText: 'Date to be confirmed', win: [], auto: true };
+  const win = days.filter((d) => d.getTime() + 864e5 >= t - 400 * 864e5).map((d) => [isoOf(new Date(d.getTime() - lead)), isoOf(new Date(d.getTime() + 864e5))]);
+  const about = o.rule.t === 'islamic' ? 'about ' : '';
+  const up = days.filter((d) => d.getTime() + 864e5 >= t);
+  const text = o.rule.t === 'islamic' ? up.slice(0, 2).map((d) => d.lab + ' ' + about + occMonthDay(d)).join(' · ') : occMonthDay(next) + (next.getFullYear() !== new Date().getFullYear() ? ' ' + next.getFullYear() : '');
+  return { on: isoOf(next), dateText: text, win, auto: true };
+}
 const occList = () => (Array.isArray(SET.occList) && SET.occList.every((o) => o && o.id && o.name) ? SET.occList : OCC_DEFAULT);
 const occShown = (o) => !BTDB.on || !!o.live || BTDB.owner(); // customers see a page only after the owner switches it on
 const occDay = (iso) => new Date(iso + 'T00:00:00').getTime();
 // the next season window of an occasion that is on now or starts within 6 weeks (null if none)
 function occSoon(o) {
   const t = new Date().setHours(0, 0, 0, 0); let best = null;
-  (o.win || []).forEach(([a, b]) => { const s = occDay(a), e = occDay(b); if (e >= t && s - t <= 42 * 864e5 && (!best || s < best)) best = s; });
+  occInfo(o).win.forEach(([a, b]) => { const s = occDay(a), e = occDay(b); if (e >= t && s - t <= 42 * 864e5 && (!best || s < best)) best = s; });
   return best;
 }
 const occUpcoming = () => occList().filter(occShown).map((o) => [o, occSoon(o)]).filter(([, s]) => s != null).sort((a, b) => a[1] - b[1]).map(([o]) => o);
 const occChip = (o) => `<a class="chip" href="#occ-${esc(o.id)}">${esc(o.name)}</a>`;
 function occCards(list) {
-  return `<div class="occ-cards">${list.map((o) => `<a class="occ-card" href="#occ-${esc(o.id)}"><span class="eyebrow">${esc(o.dateText || 'All year')}</span><strong>${esc(o.name)}</strong><span>${esc(o.headline)}</span><span class="go">See the pieces →</span></a>`).join('')}</div>`;
+  return `<div class="occ-cards">${list.map((o) => `<a class="occ-card" href="#occ-${esc(o.id)}"><span class="eyebrow">${esc(occInfo(o).dateText || 'All year')}</span><strong>${esc(o.name)}</strong><span>${esc(o.headline)}</span><span class="go">See the pieces →</span></a>`).join('')}</div>`;
 }
 function viewOccasion(id) {
   const o = occList().find((x) => x.id === id); if (!o || !occShown(o)) return viewNotFound('page');
   const pcs = pickIds(o.pieces).slice(0, 6).map((x) => byId[x]); const draft = BTDB.on && !o.live;
-  const left = o.on ? Math.ceil((occDay(o.on) - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
+  const inf = occInfo(o); const left = inf.on ? Math.ceil((occDay(inf.on) - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
   const others = occList().filter((x) => x.id !== o.id && occShown(x));
   return `<div class="occ">${draft ? '<div class="status adm-banner" role="status"><strong>Draft.</strong> Only you can see this page. Switch on “Show on the website” in Owner view → Occasion pages when the words are right.</div>' : ''}
     <section class="occ-hero" aria-labelledby="occ-h"><div class="wrap occ-hero-in"><div class="occ-hero-txt"><span class="eyebrow">Gifting · ${esc(o.name)}</span><h1 id="occ-h" tabindex="-1">${esc(o.headline)}</h1><p class="occ-lead">${esc(o.lead)}</p>
-      ${o.dateText ? `<p class="occ-date">${esc(o.dateText)}${left != null && left >= 0 && left <= 60 ? ` · ${left === 0 ? 'today' : left === 1 ? 'tomorrow' : left + ' days to go'}` : ''}</p>` : ''}
+      ${inf.dateText ? `<p class="occ-date">${esc(inf.dateText)}${left != null && left >= 0 && left <= 60 ? ` · ${left === 0 ? 'today' : left === 1 ? 'tomorrow' : left + ' days to go'}` : ''}</p>` : ''}
       <button class="btn gh-shine" type="button" data-act="occ-scroll">See the pieces</button></div>${pcs[0] ? `<a class="occ-hero-ph tile photo-tile" href="#p-${esc(pcs[0].id)}" aria-label="${esc(pcs[0].name)}">${tileArt(pcs[0], 0, 1.2)}</a>` : ''}</div></section>
     <section class="wrap occ-sec" id="occ-pieces" aria-labelledby="occ-p"><div class="section-head"><h2 id="occ-p">Chosen for ${esc(o.name)}</h2><a href="#shop" style="font-weight:600">See everything →</a></div>
       ${pcs.length ? `<div class="grid">${pcs.map(card).join('')}</div>` : '<p class="muted">The pieces for this page are being chosen.</p>'}</section>
@@ -4566,7 +4598,8 @@ function occBox(o, i, n) {
   const id = 'oc-' + i; const win = (o.win || []).map(([a, b]) => a + ' to ' + b).join('; ');
   return `<details class="adm-card" data-occ="${esc(o.id)}" ${UI.adm.ocOpen === o.id ? 'open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px"><strong>${esc(o.name)}</strong><span class="muted">${o.live ? 'shown on the website' : 'hidden (draft)'}${o.kind === 'moment' ? ' · all year' : ''}</span></summary>
     <span class="field"><label for="${id}-n">Name</label><input id="${id}-n" class="o-name" data-act="adm-oc" value="${esc(o.name)}"></span>
-    <span class="field"><label for="${id}-d">Date, in words <span class="hint">shown on the page, for example 25 December</span></label><input id="${id}-d" class="o-datet" data-act="adm-oc" value="${esc(o.dateText || '')}"></span>
+    ${o.rule ? `<p class="full muted" style="margin:0">Date worked out for you: <strong>${esc(occInfo(Object.assign({}, o, { manual: false })).dateText || 'to be confirmed')}</strong>. It updates itself every year.${o.rule.t === 'islamic' ? ' Eid follows the moon, so it can differ by a day.' : ''}${o.rule.t === 'table' ? ' This festival needs its date added to the yearly table; until then it shows “date to be confirmed”.' : ''}</p><label class="check full"><input type="checkbox" class="o-manual" data-act="adm-oc" ${o.manual ? 'checked' : ''}> Set the dates by hand instead</label>` : ''}
+    <span class="field"><label for="${id}-d">Date, in words <span class="hint">used only when set by hand, or for pages without a festival rule</span></label><input id="${id}-d" class="o-datet" data-act="adm-oc" value="${esc(o.dateText || '')}"></span>
     <span class="field"><label for="${id}-on">Day of the festival <span class="hint">for the “days to go” line</span></label><input id="${id}-on" class="o-on" type="date" data-act="adm-oc" value="${esc(o.on || '')}"></span>
     <span class="field"><label for="${id}-w">Show first on the home and Gifting pages <span class="hint">from to, like 2026-11-25 to 2026-12-26; separate two with a semicolon; leave empty for all-year</span></label><input id="${id}-w" class="o-win" data-act="adm-oc" value="${esc(win)}"></span>
     <span class="field full"><label for="${id}-h">Headline</label><input id="${id}-h" class="o-head" data-act="adm-oc" value="${esc(o.headline || '')}"></span>
@@ -4588,8 +4621,8 @@ function readOcc() {
   const prev = Object.fromEntries(occList().map((o) => [o.id, o]));
   return [...box.querySelectorAll('[data-occ]')].map((d) => { const g = (c) => d.querySelector('.' + c).value.trim(); const id = d.dataset.occ;
     const win = g('o-win').split(';').map((x) => x.trim().split(/\s+to\s+/)).filter((w) => w.length === 2 && /^\d{4}-\d{2}-\d{2}$/.test(w[0]) && /^\d{4}-\d{2}-\d{2}$/.test(w[1]));
-    const o = { id, name: g('o-name') || 'New occasion', kind: (prev[id] || {}).kind || (win.length ? 'festival' : 'moment'), headline: g('o-head'), lead: g('o-lead'), dateText: g('o-datet'), pieces: g('o-pieces'), note: g('o-note'), live: d.querySelector('.o-live').checked };
-    if (g('o-on')) o.on = g('o-on'); if (win.length) o.win = win; return o; });
+    const o = { id, name: g('o-name') || 'New occasion', kind: (prev[id] || {}).kind || (win.length ? 'festival' : 'moment'), manual: !!(d.querySelector('.o-manual') && d.querySelector('.o-manual').checked), headline: g('o-head'), lead: g('o-lead'), dateText: g('o-datet'), pieces: g('o-pieces'), note: g('o-note'), live: d.querySelector('.o-live').checked };
+    if ((prev[id] || {}).rule) o.rule = prev[id].rule; if (g('o-on')) o.on = g('o-on'); if (win.length) o.win = win; return o; });
 }
 const saveOcc = (list) => dbPut('settings', { key: 'occList', value: list });
 

@@ -15,6 +15,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html
   ok('unique web names', new Set(occ.map((o) => o.id)).size === occ.length);
   ok('the words make no burn-time, safety or eco claims', !occ.some((o) => /burn|hours|safe|non-toxic|toxin|\beco\b|natural|sustainab|organic|vegan|clean-burn/i.test([o.headline, o.lead, o.note].join(' '))));
   ok('no WhatsApp on the occasion pages', !/whatsapp/i.test(html.slice(html.indexOf('function viewOccasion'), html.indexOf('function homeJournal'))));
+  ok('every festival has a date rule, so its date updates itself', occ.filter((o) => o.kind === 'festival').every((o) => o.rule));
   const b = await chromium.launch();
   const quiet = async (ctx, cfg) => { await ctx.addInitScript(() => { try { localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* ok */ } }); await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: cfg })); };
   // 1. the demo (no database): every page is open
@@ -29,6 +30,8 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html
     ok(w + ' christmas: email shown, no WhatsApp', !!(await p.$('.occ a[href^="mailto:hello@budandthings.com"]')) && !(await p.$('.occ a[href*="wa.me"]')));
     ok(w + ' christmas: no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await p.click('[data-act="occ-scroll"]'); await p.waitForTimeout(600); ok(w + ' the gold button stays on the page', /#occ-christmas$/.test(p.url()));
+    await p.goto(url + '#occ-holi'); await p.waitForTimeout(800); ok(w + ' holi: the date is worked out by the page (22 March 2027)', /22 March/.test(await p.textContent('.occ-date')));
+    await p.goto(url + '#occ-mothers-day'); await p.waitForTimeout(800); ok(w + " mother's day: second Sunday of May (9 May 2027)", /9 May/.test(await p.textContent('.occ-date')));
     await p.goto(url + '#occ-no-such'); await p.waitForTimeout(500); ok(w + ' an unknown occasion is "not found"', /find that page/i.test(await p.textContent('#app')));
     await p.goto(url + '#gifting'); await p.waitForTimeout(800); ok(w + ' Gifting lists the coming-up occasions', !!(await p.$('.occ-card')) && (await p.$$('.gh-chips .chip[href^="#occ-"]')).length >= 10);
     ok(w + ' no page errors', errs.length === 0, errs[0]); await ctx.close();
