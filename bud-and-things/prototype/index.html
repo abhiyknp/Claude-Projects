@@ -73,7 +73,7 @@ body.hold #app, body.hold .site-head, body.hold .site-foot, body.hold #offers-sl
 .pack-grid figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .pack-grid img { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
 .thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.thumbs button { height: 96px; padding: 0; border: 1px solid var(--line); background: var(--linen); cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.thumbs button { position: relative; height: 96px; padding: 0; border: 1px solid var(--line); background: var(--linen); cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .thumbs button[aria-pressed="true"] { border: 2px solid var(--choc); }
 .thumbs img:not(.obj) { width: 100%; height: 100%; object-fit: contain; }
 figure.gal img { aspect-ratio: auto; height: min(620px, 80vw); object-fit: cover; }
@@ -779,7 +779,7 @@ body.cs main { padding-bottom: 0; }
 @media (min-width: 900px) { .gh-hero { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; padding-block: 32px 0; } }
 .gh-rise { animation: gh-rise .7s cubic-bezier(.2,.8,.2,1) both; } .gh-rise.d1 { animation-delay: .12s; } .gh-rise.d2 { animation-delay: .24s; }
 .gh-shine { position: relative; overflow: hidden; }
-.gh-shine::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); animation: gh-shine 3.4s 1.2s infinite; pointer-events: none; }
+.gh-shine::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 44%, rgba(255,255,255,.5) 50%, transparent 56%) no-repeat; background-size: 300% 100%; background-position: 100% 0; animation: gh-shine 3.4s 1.2s infinite; pointer-events: none; }
 .gh-chips { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
 .gh-chips::-webkit-scrollbar { display: none; }
 .gh-chips .chip { flex: none; transition: transform .2s ease, box-shadow .2s ease; }
@@ -822,7 +822,7 @@ body.cs main { padding-bottom: 0; }
 @keyframes gh-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes gh-kb { from { transform: scale(1); } to { transform: scale(1.07) translateY(-6px); } }
 @keyframes gh-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes gh-shine { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+@keyframes gh-shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0% 0; } }
 @keyframes gh-flick { 0%, 100% { transform: scale(1) rotate(-2deg); } 30% { transform: scale(1.08, .94) rotate(2deg); } 60% { transform: scale(.95, 1.06) rotate(-1deg); } }
 @keyframes gh-wob { 0%, 100% { transform: rotate(0); } 6% { transform: rotate(-6deg); } 12% { transform: rotate(6deg); } 18% { transform: rotate(0); } }
 @keyframes gh-flip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -1410,6 +1410,25 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 @media (max-width:380px){
   .gh-hero .ft-sit{right:0!important;width:44px!important;height:42px!important}.gh-hero .ft-sit img{height:46px!important}
 }
+/* round-9: the "Shop gifts" shine also sweeps the product pictures on the home page (a soft, slow sweep, one card after another), always clipped to the picture */
+#app:has(.gh-hero) .card > .tile{isolation:isolate}
+#app:has(.gh-hero) .card > .tile::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.38) 50%,transparent 56%) no-repeat;background-size:300% 100%;background-position:100% 0;animation:gh-shine 5.5s 1.5s infinite}
+#app:has(.gh-hero) .card:nth-child(2n) > .tile::after{animation-delay:2.4s}
+#app:has(.gh-hero) .card:nth-child(3n) > .tile::after{animation-delay:3.3s}
+#app:has(.gh-hero) .card:nth-child(4n) > .tile::after{animation-delay:4.2s}
+@media (prefers-reduced-motion:reduce){#app:has(.gh-hero) .card > .tile::after{animation:none}}
+/* the shine on a button is painted inside the button only, even where the festive character lets a button overflow */
+.gh-shine{overflow:hidden!important;isolation:isolate}
+/* round-8: placeholder pictures (made for the brand) with the shine and a "Photo coming soon" label; empty-state pictures */
+.ph{position:absolute;inset:0;display:block;overflow:hidden;container-type:size;background:#F0DDC2}
+.photo > .ph{position:relative;inset:auto;aspect-ratio:1/1}
+.ph-img,.tile .ph-img,.photo .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;background:none!important;border-radius:0!important}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.45) 50%,transparent 56%) no-repeat;background-size:300% 100%;background-position:100% 0;animation:gh-shine 3.4s 1.2s infinite;pointer-events:none}
+.ph-pill{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,253,248,.93);color:#5a0c20;font:600 12px var(--body);box-shadow:0 4px 14px rgba(60,20,20,.2);white-space:nowrap}
+@container (max-width:190px){.ph-pill{display:none}}
+@media (prefers-reduced-motion:reduce){.ph::after,.gh-shine::after{animation:none}}
+.empty-ph{display:block;width:min(220px,60vw);height:auto;border-radius:18px;margin:0 auto 6px;box-shadow:0 14px 30px rgba(60,20,20,.16)}
+.empty{align-items:center;text-align:center}
 /* round-7: phone menu smaller, with its own footer; X when open; gold signed-in icon; account buttons */
 .mm{gap:14px;padding-block:12px 24px}
 .mm-sec summary{min-height:48px;font-size:19px}
@@ -2320,7 +2339,18 @@ function adsTrack(name, d) {
 }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; if (f < 1) { r *= f; g *= f; b *= f; } else { const k = f - 1; r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; } return '#' + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, '0')).join(''); }
 function colorFor(p, vi) { const v = p.variants[vi || 0]; if (p.art === 'jar') return p.c; if (p.art === 'pillar') return PILLAR_COL[v.label] || p.c; return FIN[v.label] || '#DCC9AE'; }
-function art(p, vi, sc) { if (p.img) return `<img class="fill" src="${esc(p.img)}" alt="" loading="lazy">`; sc = sc || 1; const z = Math.round(170 * sc); return `<img class="obj" src="${prodImg(p, vi || 0)}" alt="" width="${z}" height="${z}" style="width:${z}px;height:${z}px">`; }
+// where a piece has no photo yet: a branded scene for its kind, with a "Photo coming soon" label and the same shine as "Shop gifts"
+const EMPTY_IMG = Object.fromEntries(['cart', 'saved', 'orders', 'notfound'].map((k) => [k, `<img class="empty-ph" src="assets/placeholders/ph-${k}.webp" alt="" width="220" height="220" loading="lazy" decoding="async">`]));
+const PH_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+function phScene(p) {
+  const t = String(p.type || '').toLowerCase(), n = String(p.name || '').toLowerCase();
+  if (p.cat === 'gifts') return /card/.test(n) ? 'giftcard' : 'giftbox';
+  if (/diy|kit/.test(t)) return 'diy'; if (/tealight/.test(t)) return 'tealight'; if (/moulded/.test(t)) return 'moulded';
+  if (/tray/.test(t)) return 'tray'; if (/dish/.test(t)) return 'dish'; if (/\bset\b|combo/.test(t + ' ' + n)) return 'set';
+  return 'glass';
+}
+const phHTML = (k, pill) => `<span class="ph" role="img" aria-label="Photo coming soon"><img class="ph-img" src="assets/placeholders/ph-${k}.webp" alt="" loading="lazy" decoding="async">${pill === false ? '' : `<span class="ph-pill">${PH_CAM}Photo coming soon</span>`}</span>`;
+function art(p, vi, sc) { if (p.img) return `<img class="fill" src="${esc(p.img)}" alt="" loading="lazy">`; return phHTML(phScene(p)); }
 const HEART = (on) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${on ? '#A3472B' : 'none'}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 const CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function cartLines() { return S.cart.filter((l) => skuMap[l.sku]).map((l) => ({ ...l, p: skuMap[l.sku].p, v: skuMap[l.sku].v, vi: skuMap[l.sku].i })).filter((l) => l.p); }
@@ -2480,7 +2510,7 @@ function renderOverlay() {
     h += `<div class="scrim" data-act="close-cart"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h">
       <div class="drawer-head"><h2 id="drawer-h" style="font-size:24px">Your cart <span class="num">(${cartCount()})</span></h2><button class="icon-btn" type="button" data-act="close-cart" aria-label="Close cart" id="drawer-close">${CLOSE}</button></div>
       <div class="drawer-body">${UI.drawerMsg ? `<div class="status ok" role="status" style="margin-top:12px">${esc(UI.drawerMsg)}</div>` : ''}${shipBar(t)}
-      ${lines.length ? lines.map(lineItem).join('') + cartSuggest() : `<div class="empty" style="margin-top:16px"><strong>Your cart is empty.</strong><span class="muted">Start with a candle or a Jesmonite piece.</span><a class="btn small" href="#shop" data-act="close-cart">Browse the shop</a></div>`}
+      ${lines.length ? lines.map(lineItem).join('') + cartSuggest() : `<div class="empty" style="margin-top:16px">${EMPTY_IMG.cart}<strong>Your cart is empty.</strong><span class="muted">Start with a candle or a Jesmonite piece.</span><a class="btn small" href="#shop" data-act="close-cart">Browse the shop</a></div>`}
       </div>
       ${lines.length ? `<div class="drawer-foot">${totalsHTML(t)}<a class="btn" href="#checkout" data-act="close-cart">${S.account ? 'Checkout' : 'Sign in to checkout'}</a><button class="btn ghost small" type="button" data-act="close-cart">Keep browsing</button></div>` : ''}
     </aside>`;
@@ -2721,7 +2751,7 @@ function viewProduct(id) {
   const packs = brandImgs('packaging', []); // real packaging photos only; none uploaded means nothing is shown
   const gal = own.length ? own.map((m) => ({ m, label: m.alt || m.role })) : p.img ? [{ src: p.img, label: p.name }] : [{ render: true, label: p.name + ', ' + v.label }].concat((p.cat === 'candles' ? [[IMG.jar, 'Label and lid direction']] : []).concat(packs.map((x) => [x[0], x[2]])).slice(0, 3).map(([src, label]) => ({ src, label })));
   const gi = Math.min(st.img || 0, gal.length - 1); const g = gal[gi];
-  const main = g.render ? `<div class="tile" style="background:var(--linen)">${art(p, st.vi, 2.1)}<span class="hint" style="position:absolute;right:14px;bottom:10px;letter-spacing:.12em;text-transform:uppercase;font-size:12px">Render · product photo to come</span></div>`
+  const main = g.render ? `<div class="tile" style="background:var(--linen);aspect-ratio:1/1;width:100%">${art(p, st.vi, 2.1)}</div>`
     : g.m ? `<div class="tile media-main">${mediaEl(g.m, 'fill')}</div>` : `<figure class="photo gal" style="margin:0"><img src="${esc(g.src)}" alt="${esc(g.label)}"><figcaption>${esc(g.label)}</figcaption></figure>`;
   const thumb = (x) => x.render ? art(p, st.vi, .42) : x.m ? (x.m.kind === 'video' ? `<span class="vid-thumb" aria-hidden="true">▶</span>` : `<img src="${esc(mUrl(x.m))}" alt="">`) : `<img src="${esc(x.src)}" alt="">`;
   const rvSort = UI.rvSort || 'new'; const rv = reviewPool(id).slice().sort(rvSort === 'high' ? (a, b) => b.rating - a.rating : rvSort === 'low' ? (a, b) => a.rating - b.rating : (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(b.created_at) - new Date(a.created_at)); const R = UI.review[id] || {};
@@ -2835,13 +2865,13 @@ function viewRitual() {
 function viewSaved() {
   const list = S.saved.map((id) => byId[id]).filter(Boolean);
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><h1 tabindex="-1">Saved <span class="num">· ${list.length}</span></h1><p class="muted">Kept in this browser, no account needed.</p></div>
-    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty"><strong>Nothing saved yet.</strong><span class="muted">Tap the heart on any piece to keep it here.</span><a class="btn small" href="#shop">Browse the shop</a></div>`}</div>`;
+    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty">${EMPTY_IMG.saved}<strong>Nothing saved yet.</strong><span class="muted">Tap the heart on any piece to keep it here.</span><a class="btn small" href="#shop">Browse the shop</a></div>`}</div>`;
 }
 
 function viewCart() {
   const lines = cartLines(); const t = totals();
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><h1 tabindex="-1">Your cart</h1></div>
-    ${lines.length ? `<div class="checkout" style="padding-top:0"><div class="checkout-main">${shipBar(t)}${lines.map(lineItem).join('')}${cartSuggest()}</div><div class="checkout-side">${totalsHTML(t)}<a class="btn" href="#checkout">${S.account ? 'Checkout' : 'Sign in to checkout'}</a><span class="hint">${T('cart.gift')}</span><a href="#shop" style="text-align:center">Keep browsing</a></div></div>` : `<div class="empty"><strong>Your cart is empty.</strong><span class="muted">Start with a candle or a Jesmonite piece.</span><a class="btn small" href="#shop">Browse the shop</a></div>`}</div>`;
+    ${lines.length ? `<div class="checkout" style="padding-top:0"><div class="checkout-main">${shipBar(t)}${lines.map(lineItem).join('')}${cartSuggest()}</div><div class="checkout-side">${totalsHTML(t)}<a class="btn" href="#checkout">${S.account ? 'Checkout' : 'Sign in to checkout'}</a><span class="hint">${T('cart.gift')}</span><a href="#shop" style="text-align:center">Keep browsing</a></div></div>` : `<div class="empty">${EMPTY_IMG.cart}<strong>Your cart is empty.</strong><span class="muted">Start with a candle or a Jesmonite piece.</span><a class="btn small" href="#shop">Browse the shop</a></div>`}</div>`;
 }
 
 function field(id, label, val, opts) {
@@ -3089,12 +3119,12 @@ function viewBulk() {
 }
 function viewGifting() {
   const picks = idList('giftPicks').map((id) => byId[id]);
-  const gimg = brandImgs('gift', [[IMG.tag, 'Handmade BUD & THINGS pieces.', '']]);
+  const gimg = brandImgs('gift', []); const gph = !gimg.length;
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><span class="eyebrow">Gifting</span><h1 tabindex="-1">${T('gift.title')}</h1><p class="muted" style="max-width:620px">${T('gift.sub')}</p></div>
     ${occUpcoming().length ? `<div class="section-head"><h2>Coming up</h2></div>${occCards(occUpcoming().slice(0, 3))}` : ''}
     ${occList().some(occShown) ? `<div class="gh-chips" style="flex-wrap:wrap;margin:6px 0 28px" role="group" aria-label="Gifting by occasion">${occList().filter(occShown).map(occChip).join('')}</div>` : ''}
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px">${occLive().map(([k, l]) => `<a class="chip" href="#shop" data-act="occasion" data-v="${k}">${l}</a>`).join('')}</div>
-    <div class="split" style="margin-bottom:48px"><figure class="photo" style="margin:0"><img src="${esc(gimg[0][0])}" alt="${esc(gimg[0][1] || '')}" loading="lazy"><figcaption>${esc(gimg[0][2] || '')}</figcaption></figure>
+    <div class="split" style="margin-bottom:48px"><figure class="photo" style="margin:0">${gph ? phHTML('giftbox') : `<img src="${esc(gimg[0][0])}" alt="${esc(gimg[0][1] || '')}" loading="lazy"><figcaption>${esc(gimg[0][2] || '')}</figcaption>`}</figure>
       <div style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:clamp(30px,3.4vw,44px)">${T('gift.h2')}</h2><p class="muted">${T('gift.text')}</p>
       <ul class="trust">${[`Hand-written note on our card`, `Gift wrap${+SET.wrapFee ? ' for ' + inr(SET.wrapFee) : ''}`, 'Send it straight to them, with no prices in the parcel', 'Choose the day it should arrive by'].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
     <div class="section-head"><h2>${T('gift.popular')}</h2></div><div class="grid">${picks.map((p, i) => card(p, i)).join('')}</div>
@@ -4456,7 +4486,7 @@ function promoBanners() {
 }
 function festiveBanner() {
   if (!SET.festiveOn || !P.some((p) => p.cat === 'gifts')) return '';
-  const ph = brandImgs('gift', [[IMG.box]])[0][0]; // a brand photo of gift wrap from Photos & videos, else the box
+  const ph = brandImgs('gift', [['assets/placeholders/ph-giftbox.webp']])[0][0]; // a brand photo of gift wrap from Photos & videos, else the box
   return `<section class="wrap" aria-labelledby="fest-h" style="padding-bottom:var(--section)"><a class="festive" href="#gifts"><img src="${esc(ph)}" alt="" loading="lazy"><span class="festive-copy">${Tx('home.festiveEyebrow') ? `<span class="eyebrow">${T('home.festiveEyebrow')}</span>` : ''}<strong id="fest-h">${T('home.festive')}</strong><span>${T('home.festiveText')}</span><span class="btn small light" style="align-self:flex-start">${T('home.festiveBtn')}</span></span></a></section>`;
 }
 
@@ -4912,7 +4942,7 @@ function journeyHTML(o, big) {
 }
 const orderThumbs = (o) => o.items.slice(0, 3).map((l) => skuMap[l.sku] ? `<span class="tile ord-th" title="${esc(l.name)}">${tileArt(skuMap[l.sku].p, skuMap[l.sku].p.variants.indexOf(skuMap[l.sku].v), .3)}</span>` : '').join('');
 function orderCards(list) {
-  if (!list.length) return '<p class="muted">No orders yet. Your first one starts here.</p>';
+  if (!list.length) return `<div class="empty">${EMPTY_IMG.orders}<strong>No orders yet.</strong><span class="muted">Your first one starts here.</span><a class="btn small" href="#shop">Browse the shop</a></div>`;
   const fmt = (o) => new Date(o.placedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   return `<ul class="ord-cards">${list.map((o) => `<li class="ord-card"><a href="#order-${esc(o.id)}"><span class="ord-ths" aria-hidden="true">${orderThumbs(o)}</span><span class="ord-main"><strong>${esc(o.id)}</strong><span class="muted">${fmt(o)} · ${o.items.length} piece${o.items.length === 1 ? '' : 's'} · <span class="num">${inr(o.total)}</span></span>${STATUSES.includes(o.status) ? journeyHTML(o, false) : `<span class="pill ${esc(String(o.status).split(' ')[0])}">${esc(o.status)}</span>`}</span></a></li>`).join('')}</ul>`;
 }
@@ -5013,7 +5043,7 @@ function payBadges() {
 
 function viewNotFound(kind) {
   const title = kind === 'product' ? T('err.product') : kind === 'order' ? T('err.order') : kind === 'article' ? T('err.article') : T('err.title');
-  return `<div class="wrap" style="padding-block:var(--section) calc(var(--section) + 20px)"><div class="empty" style="gap:14px"><span class="eyebrow">${T('err.eyebrow')}</span><h1 tabindex="-1" style="font-size:38px">${title}</h1><p class="muted" style="margin:0;max-width:52ch">${T('err.text')}</p>
+  return `<div class="wrap" style="padding-block:var(--section) calc(var(--section) + 20px)"><div class="empty" style="gap:14px">${EMPTY_IMG.notfound}<span class="eyebrow">${T('err.eyebrow')}</span><h1 tabindex="-1" style="font-size:38px">${title}</h1><p class="muted" style="margin:0;max-width:52ch">${T('err.text')}</p>
     <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="#shop">See all products</a><a class="btn small ghost" href="#feeling">Find Your Feeling</a><a class="btn small ghost" href="#gifting">Gifting</a><a class="btn small ghost" href="#help">Contact us</a><button class="btn small ghost" type="button" data-act="search">Search</button></span></div></div>`;
 }
 
