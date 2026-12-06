@@ -59,8 +59,10 @@ const DB = 'http://localhost:54321';
       return { slides: li.length, dots: dots.length, first: li[0] && li[0].querySelector('a').getAttribute('href'), cap: li[0] && li[0].querySelector('.car-cap').textContent, fit: li[0] && getComputedStyle(li[0].querySelector('img')).objectFit, cur: dots.findIndex((d) => d.getAttribute('aria-current') === 'true'), w: tr && tr.getBoundingClientRect().width, btns: document.querySelectorAll('.car-btn').length }; });
     ok('the hero is a carousel of 2 to 8 pieces with one dot each', cr.slides >= 2 && cr.slides <= 8 && cr.dots === cr.slides, JSON.stringify(cr));
     ok('each slide links to its piece, shows name and price, and the photo is whole', /^#p-/.test(cr.first || '') && /₹/.test(cr.cap || '') && cr.fit === 'contain');
-    await p.click('.car-next'); await p.waitForTimeout(900);
-    ok('the next arrow moves to the second piece and the dot follows', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 1);
+    ok('the hero has no left and right arrow buttons (swipe on a phone, dots on a computer)', await p.evaluate(() => ![...document.querySelectorAll('.car-btn')].some((b) => b.offsetWidth > 0)));
+    await p.dispatchEvent('.car-track', 'pointerdown'); // a finger on the picture stops the automatic turning, as a real swipe does
+    await p.evaluate(() => { const tr = document.querySelector('.car-track'); tr.scrollTo({ left: tr.clientWidth, behavior: 'instant' }); }); await p.waitForTimeout(900); // the swipe
+    ok('a swipe moves to the second piece and the dot follows', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 1);
     ok('on a phone a small count (1 / n) shows instead of the dots', await p.evaluate(() => { const n = document.querySelector('.car-count'); return !!n && getComputedStyle(n).display !== 'none' && /^2 \/ \d+$/.test(n.textContent.trim()); }));
     await c.close();
     c = await newCtx({ viewport: { width: 1280, height: 900 } }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(4500);
