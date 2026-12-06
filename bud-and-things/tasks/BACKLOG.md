@@ -16,7 +16,7 @@ Taken from `../../audit/legal/TODO.md`, `../../audit/26_MASTER_FINDINGS_REGISTER
 | T-002 | Update policies and Pack details after the CA answers | F-14, legal TODO | Waiting on the CA |
 | T-005 | Add lint and a vendor CVE check to CI | F-10, F-17 | |
 | T-006 | Sitemap lists products after launch | F-20 | When Coming soon is turned off |
-| T-007 | Re-run the independent audit after the CA replies and the owner steps are done | audit | |
+| T-007 | Independent audit re-run: done 2026-12-06, see `audit/AUDIT_2026-12-06.md` (one bug found and fixed; the rest waits on the CA and the owner). Re-run again after the CA replies. | audit | Claude, later |
 
 ## Needs the owner
 | ID | Task | Source |
