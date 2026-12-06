@@ -1503,21 +1503,6 @@ html,body{overflow-x:clip}
 h1,h2,h3,.page-head h1,.section-head h2,.num{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 </style>
 
-<div class="proto" role="region" aria-label="Preview controls">
-  <div class="wrap">
-    <span><strong>Preview</strong> · draft products, demo payments, nothing is charged or shipped</span>
-    <span class="links">
-      <span class="seg" role="group" aria-label="View as">
-        <button type="button" data-act="mode" data-v="web" id="mode-web">Website</button>
-        <button type="button" data-act="mode" data-v="app" id="mode-app">Installed app</button>
-      </span>
-      <button type="button" data-act="edit-mode" id="edit-btn" aria-pressed="false">Edit text and photos</button>
-      <a href="#admin">Owner view</a>
-      <button type="button" data-act="reset">Reset demo</button>
-    </span>
-  </div>
-</div>
-
 <a class="skip-link" href="#app">Skip to main content</a>
 <header class="site-head">
   <div class="wrap">
@@ -2544,7 +2529,7 @@ function renderChrome() {
   $('#foot-copy').innerHTML = T('foot.copy'); $('#foot-pay').innerHTML = payBadges();
   const cs = document.body.classList.contains('cs'); $('#offers-slot').innerHTML = ''; $('#why-slot').innerHTML = cs || r === 'admin' || r === 'why' || /^(pay|bill|i|b)-/.test(r) ? '' : whyBand();
   $('#acct-btn').setAttribute('aria-label', S.account ? 'Your account, signed in' : 'Sign in'); $('#acct-btn').classList.toggle('on', !!S.account);
-  document.documentElement.dataset.skin = skin(); $('#mode-web').setAttribute('aria-pressed', String(S.mode === 'web')); $('#mode-app').setAttribute('aria-pressed', String(S.mode === 'app'));
+  document.documentElement.dataset.skin = skin(); const mw = $('#mode-web'), ma = $('#mode-app'); if (mw && ma) { mw.setAttribute('aria-pressed', String(S.mode === 'web')); ma.setAttribute('aria-pressed', String(S.mode === 'app')); }
   
   const tab = (k, l, icon, count) => `<a href="#${k}"${(r === k || (k === 'shop' && (['candles', 'collection'].concat(Object.keys(SUBS)).includes(r) || r.startsWith('p-'))) || (k === 'cart' && r === 'checkout')) ? ' aria-current="page"' : ''}>${icon}${l}${count ? `<span class="count num">${count}</span>` : ''}</a>`;
   $('#tabbar').innerHTML = tab('home', 'Home', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10a8 8 0 0 1 16 0v10z"/></svg>')
@@ -5328,9 +5313,11 @@ function viewFor(r, cs) {
   else html = viewNotFound();
   return html;
 }
+const PROTO_HTML = '<div class="proto" role="region" aria-label="Preview controls"><div class="wrap"><span><strong>Preview</strong> · draft products, demo payments, nothing is charged or shipped</span><span class="links"><span class="seg" role="group" aria-label="View as"><button type="button" data-act="mode" data-v="web" id="mode-web">Website</button><button type="button" data-act="mode" data-v="app" id="mode-app">Installed app</button></span><button type="button" data-act="edit-mode" id="edit-btn" aria-pressed="false">Edit text and photos</button><a href="#admin">Owner view</a><button type="button" data-act="reset">Reset demo</button></span></div></div>'; // the owner/demo preview bar: added to the page only outside public mode, so visitors and search tools never get its words
+function protoSync(pub) { const has = document.querySelector('.proto'); if (pub) { if (has) has.remove(); } else if (!has) document.body.insertAdjacentHTML('afterbegin', PROTO_HTML); }
 function render(nav) {
   const r = route(); let html; const cs = gated(); document.body.classList.toggle('cs', cs); document.body.classList.toggle('bare', /^(pay|bill|i|b)-/.test(r)); document.body.classList.toggle('framed', /[?&]frame=1/.test(location.search));
-  document.body.classList.toggle('public', BTDB.on && !BTDB.owner()); // the preview bar is for the owner and the demo only
+  const pub = BTDB.on && !BTDB.owner(); document.body.classList.toggle('public', pub); protoSync(pub); // the preview bar is for the owner and the demo only
   html = viewFor(r, cs); if (r === 'checkout') coSave();
   const app = $('#app'); app.innerHTML = (BTDB.on && DB.state === 'error' && r !== 'admin' && !BTDB.owner() ? `<div class="wrap" style="padding-top:12px"><div class="status err" role="alert" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px">${T('err.load')}</span><button class="btn small" type="button" data-act="db-retry">Try again</button></div></div>` : '') + html;
   applyBrand(); applySeo(r);
