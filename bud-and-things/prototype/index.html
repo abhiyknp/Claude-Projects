@@ -1410,6 +1410,15 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 @media (max-width:380px){
   .gh-hero .ft-sit{right:0!important;width:44px!important;height:42px!important}.gh-hero .ft-sit img{height:46px!important}
 }
+/* round-9: the "Shop gifts" shine also sweeps the product pictures on the home page (a soft, slow sweep, one card after another), always clipped to the picture */
+#app:has(.gh-hero) .card > .tile{isolation:isolate}
+#app:has(.gh-hero) .card > .tile::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.38) 50%,transparent 56%) no-repeat;background-size:300% 100%;background-position:100% 0;animation:gh-shine 5.5s 1.5s infinite}
+#app:has(.gh-hero) .card:nth-child(2n) > .tile::after{animation-delay:2.4s}
+#app:has(.gh-hero) .card:nth-child(3n) > .tile::after{animation-delay:3.3s}
+#app:has(.gh-hero) .card:nth-child(4n) > .tile::after{animation-delay:4.2s}
+@media (prefers-reduced-motion:reduce){#app:has(.gh-hero) .card > .tile::after{animation:none}}
+/* the shine on a button is painted inside the button only, even where the festive character lets a button overflow */
+.gh-shine{overflow:hidden!important;isolation:isolate}
 /* round-8: placeholder pictures (made for the brand) with the shine and a "Photo coming soon" label; empty-state pictures */
 .ph{position:absolute;inset:0;display:block;overflow:hidden;container-type:size;background:#F0DDC2}
 .photo > .ph{position:relative;inset:auto;aspect-ratio:1/1}
