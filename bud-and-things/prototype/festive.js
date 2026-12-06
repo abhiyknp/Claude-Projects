@@ -198,7 +198,7 @@ const WLS={};function wSprites(){if(WLS.ball)return WLS;const mk=(z,f)=>{const c
 function wBuild(){const m=innerWidth<640,N=m?{far:20,mid:14,near:0,cry:4}:{far:40,mid:30,near:0,cry:8},out=[];
  const add=(kind,n,z0,z1)=>{for(let i=0;i<n;i++)out.push({kind,z:rnd(z0,z1),x:rnd(0,innerWidth),y:rnd(-20,innerHeight),ph:rnd(0,6.28),f:rnd(.5,1.2),rot:rnd(0,6.28),spin:rnd(-.5,.5),tw:rnd(0,6.28)})};
  add('far',N.far,0,.3);add('mid',N.mid,.3,.7);add('near',N.near,.7,1);add('cry',N.cry,.5,.6);return out}
-function wStart(){if(reduce)return;if(!WL.cv){WL.cv=document.createElement('canvas');WL.cv.className='ft-wcv';WL.cv.setAttribute('aria-hidden','true');document.body.appendChild(WL.cv);WL.cx=WL.cv.getContext('2d');addEventListener('resize',wResize)}
+function wStart(){if(reduce)return;if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.connection&&navigator.connection.saveData))return; /* weak phones and data-saver: no falling snow, so scrolling stays smooth */if(!WL.cv){WL.cv=document.createElement('canvas');WL.cv.className='ft-wcv';WL.cv.setAttribute('aria-hidden','true');document.body.appendChild(WL.cv);WL.cx=WL.cv.getContext('2d');addEventListener('resize',wResize)}
  wResize();WL.cv.style.display='';if(!WL.flakes.length)WL.flakes=wBuild();if(!WL.raf){WL.on=true;WL.raf=requestAnimationFrame(wLoop)}}
 function wLoop(){if(!WL.on||document.hidden){WL.raf=0;WL.last=0;if(WL.on)document.addEventListener('visibilitychange',wWake,{once:true});return}
  const now=performance.now(),dt=Math.min((now-(WL.last||now))/1000,.05);WL.last=now;WL.t=(WL.t||0)+dt;const t=WL.t,c=WL.cx,S=wSprites(),W=innerWidth,H=innerHeight;c.clearRect(0,0,W,H);

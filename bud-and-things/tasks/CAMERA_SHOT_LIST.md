@@ -78,6 +78,7 @@ Shoot each alone on a plain light background, then one together:
 - [ ] Each gift box: closed, and open showing what is inside
 - [ ] **Each ready-made pair** (a candle and a Jesmonite dish together): one photo per pair
 - [ ] Each candle set or multi-pack: one photo of the whole set
+- [ ] **The three boxed sets** (Float & Bloom Trio, Moulded Six, Mini Bubble Trio): one photo each of the boxed set. They still show a temporary collage.
 - [ ] A gift wrapped with a handwritten note card
 - [ ] A gift card (the physical or printed card, if there is one)
 
