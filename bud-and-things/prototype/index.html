@@ -1429,6 +1429,16 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 @media (prefers-reduced-motion:reduce){.ph::after,.gh-shine::after{animation:none}}
 .empty-ph{display:block;width:min(220px,60vw);height:auto;border-radius:18px;margin:0 auto 6px;box-shadow:0 14px 30px rgba(60,20,20,.16)}
 .empty{align-items:center;text-align:center}
+.ph-box{position:relative;display:block;aspect-ratio:1/1;border-radius:14px 3px 14px 3px;overflow:hidden}
+.pack-grid figure .ph-box .ph-img{border-radius:0!important}
+.post .tile{width:100%;align-self:stretch}.post .tile .ph,.article-ph .ph{position:absolute}.article-ph{width:100%}
+/* round-10: smoother scrolling on weaker phones: the shine sweeps move with transform (no repaint), and stop when the picture is not on screen */
+#app:has(.gh-hero) .card > .tile::after,.ph::after{inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);background-size:auto;background-position:0 0;transform:translate3d(-130%,0,0);will-change:transform;animation:gh-shine-x 5.5s 1.5s infinite}
+.ph::after{animation-duration:3.4s;animation-delay:1.2s}
+@keyframes gh-shine-x{0%{transform:translate3d(-130%,0,0)}60%,100%{transform:translate3d(320%,0,0)}}
+.gh-shine::after{inset:0 auto 0 0!important;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)!important;background-size:auto!important;transform:translate3d(-130%,0,0);animation:gh-shine-x 3.4s 1.2s infinite!important}
+.card > .tile.off::after,.ph.off::after{animation-play-state:paused}
+.ft-note blockquote{contain:layout}
 /* round-7: phone menu smaller, with its own footer; X when open; gold signed-in icon; account buttons */
 .mm{gap:14px;padding-block:12px 24px}
 .mm-sec summary{min-height:48px;font-size:19px}
@@ -2340,6 +2350,8 @@ function adsTrack(name, d) {
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; if (f < 1) { r *= f; g *= f; b *= f; } else { const k = f - 1; r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; } return '#' + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, '0')).join(''); }
 function colorFor(p, vi) { const v = p.variants[vi || 0]; if (p.art === 'jar') return p.c; if (p.art === 'pillar') return PILLAR_COL[v.label] || p.c; return FIN[v.label] || '#DCC9AE'; }
 // where a piece has no photo yet: a branded scene for its kind, with a "Photo coming soon" label and the same shine as "Shop gifts"
+// 'How it arrives' before real packaging photos exist: four branded placeholders, each named for what the photo will show
+const packPh = (n) => [['packaging', 'Our packaging'], ['seal', 'Wax seals'], ['giftbox', 'Gift box'], ['giftcard', 'Care card']].slice(0, n || 4).map(([k, cap]) => `<figure><span class="ph-box">${phHTML(k)}</span><figcaption>${cap}</figcaption></figure>`).join('');
 const EMPTY_IMG = Object.fromEntries(['cart', 'saved', 'orders', 'notfound'].map((k) => [k, `<img class="empty-ph" src="assets/placeholders/ph-${k}.webp" alt="" width="220" height="220" loading="lazy" decoding="async">`]));
 const PH_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 function phScene(p) {
@@ -2472,7 +2484,7 @@ document.addEventListener('keydown', (e) => {
 });
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#mega a')) megaShow(''); });
 // the note under the opening changes by itself every 5 seconds (paused while the page is hidden or the pointer is on it)
-setInterval(() => { const b = document.querySelector('.ft-spark'); if (b && !document.hidden && !b.closest('.ft-note').matches(':hover, :focus-within')) b.click(); }, 5000);
+setInterval(() => { const b = document.querySelector('.ft-spark'); if (!b || document.hidden) return; const nt = b.closest('.ft-note'); if (nt.matches(':hover, :focus-within')) return; const r = nt.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; /* only while it is on screen: a change out of sight would move the page */ const q = nt.querySelector('blockquote'); if (q) q.style.minHeight = Math.max(parseFloat(q.style.minHeight) || 0, q.offsetHeight) + 'px'; b.click(); }, 5000);
 window.addEventListener('hashchange', () => megaShow(''));
 function renderChrome() {
   const r = route(); const cur = (k) => (r === k || (k === 'shop' && ['candles', 'collection'].concat(Object.keys(SUBS)).includes(r)) || (k === 'shop' && r.startsWith('p-'))) ? ' aria-current="page"' : '';
@@ -2793,8 +2805,8 @@ function viewProduct(id) {
     ${R.sent ? `<div class="status ok" role="status">${T('pdp.reviewThanks')}</div>` : R.open ? `<form data-form="review" data-id="${id}" class="form review-form" novalidate><span class="field"><label for="rv-name">Your name</label><input id="rv-name" maxlength="60" autocomplete="given-name" value="${esc(R.name || '')}"></span>
       <fieldset class="field rating"><legend>Your rating</legend><span>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rv-rating" value="${n}" ${+R.rating === n ? 'checked' : ''}> ${n}★</label>`).join('')}</span></fieldset>
       <span class="field full"><label for="rv-body">Your review</label><textarea id="rv-body" rows="4" maxlength="1500">${esc(R.body || '')}</textarea></span>${BTDB.on && !BTDB.customer() ? `<p class="muted full" style="margin:0;font-size:14px">${T('pdp.reviewVerify')}</p>` : ''}${R.err ? `<span class="err full" role="alert">${esc(R.err)}</span>` : ''}<span class="full"><button class="btn" type="submit">Send review</button></span></form>` : `<button class="btn ghost" type="button" data-act="review-open" data-id="${id}">Write a review</button>`}</section>
-  ${mediaFor('brand', { role: 'packaging', kind: 'photo' }).length ? `<section class="section" aria-labelledby="box-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="box-h">How it arrives</h2><span class="muted" style="font-size:14px">Approved packaging direction; final pieces may differ.</span></div>
-    <div class="pack-grid">${brandImgs('packaging', []).slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>` : ''}
+  ${`<section class="section" aria-labelledby="box-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="box-h">How it arrives</h2><span class="muted" style="font-size:14px">Approved packaging direction; final pieces may differ.</span></div>
+    <div class="pack-grid">${brandImgs('packaging', []).length ? brandImgs('packaging', []).slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('') : packPh(4)}</div></section>`}
   ${similar(p)}</div>`;
 }
 
@@ -4546,7 +4558,7 @@ const JOURNAL = [
 ];
 // the stories: the owner's saved list from Owner view → Journal, else the built-in ones above
 const journal = () => (Array.isArray(SET.journalList) && SET.journalList.every((j) => j && j.id && j.title && Array.isArray(j.body)) ? SET.journalList : JOURNAL);
-const postArt = (j) => j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : byId[j.prod] ? art(byId[j.prod], 0, 1.2) : '';
+const postArt = (j) => j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : byId[j.prod] ? art(byId[j.prod], 0, 1.2) : phHTML('journal'); // a story with no photo of its own shows the branded placeholder
 function journalCards(n) {
   return `<div class="journal">${journal().slice(0, n || journal().length).map((j) => `<a class="post" href="#journal-${j.id}">${postArt(j) ? `<span class="tile${j.img ? ' photo-tile' : ' alt'}">${postArt(j)}</span>` : ''}<span class="eyebrow">${esc(j.eyebrow)} · ${j.mins} min read</span><strong>${esc(j.title)}</strong><span class="muted">${esc(j.lead)}</span></a>`).join('')}</div>`;
 }
@@ -5173,7 +5185,7 @@ function giftBoxesHTML(id) {
 // the gift-first home page: products, gifts and reasons to buy first, and no scroll intro
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
 const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
-function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : ['rituals']; /* the ready-made pairs stay hidden until they have real photos (backlog T-011) */ return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
+function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
 // the opening carousel: the pieces the owner listed (Settings → Home), else the featured and new pieces, then the rest; only pieces with a photo, at most 8
 function heroSlides() {
   const own = pickIds(SET.heroSlides).map((id) => byId[id]); const feat = pickIds(SET.featured).concat(pickIds(SET.newIn)).map((id) => byId[id]);
@@ -5225,8 +5237,8 @@ function viewGiftHome() {
       <span style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="num" style="font-weight:600">${rp.save ? `<s class="muted">${inr(rp.sum)}</s> ` : ''}${inr(rp.sum - rp.save)}</span><button class="btn small" type="button" data-act="gh-pair" data-v="${fo.id}">Add the pair</button></span></span></div>`; }).join('')}</div></div></section>` : ''}`,
     spotlight: () => spotlight('gh-spot'),
     reviews: () => homeReviews('gh-rev'),
-    packaging: () => !pack.length ? '' : `  <section class="wrap" aria-labelledby="gh-arrive" style="padding-bottom:var(--section)"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${T('home.arriveEyebrow')}</span><h2 id="gh-arrive">${T('home.arrive')}</h2></div></div>
-    <div class="pack-grid">${pack.slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>`,
+    packaging: () => `  <section class="wrap" aria-labelledby="gh-arrive" style="padding-bottom:var(--section)"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${T('home.arriveEyebrow')}</span><h2 id="gh-arrive">${T('home.arrive')}</h2></div></div>
+    <div class="pack-grid">${pack.length ? pack.slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('') : packPh()}</div></section>`,
     story: () => storyBand('gh-story'),
     journal: () => homeJournal('gh-jr'),
     discover: () => discover('gh-disc'),
@@ -6202,11 +6214,21 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('change', (e) => { const ti = e.target; if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; coSave(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.getElementById('welcome-pop')?.remove(); if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
 
-// a guard against the page jumping back to the top by itself while someone is scrolling (seen on a phone, not reproduced here):
-// a jump of more than 400 px to the top that follows no tap, key, page change or search puts the reader back where they were
-{ let last = 0, quiet = 0; const mark = () => { quiet = Date.now(); };
+// shine sweeps run only while their picture is on screen (saves battery and keeps scrolling smooth on weaker phones)
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '80px' });
+  const watch = () => document.querySelectorAll('.card > .tile:not([data-io]), .ph:not([data-io])').forEach((el) => { el.dataset.io = '1'; io.observe(el); });
+  new MutationObserver(() => { clearTimeout(watch.t); watch.t = setTimeout(watch, 120); }).observe(document.getElementById('app'), { childList: true, subtree: true }); watch(); }
+
+// the page must never jump back to the top while a finger is scrolling it (reported on some phones, not reproduced on a computer).
+// If a jump of more than 400 px to the top happens within 0.35 s of a finger moving on the screen, with no tap, key, page change or search,
+// the reader is put back where they were, and one anonymous "scroll_jump" event is recorded (from, to, page) so the cause can be found.
+// Scrolling to the top by the phone's own status-bar tap or a "back to top" link is left alone: no finger is moving then.
+{ let last = 0, quiet = 0, finger = 0, sent = 0; const mark = () => { quiet = Date.now(); };
   ['click', 'keydown', 'hashchange', 'submit'].forEach((ev) => addEventListener(ev, mark, true));
-  addEventListener('scroll', () => { const y = scrollY; if (last > 400 && y < 60 && last - y > 400 && Date.now() - quiet > 700 && route() !== 'admin') window.scrollTo(0, last); else last = y; }, { passive: true }); }
+  ['touchstart', 'touchmove'].forEach((ev) => addEventListener(ev, () => { finger = Date.now(); }, { passive: true, capture: true }));
+  addEventListener('scroll', () => { const y = scrollY;
+    if (last > 400 && y < 60 && last - y > 400 && Date.now() - finger < 350 && Date.now() - quiet > 700 && route() !== 'admin') { if (sent++ < 3) track('scroll_jump', { from: Math.round(last), to: Math.round(y), page: pageName(route()), docH: document.documentElement.scrollHeight }); window.scrollTo(0, last); } else last = y; }, { passive: true }); }
+
 
 // photos are shown whole. When a photo is a different shape from its frame, the empty strips take the photo's own edge colour, so they melt into the picture (no blur, no crop)
 document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG' || !im.naturalWidth || im.classList.contains('hover-ph')) return;
