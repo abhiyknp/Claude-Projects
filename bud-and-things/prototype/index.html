@@ -1282,7 +1282,7 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .car-slide { position: absolute !important; inset: 0; border-radius: inherit; }
 .gh-hero .gh-car .car-slide img.fill { position: absolute !important; inset: 0; width: 100%; height: 100%; }
 .car-cap { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); background: #150206; color: #F8F0E4; border-radius: 9px; padding: 5px 9px; font: 600 12px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }
-.car-btn { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: var(--terra); font: 700 24px/1 var(--body); z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 0 3px; }
+.car-btn { display: none !important; position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: var(--terra); font: 700 24px/1 var(--body); z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 0 3px; }
 .car-prev { left: 6px; } .car-next { right: 6px; }
 .car-dots { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 0; }
 .car-dots button { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -1342,12 +1342,6 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .ft-spark{width:44px;height:44px;border-radius:50%;border:1px solid #D6A34A;background:none;color:var(--terra);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ft-spark:hover,.ft-spark:focus-visible{background:rgba(214,163,74,.18)}
 .ft-spark svg{transition:transform .5s ease}.ft-spark.spin svg{transform:rotate(180deg) scale(1.15)}
-/* masonry (home page): each card is as tall as its photo; JS gives every card a row span so there are no holes */
-#app:has(.gh-hero) .grid:has(> .card){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:8px;grid-auto-flow:dense;column-gap:22px;row-gap:0;--mg:28}
-#app:has(.gh-hero) .grid:has(> .card) > .card{align-self:start;display:flex;flex-direction:column}
-#app:has(.gh-hero) .grid:has(> .card) > .card > .tile{aspect-ratio:1/1}
-@media (max-width:1000px){#app:has(.gh-hero) .grid:has(> .card){grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){#app:has(.gh-hero) .grid:has(> .card){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;--mg:12}}
 /* brand panels with the logo badge: the badge and the words sit one above the other, so long words can never run over the badge */
 .disc:has(.disc-ph){display:flex;flex-direction:column;min-height:0;background:var(--velvet,none) center / cover, radial-gradient(ellipse at 50% 35%, #3a0610, #150206 70%)}
 .disc:has(.disc-ph) .disc-ph{position:relative;inset:auto;background:none;padding:30px 0 6px}
@@ -1416,6 +1410,25 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 @media (max-width:380px){
   .gh-hero .ft-sit{right:0!important;width:44px!important;height:42px!important}.gh-hero .ft-sit img{height:46px!important}
 }
+/* round-7: phone menu smaller, with its own footer; X when open; gold signed-in icon; account buttons */
+.mm{gap:14px;padding-block:12px 24px}
+.mm-sec summary{min-height:48px;font-size:19px}
+.mm-sec .mm-grid a{min-height:42px;font-size:15px}
+.mm-quick a span{font-size:14px}
+.mm-search{min-height:46px;font-size:15px}
+.mm-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-top:18px;border-top:1px solid rgba(214,163,74,.35)}
+.mm-tag{font-size:14px;opacity:.85}.mm-copy{font-size:12px;opacity:.7}
+.mm-social .social{display:flex;gap:10px}.mm-social .social a{min-height:44px;border-bottom:0}
+.mm-pay{display:block}.mm-pay *{font-size:12px}
+.mobile-menu .mm-foot a{min-height:44px;border-bottom:0;font-family:var(--body)}
+#acct-btn.on{background:#D6A34A;color:#5a0c20;border-radius:50%;width:38px;height:38px;margin:3px 3px;box-shadow:0 0 0 1px rgba(214,163,74,.9)}
+#acct-btn.on svg{stroke-width:2}
+:root[data-skin="silk"] #acct-btn.on{color:#5a0c20}
+.acct-jump{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.acct-jump .btn{flex:1 1 200px;justify-content:center}
+.acct-addr summary{display:inline-flex!important;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink,#150206);border-radius:var(--r-petal-s);font-weight:600;cursor:pointer;list-style:none}
+.acct-addr summary::-webkit-details-marker{display:none}
+.acct-addr[open] summary{background:var(--terra,#8F1834);color:#fff;border-color:var(--terra,#8F1834)}
 /* round-5 fixes: cart drawer, numerals, hat */
 .drawer-foot{padding:10px 16px 14px;gap:6px}.drawer-foot .totals{gap:4px;font-size:15px}.drawer-foot .totals .grand{font-size:18px;padding-top:4px}.drawer-foot .btn{min-height:44px}
 .drawer-body{min-height:40%}
@@ -2408,7 +2421,8 @@ function mobileMenu() {
     <div class="mm-quick"><a href="#track">${hl('truck', 20)}<span>Track your order</span></a><a href="#account">${hl('user', 20)}<span>${S.account ? 'Your account' : 'Sign in'}</span></a></div>
     ${Object.entries(MEGA).map(([k, m], i) => { const skip = { gifting: [], story: ['faq'], help: ['track'] }[k] || []; const title = (listOf('navList').find((x) => x[0] === k) || [k, { shop: 'Shop', gifting: 'Gifting', story: 'Our Story', help: 'Help' }[k]])[1];
       return `<details class="mm-sec"><summary>${esc(title)}<span class="mm-chev" aria-hidden="true"></span></summary><ul class="mm-grid">${m.cols.flatMap(([, ls]) => ls).filter(([lk], j, arr) => !skip.includes(lk) && arr.findIndex((y) => y[0] === lk) === j).map(([lk, l]) => `<li>${linkA(lk, l)}</li>`).join('')}</ul></details>`; }).join('')}
-    ${wa ? `<a class="mm-wa" href="${esc(wa)}" target="_blank" rel="noopener">${hl('note', 20)} Message us on WhatsApp</a>` : ''}</div>`;
+    ${wa ? `<a class="mm-wa" href="${esc(wa)}" target="_blank" rel="noopener">${hl('note', 20)} Message us on WhatsApp</a>` : ''}
+    <div class="mm-foot"><span class="mark lockup" style="width:170px" role="img" aria-label="BUD &amp; THINGS by Ashi"></span><span class="mm-tag">${T('foot.tagline')}</span><div class="mm-social">${socialLinks()}</div><div class="mm-pay">${payBadges()}</div><small class="mm-copy">${T('foot.copy')}</small></div></div>`;
 }
 let megaT = 0;
 function megaShow(k) {
@@ -2435,7 +2449,7 @@ function renderChrome() {
   $('#nav').innerHTML = listOf('navList').map(([k, l]) => linkA(k, l, cur(k) + (MEGA[k] ? ` data-mega="${k}" aria-haspopup="true" aria-expanded="false"` : ''))).join('');
   const mg = document.getElementById('mega'); if (mg) { mg.innerHTML = megaPanels(); mg.hidden = true; }
   $('#mobile-menu-inner').innerHTML = mobileMenu();
-  $('#mobile-menu').hidden = !UI.menu; $('#menu-btn').setAttribute('aria-expanded', String(UI.menu)); lockPage();
+  $('#mobile-menu').hidden = !UI.menu; $('#menu-btn').setAttribute('aria-expanded', String(UI.menu)); $('#menu-btn').setAttribute('aria-label', UI.menu ? 'Close menu' : 'Open menu'); $('#menu-btn').querySelector('svg').innerHTML = UI.menu ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 8h16M4 16h16"/>'; lockPage();
   const cc = cartCount(); const cb = $('#cart-btn');
   cb.setAttribute('aria-label', `Cart, ${cc} item${cc === 1 ? '' : 's'}`);
   cb.querySelector('.count')?.remove(); if (cc) cb.insertAdjacentHTML('beforeend', `<span class="count num">${cc}</span>`);
@@ -4826,13 +4840,13 @@ const CHANNELS = [['whatsapp', 'WhatsApp', 'whatsappOn'], ['sms', 'Text message 
 function profileBox() {
   loadProfile(); const pf = UI.prof; if (!pf) return loadingRow;
   const P = UI.profForm || {}, chans = CHANNELS.filter((c) => SET[c[2]] === true || SET[c[2]] === 'true');
-  return `<h2 style="font-size:30px;margin:36px 0 14px">Your details</h2>
+  return `<h2 id="acct-details" tabindex="-1" style="font-size:30px;margin:36px 0 14px">Your details</h2>
     <form data-form="profile" class="form" novalidate>
       <span class="field"><label for="pf-name">Full name</label><input id="pf-name" autocomplete="name" maxlength="80" value="${esc(P.name ?? pf.name)}"></span>
       <span class="field"><label for="pf-phone">Mobile number <span class="hint">for delivery</span></label>${pfx('pf-phone', P.err && P.err.phone ? 'aria-invalid="true"' : '', P.phone ?? pf.phone)}</span>
       <span class="field full"><label for="pf-email">Email <span class="hint">your sign-in</span></label><span style="display:flex;gap:8px;flex-wrap:wrap"><input id="pf-email" value="${esc(S.account.email)}" disabled aria-describedby="pf-email-note" style="flex:1 1 240px;min-width:0"><button class="btn small ghost" type="button" data-act="em-open">Change email</button></span><span class="hint" id="pf-email-note">You sign in with this email, and your orders and Bud Points are kept under it. To change it, we send a code to the new address first. Then your orders and points move over.</span></span>
       <div class="full"><strong>Saved addresses</strong>${pf.addresses.length ? `<ul class="order-list" style="margin-top:8px">${pf.addresses.map((a, i) => `<li><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 240px"><strong>${esc(a.label || (i ? 'Address ' + (i + 1) : 'Home'))}</strong>${i === 0 ? ' <span class="pill">Usual</span>' : ''}<br><span class="muted">${esc(addrLine(a))}, ${esc(a.state)}</span></span>${i ? `<button class="linkbtn" type="button" data-act="addr-first" data-i="${i}">Make usual</button>` : ''}<button class="linkbtn" type="button" data-act="addr-del" data-i="${i}">Remove</button></span></li>`).join('')}</ul>` : '<p class="muted">None yet. They are saved when you order, or add one below.</p>'}</div>
-      ${pf.addresses.length < 5 ? `<details class="full"${P.err && P.err.addr ? ' open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Add an address</summary><div class="form" style="padding:0">
+      ${pf.addresses.length < 5 ? `<details class="full acct-addr"${P.err && P.err.addr ? ' open' : ''}><summary>＋ Add an address</summary><div class="form" style="padding:0">
         <span class="field"><label for="pf-a-label">Label <span class="hint">Home, Work…</span></label><input id="pf-a-label" maxlength="30" value="${esc(P.a_label || '')}"></span>
         <span class="field"><label for="pf-a-pin">PIN code</label><input id="pf-a-pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" value="${esc(P.a_pin || '')}"></span>
         <span class="field full"><label for="pf-a-line1">House, street, area</label><input id="pf-a-line1" autocomplete="address-line1" value="${esc(P.a_line1 || '')}"></span>
@@ -4929,7 +4943,8 @@ function viewAccount() {
   return `<div class="wrap acct" style="padding-bottom:var(--section)">${acctHero(a, list, pm)}
     ${active ? `<section class="acct-live" aria-label="Your order right now"><span class="eyebrow">Where it is right now</span><div class="al-top"><strong>${esc(active.id)}</strong><span class="muted">${active.items.length} piece${active.items.length === 1 ? '' : 's'} · <span class="num">${inr(active.total)}</span>${active.parcel && active.parcel.awb ? ` · ${esc(active.parcel.courier || 'Courier')} · AWB <span class="num sel">${esc(active.parcel.awb)}</span>` : ''}</span></div>${journeyHTML(active, true)}<a class="linkbtn" href="#order-${esc(active.id)}">See the whole order →</a></section>` : ''}
     ${acctShelf('Saved for later', 'Pieces you loved', saved)}${acctShelf('Order again', 'From your delivered orders', again)}
-    <h2 class="acct-h">Your orders</h2>${orderCards(list)}${profileBox()}</div>`;
+    <div class="acct-jump"><button class="btn" type="button" data-act="acct-jump" data-v="acct-orders">View my orders</button><button class="btn ghost" type="button" data-act="acct-jump" data-v="acct-details">My details and addresses</button></div>
+    <h2 class="acct-h" id="acct-orders" tabindex="-1">Your orders</h2>${orderCards(list)}${profileBox()}</div>`;
 }
 
 // ---------- product page parts ----------
@@ -5148,8 +5163,7 @@ function viewGiftHome() {
   const BLOCKS = {
     hero: () => { const slides = heroSlides(); const fallback = `<div class="gh-ph"><img src="${esc(hero ? mUrl(hero) : IMG.box)}" alt="${esc(hero ? hero.alt : 'Handmade BUD & THINGS pieces.')}"></div>`;
       const car = slides.length ? `<div class="gh-carwrap"><div class="gh-ph gh-car" role="region" aria-roledescription="carousel" aria-label="Our pieces">
-        <ul class="car-track">${slides.map((x, i) => `<li role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="tile car-slide" href="#p-${x.p.id}" aria-label="${esc(x.p.name)}"><img class="fill" src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="car-cap">${esc(x.p.name)} · ${priceFrom(x.p)}</span></a></li>`).join('')}</ul>
-        ${slides.length > 1 ? `<button type="button" class="car-btn car-prev" data-act="car-prev" aria-label="Previous piece">‹</button><button type="button" class="car-btn car-next" data-act="car-next" aria-label="Next piece">›</button>` : ''}</div>
+        <ul class="car-track">${slides.map((x, i) => `<li role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="tile car-slide" href="#p-${x.p.id}" aria-label="${esc(x.p.name)}"><img class="fill" src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="car-cap">${esc(x.p.name)} · ${priceFrom(x.p)}</span></a></li>`).join('')}</ul></div>
         ${slides.length > 1 ? `<div class="car-dots" role="group" aria-label="Choose a piece">${slides.map((x, i) => `<button type="button" data-act="car-go" data-i="${i}" aria-label="Show ${esc(x.p.name)}" aria-current="${i === 0}"></button>`).join('')}</div><span class="car-count" aria-hidden="true">1 / ${slides.length}</span>` : ''}</div>` : '';
       return `  <section class="wrap gh-hero" aria-labelledby="gh-h">
     ${car || fallback}
@@ -5676,6 +5690,7 @@ document.addEventListener('click', (e) => {
     case 'gh-pair': { const fo = PAIRINGS.find((x) => x.id === d.v); if (!fo) break; let n = 0; fo.items.forEach(([pid, vi]) => { if (byId[pid] && addToCart(byId[pid].variants[vi].sku, 1, { quiet: true, source: 'ritual' })) n++; }); if (n) { showAdded({ text: `${n} piece${n > 1 ? 's' : ''} from ${fo.name}` }); renderChrome(); renderOverlay(); track('ritual_add', { pairing: fo.id, items: n, from: 'gift-home' }); } break; }
     case 'mode': S.mode = d.v; save(); renderChrome(); say(d.v === 'app' ? 'Showing the installed-app layout.' : 'Showing the website layout.'); break;
     case 'reset': { const mode = S.mode, db = S.db; S = defaults(); S.mode = mode; if (db) S.db = db; save(); coClear(); loadData(); UI.pdp = {}; UI.finder = { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }; UI.co = coFresh(); render(); say('Demo reset. Cart, saved items, orders and stock are back to the start.'); break; }
+    case 'acct-jump': { const el = document.getElementById(d.v); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); el.focus({ preventScroll: true }); } break; }
     case 'menu': UI.menu = !UI.menu; renderChrome(); break;
     case 'menu-search': UI.menu = false; UI.search = true; renderChrome(); renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
     case 'search': UI.search = true; renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
@@ -6157,18 +6172,15 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('change', (e) => { const ti = e.target; if (route() === 'checkout' && ti.form && /^(contact|address)$/.test(ti.form.dataset.form || '')) { readCo(ti.form); if (ti.id === 'co-agree') UI.co.agree = ti.checked; coSave(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.getElementById('welcome-pop')?.remove(); if (UI.added && !UI.search && !UI.drawer) hideAdded(); else if (UI.search) { UI.search = false; renderOverlay(); } else if (UI.drawer) { UI.drawer = false; renderOverlay(); $('#cart-btn').focus(); } else if (UI.menu) { UI.menu = false; renderChrome(); } } });
 
-// masonry on the home page: give each card a row span from its real height (re-run when photos load, the window changes or the page re-renders)
-{ let queued = 0; const seen = new WeakSet(); let ro = null;
-  const run = () => { queued = 0; document.querySelectorAll('#app .grid').forEach((g) => { if (getComputedStyle(g).gridAutoRows !== '8px') return; const gap = parseFloat(getComputedStyle(g).getPropertyValue('--mg')) || 28;
-    g.querySelectorAll(':scope > .card').forEach((c) => { c.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((c.getBoundingClientRect().height + gap) / 8)); if (ro && !seen.has(c)) { seen.add(c); ro.observe(c); } }); }); };
-  const q = () => { if (!queued) queued = requestAnimationFrame(run); };
-  if (window.ResizeObserver) ro = new ResizeObserver(q);
-  new MutationObserver(q).observe(document.getElementById('app'), { childList: true, subtree: true }); addEventListener('resize', q); document.addEventListener('load', q, true); q(); }
+// a guard against the page jumping back to the top by itself while someone is scrolling (seen on a phone, not reproduced here):
+// a jump of more than 400 px to the top that follows no tap, key, page change or search puts the reader back where they were
+{ let last = 0, quiet = 0; const mark = () => { quiet = Date.now(); };
+  ['click', 'keydown', 'hashchange', 'submit'].forEach((ev) => addEventListener(ev, mark, true));
+  addEventListener('scroll', () => { const y = scrollY; if (last > 400 && y < 60 && last - y > 400 && Date.now() - quiet > 700 && route() !== 'admin') window.scrollTo(0, last); else last = y; }, { passive: true }); }
 
 // photos are shown whole. When a photo is a different shape from its frame, the empty strips take the photo's own edge colour, so they melt into the picture (no blur, no crop)
 document.addEventListener('load', (e) => { const im = e.target; if (!im || im.tagName !== 'IMG' || !im.naturalWidth || im.classList.contains('hover-ph')) return;
   const f = im.closest('.tile, .gh-ph');
-  if (f && f.matches('.card > .tile') && f.closest('#app') && f.closest('#app').querySelector('.gh-hero')) { const r = im.naturalWidth / im.naturalHeight; f.style.aspectRatio = String(Math.min(1.35, Math.max(0.72, r))); } // masonry: the card is as tall as its photo (within limits)
   const bx = im.getBoundingClientRect(); if (!bx.width || !bx.height || getComputedStyle(im).objectFit !== 'contain') return; const a = im.naturalWidth / im.naturalHeight, b = bx.width / bx.height;
   if (Math.abs(a - b) / b <= 0.03) return;
   try { const nw = im.naturalWidth, nh = im.naturalHeight; const side = a < b; // narrower photo: strips at the sides; wider photo: strips above and below
