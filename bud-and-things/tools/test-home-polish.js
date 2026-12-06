@@ -69,6 +69,12 @@ const DB = 'http://localhost:54321';
     await p.click('.car-dots button:nth-child(4)'); await p.waitForTimeout(900);
     ok('on a computer a dot jumps to that piece', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 3);
     await c.close();
+    // the festive character makes its host button overflow: visible; the shine on that button must never widen the page (it did: 518 px on a 390 px phone)
+    c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(3500);
+    await p.evaluate(() => { const bt = document.querySelector('.gh-cta .gh-shine'); if (bt) bt.classList.add('ft-host'); });
+    const sws = []; for (let i = 0; i < 24; i++) { sws.push(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)); await p.waitForTimeout(300); }
+    ok('the Shop gifts shine never makes the page wider than the screen, even with the festive character on the button', Math.max(...sws) <= 0, 'widest extra ' + Math.max(...sws));
+    await c.close();
     c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(4000); await p.waitForTimeout(6500);
     ok('on its own it moves to the next piece after about 5 s', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) >= 1);
     await c.close();

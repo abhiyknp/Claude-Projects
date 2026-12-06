@@ -1418,7 +1418,8 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 #app:has(.gh-hero) .card:nth-child(4n) > .tile::after{animation-delay:4.2s}
 @media (prefers-reduced-motion:reduce){#app:has(.gh-hero) .card > .tile::after{animation:none}}
 /* the shine on a button is painted inside the button only, even where the festive character lets a button overflow */
-.gh-shine{overflow:hidden!important;isolation:isolate}
+/* the button's shine is painted with the background of a layer exactly the size of the button, so it can never spill out (the festive character makes its host button overflow: visible) */
+.gh-shine{position:relative}
 /* round-8: placeholder pictures (made for the brand) with the shine and a "Photo coming soon" label; empty-state pictures */
 .ph{position:absolute;inset:0;display:block;overflow:hidden;container-type:size;background:#F0DDC2}
 .photo > .ph{position:relative;inset:auto;aspect-ratio:1/1}
@@ -1436,9 +1437,11 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 #app:has(.gh-hero) .card > .tile::after,.ph::after{inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);background-size:auto;background-position:0 0;transform:translate3d(-130%,0,0);will-change:transform;animation:gh-shine-x 5.5s 1.5s infinite}
 .ph::after{animation-duration:3.4s;animation-delay:1.2s}
 @keyframes gh-shine-x{0%{transform:translate3d(-130%,0,0)}60%,100%{transform:translate3d(320%,0,0)}}
-.gh-shine::after{inset:0 auto 0 0!important;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)!important;background-size:auto!important;transform:translate3d(-130%,0,0);animation:gh-shine-x 3.4s 1.2s infinite!important}
+.gh-shine::after{content:"";position:absolute;inset:0!important;width:auto!important;border-radius:inherit;transform:none!important;will-change:auto;background:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.5) 50%,transparent 56%) no-repeat!important;background-size:300% 100%!important;background-position:100% 0;animation:gh-shine 3.4s 1.2s infinite!important}
 .card > .tile.off::after,.ph.off::after{animation-play-state:paused}
 .ft-note blockquote{contain:layout}
+/* safety net: nothing may ever make the page scroll sideways */
+html,body{overflow-x:clip}
 /* round-7: phone menu smaller, with its own footer; X when open; gold signed-in icon; account buttons */
 .mm{gap:14px;padding-block:12px 24px}
 .mm-sec summary{min-height:48px;font-size:19px}
