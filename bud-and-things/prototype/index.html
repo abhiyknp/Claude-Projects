@@ -1433,6 +1433,28 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .ph-box{position:relative;display:block;aspect-ratio:1/1;border-radius:14px 3px 14px 3px;overflow:hidden}
 .pack-grid figure .ph-box .ph-img{border-radius:0!important}
 .post .tile{width:100%;align-self:stretch}.post .tile .ph,.article-ph .ph{position:absolute}.article-ph{width:100%}
+/* round-11: a short footer on phones: the four link columns fold into one row each; a smaller logo; the promises sit two by two */
+.site-foot .fcol-h{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;margin:0 0 8px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:default}
+.site-foot .fcol-h strong{margin:0}
+.site-foot .fcol-chev{display:none}
+.site-foot .fcol-links{display:flex;flex-direction:column;gap:6px}
+@media (max-width:700px){
+  .site-foot .cols{display:block;padding-block:20px 8px}
+  .site-foot .foot-brand{margin-bottom:10px}
+  .site-foot .foot-brand .mark.lockup{width:170px!important}
+  .site-foot nav.fcol{border-top:1px solid rgba(214,163,74,.28)}
+  .site-foot .fcol-h{min-height:48px;margin:0;cursor:pointer}
+  .site-foot .fcol-chev{display:block;width:9px;height:9px;border-right:2px solid #D6A34A;border-bottom:2px solid #D6A34A;transform:rotate(45deg);transition:transform .2s}
+  .site-foot nav.fcol.open .fcol-chev{transform:rotate(-135deg)}
+  .site-foot .fcol-links{display:none;padding-bottom:8px}
+  .site-foot nav.fcol.open .fcol-links{display:flex}
+  .site-foot .fcol-links a{min-height:44px;display:flex;align-items:center;font-size:15px}
+  .foot-assure-row{padding-block:14px}
+  .foot-assure{grid-template-columns:1fr 1fr;gap:10px 14px;font-size:13px}
+  .foot-assure li{gap:8px;align-items:flex-start}
+  .foot-assure svg{width:18px;height:18px}
+  .foot-pay{padding-block:14px;gap:10px 18px}
+}
 /* round-10: smoother scrolling on weaker phones: the shine sweeps move with transform (no repaint), and stop when the picture is not on screen */
 #app:has(.gh-hero) .card > .tile::after,.ph::after{inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);background-size:auto;background-position:0 0;transform:translate3d(-130%,0,0);will-change:transform;animation:gh-shine-x 5.5s 1.5s infinite}
 .ph::after{animation-duration:3.4s;animation-delay:1.2s}
@@ -2502,7 +2524,8 @@ function renderChrome() {
   sb.setAttribute('aria-label', `Saved items, ${S.saved.length}`);
   document.body.classList.toggle('app', S.mode === 'app');
   const inMenu = ['bulk', 'giftcard', 'share']; /* already in the menu, so not repeated in the footer */
-  $('#foot-cols').innerHTML = listOf('footList').map(([t, ls]) => `<nav aria-label="${esc(t)}"><strong>${esc(t)}</strong>${ls.filter(([k]) => !inMenu.includes(k)).map(([k, l]) => linkA(k, l)).join('')}</nav>`).join('');
+  const footPhone = matchMedia('(max-width: 700px)').matches; /* on a phone the four link columns fold into one row each, so the footer is short */
+  $('#foot-cols').innerHTML = listOf('footList').map(([t, ls], i) => `<nav class="fcol${footPhone ? '' : ' open'}" aria-label="${esc(t)}"><button type="button" class="fcol-h" data-act="foot-col" aria-expanded="${footPhone ? 'false' : 'true'}" aria-controls="fcol-${i}"><strong>${esc(t)}</strong><span class="fcol-chev" aria-hidden="true"></span></button><div class="fcol-links" id="fcol-${i}">${ls.filter(([k]) => !inMenu.includes(k)).map(([k, l]) => linkA(k, l)).join('')}</div></nav>`).join('');
   $('#foot-tag').innerHTML = T('foot.tagline'); $('#foot-also').innerHTML = Tx('foot.also').split('|').map((x) => x.trim()).filter(Boolean).map((x, i) => `<li>${hl(['spark', 'shield', 'note', 'gift'][i] || 'spark', 22)}<span>${esc(x)}</span></li>`).join(''); $('#foot-social').innerHTML = socialLinks();
   $('#foot-copy').innerHTML = T('foot.copy'); $('#foot-pay').innerHTML = payBadges();
   const cs = document.body.classList.contains('cs'); $('#offers-slot').innerHTML = ''; $('#why-slot').innerHTML = cs || r === 'admin' || r === 'why' || /^(pay|bill|i|b)-/.test(r) ? '' : whyBand();
@@ -5736,6 +5759,7 @@ document.addEventListener('click', (e) => {
     case 'mode': S.mode = d.v; save(); renderChrome(); say(d.v === 'app' ? 'Showing the installed-app layout.' : 'Showing the website layout.'); break;
     case 'reset': { const mode = S.mode, db = S.db; S = defaults(); S.mode = mode; if (db) S.db = db; save(); coClear(); loadData(); UI.pdp = {}; UI.finder = { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }; UI.co = coFresh(); render(); say('Demo reset. Cart, saved items, orders and stock are back to the start.'); break; }
     case 'acct-jump': { const el = document.getElementById(d.v); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); el.focus({ preventScroll: true }); } break; }
+    case 'foot-col': { const nv = t.closest('nav'); if (nv) { const on = !nv.classList.contains('open'); nv.classList.toggle('open', on); t.setAttribute('aria-expanded', String(on)); } break; }
     case 'menu': UI.menu = !UI.menu; renderChrome(); break;
     case 'menu-search': UI.menu = false; UI.search = true; renderChrome(); renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
     case 'search': UI.search = true; renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
