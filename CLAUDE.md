@@ -17,7 +17,7 @@ Read this first; open other files only when the task needs them. Owner-facing wr
 
 ## Fixed facts (don't re-derive)
 - Stack: GitHub Pages behind Cloudflare · Supabase (DB, auth, email OTP sign-in) · Razorpay · Shiprocket · Resend · Cloudinary.
-- Default theme Silk · Maroon & Gold: maroon #8F1834, dark #7A1229, gold #D6A34A, cream #F8F0E4, ink #150206. Fonts Cormorant Garamond + Lato.
+- Default theme Silk · Maroon & Gold: maroon #8F1834, dark #7A1229, gold #D6A34A, cream #F8F0E4, ink #150206. Fonts Playfair Display + Montserrat.
 - Not GST registered → bills of supply. Prepaid only. Shop in Coming soon mode.
 - Never invent product claims (burn times, safety, "eco") or show stock photos as products.
 
