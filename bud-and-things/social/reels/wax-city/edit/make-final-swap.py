@@ -1,5 +1,5 @@
 import cv2,numpy as np,subprocess,sys
-V='edit/wax-city-draft-v6.mp4'
+V='edit/wax-city-draft-v7.mp4'
 S='/tmp/claude-0/s/498091627373/scratchpad/'
 c=cv2.VideoCapture(V);F=[]
 while 1:
@@ -33,11 +33,26 @@ cr=cv2.resize(crop,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)
 mk=cv2.resize(cm.astype(np.float32),(W,H),interpolation=cv2.INTER_AREA)
 mk=cv2.GaussianBlur(mk,(0,0),1.1)
 # grade to night scene: warm gold light, slightly darker
-cr=cr*np.array([0.80,0.90,1.02])
-cr=np.clip(cr*0.84,0,255)
-yy=np.linspace(0,1,H)[:,None,None]
-cr=cr*(1-0.38*np.clip((yy-0.62)/0.38,0,1))   # base falls into shade
-cr=np.clip((cr-128)*1.08+128*0.9,0,255)
+# colour/light match to the AI tower in the last frame (LAB transfer, partial)
+lastf=F[-1]
+tw=lastf[150:620,170:560]
+twm=np.ones(tw.shape[:2],bool)
+tl=cv2.cvtColor(tw,cv2.COLOR_BGR2LAB).reshape(-1,3).astype(np.float32)
+cl=cv2.cvtColor(np.clip(cr,0,255).astype(np.uint8),cv2.COLOR_BGR2LAB).astype(np.float32)
+mm=mk>0.5
+for ch in range(3):
+    mu,sd=cl[...,ch][mm].mean(),cl[...,ch][mm].std()+1e-3
+    tmu,tsd=tl[:,ch].mean(),tl[:,ch].std()+1e-3
+    tgt=(cl[...,ch]-mu)*(tsd/sd)*0.85+tmu
+    cl[...,ch]=cl[...,ch]*0.3+tgt*0.7
+cr=cv2.cvtColor(np.clip(cl,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR).astype(np.float32)
+# gentle softness like the miniature depth of field, grain, warm rim from the right
+cr=cv2.GaussianBlur(cr,(0,0),0.9)
+xx=np.linspace(0,1,W)[None,:,None];yy=np.linspace(0,1,H)[:,None,None]
+cr=cr*(1+0.22*np.clip((xx-0.55)/0.45,0,1)*np.array([0.35,0.7,1.0]))      # warm light from the right
+cr=cr*(1-0.40*np.clip((yy-0.70)/0.30,0,1))                              # base in shade
+cr=cr*(0.93+0.07*np.clip(1-yy,0,1))
+cr=np.clip(cr+np.random.RandomState(2).randn(H,W,1)*3.0,0,255)
 cx,base=362,648
 L=np.zeros((1280,720,3),np.float32);A=np.zeros((1280,720),np.float32)
 ox=cx-W//2;oy=base-H
@@ -50,6 +65,9 @@ for j in rng.choice(len(ys_),46,replace=False):
     y,x=ys_[j]+oy,xs_[j]+ox
     if y>base-20:continue
     PH.append((x,y,rng.rand()*6.28))
+SH=np.zeros((1280,720),np.float32)
+cv2.ellipse(SH,(cx,base+2),(int(W*0.50),22),0,0,360,1.0,-1)
+SH=cv2.GaussianBlur(SH,(0,0),14)
 # warm glow behind candle
 glow=cv2.GaussianBlur(A,(0,0),28)
 last=F[-1]
@@ -90,6 +108,8 @@ def comp(f,i):
     Ga=cv2.warpAffine(glow,Mi,(720,1280))[...,None]*al*0.35
     out=f.astype(np.float32)
     out=out+Ga*np.array([40,120,200],np.float32)*0.35   # warm bloom BGR
+    Sa=cv2.warpAffine(SH,Mi,(720,1280))[...,None]*al*0.55
+    out=out*(1-Sa)
     out=out*(1-Aa)+La*Aa
     dl=np.zeros((1280,720),np.float32)
     for (x,y,ph) in PH:

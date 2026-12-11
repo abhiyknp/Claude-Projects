@@ -1,5 +1,5 @@
 import numpy as np,wave
-SR=44100;D=12.83;n=int(SR*D);t=np.arange(n)/SR
+SR=44100;D=12.58;n=int(SR*D);t=np.arange(n)/SR
 rng=np.random.RandomState(3)
 def hz(m):return 440*2**((m-69)/12)
 def bell(f,dur,vel=1.0):
