@@ -17,6 +17,16 @@ def lab_match(f,tm,ts,strength):
         tgt=(l[...,ch]-m)*(ts[ch]/s)+tm[ch]
         l[...,ch]=l[...,ch]*(1-strength)+tgt*strength
     return cv2.cvtColor(np.clip(l,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
+def deflicker(Fr,name):
+    g=[cv2.cvtColor(cv2.resize(f,(360,640),interpolation=cv2.INTER_AREA),6).astype(np.float32) for f in Fr]
+    so=np.array([0]+[abs(g[i]-(g[i-1]+g[i+1])/2).mean() for i in range(1,len(Fr)-1)]+[0])
+    fixed=[]
+    for i in range(2,len(Fr)-2):
+        loc=np.median(so[max(1,i-5):i+6])
+        if so[i]>loc*1.035:
+            Fr[i]=morph(Fr[i-1],Fr[i+1],0.5);fixed.append(i)
+    print(name,'deflickered frames',fixed)
+    return Fr
 n3=len(C)
 for i in range(n3):
     u=i/(n3-1.0)
@@ -38,6 +48,7 @@ def join(X,Y,n,glow=0.0):
         if glow>0:m=m+np.exp(-((t-0.5)/0.25)**2)*glow*np.array([40,120,210],np.float32)
         out.append(np.clip(m,0,255).astype(np.uint8))
     return out+Y[n:]
+A=deflicker(deflicker(A,"clip1"),"clip1b");B=deflicker(B,'clip2');C=deflicker(C,'clip3')
 # ---- 3. clip 3: drop Flow's ghosted double-exposure (frames 47-57) and bridge with a morph + warm light ----
 C=C[:47]+C[58:]
 C=C[:40]+join(C[40:],[],0)[:0]+C[40:] if False else C
@@ -73,7 +84,6 @@ def grade(f):
     x=0.5+(x-0.5)*1.06                              # gentle contrast
     x=x*np.array([0.97,1.0,1.03],np.float32)        # warm
     x=x*vig[...,None]
-    x=x+rng.randn(H,W,1).astype(np.float32)*0.008   # shared grain ties the AI clips together
     return np.clip(x*255,0,255).astype(np.uint8)
 HOLD=30
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','24','-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',S+'prod.mp4'],stdin=subprocess.PIPE)
