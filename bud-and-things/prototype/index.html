@@ -1603,11 +1603,14 @@ const SPACES = [['bedroom', 'Bedroom'], ['living', 'Living room'], ['workspace',
 // the four shop categories on sale today; each is a slice of a product group (cat) by its type
 const SUBS = {
   glass: { label: 'Glass Candles', cat: 'candles', types: ['Glass candle', 'Murphy candle', 'Jar candle'], blurb: 'Hand-poured scented candles in glass, made in small batches.', noun: 'glass candles' },
-  tealight: { label: 'Tealight Candles', cat: 'candles', types: ['Tealight'], blurb: 'Small hand-poured tealights for diyas, holders and quiet corners.', noun: 'tealights' },
   moulded: { label: 'Moulded Candles', cat: 'candles', types: ['Moulded candle'], blurb: 'Hand-moulded candles in playful shapes: bubbles, blooms, sunflowers and ladoos.', noun: 'moulded candles' },
-  jesmonite: { label: 'Jesmonite Trays', cat: 'jesmonite', types: ['Tray', 'Dish', 'DIY paint kit'], blurb: 'Trays, dishes and a paint-your-own kit, hand-cast in Jesmonite. Each piece varies a little in tone and texture.', noun: 'trays, dishes and kits' }
+  tealight: { label: 'Tealight Candles', cat: 'candles', types: ['Tealight'], blurb: 'Small hand-poured tealights for diyas, holders and quiet corners.', noun: 'tealights' },
+  urli: { label: 'Urli Candles', cat: 'candles', types: ['Urli candle'], blurb: 'Hand-poured candles in the urli style, made in small batches.', noun: 'urli candles' },
+  jesmonite: { label: 'Handcast Trays', cat: 'jesmonite', types: ['Tray', 'Dish', 'DIY paint kit'], blurb: 'Trays, dishes and a paint-your-own kit, hand-cast. Each piece varies a little in tone and texture.', noun: 'trays, dishes and kits' }
 };
-const subOf = (p) => Object.keys(SUBS).find((k) => SUBS[k].cat === p.cat && SUBS[k].types.includes(p.type)) || (p.cat === 'candles' ? 'glass' : 'jesmonite');
+// the category of a piece is read from its type, ignoring capital letters and small spelling differences ("Tealight candle", "Murphy Candle", "Jesmonite tray"), so a piece never falls into the wrong filter
+const SUB_WORDS = { glass: /glass|murphy|jar/i, urli: /urli/i, tealight: /tealight/i, moulded: /moulded/i, jesmonite: /tray|dish|paint kit|jesmonite/i };
+const subOf = (p) => { const t = String(p.type || ''); return Object.keys(SUBS).find((k) => SUBS[k].cat === p.cat && SUB_WORDS[k].test(t)) || (p.cat === 'candles' ? 'glass' : 'jesmonite'); };
 const inSub = (p, k) => SUBS[k] && subOf(p) === k;
 const OCCASIONS = [['birthday', 'Birthday'], ['anniversary', 'Anniversary'], ['housewarming', 'Housewarming'], ['wedding', 'Wedding'], ['new-baby', 'New baby'], ['thank-you', 'Thank you'], ['festive', 'Festive'], ['milestone', 'A milestone'], ['self-care', 'Self-care'], ['just-because', 'Just because']];
 // the owner can rename, add or hide these choices in Owner view → Filters & quiz; products keep the short key they were tagged with
@@ -1700,7 +1703,7 @@ const TEXT = {
   'bar.offers': ['Use {welcomeCode} for {welcomeOff}% off your first order|Earn {rewardPct}% back in Bud Points on every order', 'Offers bar at the top of every page (separate offers with |)'],
   'home.newEyebrow': ['Just poured', 'Home: new arrivals small line'],
   'home.new': ['New arrivals', 'Home: new arrivals heading'],
-  'home.catsSub': ['Glass candles, tealights, moulded candles and Jesmonite trays, all made by hand in small batches.', 'Home: category text'],
+  'home.catsSub': ['Glass, moulded, tealight and urli candles, and handcast trays, all made by hand in small batches.', 'Home: category text'],
   'home.spotEyebrow': ['In the spotlight', 'Home: spotlight small line'],
   'home.journal': ['From the journal', 'Home: journal heading'],
   'home.journalSub': ['Care guides, gifting ideas and notes from the studio.', 'Home: journal text'],
@@ -1817,8 +1820,8 @@ const TEXT = {
   'home.newsText': ['Early access to every new batch, and {welcomeOff}% off your first order. One email a month; leave any time.', 'Newsletter: text'],
   'home.newsDone': ['You’re on the list. Your welcome code is {welcomeCode}: use it at checkout for {welcomeOff}% off.', 'Newsletter: thank-you message'],
   'shop.all': ['', 'Shop: all products line'],
-  'shop.candles': ['Glass candles, tealights and moulded candles. Poured in small batches.', 'Shop: candles line'],
-  'shop.jesmonite': ['Trays, ring dishes and sculptural forms cast in Jesmonite, a water-based composite. Each piece varies a little in tone and texture.', 'Shop: Jesmonite line'],
+  'shop.candles': ['Glass, moulded, tealight and urli candles. Poured in small batches.', 'Shop: candles line'],
+  'shop.jesmonite': ['Trays, ring dishes and sculptural forms, hand-cast. Each piece varies a little in tone and texture.', 'Shop: Handcast trays line'],
   'shop.noteCandle': ['Why the first burn matters|Let the first burn melt the wax right to the edges, about two hours. It helps the candle burn evenly every time after.', 'Shop: candle note card (title|text)'],
   'shop.noteJes': ['Why no two trays look quite the same|Jesmonite is mixed and poured in small batches, so swirls and speckles settle a little differently each time.', 'Shop: Jesmonite note card (title|text)'],
   'pdp.repour': ['Burned to the end? Send the jar back and we re-pour it for {repourPrice}.', 'Product: re-pour offer on candles'],
@@ -1923,7 +1926,7 @@ const TEXT = {
 TEXT['seo.title'] = ['BUD & THINGS by Ashi | Handmade Candles & Jesmonite Trays in India', 'Search & sharing: site title (home page, browser tab)'];
 TEXT['seo.suffix'] = [' · BUD & THINGS by Ashi', 'Search & sharing: added after every other page title'];
 TEXT['seo.desc'] = ['BUD & THINGS by Ashi: handmade glass candles, tealight candles, moulded candles and Jesmonite trays, made in small batches in India.', 'Search & sharing: site description'];
-const SEO_PAGES = [['shop', 'All products', 'Shop all candles and objects', 'Hand-made glass candles, tealights, moulded candles and Jesmonite trays.'], ['candles', 'Candles', 'Hand-poured candles', 'Hand-poured glass candles, tealights and moulded candles, made in small batches.'], ['glass', 'Glass Candles', 'Glass candles', 'Hand-poured scented candles in glass.'], ['tealight', 'Tealight Candles', 'Tealight candles', 'Small hand-poured tealights.'], ['moulded', 'Moulded Candles', 'Moulded candles', 'Hand-moulded candles in playful shapes.'], ['jesmonite', 'Jesmonite Trays', 'Jesmonite trays', 'Hand-cast Jesmonite trays, dishes and a paint-your-own kit.'], ['under-999', 'Gifts under ₹999', 'Gifts under ₹999', 'Small, thoughtful gifts under ₹999.'], ['feeling', 'Find your feeling', 'Find your feeling', 'Tell us the mood and we will find the scent.'], ['ritual', 'Build your ritual', 'Build your ritual', 'Pair a candle with an object for a small daily ritual.'], ['gifting', 'Gifting', 'Gifting', 'Gifts for every occasion, wrapped and ready to give.'], ['story', 'Our story', 'Our story', 'How a home studio became BUD & THINGS.'], ['why', 'Why from us', 'Why people buy from us', 'Hand-made pieces, free replacement if something arrives damaged, secure payments and gift-ready parcels.'], ['journal', 'Journal', 'Journal', 'Candle care, gifting guides and notes from the studio.'], ['faq', 'FAQ', 'Questions and answers', 'Answers about orders, shipping, candles and gifts.'], ['help', 'Help', 'Help and contact', 'Contact us, track an order, or ask about anything.'], ['bulk', 'Corporate and bulk gifts', 'Corporate and bulk gifts', 'Gifts in bulk for weddings, festivals and teams.'], ['share', 'Share with a friend', 'Share with a friend', 'Share BUD & THINGS and earn Bud Points.'], ['giftcard', 'Gift cards', 'Gift cards', 'Send a BUD & THINGS gift card.'], ['track', 'Track your order', 'Track your order', 'Follow your order with your order number and mobile number.'], ['privacy', 'Privacy policy', 'Privacy policy', ''], ['terms', 'Terms and conditions', 'Terms and conditions', ''], ['shipping', 'Shipping policy', 'Shipping and delivery', ''], ['refunds', 'Replacement policy', 'Cancellations and replacements', '']];
+const SEO_PAGES = [['shop', 'All products', 'Shop all candles and objects', 'Hand-made glass candles, tealights, moulded candles and Jesmonite trays.'], ['candles', 'Candles', 'Hand-poured candles', 'Hand-poured glass, moulded, tealight and urli candles, made in small batches.'], ['glass', 'Glass Candles', 'Glass candles', 'Hand-poured scented candles in glass.'], ['tealight', 'Tealight Candles', 'Tealight candles', 'Small hand-poured tealights.'], ['moulded', 'Moulded Candles', 'Moulded candles', 'Hand-moulded candles in playful shapes.'], ['urli', 'Urli Candles', 'Urli candles', 'Hand-poured candles in the urli style.'], ['jesmonite', 'Handcast Trays', 'Handcast trays', 'Hand-cast trays, dishes and a paint-your-own kit.'], ['under-999', 'Gifts under ₹999', 'Gifts under ₹999', 'Small, thoughtful gifts under ₹999.'], ['feeling', 'Find your feeling', 'Find your feeling', 'Tell us the mood and we will find the scent.'], ['ritual', 'Build your ritual', 'Build your ritual', 'Pair a candle with an object for a small daily ritual.'], ['gifting', 'Gifting', 'Gifting', 'Gifts for every occasion, wrapped and ready to give.'], ['story', 'Our story', 'Our story', 'How a home studio became BUD & THINGS.'], ['why', 'Why from us', 'Why people buy from us', 'Hand-made pieces, free replacement if something arrives damaged, secure payments and gift-ready parcels.'], ['journal', 'Journal', 'Journal', 'Candle care, gifting guides and notes from the studio.'], ['faq', 'FAQ', 'Questions and answers', 'Answers about orders, shipping, candles and gifts.'], ['help', 'Help', 'Help and contact', 'Contact us, track an order, or ask about anything.'], ['bulk', 'Corporate and bulk gifts', 'Corporate and bulk gifts', 'Gifts in bulk for weddings, festivals and teams.'], ['share', 'Share with a friend', 'Share with a friend', 'Share BUD & THINGS and earn Bud Points.'], ['giftcard', 'Gift cards', 'Gift cards', 'Send a BUD & THINGS gift card.'], ['track', 'Track your order', 'Track your order', 'Follow your order with your order number and mobile number.'], ['privacy', 'Privacy policy', 'Privacy policy', ''], ['terms', 'Terms and conditions', 'Terms and conditions', ''], ['shipping', 'Shipping policy', 'Shipping and delivery', ''], ['refunds', 'Replacement policy', 'Cancellations and replacements', '']];
 SEO_PAGES.forEach(([r, label, t, d]) => { TEXT['seo.t.' + r] = [t, 'Search & sharing: ' + label + ' page title']; TEXT['seo.d.' + r] = [d, 'Search & sharing: ' + label + ' page description (empty: the site description)']; });
 const TEXT_GROUPS = [['seo.', 'Search & sharing (SEO)'], ['bar.', 'Offers bar'], ['promo.', 'Offer banners'], ['why.', 'Why people buy from us'], ['acct.', 'Sign in'], ['track.', 'Track your order'], ['legal.', 'Policies'], ['soon.', 'Coming soon page'],['home.', 'Home page'], ['ghome.', 'Gift shop home page'], ['shop.', 'Shop'], ['pdp.', 'Product pages'], ['cart.', 'Cart'], ['co.', 'Checkout'], ['gift.', 'Gifting'], ['story.', 'Our Story'], ['help.', 'Help'], ['faq.', 'FAQ'], ['share.', 'Share with a friend'], ['gc.', 'Gift cards'], ['rem.', 'Gift reminders'], ['bulk.', 'Corporate & bulk gifts'], ['foot.', 'Footer']];
 // settings: money in ₹, lists of product ids separated by commas
@@ -2029,7 +2032,7 @@ const gated = () => BTDB.on && !!SET.comingSoon && route() !== 'admin' && !/^(bi
 const pvCode = () => { try { return localStorage.getItem('bt-preview-code') || ''; } catch (e) { return ''; } };
 const previewLink = () => location.origin + location.pathname + '?preview=' + encodeURIComponent(pvCode());
 // Coming soon for single sections: pages the owner marks in Settings show a small Coming soon page instead
-const SOON_OPTS = [['shop', 'Shop (all products)'], ['glass', 'Glass Candles'], ['tealight', 'Tealight Candles'], ['moulded', 'Moulded Candles'], ['jesmonite', 'Jesmonite Trays'], ['feeling', 'Find Your Feeling'], ['ritual', 'Build Your Ritual'], ['gifting', 'Gifting'], ['bulk', 'Corporate and bulk gifts'], ['giftcard', 'Gift cards'], ['journal', 'Journal'], ['share', 'Share with a friend'], ['story', 'Our Story'], ['why', 'Why buy from us']];
+const SOON_OPTS = [['shop', 'Shop (all products)'], ['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles'], ['jesmonite', 'Handcast Trays'], ['feeling', 'Find Your Feeling'], ['ritual', 'Build Your Ritual'], ['gifting', 'Gifting'], ['bulk', 'Corporate and bulk gifts'], ['giftcard', 'Gift cards'], ['journal', 'Journal'], ['share', 'Share with a friend'], ['story', 'Our Story'], ['why', 'Why buy from us']];
 // New sections the owner adds later (a new kind of product): a name, one line, and open or still Coming soon
 const newSections = () => (Array.isArray(SET.newSections) ? SET.newSections : []).filter((x) => x && x.id && x.name);
 const secSlug = (t) => String(t).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
@@ -2230,7 +2233,7 @@ async function ovSave(value) {
   await admDo(async () => { if (value === o.def) { if (o.k in TXT) await dbDel('site_text', 'key', o.k); } else await dbPut('site_text', { key: o.k, value }); UI.ov = null; render(); }, 'Saved. It shows on the site now.');
 }
 // every page's words, found by drawing each page once out of sight, so the Owner view list is complete
-const OV_ROUTES = ['home', 'shop', 'candles', 'glass', 'tealight', 'moulded', 'jesmonite', 'under-999', 'feeling', 'ritual', 'saved', 'cart', 'gifting', 'story', 'why', 'faq', 'help', 'bulk', 'share', 'giftcard', 'journal', 'track', 'privacy', 'terms', 'shipping', 'refunds'];
+const OV_ROUTES = ['home', 'shop', 'candles', 'glass', 'moulded', 'tealight', 'urli', 'jesmonite', 'under-999', 'feeling', 'ritual', 'saved', 'cart', 'gifting', 'story', 'why', 'faq', 'help', 'bulk', 'share', 'giftcard', 'journal', 'track', 'privacy', 'terms', 'shipping', 'refunds'];
 function ovScanAll() {
   const box = document.createElement('div');
   OV_ROUTES.concat(P[0] ? ['p-' + P[0].id] : []).forEach((r) => { try { box.innerHTML = viewFor(r, false); applyText(box, r); } catch (e) { /* a page that needs the browser state is skipped */ } });
@@ -2287,7 +2290,7 @@ function phSheet() {
     <div class="ov-actions"><button class="btn" type="button" data-act="ph-save">Save photo</button><button class="btn ghost" type="button" data-act="ph-close">Cancel</button></div></div>`;
 }
 // ---------- live preview: the site beside the editor, as a phone or a laptop ----------
-const PV_PAGES = [['home', 'Home'], ['shop', 'Shop'], ['glass', 'Glass Candles'], ['tealight', 'Tealight Candles'], ['moulded', 'Moulded Candles'], ['jesmonite', 'Jesmonite Trays'], ['gifting', 'Gifting'], ['story', 'Our Story'], ['journal', 'Journal'], ['faq', 'FAQ'], ['cart', 'Cart']];
+const PV_PAGES = [['home', 'Home'], ['shop', 'Shop'], ['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles'], ['jesmonite', 'Handcast Trays'], ['gifting', 'Gifting'], ['story', 'Our Story'], ['journal', 'Journal'], ['faq', 'FAQ'], ['cart', 'Cart']];
 function pvRender(r) {
   const A = UI.adm; let box = document.getElementById('pv-panel');
   const on = r === 'admin' && A && A.pv;
@@ -2444,8 +2447,8 @@ window.addEventListener('hashchange', () => { UI.menu = false; DB.stale = false;
 // menus and the FAQ: the owner edits these lists in Owner view (Menus & FAQ); the lists below are what shows until then
 const LIST_DEFAULTS = {
   navList: [['shop', 'Shop'], ['gifting', 'Gifting'], ['story', 'Our Story'], ['help', 'Help']],
-  menuList: [['glass', 'Glass Candles'], ['tealight', 'Tealight Candles'], ['moulded', 'Moulded Candles'], ['jesmonite', 'Jesmonite Trays'], ['shop', 'All products'], ['gifting', 'Gifting'], ['story', 'Our Story'], ['journal', 'Journal'], ['track', 'Track your order'], ['help', 'Help & contact']],
-  footList: [['Shop', [['glass', 'Glass Candles'], ['tealight', 'Tealight Candles'], ['moulded', 'Moulded Candles'], ['jesmonite', 'Jesmonite Trays'], ['shop', 'All products'], ['bulk', 'Corporate & bulk gifts'], ['giftcard', 'Gift cards'], ['share', 'Share with a friend']]],
+  menuList: [['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles'], ['jesmonite', 'Handcast Trays'], ['shop', 'All products'], ['gifting', 'Gifting'], ['story', 'Our Story'], ['journal', 'Journal'], ['track', 'Track your order'], ['help', 'Help & contact']],
+  footList: [['Shop', [['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles'], ['jesmonite', 'Handcast Trays'], ['shop', 'All products'], ['bulk', 'Corporate & bulk gifts'], ['giftcard', 'Gift cards'], ['share', 'Share with a friend']]],
     ['Help', [['help', 'Contact us'], ['track', 'Track your order'], ['shipping', 'Shipping & delivery'], ['refunds', 'Cancellations & replacements'], ['faq', 'FAQ'], ['journal-first-burn', 'Product care']]],
     ['About', [['story', 'Our Story'], ['why', 'Why buy from us'], ['journal', 'Journal'], ['account', 'Your account']]],
     ['Policies', [['privacy', 'Privacy policy'], ['terms', 'Terms & conditions']]]]
@@ -2473,7 +2476,7 @@ const mdText = (t) => esc(t).replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\
 // ---------- menus: a panel under each main menu word on desktop, a full-screen menu on phones ----------
 // Built from the same structure as the footer (Shop, Help, About), so a customer finds things in the same places.
 const MEGA = {
-  shop: { cols: [['Candles', [['glass', 'Glass Candles'], ['tealight', 'Tealight Candles'], ['moulded', 'Moulded Candles']]], ['Objects', [['jesmonite', 'Jesmonite Trays']]], ['Find your piece', [['shop', 'All products'], ['feeling', 'Find Your Feeling'], ['under-999', 'Gifts under ₹999'], ['saved', 'Your saved pieces']]]], feat: ['glass', 'jar', 'Hand-poured', 'Glass candles'] },
+  shop: { cols: [['Candles', [['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles']]], ['Objects', [['jesmonite', 'Handcast Trays']]], ['Find your piece', [['shop', 'All products'], ['feeling', 'Find Your Feeling'], ['under-999', 'Gifts under ₹999'], ['saved', 'Your saved pieces']]]], feat: ['glass', 'jar', 'Hand-poured', 'Glass candles'] },
   gifting: { cols: [['Give something', [['gifting', 'Gift ideas'], ['ritual', 'Build a ritual'], ['giftcard', 'Gift cards']]], ['For many', [['bulk', 'Corporate & bulk gifts'], ['share', 'Share with a friend']]]], feat: ['gifting', 'box', 'Wrapped by hand', 'Ready to give'] },
   story: { cols: [['About us', [['story', 'Our Story'], ['why', 'Why buy from us'], ['journal', 'Journal']]], ['Look after it', [['journal-first-burn', 'Product care'], ['faq', 'FAQ']]]], feat: ['story', 'logoPhoto', 'Made in small batches', 'Read our story'] },
   help: { cols: [['Your order', [['track', 'Track your order'], ['shipping', 'Shipping & delivery'], ['refunds', 'Cancellations & replacements']]], ['Talk to us', [['help', 'Contact us'], ['faq', 'FAQ'], ['account', 'Your account']]]], feat: null },
@@ -2798,7 +2801,7 @@ function viewProduct(id) {
   const care = p.care.map((c) => `<li>${esc(c)}</li>`).join('') + (p.burnTime && (p.cat === 'candles' || p.cat === 'gifts' && /candle/i.test(p.material)) ? `<li>${esc('Burn time: ' + p.burnTime + '.')}</li>` : '');
   return `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" style="padding-block:24px"><a href="#shop">Shop</a> / <a href="#${subOf(p)}">${SUBS[subOf(p)].label}</a> / ${esc(p.name)}</nav>
   <div class="pdp"><div class="pdp-gallery"><div class="gal-main">${main}
-      ${isDiy(p) ? '' : `<button class="room-try" type="button" data-act="room-open" data-id="${id}">${hl('home', 18)}${T('pdp.room')}</button>`}</div>
+      ${isDiy(p) || !ROOM_VIEW_ON ? '' : `<button class="room-try" type="button" data-act="room-open" data-id="${id}">${hl('home', 18)}${T('pdp.room')}</button>`}</div>
     <div class="thumbs" role="group" aria-label="Images">${gal.map((x, i) => `<button type="button" data-act="pdp-img" data-id="${id}" data-i="${i}" aria-pressed="${i === gi}" aria-label="${esc(x.label)}">${thumb(x)}</button>`).join('')}</div>
     </div>
   <div class="pdp-info"><span class="eyebrow">${p.cat === 'candles' ? SUBS[subOf(p)].label.replace(/s$/, '') : 'Jesmonite'} · ${p.notes && p.notes.length ? esc(p.notes.join(', ')) : esc(p.type)}</span>
@@ -5085,6 +5088,7 @@ function viewNotFound(kind) {
 }
 
 // ---------- render ----------
+const ROOM_VIEW_ON = false; // switched off for now (the 3D room does not look realistic yet). Set to true to bring the "See it in your room" button back on product pages.
 // ---------- see it in your room: the piece on the visitor's own photo. The photo stays in the browser; nothing is uploaded ----------
 // Two ways: our sample room in 3D (room3d.js: the real 3D piece, lit by window light or a lamp, with real shadows), or the
 // visitor's own photo, where a 3D render of the piece is placed with a contact shadow and its light matched to the photo.
