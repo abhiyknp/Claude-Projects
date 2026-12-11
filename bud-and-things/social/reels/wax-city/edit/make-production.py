@@ -20,22 +20,25 @@ def lab_match(f,tm,ts,strength):
 def _sharp(g):return float(cv2.Laplacian(g,cv2.CV_32F).var())
 def deflicker(Fr,name):
     """Flow's generator makes every 4th frame sharper (and a touch darker): a 6 Hz shimmer.
-    Each such frame is softened to the sharpness, and set to the brightness, of its two neighbours."""
+    Every frame is softened down to the sharpness level of its quietest neighbours (25th percentile, +-3 frames)."""
     gs=[cv2.cvtColor(f,6).astype(np.float32) for f in Fr]
     sh=np.array([_sharp(g) for g in gs]);lm=np.array([g.mean() for g in gs])
-    n=len(Fr);out=list(Fr);nb=0
-    for i in range(1,n-1):
-        nbr=(sh[i-1]+sh[i+1])/2
-        if sh[i]>nbr*1.025 and sh[i]>sh[i-1] and sh[i]>sh[i+1]:
-            l,h=0.1,2.5
+    n=len(Fr);out=[];nb=0
+    for i in range(n):
+        lo,hi=max(0,i-3),min(n,i+4)
+        tgt=np.percentile(sh[lo:hi],25)
+        f=Fr[i]
+        if sh[i]>tgt:
+            l,h=0.05,3.0
             for _ in range(11):
                 m=(l+h)/2
-                if _sharp(cv2.GaussianBlur(gs[i],(0,0),m))>nbr:l=m
+                if _sharp(cv2.GaussianBlur(gs[i],(0,0),m))>tgt:l=m
                 else:h=m
-            f=cv2.GaussianBlur(Fr[i],(0,0),(l+h)/2)
-            gain=((lm[i-1]+lm[i+1])/2)/max(lm[i],1.0)
-            out[i]=np.clip(f.astype(np.float32)*gain,0,255).astype(np.uint8);nb+=1
-    print(name,'pulse frames softened',nb,'of',n)
+            f=cv2.GaussianBlur(Fr[i],(0,0),(l+h)/2);nb+=1
+        gain=np.median(lm[lo:hi])/max(lm[i],1.0)
+        if abs(gain-1)>0.0005:f=np.clip(f.astype(np.float32)*gain,0,255).astype(np.uint8)
+        out.append(f)
+    print(name,'softened',nb,'of',n)
     return out
 n3=len(C)
 for i in range(n3):
@@ -58,7 +61,7 @@ def join(X,Y,n,glow=0.0):
         if glow>0:m=m+np.exp(-((t-0.5)/0.25)**2)*glow*np.array([40,120,210],np.float32)
         out.append(np.clip(m,0,255).astype(np.uint8))
     return out+Y[n:]
-A=deflicker(A,"clip1");B=deflicker(B,'clip2');C=deflicker(C,'clip3')
+A=deflicker(A,'clip1');B=deflicker(B,'clip2');C=deflicker(C,'clip3')
 # ---- 3. clip 3: drop Flow's ghosted double-exposure (frames 47-57) and bridge with a morph + warm light ----
 C=C[:47]+C[58:]
 C=C[:40]+join(C[40:],[],0)[:0]+C[40:] if False else C
@@ -96,7 +99,7 @@ def grade(f):
     x=x*vig[...,None]
     return np.clip(x*255,0,255).astype(np.uint8)
 HOLD=30
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','24','-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',S+'prod.mp4'],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','24','-i','-','-c:v','libx264','-qp','8','-bf','0','-pix_fmt','yuv420p',S+'prod.mp4'],stdin=subprocess.PIPE)
 for f in V:p.stdin.write(grade(f).tobytes())
 last=grade(V[-1])
 for h in range(HOLD):
