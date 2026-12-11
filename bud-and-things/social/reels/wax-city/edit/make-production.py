@@ -17,16 +17,26 @@ def lab_match(f,tm,ts,strength):
         tgt=(l[...,ch]-m)*(ts[ch]/s)+tm[ch]
         l[...,ch]=l[...,ch]*(1-strength)+tgt*strength
     return cv2.cvtColor(np.clip(l,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
+def _sharp(g):return float(cv2.Laplacian(g,cv2.CV_32F).var())
 def deflicker(Fr,name):
-    g=[cv2.cvtColor(cv2.resize(f,(360,640),interpolation=cv2.INTER_AREA),6).astype(np.float32) for f in Fr]
-    so=np.array([0]+[abs(g[i]-(g[i-1]+g[i+1])/2).mean() for i in range(1,len(Fr)-1)]+[0])
-    fixed=[]
-    for i in range(2,len(Fr)-2):
-        loc=np.median(so[max(1,i-5):i+6])
-        if so[i]>loc*1.035:
-            Fr[i]=morph(Fr[i-1],Fr[i+1],0.5);fixed.append(i)
-    print(name,'deflickered frames',fixed)
-    return Fr
+    """Flow's generator makes every 4th frame sharper (and a touch darker): a 6 Hz shimmer.
+    Each such frame is softened to the sharpness, and set to the brightness, of its two neighbours."""
+    gs=[cv2.cvtColor(f,6).astype(np.float32) for f in Fr]
+    sh=np.array([_sharp(g) for g in gs]);lm=np.array([g.mean() for g in gs])
+    n=len(Fr);out=list(Fr);nb=0
+    for i in range(1,n-1):
+        nbr=(sh[i-1]+sh[i+1])/2
+        if sh[i]>nbr*1.025 and sh[i]>sh[i-1] and sh[i]>sh[i+1]:
+            l,h=0.1,2.5
+            for _ in range(11):
+                m=(l+h)/2
+                if _sharp(cv2.GaussianBlur(gs[i],(0,0),m))>nbr:l=m
+                else:h=m
+            f=cv2.GaussianBlur(Fr[i],(0,0),(l+h)/2)
+            gain=((lm[i-1]+lm[i+1])/2)/max(lm[i],1.0)
+            out[i]=np.clip(f.astype(np.float32)*gain,0,255).astype(np.uint8);nb+=1
+    print(name,'pulse frames softened',nb,'of',n)
+    return out
 n3=len(C)
 for i in range(n3):
     u=i/(n3-1.0)
@@ -48,7 +58,7 @@ def join(X,Y,n,glow=0.0):
         if glow>0:m=m+np.exp(-((t-0.5)/0.25)**2)*glow*np.array([40,120,210],np.float32)
         out.append(np.clip(m,0,255).astype(np.uint8))
     return out+Y[n:]
-A=deflicker(deflicker(A,"clip1"),"clip1b");B=deflicker(B,'clip2');C=deflicker(C,'clip3')
+A=deflicker(A,"clip1");B=deflicker(B,'clip2');C=deflicker(C,'clip3')
 # ---- 3. clip 3: drop Flow's ghosted double-exposure (frames 47-57) and bridge with a morph + warm light ----
 C=C[:47]+C[58:]
 C=C[:40]+join(C[40:],[],0)[:0]+C[40:] if False else C
