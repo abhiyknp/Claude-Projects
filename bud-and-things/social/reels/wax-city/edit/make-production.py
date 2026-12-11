@@ -1,0 +1,79 @@
+import cv2,numpy as np,subprocess
+S='/tmp/claude-0/s/498091627373/scratchpad/'
+def rd(p):
+    c=cv2.VideoCapture(p);F=[]
+    while 1:
+        r,f=c.read()
+        if not r:break
+        F.append(f)
+    return F
+A=rd('clips/clip1b-take1.mp4');B=rd('clips/clip2b-take-a.mp4');C=rd('clips/clip3b-take2.mp4')
+H,W=1280,720
+# ---- 1. lighting/colour match for clip 3 (it brightens and oversaturates in its 2nd half) ----
+def lab_match(f,tm,ts,strength):
+    l=cv2.cvtColor(f,cv2.COLOR_BGR2LAB).astype(np.float32)
+    for ch in range(3):
+        m,s=l[...,ch].mean(),l[...,ch].std()+1e-3
+        tgt=(l[...,ch]-m)*(ts[ch]/s)+tm[ch]
+        l[...,ch]=l[...,ch]*(1-strength)+tgt*strength
+    return cv2.cvtColor(np.clip(l,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
+n3=len(C)
+for i in range(n3):
+    u=i/(n3-1.0)
+    Lm=80+9*u                       # gentle, intentional brighten into the reveal (was 112)
+    C[i]=lab_match(C[i],(Lm,137.5+1.5*u,145.5+2.5*u),(53+4*u,6.9+0.8*u,13+1.5*u),0.85)
+# ---- 2. flow tools ----
+dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+gx,gy=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
+def wp(img,fl,s):return cv2.remap(img,gx+fl[...,0]*s,gy+fl[...,1]*s,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+def morph(a,b,t):
+    ga=cv2.cvtColor(a,6);gb=cv2.cvtColor(b,6)
+    f=dis.calc(ga,gb,None);fb=dis.calc(gb,ga,None)
+    return cv2.addWeighted(wp(a,fb,t),1-t,wp(b,f,1-t),t,0)
+def join(X,Y,n,glow=0.0):
+    out=X[:-n]
+    for k in range(n):
+        t=(k+1)/(n+1);t=t*t*(3-2*t)
+        m=morph(X[-n+k],Y[k],t).astype(np.float32)
+        if glow>0:m=m+np.exp(-((t-0.5)/0.25)**2)*glow*np.array([40,120,210],np.float32)
+        out.append(np.clip(m,0,255).astype(np.uint8))
+    return out+Y[n:]
+# ---- 3. clip 3: drop Flow's ghosted double-exposure (frames 47-57) and bridge with a morph + warm light ----
+C=C[:47]+C[58:]
+C=C[:40]+join(C[40:],[],0)[:0]+C[40:] if False else C
+# bridge 46 -> (old 58) : use join over a 12 frame window around the cut
+def bridge(Cl,cut,n):
+    pre=Cl[:cut-n];a=Cl[cut-n:cut];b=Cl[cut:cut+n]
+    mid=[]
+    for k in range(n):
+        t=(k+1)/(n+1);t=t*t*(3-2*t)
+        m=morph(a[k],b[k],t).astype(np.float32)
+        m=m+np.exp(-((t-0.5)/0.28)**2)*0.20*np.array([40,120,210],np.float32)
+        mid.append(np.clip(m,0,255).astype(np.uint8))
+    return pre+mid+Cl[cut+n:]
+C=bridge(C,47,9)
+# ---- 4. joins ----
+V=join(A,B,8)
+V=join(V,C,8)
+N=len(V);print('frames',N)
+# ---- 5. global grade for one consistent look ----
+yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+vig=1-0.16*np.clip((((xx-360)/430)**2+((yy-640)/760)**2),0,1.2)
+rng=np.random.RandomState(1)
+def grade(f):
+    x=f.astype(np.float32)/255
+    x=x**0.97                                      # tiny lift
+    x=0.5+(x-0.5)*1.06                              # gentle contrast
+    x=x*np.array([0.97,1.0,1.03],np.float32)        # warm
+    x=x*vig[...,None]
+    x=x+rng.randn(H,W,1).astype(np.float32)*0.008   # shared grain ties the AI clips together
+    return np.clip(x*255,0,255).astype(np.uint8)
+HOLD=30
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','24','-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',S+'prod.mp4'],stdin=subprocess.PIPE)
+for f in V:p.stdin.write(grade(f).tobytes())
+last=grade(V[-1])
+for h in range(HOLD):
+    z=1+0.03*(h/(HOLD-1.0))**0.7
+    M=np.float32([[z,0,(1-z)*360],[0,z,(1-z)*640]])
+    p.stdin.write(cv2.warpAffine(last,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).tobytes())
+p.stdin.close();p.wait();print('done',N+HOLD)
