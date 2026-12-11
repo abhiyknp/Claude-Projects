@@ -48,7 +48,7 @@ def bridge(Cl,cut,n):
     for k in range(n):
         t=(k+1)/(n+1);t=t*t*(3-2*t)
         m=morph(a[k],b[k],t).astype(np.float32)
-        m=m+np.exp(-((t-0.5)/0.28)**2)*0.20*np.array([40,120,210],np.float32)
+        pass
         mid.append(np.clip(m,0,255).astype(np.uint8))
     return pre+mid+Cl[cut+n:]
 C=bridge(C,47,9)
