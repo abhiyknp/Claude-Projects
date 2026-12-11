@@ -34,7 +34,7 @@ def join(X,Y,n,glow=0.0):
     out=X[:-n]
     for k in range(n):
         t=(k+1)/(n+1);t=t*t*(3-2*t)
-        m=morph(X[-n+k],Y[k],t).astype(np.float32)
+        m=cv2.addWeighted(X[-n+k],1-t,Y[k],t,0).astype(np.float32)
         if glow>0:m=m+np.exp(-((t-0.5)/0.25)**2)*glow*np.array([40,120,210],np.float32)
         out.append(np.clip(m,0,255).astype(np.uint8))
     return out+Y[n:]
@@ -42,19 +42,26 @@ def join(X,Y,n,glow=0.0):
 C=C[:47]+C[58:]
 C=C[:40]+join(C[40:],[],0)[:0]+C[40:] if False else C
 # bridge 46 -> (old 58) : use join over a 12 frame window around the cut
+def hblur(img,L):
+    if L<2:return img
+    k=np.zeros((1,L),np.float32);k[0,:]=1.0/L
+    return cv2.filter2D(img,-1,k,borderType=cv2.BORDER_REFLECT)
 def bridge(Cl,cut,n):
     pre=Cl[:cut-n];a=Cl[cut-n:cut];b=Cl[cut:cut+n]
     mid=[]
     for k in range(n):
         t=(k+1)/(n+1);t=t*t*(3-2*t)
-        m=morph(a[k],b[k],t).astype(np.float32)
-        pass
-        mid.append(np.clip(m,0,255).astype(np.uint8))
+        amt=int(64*np.sin(np.pi*t)**1.2)           # camera whip: blur peaks mid-turn, hides the redraw
+        sh=int(34*np.sin(np.pi*t)*(1 if t<0.5 else -1))   # tiny sideways slide along the whip
+        fa=hblur(a[k],amt);fb=hblur(b[k],amt)
+        M=np.float32([[1,0,-sh],[0,1,0]])
+        fa=cv2.warpAffine(fa,M,(W,H),borderMode=cv2.BORDER_REFLECT);fb=cv2.warpAffine(fb,M,(W,H),borderMode=cv2.BORDER_REFLECT)
+        mid.append(cv2.addWeighted(fa,1-t,fb,t,0))
     return pre+mid+Cl[cut+n:]
-C=bridge(C,47,9)
+C=bridge(C,47,10)
 # ---- 4. joins ----
-V=join(A,B,8)
-V=join(V,C,8)
+V=join(A,B,6)
+V=join(V,C,6)
 N=len(V);print('frames',N)
 # ---- 5. global grade for one consistent look ----
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
