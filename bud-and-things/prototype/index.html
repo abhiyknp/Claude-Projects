@@ -1607,7 +1607,9 @@ const SUBS = {
   moulded: { label: 'Moulded Candles', cat: 'candles', types: ['Moulded candle'], blurb: 'Hand-moulded candles in playful shapes: bubbles, blooms, sunflowers and ladoos.', noun: 'moulded candles' },
   jesmonite: { label: 'Jesmonite Trays', cat: 'jesmonite', types: ['Tray', 'Dish', 'DIY paint kit'], blurb: 'Trays, dishes and a paint-your-own kit, hand-cast in Jesmonite. Each piece varies a little in tone and texture.', noun: 'trays, dishes and kits' }
 };
-const subOf = (p) => Object.keys(SUBS).find((k) => SUBS[k].cat === p.cat && SUBS[k].types.includes(p.type)) || (p.cat === 'candles' ? 'glass' : 'jesmonite');
+// the category of a piece is read from its type, ignoring capital letters and small spelling differences ("Tealight candle", "Murphy Candle", "Jesmonite tray"), so a piece never falls into the wrong filter
+const SUB_WORDS = { glass: /glass|murphy|jar|urli/i, tealight: /tealight/i, moulded: /moulded/i, jesmonite: /tray|dish|paint kit|jesmonite/i };
+const subOf = (p) => { const t = String(p.type || ''); return Object.keys(SUBS).find((k) => SUBS[k].cat === p.cat && SUB_WORDS[k].test(t)) || (p.cat === 'candles' ? 'glass' : 'jesmonite'); };
 const inSub = (p, k) => SUBS[k] && subOf(p) === k;
 const OCCASIONS = [['birthday', 'Birthday'], ['anniversary', 'Anniversary'], ['housewarming', 'Housewarming'], ['wedding', 'Wedding'], ['new-baby', 'New baby'], ['thank-you', 'Thank you'], ['festive', 'Festive'], ['milestone', 'A milestone'], ['self-care', 'Self-care'], ['just-because', 'Just because']];
 // the owner can rename, add or hide these choices in Owner view → Filters & quiz; products keep the short key they were tagged with
@@ -2798,7 +2800,7 @@ function viewProduct(id) {
   const care = p.care.map((c) => `<li>${esc(c)}</li>`).join('') + (p.burnTime && (p.cat === 'candles' || p.cat === 'gifts' && /candle/i.test(p.material)) ? `<li>${esc('Burn time: ' + p.burnTime + '.')}</li>` : '');
   return `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" style="padding-block:24px"><a href="#shop">Shop</a> / <a href="#${subOf(p)}">${SUBS[subOf(p)].label}</a> / ${esc(p.name)}</nav>
   <div class="pdp"><div class="pdp-gallery"><div class="gal-main">${main}
-      ${isDiy(p) ? '' : `<button class="room-try" type="button" data-act="room-open" data-id="${id}">${hl('home', 18)}${T('pdp.room')}</button>`}</div>
+      ${isDiy(p) || !ROOM_VIEW_ON ? '' : `<button class="room-try" type="button" data-act="room-open" data-id="${id}">${hl('home', 18)}${T('pdp.room')}</button>`}</div>
     <div class="thumbs" role="group" aria-label="Images">${gal.map((x, i) => `<button type="button" data-act="pdp-img" data-id="${id}" data-i="${i}" aria-pressed="${i === gi}" aria-label="${esc(x.label)}">${thumb(x)}</button>`).join('')}</div>
     </div>
   <div class="pdp-info"><span class="eyebrow">${p.cat === 'candles' ? SUBS[subOf(p)].label.replace(/s$/, '') : 'Jesmonite'} · ${p.notes && p.notes.length ? esc(p.notes.join(', ')) : esc(p.type)}</span>
@@ -5085,6 +5087,7 @@ function viewNotFound(kind) {
 }
 
 // ---------- render ----------
+const ROOM_VIEW_ON = false; // switched off for now (the 3D room does not look realistic yet). Set to true to bring the "See it in your room" button back on product pages.
 // ---------- see it in your room: the piece on the visitor's own photo. The photo stays in the browser; nothing is uploaded ----------
 // Two ways: our sample room in 3D (room3d.js: the real 3D piece, lit by window light or a lamp, with real shadows), or the
 // visitor's own photo, where a 3D render of the piece is placed with a contact shadow and its light matched to the photo.
