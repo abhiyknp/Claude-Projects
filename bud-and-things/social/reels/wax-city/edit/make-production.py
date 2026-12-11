@@ -40,6 +40,7 @@ def deflicker(Fr,name):
         out.append(f)
     print(name,'softened',nb,'of',n)
     return out
+A=deflicker(A,'clip1');B=deflicker(B,'clip2');C=deflicker(C,'clip3')
 n3=len(C)
 for i in range(n3):
     u=i/(n3-1.0)
@@ -53,15 +54,30 @@ def morph(a,b,t):
     ga=cv2.cvtColor(a,6);gb=cv2.cvtColor(b,6)
     f=dis.calc(ga,gb,None);fb=dis.calc(gb,ga,None)
     return cv2.addWeighted(wp(a,fb,t),1-t,wp(b,f,1-t),t,0)
+def align_to(ref,img):
+    """ECC affine: warp img onto ref (returns warp matrix, score)."""
+    g1=cv2.cvtColor(cv2.resize(ref,(180,320),interpolation=cv2.INTER_AREA),6).astype(np.float32)/255
+    g2=cv2.cvtColor(cv2.resize(img,(180,320),interpolation=cv2.INTER_AREA),6).astype(np.float32)/255
+    M=np.eye(2,3,dtype=np.float32)
+    try:
+        cc,M=cv2.findTransformECC(g1,g2,M,cv2.MOTION_AFFINE,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,80,1e-6),None,5)
+    except cv2.error:
+        return np.eye(2,3,dtype=np.float32),0.0
+    M=M.copy();M[:,2]*=4.0       # back to full resolution
+    return M,cc
 def join(X,Y,n,glow=0.0):
+    M,cc=align_to(X[-1],Y[0]);print('join align score',round(float(cc),3),'warp',np.round(M,3).tolist())
+    ok=cc>0.80
     out=X[:-n]
     for k in range(n):
         t=(k+1)/(n+1);t=t*t*(3-2*t)
-        m=cv2.addWeighted(X[-n+k],1-t,Y[k],t,0).astype(np.float32)
-        if glow>0:m=m+np.exp(-((t-0.5)/0.25)**2)*glow*np.array([40,120,210],np.float32)
-        out.append(np.clip(m,0,255).astype(np.uint8))
+        y=Y[k]
+        if ok:
+            w=(1-(k+1)/(n+1.0))               # full alignment at the start, fading to none by the end
+            Mk=np.eye(2,3,dtype=np.float32)*(1-w)+M*w
+            y=cv2.warpAffine(y,Mk,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+        out.append(cv2.addWeighted(X[-n+k],1-t,y,t,0))
     return out+Y[n:]
-A=deflicker(A,'clip1');B=deflicker(B,'clip2');C=deflicker(C,'clip3')
 # ---- 3. clip 3: drop Flow's ghosted double-exposure (frames 47-57) and bridge with a morph + warm light ----
 C=C[:47]+C[58:]
 C=C[:40]+join(C[40:],[],0)[:0]+C[40:] if False else C
@@ -102,8 +118,8 @@ HOLD=30
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','24','-i','-','-c:v','libx264','-qp','8','-bf','0','-pix_fmt','yuv420p',S+'prod.mp4'],stdin=subprocess.PIPE)
 for f in V:p.stdin.write(grade(f).tobytes())
 last=grade(V[-1])
-for h in range(HOLD):
-    z=1+0.03*(h/(HOLD-1.0))**0.7
+for h in range(1,HOLD+1):
+    z=1+0.03*(h/float(HOLD))**0.7
     M=np.float32([[z,0,(1-z)*360],[0,z,(1-z)*640]])
     p.stdin.write(cv2.warpAffine(last,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).tobytes())
 p.stdin.close();p.wait();print('done',N+HOLD)
