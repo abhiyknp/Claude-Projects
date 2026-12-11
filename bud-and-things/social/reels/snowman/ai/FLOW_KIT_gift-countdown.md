@@ -5,8 +5,11 @@ The snowman, elk and swirl characters sit on a shelf. They look up at a calendar
 The elk and swirl stay calm and glance at him. Nothing is said about ordering or shipping in the video.
 Rules: NO AI-drawn text or numbers. The calendar pages stay blank or blurred; you add the "25" (and any text) in the edit. No claims about the products. Camera move only in prompts.
 
-## What I need first
-The real photos of Elk and Swirl (front view each), like the Snowman ones in `photos/`. Attach them in chat. Flow must copy their real design, so each one is used as the reference image.
+## Reference photos (already in your Drive, nothing to send me)
+Snowman: `photos/front.png` in this repo (or your own Snowman front.png).
+Elk: Drive > `Elk front.png` (also Elk side1, side2, back, top in the same folder).
+Swirl: Drive > `Swirl front.png` (also `Swirl top.png`).
+Attach these three front photos in ChatGPT/Flow yourself. Flow copies their real design.
 
 ## Step A: first frame (ChatGPT image or Flow image)
 Upload the front photos of Snowman, Elk and Swirl:
