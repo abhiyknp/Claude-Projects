@@ -1,29 +1,32 @@
 # AI reel: "Gift Countdown" (funny, post 21-25 Dec)
 
-12 s, 9:16, three 4 s Flow clips. The snowman candle sits on a shelf as calendar pages flip faster and faster. He panics (wide eyes, trembling bobble), then frantically wraps himself in ribbon and sits proudly in a gift box. Joke: even the snowman is rushing to be gifted.
-Hook text you add: "Christmas is almost here" / "Still time to gift" (only if shipping reaches by 24 Dec; check your last order date).
-Rules: NO AI-drawn text or numbers. Calendar pages must be blurred or blank; you add the day count in the edit.
-No claims about the candle. Camera move only in prompts.
+12 s, 9:16, three 4 s Flow clips.
+The snowman, elk and swirl characters sit on a shelf. They look up at a calendar page flipping towards 25, and the snowman panics.
+The elk and swirl stay calm and glance at him. Nothing is said about ordering or shipping in the video.
+Rules: NO AI-drawn text or numbers. The calendar pages stay blank or blurred; you add the "25" (and any text) in the edit. No claims about the products. Camera move only in prompts.
+
+## What I need first
+The real photos of Elk and Swirl (front view each), like the Snowman ones in `photos/`. Attach them in chat. Flow must copy their real design, so each one is used as the reference image.
 
 ## Step A: first frame (ChatGPT image or Flow image)
-Upload `photos/front.png`:
-"Edit this photo. Keep the snowman candle exactly the same: shape, colours, red hat with bobble, red scarf, black smile. Place it on a light wooden shelf in a warm cosy room, with a blank paper wall calendar behind it, string lights and a small tree out of focus. Vertical 9:16. No text, no numbers. Do not change the candle."
-Check the candle against the photo. Save as `ai/frame-A.png`.
+Upload the front photos of Snowman, Elk and Swirl:
+"Make one photo: the three candles from my photos side by side on a light wooden shelf in a warm cosy room, with a blank paper wall calendar behind them, string lights and a small tree out of focus. Keep each candle exactly the same as in its photo: shape, colours, details. Vertical 9:16. No text, no numbers. Do not change the candles."
+Check each candle against its photo. Save as `ai/frame-A.png`.
 
-## Clip 1 (4 s): the pages flip
+## Clip 1 (4 s): they look up
 First frame = frame-A.
-"Camera move only: a slow push-in. Blank calendar pages behind the snowman flip faster and faster. The snowman's eyes widen and its bobble starts to tremble. Warm cosy room, shallow depth of field. No text, no numbers."
+"Camera move only: a slow push-in. The three candle characters turn their eyes up to the blank wall calendar behind them. A calendar page lifts and flips over. The snowman's eyes widen. The elk and swirl stay calm. Warm cosy room, shallow depth of field. No text, no numbers."
 
-## Clip 2 (4 s): the panic
+## Clip 2 (4 s): the pages flip towards 25
 First frame = last frame of the clip 1 you pick.
-"Camera stays close. The snowman looks left and right in a hurry, then grabs a red ribbon from beside it and starts winding it around itself in a flurry. Small sparkles. No text."
+"Camera stays close on the three characters. Blank calendar pages flip faster and faster behind them. The snowman's bobble starts to tremble and its eyes dart. The elk and swirl glance at the snowman. No text, no numbers."
 
-## Clip 3 (4 s): ready to gift
+## Clip 3 (4 s): the snowman panics
 First frame = last frame of the clip 2 you pick.
-"The snowman, wrapped in ribbon with a neat bow, hops into an open cream gift box and settles inside with a proud smile. Slow pull back to show the cosy shelf. Warm glow, soft sparkles. No text."
+"The last page flips and the snowman panics: wide eyes, bobble shaking, it hops in place and waves its mittens. The elk and swirl turn to look at it, calm. Slow pull back to show the whole cosy shelf. Warm light, soft sparkles. No text."
 
-## Keep the product real
-Flow may redraw the snowman. Pick the takes where the hat, scarf and face stay the same. If every take changes him, end the AI part on the box glow and I'll cut to the real `photos/front.png` for the last 2 s.
+## Keep the products real
+Flow may redraw the characters. Pick the takes where each one keeps its real design. If every take changes them, I'll cut the AI clip short and end on the real photos.
 
 ## Then
-Upload the picked clips. I'll re-cut with matched joins, remove shimmer, grade, and send a silent version. You add the day-count text, logo and music.
+Upload the picked clips. I'll re-cut with matched joins, remove shimmer, grade, and send a silent version. You add the "25", the logo and music.
