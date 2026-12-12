@@ -3695,7 +3695,7 @@ function festCelebrate(k, m) { UI.adm.cel = { k, m }; render(); if (window.BTFes
 function festOfferInfo(id) {
   const s = window.BTFest && BTFest.scenes.find((x) => x.id === id); const text = String(SET.festiveOffer || '').trim(); const code = String(SET.festiveCode || '').trim().toUpperCase();
   const until = SET.festiveScene === id && SET.festiveUntil ? SET.festiveUntil : festUntil(id); let endsAt = 0, label = '';
-  if (until && id !== 'bday') { let d = new Date(until + 'T23:59:59'); if (s && s.m >= 0) d = new Date(d.getTime() - 2 * 864e5); endsAt = d.getTime(); label = text ? 'Offer ends in' : (s ? s.name + ' in' : 'Ends in'); }
+  if (until && id !== 'bday') { let d = new Date(until + 'T23:59:59'); if (s && s.m >= 0) d = new Date(d.getTime() - 2 * 864e5); endsAt = d.getTime(); label = code ? 'Offer ends in' : (s ? s.name + ' in' : 'Ends in'); }
   return { text, code, endsAt, label, href: '#gifting', cta: 'Shop gifts' };
 }
 const couponKnown = (c) => { try { const rows = BTDB.on ? (UI.adm && UI.adm.rows && UI.adm.rows.coupons) : localCoupons(); if (!rows) return null; return rows.some((x) => String(x.code || '').toUpperCase() === c); } catch (e) { return null; } };
