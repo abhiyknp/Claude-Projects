@@ -1404,11 +1404,11 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
   .gh-hero > div:last-child{justify-content:space-between;padding-block:4px 0}
   .gh-hero .ft-spacer{height:0!important}
   /* the festive character is smaller on phones and perches on the button's right end, beside the short last line of the headline */
-  .gh-hero .ft-sit{left:auto!important;right:6px!important;width:56px!important;height:52px!important}
-  .gh-hero .ft-sit img{height:56px!important;width:auto!important}
+  .gh-hero .ft-sit{left:auto!important;right:6px!important;width:56px!important;height:52px!important;margin-bottom:2px!important}
+  .gh-hero .ft-sit img,.gh-hero .ft-sit svg{height:52px!important;width:auto!important}
 }
 @media (max-width:380px){
-  .gh-hero .ft-sit{right:0!important;width:44px!important;height:42px!important}.gh-hero .ft-sit img{height:46px!important}
+  .gh-hero .ft-sit{right:0!important;width:44px!important;height:42px!important}.gh-hero .ft-sit img,.gh-hero .ft-sit svg{height:42px!important}
 }
 /* round-9: the "Shop gifts" shine also sweeps the product pictures on the home page (a soft, slow sweep, one card after another), always clipped to the picture */
 #app:has(.gh-hero) .card > .tile{isolation:isolate}
@@ -2686,7 +2686,7 @@ function stars(id, big) {
 function tileArt(p, vi, sc) { const m = coverOf(p, vi); return m ? `<img class="fill" src="${esc(mUrl(m))}" alt="" loading="lazy">` : art(p, vi, sc); }
 function card(p, i) {
   const saved = S.saved.includes(p.id); const out = !inStock(p); const ph = mediaFor(p.id, { kind: 'photo' });
-  const sw = p.art === 'jar' ? '' : `<span class="swatches" role="img" aria-label="${p.variants.length} options">${p.variants.map((v, vi) => `<span style="background:${colorFor(p, vi)}"></span>`).join('')}</span>`;
+  const sw = p.art === 'jar' || p.variants.length < 2 ? '' : `<span class="swatches" role="img" aria-label="${p.variants.length} options">${p.variants.map((v, vi) => `<span style="background:${colorFor(p, vi)}"></span>`).join('')}</span>`;
   return `<div class="card"><a class="tile${i % 2 ? ' alt' : ''}${ph.length ? ' has-ph' : ''}${out ? ' is-out' : ''}" href="#p-${p.id}" aria-label="${esc(p.name)}">${tileArt(p, 0, 1)}${ph[1] ? `<img class="fill hover-ph" src="${esc(mUrl(ph[1]))}" alt="" loading="lazy">` : ''}${out ? '<span class="badge out">Sold out</span>' : isNew(p) ? '<span class="badge new">New</span>' : ''}</a>
     <span class="eyebrow">${esc(p.type)}</span>
     <a class="name" href="#p-${p.id}">${esc(p.name)}</a>${stars(p.id)}${sw}
@@ -2806,7 +2806,7 @@ function viewProduct(id) {
     </div>
   <div class="pdp-info"><span class="eyebrow">${p.cat === 'candles' ? SUBS[subOf(p)].label.replace(/s$/, '') : 'Jesmonite'} · ${p.notes && p.notes.length ? esc(p.notes.join(', ')) : esc(p.type)}</span>
     <h1 tabindex="-1">${esc(p.name)}</h1>${stars(id, true)}<p class="line">${esc(p.line)}</p>
-    <p class="pdp-desc">${esc(descOf(p))}</p>
+    ${pdpDesc(p) ? `<p class="pdp-desc">${esc(pdpDesc(p))}</p>` : ''}
     <ul class="hl-row">${highlightsOf(p).map(([i, t]) => `<li>${hl(i, 22)}<span>${esc(t)}</span></li>`).join('')}</ul>
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="price num">${inr(v.price)}</span>${stockNote}${batchLine(p, left)}<span class="muted" style="font-size:14px">Inclusive of all taxes</span></div>
     ${left === 0 ? `<p class="soldnote"><strong>Sold out.</strong> ${T('pdp.soldout')}</p>` : ''}
@@ -3424,7 +3424,7 @@ async function impCopy() {
   if (!confirm('Copy ' + todo.length + ' product' + (todo.length === 1 ? '' : 's') + ' to the database?')) return;
   const fresh = new Set(); p.items.forEach((i) => (i.data.variants || []).forEach((v) => { if (S.stock[v.sku] == null) fresh.add(v.sku); }));
   await admDo(async () => {
-    await dbPut('products', todo.map((i) => { const d = Object.assign({}, i.data); if (d.cat === 'gifts' && !d.img) d.img = IMG.box; return { id: i.id, data: d, sort: i.sort, live: i.live }; }));
+    await dbPut('products', todo.map((i) => { const d = Object.assign({}, i.data); if (d.cat === 'gifts' && !d.img) d.img = IMG.box; const was = prodRows().find((x) => x.id === i.id); if (!d.addedOn) d.addedOn = (was && was.data && was.data.addedOn) || (i.isNew ? dayISO(new Date()) : undefined); if (!d.addedOn) delete d.addedOn; return { id: i.id, data: d, sort: i.sort, live: i.live }; }));
     const st = []; p.items.forEach((i) => (i.data.variants || []).forEach((v) => { const q = i.skuQty[v.sku]; if (fresh.has(v.sku)) st.push({ sku: v.sku, qty: q || 0 }); else if (allStock && q != null) st.push({ sku: v.sku, qty: q }); }));
     if (st.length) await dbPut('stock', st);
     const photos = p.items.filter((i) => i.image && !DATA.media.some((m) => m.product_id === i.id && m.path === i.image))
@@ -3452,7 +3452,7 @@ function admProductForm(r) {
     ${f('smellsLike', 'Smells like', d.smellsLike, { full: true, area: true, rows: 2, hint: 'the scent story, one or two sentences' })}
     ${f('pz-top', 'Top notes', (pz.top || []).join(', '))}${f('pz-heart', 'Heart notes', (pz.heart || []).join(', '))}${f('pz-base', 'Base notes', (pz.base || []).join(', '))}${f('burnTime', 'Burn time', d.burnTime, { hint: 'for example 40 hours' })}
     ${f('size', 'Size', d.size, { full: true })}${f('weight', 'Weight (grams)', d.weight, { type: 'number', hint: 'one piece, packed' })}${f('mrpMarket', 'Marketplace price (₹)', d.mrpMarket, { type: 'number', hint: 'for Amazon and other marketplaces; empty means the site price' })}${f('dimL', 'Package length (cm)', d.dims && d.dims.l, { type: 'number', hint: 'packed, for couriers and marketplaces' })}${f('dimB', 'Package breadth (cm)', d.dims && d.dims.b, { type: 'number' })}${f('dimH', 'Package height (cm)', d.dims && d.dims.h, { type: 'number' })}${f('gtin', 'Barcode (EAN / GTIN)', d.gtin, { hint: 'optional until a marketplace asks' })}${f('material', 'Material', d.material, { full: true, area: true, rows: 2 })}${f('care', 'Care', (d.care || []).join('\n'), { full: true, area: true, rows: 3, hint: 'one line each' })}
-    ${f('batch-no', 'Batch number', b.no, { type: 'number' })}${f('batch-poured', 'Poured or cast on', b.poured, { type: 'date' })}${f('batch-packed', 'Packed on (month and year show on the product page)', b.packed, { type: 'date' })}${f('batch-size', 'Pieces in this batch', b.size, { type: 'number' })}
+    ${f('addedOn', 'Added to the shop on', d.addedOn || (r ? '' : dayISO(new Date())), { type: 'date', hint: 'shows the New badge for 30 days after this date' })}${f('batch-no', 'Batch number', b.no, { type: 'number' })}${f('batch-poured', 'Poured or cast on', b.poured, { type: 'date' })}${f('batch-packed', 'Packed on (month and year show on the product page)', b.packed, { type: 'date' })}${f('batch-size', 'Pieces in this batch', b.size, { type: 'number' })}
     ${checks('mood', 'Feelings it suits', MOODS, d.mood)}${checks('space', 'Rooms it suits', SPACES, d.space)}${checks('occ', 'Occasions', OCCASIONS, d.occ)}
     <span class="field"><label for="ap-art">Drawing until photos arrive</label><select id="ap-art" name="art">${ARTS.map(([k, l]) => `<option value="${k}" ${d.art === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
     ${f('c', 'Drawing colour', d.c || '#DCC9AE', { type: 'color' })}
@@ -3473,6 +3473,7 @@ function readProductForm(form, live) {
   if (v('smellsLike')) d.smellsLike = v('smellsLike');
   if (v('pz-top') || v('pz-heart') || v('pz-base')) d.pyramid = { top: csvList(v('pz-top')), heart: csvList(v('pz-heart')), base: csvList(v('pz-base')) };
   if (v('burnTime')) d.burnTime = v('burnTime');
+  if (v('addedOn')) d.addedOn = v('addedOn'); else if (!form.dataset.id) d.addedOn = dayISO(new Date());
   if (+v('weight') > 0) d.weight = Math.round(+v('weight'));
   if (+v('mrpMarket') > 0) d.mrpMarket = Math.round(+v('mrpMarket'));
   if (+v('dimL') > 0 && +v('dimB') > 0 && +v('dimH') > 0) d.dims = { l: +v('dimL'), b: +v('dimB'), h: +v('dimH') };
@@ -4474,13 +4475,18 @@ const hlIcon = (t) => /hand|pour|cast|made/i.test(t) ? 'hand' : /wick|burn|flame
 function highlightsOf(p) {
   const own = (p.highlights && p.highlights.length ? p.highlights : (BASE_BYID[p.id] || {}).highlights) || null;
   const list = own || (p.cat === 'gifts' ? ['Gift wrapped free', 'Your note, hand-written', 'Ships straight to them', 'Hand-made pieces inside']
-    : p.art === 'pillar' ? ['Hand-poured in small batches', 'Sculpted, lovely even unlit', 'Unscented, for any room', 'Arrives gift-ready']
+    : p.art === 'pillar' ? ['Hand-poured in small batches', 'Sculpted, lovely even unlit', p.notes && p.notes.length ? 'Scented: ' + p.notes.join(' + ') : 'Unscented, for any room', 'Arrives gift-ready']
     : p.cat === 'candles' ? ['Hand-poured in small batches', 'Arrives gift-ready']
     : ['Hand-cast in Jesmonite', 'Water-based composite', 'One-of-a-kind finish', 'Arrives gift-ready']);
   return list.map((t) => [hlIcon(t), t]);
 }
 const descOf = (p) => p.desc || (BASE_BYID[p.id] || {}).desc || [p.line, p.material].filter(Boolean).join(' ');
-const isNew = (p) => idList('newIn').includes(p.id);
+// on the product page the line already shows above the description, so the description leaves it out instead of repeating it
+const pdpDesc = (p) => { const d = descOf(p).trim(); const line = (p.line || '').trim(); if (!line || !d.startsWith(line)) return d; return d.slice(line.length).trim(); };
+const NEW_DAYS = 30; // a piece counts as new for this many days after the date it was added
+const addedRecently = (p) => { if (!p || !p.addedOn) return false; const t = new Date(p.addedOn + 'T12:00:00').getTime(); return t && Date.now() - t < NEW_DAYS * 864e5 && t <= Date.now() + 864e5; };
+const newList = () => { const auto = Object.values(byId).filter((p) => p && !p.hidden && addedRecently(p)).sort((a, b) => String(b.addedOn).localeCompare(String(a.addedOn))); return auto.length ? auto : idList('newIn').map((x) => byId[x]).filter(Boolean); };
+const isNew = (p) => newList().some((x) => x.id === p.id);
 const pts = (n) => Math.floor(n * (+SET.rewardPct || 0) / 100);
 
 // the scrolling offers strip, placed after the first banner of each page; offers whose setting is off are left out
@@ -4510,7 +4516,7 @@ function catTiles(id) {
 }
 
 function newArrivals(id) {
-  const list = idList('newIn').map((x) => byId[x]); if (!list.length) return '';
+  const list = newList(); if (!list.length) return '';
   const tabs = [['all', 'All']].concat(Object.keys(SUBS).filter((k) => list.some((p) => inSub(p, k))).map((k) => [k, SUBS[k].label]));
   const cur = tabs.some((t) => t[0] === UI.na) ? UI.na : 'all'; const show = list.filter((p) => cur === 'all' || inSub(p, cur)).slice(0, 4);
   return `<section class="wrap section" aria-labelledby="${id}" style="padding-top:0"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${T('home.newEyebrow')}</span><h2 id="${id}">${T('home.new')}</h2></div>
