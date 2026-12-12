@@ -1549,8 +1549,8 @@ h1,h2,h3,.page-head h1,.section-head h2,.num{font-variant-numeric:lining-nums;fo
 <script src="invoice.js"></script>
 <script src="db.js?v=9"></script>
 <script src="import.js"></script>
-<link rel="stylesheet" href="festive.css?v=4">
-<script src="festive.js?v=4"></script>
+<link rel="stylesheet" href="festive.css?v=5">
+<script src="festive.js?v=5"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }</script>
 <script>
 (function () {
@@ -3699,7 +3699,7 @@ function festOfferInfo(id) {
   const until = SET.festiveScene === id && SET.festiveUntil ? SET.festiveUntil : festUntil(id); let endsAt = 0, label = '';
   if (until && id !== 'bday') { let d = new Date(until + 'T23:59:59'); if (s && s.m >= 0) d = new Date(d.getTime() - 2 * 864e5); endsAt = d.getTime(); label = code ? 'Offer ends in' : (s ? s.name + ' in' : 'Ends in'); }
   // last order date: until it passes, the strap counts down to it and nudges people to order now
-  const orderBy = String(SET.festiveOrderBy || ''); if (SET.festiveScene === id && /^\d{4}-\d{2}-\d{2}$/.test(orderBy) && todayISO() <= orderBy && !code) return { text: text || 'Hurry, order now so it arrives in time.', code, endsAt: new Date(orderBy + 'T23:59:59').getTime(), label: 'Orders close in', href: '#gifting', cta: 'Order now' };
+  const orderBy = String(SET.festiveOrderBy || ''); if (SET.festiveScene === id && /^\d{4}-\d{2}-\d{2}$/.test(orderBy) && todayISO() <= orderBy && !code) return { text: text || 'Hurry, order now so it arrives in time.', code, endsAt: new Date(orderBy + 'T23:59:59').getTime(), label: 'Orders close in', showClock: true, href: '#gifting', cta: 'Order now' };
   return { text, code, endsAt, label, href: '#gifting', cta: 'Shop gifts' };
 }
 const couponKnown = (c) => { try { const rows = BTDB.on ? (UI.adm && UI.adm.rows && UI.adm.rows.coupons) : localCoupons(); if (!rows) return null; return rows.some((x) => String(x.code || '').toUpperCase() === c); } catch (e) { return null; } };

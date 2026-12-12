@@ -317,8 +317,8 @@ body.ft-world #ft-foot:after{content:"";position:absolute;left:0;right:0;top:-1p
 
 /* v4: soft, rounded snow caps with a blue shadow and a few sparkles (wide lumps, so they stay smooth when stretched) */
 .ft-cap{top:-9px!important;height:15px!important;left:14px!important;right:6px!important;filter:drop-shadow(0 2px 1.5px rgba(80,102,140,.28));-webkit-mask-image:linear-gradient(#000 52%,transparent 96%);mask-image:linear-gradient(#000 52%,transparent 96%);background:no-repeat center/100% 100% url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 15' preserveAspectRatio='none'><path d='M0 15V10C7 5 13 6 19 9S31 11 38 8S51 5 59 8S73 11 81 8S95 6 100 9V15Z' fill='%23d3e0f0'/><path d='M0 15V8C6 2 12 2 18 6S30 9 36 5S50 1 58 5S72 9 80 4S94 2 100 6V15Z' fill='%23ffffff'/><circle cx='22' cy='5.6' r='.7' fill='%23dbeaff'/><circle cx='55' cy='3.6' r='.6' fill='%23dbeaff'/><circle cx='83' cy='4.4' r='.7' fill='%23dbeaff'/></svg>")}
-/* one calm festive line: no countdown, and on phones no garland picture, one line of words and a small button */
-.ft-clock{display:none!important}
+/* one calm festive line: no festival countdown (only the last-order countdown shows), and on phones no garland picture, one line of words and a small button */
+.ft-clock:not(.ft-clock-on){display:none!important}
 @media (max-width:640px){
   #ft-strap{min-height:0;padding:7px 8px 7px 12px;gap:8px;flex-wrap:nowrap}
   #ft-strap .ft-sbg{display:none}
@@ -326,6 +326,7 @@ body.ft-world #ft-foot:after{content:"";position:absolute;left:0;right:0;top:-1p
   #ft-strap .ft-sn{flex:none;font-size:11px;letter-spacing:.12em}
   #ft-strap .ft-soff{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
   #ft-strap .ft-scta{display:inline-flex!important;flex:none;min-height:32px;padding:0 10px;font-size:12px}
+  #ft-strap .ft-clock{flex:none;font-size:12px}
 }
 /* the festive character never covers the hero buttons and never blocks a tap */
 .ft-santa,.ft-sleigh{pointer-events:none}
