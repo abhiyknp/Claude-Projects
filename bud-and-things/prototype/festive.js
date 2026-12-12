@@ -248,7 +248,7 @@ function renderStrap(){if(!strapEl||!fest)return;const o=fest,i=offer(),sb=SB[o.
  strapEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+orn+`<div class="ft-sin"><strong class="ft-sn">${esc(o.name)}</strong><span class="ft-soff">${txt}</span>${code}<span class="ft-clock" id="ft-clock"></span></div><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a><button type="button" class="ft-sx" aria-label="Hide this banner for now">&times;</button>`;
  footEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+`<div class="ft-fin"><strong>${esc(o.ey)}</strong><span>${txt}</span><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a></div>`;
  tickClock()}
-function tickClock(){const c=document.getElementById('ft-clock');if(!c||!fest)return;const i=offer();if(!i.endsAt){c.textContent='';c.hidden=true;return}const ms=i.endsAt-Date.now();c.hidden=false;
+function tickClock(){const c=document.getElementById('ft-clock');if(!c||!fest)return;const i=offer();if(!i.endsAt){c.textContent='';c.hidden=true;return}const ms=i.endsAt-Date.now();c.hidden=false;c.classList.toggle('ft-clock-on',!!i.showClock);
  if(ms<=0){c.textContent='Happy '+fest.name;return}c.textContent=(i.label||'Ends in')+' '+fmtLeft(ms)}
 function startClock(){clearInterval(clockT);tickClock();clockT=setInterval(()=>{if(!document.hidden)tickClock()},reduce?30000:1000)}
 function thanks(o){const d=document.createElement('div');d.className='ft-thx';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Thank you');
