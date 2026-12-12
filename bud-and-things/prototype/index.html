@@ -1307,6 +1307,7 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 /* photos are never cut: each one is shown whole; when the frame is a different shape it sits on a soft blur of itself (no bands, no crop) */
 .tile img,.tile .fill,.photo-tile img{object-fit:contain!important;object-position:50% 50%}
 .tile .fill{z-index:1}
+.tile .badge{z-index:2} /* keep New, Best selling and Popular above the photo */
 .tile.lb::before,.gh-ph.lb::before{content:'';position:absolute;inset:-18%;background:var(--ph) center/cover no-repeat;filter:blur(20px) saturate(1.1);opacity:.85;z-index:0;pointer-events:none}
 .card>a.tile,.card>.tile{aspect-ratio:1/1;height:auto!important}
 .cat-tile .tile.photo-tile{height:auto!important;aspect-ratio:1/1}
