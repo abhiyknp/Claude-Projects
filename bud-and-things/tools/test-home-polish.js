@@ -67,6 +67,7 @@ const DB = 'http://localhost:54321';
     ok('each slide links to a piece or the story, and the photo is whole', /^#(p-|story)/.test(cr.first || '') && cr.fit === 'contain');
     ok('the heading and both buttons are on the banner, and the page is not wider than the screen', cr.words && cr.wide);
     { const ov = await bannerOverlap(p); ok('phone banner: the heading, buttons, dots and photo never overlap, nothing sticks out, and the photo and the words are the same height', !ov.hit.length && !ov.out.length && ov.same, JSON.stringify(ov)); }
+    ok('the Our Story band on the home page never shows a product photo (words only until a real photo of Ashi or the studio is added)', await p.evaluate(() => { const b = document.querySelector('.story-band'); return !!b && b.querySelectorAll('img').length === 0; }));
     ok('the hero has no left and right arrow buttons (swipe on a phone, dots on a computer)', await p.evaluate(() => ![...document.querySelectorAll('.car-btn, .bn-arrow')].some((b) => b.offsetWidth > 0)));
     await p.dispatchEvent('.gh-bn', 'pointerdown', { clientX: 300, clientY: 300, bubbles: true }); // a finger on the picture, then a swipe to the left
     await p.dispatchEvent('.gh-bn', 'pointerup', { clientX: 120, clientY: 305, bubbles: true }); await p.waitForTimeout(900);
