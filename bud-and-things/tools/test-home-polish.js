@@ -109,6 +109,11 @@ const DB = 'http://localhost:54321';
       sl = await slidesOf();
       ok('a promo slide marked "first" leads, with its label and link', sl[0] && sl[0].href === '#giftcard' && /10% off your first order/.test(sl[0].tag), JSON.stringify(sl[0]));
       ok('promo slides outside their dates, switched off, or with an unsafe link never show as written', !sl.some((x) => /Old offer|Not yet|Switched off/.test(x.tag)) && !sl.some((x) => /^javascript:/i.test(x.href)), JSON.stringify(sl));
+      // the desktop menu panels stay compact (about 170 px, never over 220 px)
+      { const cx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await cx.addInitScript(() => { try { localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* ok */ } }); await cx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG={};' }));
+        const pg = await cx.newPage(); await pg.goto(url); await pg.waitForTimeout(3000);
+        for (const k of ['shop', 'gifting', 'story', 'help']) { await pg.hover('#nav a[data-mega="' + k + '"]'); await pg.waitForTimeout(500); const h = await pg.evaluate(() => { const m = document.querySelector('#mega'); const pn = m && m.querySelector('.mega-panel:not([hidden])'); return pn ? Math.round(pn.getBoundingClientRect().height) : 0; }); ok('menu panel "' + k + '" is compact (' + h + ' px)', h > 0 && h <= 220); }
+        await cx.close(); }
       // the Owner view: Home page tab has the promo editor, and "Home banner picture" is a choice in Photos & videos
       { const cx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await cx.addInitScript(() => { try { localStorage.setItem('bt-adm-mode', 'full'); localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* ok */ } }); await cx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG={};' }));
         const pg = await cx.newPage(); await pg.goto(url + '#admin'); await pg.waitForTimeout(2000); await pg.click('[data-act="adm-tab"][data-v="media"]'); await pg.waitForTimeout(500);
