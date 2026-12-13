@@ -67,6 +67,7 @@ const DB = 'http://localhost:54321';
     ok('each slide links to a piece or the story, and the photo is whole', /^#(p-|story)/.test(cr.first || '') && cr.fit === 'contain');
     ok('the heading and both buttons are on the banner, and the page is not wider than the screen', cr.words && cr.wide);
     { const ov = await bannerOverlap(p); ok('phone banner: the heading, buttons, dots and photo never overlap, nothing sticks out, and the photo and the words are the same height', !ov.hit.length && !ov.out.length && ov.same, JSON.stringify(ov)); }
+    ok('the Our Story band on the home page never shows a product photo (words only until a real photo of Ashi or the studio is added)', await p.evaluate(() => { const b = document.querySelector('.story-band'); return !!b && b.querySelectorAll('img').length === 0; }));
     ok('the hero has no left and right arrow buttons (swipe on a phone, dots on a computer)', await p.evaluate(() => ![...document.querySelectorAll('.car-btn, .bn-arrow')].some((b) => b.offsetWidth > 0)));
     await p.dispatchEvent('.gh-bn', 'pointerdown', { clientX: 300, clientY: 300, bubbles: true }); // a finger on the picture, then a swipe to the left
     await p.dispatchEvent('.gh-bn', 'pointerup', { clientX: 120, clientY: 305, bubbles: true }); await p.waitForTimeout(900);
@@ -109,6 +110,11 @@ const DB = 'http://localhost:54321';
       sl = await slidesOf();
       ok('a promo slide marked "first" leads, with its label and link', sl[0] && sl[0].href === '#giftcard' && /10% off your first order/.test(sl[0].tag), JSON.stringify(sl[0]));
       ok('promo slides outside their dates, switched off, or with an unsafe link never show as written', !sl.some((x) => /Old offer|Not yet|Switched off/.test(x.tag)) && !sl.some((x) => /^javascript:/i.test(x.href)), JSON.stringify(sl));
+      // the desktop menu panels stay compact (about 170 px, never over 220 px)
+      { const cx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await cx.addInitScript(() => { try { localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* ok */ } }); await cx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG={};' }));
+        const pg = await cx.newPage(); await pg.goto(url); await pg.waitForTimeout(3000);
+        for (const k of ['shop', 'gifting', 'story', 'help']) { await pg.hover('#nav a[data-mega="' + k + '"]'); await pg.waitForTimeout(500); const h = await pg.evaluate(() => { const m = document.querySelector('#mega'); const pn = m && m.querySelector('.mega-panel:not([hidden])'); return pn ? Math.round(pn.getBoundingClientRect().height) : 0; }); ok('menu panel "' + k + '" is compact (' + h + ' px)', h > 0 && h <= 220); }
+        await cx.close(); }
       // the Owner view: Home page tab has the promo editor, and "Home banner picture" is a choice in Photos & videos
       { const cx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await cx.addInitScript(() => { try { localStorage.setItem('bt-adm-mode', 'full'); localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* ok */ } }); await cx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG={};' }));
         const pg = await cx.newPage(); await pg.goto(url + '#admin'); await pg.waitForTimeout(2000); await pg.click('[data-act="adm-tab"][data-v="media"]'); await pg.waitForTimeout(500);
