@@ -23,7 +23,7 @@ const DB = 'http://localhost:54321';
     await p.goto(url); await p.waitForTimeout(5000);
     const m = await p.evaluate(() => {
       const q = document.querySelector('.grid > .card'); const r = q ? q.getBoundingClientRect() : null; const add = q && q.querySelector('button[data-act="quick-add"]'); const ar = add ? add.getBoundingClientRect() : null;
-      const imgs = [...document.querySelectorAll('.tile img.fill, .gh-ph img')].filter((i) => i.getBoundingClientRect().width > 0);
+      const imgs = [...document.querySelectorAll('.tile img.fill, .gh-ph img, .bn-a img')].filter((i) => i.getBoundingClientRect().width > 0);
       const text = document.querySelector('#app').innerText; const clone = document.querySelector('#app').cloneNode(true); clone.querySelectorAll('.gh-strip').forEach((e) => e.remove()); const rest = clone.textContent;
       return { sideways: document.documentElement.scrollWidth > innerWidth + 1, firstCardBottom: r && r.bottom, addInView: !!(ar && ar.bottom < innerHeight && ar.height >= 40), lovedHead: /Most loved/.test(text), cover: imgs.filter((i) => getComputedStyle(i).objectFit === 'cover').length, imgs: imgs.length,
         helloInPage: (rest.match(/HELLO10/g) || []).length, unwrap: /Tap to unwrap/.test(text), clock: !!(document.getElementById('ft-clock') && document.getElementById('ft-clock').offsetParent), snow: !!document.querySelector('.ft-wcv'), stripH: (document.getElementById('ft-strap') || {}).offsetHeight || 0 };
@@ -53,21 +53,30 @@ const DB = 'http://localhost:54321';
     c = await newCtx({ reducedMotion: 'reduce' }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(5000);
     ok('reduced motion: no snow canvas', await p.evaluate(() => !document.querySelector('.ft-wcv') || !document.querySelector('.ft-wcv').offsetParent));
     await c.close();
-    // the opening carousel
+    // the opening banner (cream wash): slides from the uploaded photos, the heading and both buttons on top, dots, swipe, no arrows
+    const bannerOverlap = (pg) => (pg.evaluate(() => { const R = (e) => (e && e.offsetWidth ? e.getBoundingClientRect() : null); const btn = [...document.querySelectorAll('.gh-bn .gh-cta .btn')];
+      const items = { heading: R(document.querySelector('.gh-bn h1')), line: R(document.querySelector('.gh-bn .bn-copy p')), shopGifts: R(btn[0]), shopAll: R(btn[1]), dots: R(document.querySelector('.gh-bn .bn-dots')), photo: R(document.querySelector('.gh-bn .bn-photos')) };
+      const names = Object.keys(items).filter((k) => items[k]); const hit = []; for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = items[names[i]], b = items[names[j]]; if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) hit.push(names[i] + ' x ' + names[j]); }
+      const bn = document.querySelector('.gh-bn').getBoundingClientRect(); const out = names.filter((k) => items[k].left < bn.left - 1 || items[k].right > bn.right + 1 || items[k].bottom > bn.bottom + 1); return { hit, out }; }));
     c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(4500);
-    const cr = await p.evaluate(() => { const tr = document.querySelector('.car-track'); const li = tr ? [...tr.children] : []; const dots = [...document.querySelectorAll('.car-dots button')];
-      return { slides: li.length, dots: dots.length, first: li[0] && li[0].querySelector('a').getAttribute('href'), cap: li[0] && li[0].querySelector('.car-cap').textContent, fit: li[0] && getComputedStyle(li[0].querySelector('img')).objectFit, cur: dots.findIndex((d) => d.getAttribute('aria-current') === 'true'), w: tr && tr.getBoundingClientRect().width, btns: document.querySelectorAll('.car-btn').length }; });
-    ok('the hero is a carousel of 2 to 8 pieces with one dot each', cr.slides >= 2 && cr.slides <= 8 && cr.dots === cr.slides, JSON.stringify(cr));
-    ok('each slide links to its piece, shows name and price, and the photo is whole', /^#p-/.test(cr.first || '') && /₹/.test(cr.cap || '') && cr.fit === 'contain');
-    ok('the hero has no left and right arrow buttons (swipe on a phone, dots on a computer)', await p.evaluate(() => ![...document.querySelectorAll('.car-btn')].some((b) => b.offsetWidth > 0)));
-    await p.dispatchEvent('.car-track', 'pointerdown'); // a finger on the picture stops the automatic turning, as a real swipe does
-    await p.evaluate(() => { const tr = document.querySelector('.car-track'); tr.scrollTo({ left: tr.clientWidth, behavior: 'instant' }); }); await p.waitForTimeout(900); // the swipe
-    ok('a swipe moves to the second piece and the dot follows', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 1);
-    ok('on a phone a small count (1 / n) shows instead of the dots', await p.evaluate(() => { const n = document.querySelector('.car-count'); return !!n && getComputedStyle(n).display !== 'none' && /^2 \/ \d+$/.test(n.textContent.trim()); }));
+    const dotIdx = () => p.evaluate(() => [...document.querySelectorAll('.bn-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'));
+    const cr = await p.evaluate(() => { const li = [...document.querySelectorAll('.bn-sl')]; const dots = [...document.querySelectorAll('.bn-dots button')];
+      return { slides: li.length, dots: dots.length, first: li[0] && li[0].querySelector('a').getAttribute('href'), cap: li[0] && li[0].querySelector('.bn-tag').textContent, fit: li[0] && getComputedStyle(li[0].querySelector('img')).objectFit, cur: dots.findIndex((d) => d.getAttribute('aria-current') === 'true'),
+        words: !!document.querySelector('.gh-bn h1') && document.querySelectorAll('.gh-bn .gh-cta .btn').length === 2, wide: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    ok('the hero is a sliding banner of 2 to 12 pictures with one dot each', cr.slides >= 2 && cr.slides <= 12 && cr.dots === cr.slides, JSON.stringify(cr));
+    ok('each slide links to a piece or the story, and the photo is whole', /^#(p-|story)/.test(cr.first || '') && cr.fit === 'contain');
+    ok('the heading and both buttons are on the banner, and the page is not wider than the screen', cr.words && cr.wide);
+    { const ov = await bannerOverlap(p); ok('phone banner: the heading, buttons, dots and photo never overlap and nothing sticks out', !ov.hit.length && !ov.out.length, JSON.stringify(ov)); }
+    ok('the hero has no left and right arrow buttons (swipe on a phone, dots on a computer)', await p.evaluate(() => ![...document.querySelectorAll('.car-btn, .bn-arrow')].some((b) => b.offsetWidth > 0)));
+    await p.dispatchEvent('.gh-bn', 'pointerdown', { clientX: 300, clientY: 300, bubbles: true }); // a finger on the picture, then a swipe to the left
+    await p.dispatchEvent('.gh-bn', 'pointerup', { clientX: 120, clientY: 305, bubbles: true }); await p.waitForTimeout(900);
+    ok('a swipe moves to the second picture and the dot follows', (await dotIdx()) === 1);
+    ok('the new picture fades in softly and the old one stays under it for a moment', await p.evaluate(() => { const on = document.querySelector('.bn-sl.is-on'); return !!on && !on.classList.contains('bn-init') && getComputedStyle(on).animationName === 'bn-fade'; }));
     await c.close();
     c = await newCtx({ viewport: { width: 1280, height: 900 } }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(4500);
-    await p.click('.car-dots button:nth-child(4)'); await p.waitForTimeout(900);
-    ok('on a computer a dot jumps to that piece', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 3);
+    await p.click('.bn-dots button:nth-child(4)'); await p.waitForTimeout(900);
+    ok('on a computer a dot jumps to that picture', (await dotIdx()) === 3);
+    { const ov = await bannerOverlap(p); ok('computer banner: the heading, line, buttons, dots and photo never overlap and nothing sticks out', !ov.hit.length && !ov.out.length, JSON.stringify(ov)); }
     await c.close();
     // the festive character makes its host button overflow: visible; the shine on that button must never widen the page (it did: 518 px on a 390 px phone)
     c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(3500);
@@ -76,15 +85,15 @@ const DB = 'http://localhost:54321';
     ok('the Shop gifts shine never makes the page wider than the screen, even with the festive character on the button', Math.max(...sws) <= 0, 'widest extra ' + Math.max(...sws));
     await c.close();
     c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(4000); await p.waitForTimeout(6500);
-    ok('on its own it moves to the next piece after about 5 s', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) >= 1);
+    ok('on its own it moves to the next picture after about 5 s', (await p.evaluate(() => [...document.querySelectorAll('.bn-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) >= 1);
     await c.close();
     c = await newCtx({ reducedMotion: 'reduce' }); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(4000); await p.waitForTimeout(6500);
-    ok('with reduced motion it never moves by itself', (await p.evaluate(() => [...document.querySelectorAll('.car-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 0);
+    ok('with reduced motion it never moves by itself', (await p.evaluate(() => [...document.querySelectorAll('.bn-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'))) === 0);
     await c.close();
     // the owner's own list decides the order
     await post('settings', [{ key: 'heroSlides', value: 'bnt-prd-mc-002, bnt-prd-cg-001' }]);
     c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(4500);
-    ok('the Owner view list (Settings → Home) sets the pieces and the order', (await p.evaluate(() => [...document.querySelectorAll('.car-track a')].map((a) => a.getAttribute('href')))).join() === '#p-bnt-prd-mc-002,#p-bnt-prd-cg-001');
+    ok('the Owner view list (Settings → Home) sets the pieces and the order', (await p.evaluate(() => [...document.querySelectorAll('.bn-a')].map((a) => a.getAttribute('href')))).join() === '#p-bnt-prd-mc-002,#p-bnt-prd-cg-001');
     await c.close();
     await post('settings', [{ key: 'heroSlides', value: '' }]);
     // the shop page and a product page: photos whole there too

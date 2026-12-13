@@ -1174,7 +1174,7 @@ body.app .why-band { padding-bottom: 96px; }
 #gc-msg { min-height: 96px; }
 .ft-cel .linkbtn, .ft-note .linkbtn { min-height: 44px; padding: 0 6px; }
 /* festive looks, daily note, owner ease */
-.ft-note{text-align:center;padding:8px 0 var(--section)}
+.ft-note{text-align:center;padding-block:8px var(--section)}
 .ft-note blockquote{margin:12px auto;max-width:640px;font-family:var(--display);font-style:italic;font-size:clamp(22px,3.2vw,30px);line-height:1.35}
 .ft-note blockquote span{opacity:0;display:inline-block;transform:translateY(8px);animation:ft-wi .7s cubic-bezier(.2,.7,.2,1) forwards}
 .ft-note .linkbtn{min-height:44px}
@@ -1333,7 +1333,7 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .mm{padding-block:14px 20px}
 .story-top-in{padding-block:var(--section-sm);gap:var(--s6)}
 .story-top-copy h1{font-size:clamp(34px,4.2vw,54px)}
-.ft-note{padding:4px 0 var(--section)}
+.ft-note{padding-block:4px var(--section)}
 @media (max-width:700px){.gh-hero .gh-ph,.gh-hero .gh-ph.gh-car{aspect-ratio:4/5}.cat-tiles{grid-auto-columns:44%}.car-cap{display:none}}
 
 /* no photo is ever cropped, anywhere: every picture shows whole on a plain soft tint (no blur) */
@@ -1461,6 +1461,41 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 #app:has(.gh-hero) .card > .tile::after,.ph::after{inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);background-size:auto;background-position:0 0;transform:translate3d(-130%,0,0);will-change:transform;animation:gh-shine-x 5.5s 1.5s infinite}
 .ph::after{animation-duration:3.4s;animation-delay:1.2s}
 @keyframes gh-shine-x{0%{transform:translate3d(-130%,0,0)}60%,100%{transform:translate3d(320%,0,0)}}
+/* round-13: the opening banner. A clean split: the picture sits in its own rounded panel on the left, the words on plain cream on the right, no gradient between them. The photo is shown whole;
+   what is left around it is filled with a soft blur of the same photo, so there are no hard bars. The new picture fades in softly over the old one. */
+.gh-hero.gh-bn-wrap{display:block!important;padding-block:12px 0}
+.gh-bn{position:relative;overflow:hidden;border-radius:20px;background:#F8F0E4;display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);grid-template-rows:1fr auto;min-height:clamp(380px,36vw,500px);touch-action:pan-y;isolation:isolate}
+.bn-photos{position:relative;grid-column:1;grid-row:1;overflow:hidden;min-height:calc(clamp(380px,36vw,500px) - 40px);transform:translateZ(0);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 68%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 68%,transparent 100%)}
+.bn-list{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.bn-sl{position:absolute;inset:0;opacity:0;z-index:1}
+.bn-sl.is-prev{opacity:1;z-index:2}
+.bn-sl.is-on{opacity:1;z-index:3}
+.bn-sl:not(.is-on):not(.is-prev) .bn-bg{display:none}
+.bn-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) saturate(.95) brightness(1.06);transform:scale(1.1)}
+.bn-sl.is-on:not(.bn-init){animation:bn-fade 1.5s ease-in-out both}
+.bn-sl.is-on:not(.bn-init) img{animation:bn-zoom 7s ease-out both}
+@keyframes bn-fade{from{opacity:0}to{opacity:1}}
+@keyframes bn-zoom{from{transform:scale(1.05)}to{transform:scale(1)}}
+.bn-a{position:absolute;inset:0;display:block}
+.bn-a img{position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;height:100%;width:auto;max-width:100%;object-fit:contain;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.bn-tag{position:absolute;left:12px;bottom:14px;z-index:5;background:rgba(248,240,228,.95);color:#150206;font:600 12px var(--body);padding:5px 11px;border-radius:99px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-copy{grid-column:2;grid-row:1/3;position:relative;z-index:5;align-self:center;padding:8px clamp(16px,3vw,44px) 34px clamp(0px,.5vw,8px);display:flex;flex-direction:column;gap:16px}
+.gh-bn .bn-copy h1{font-size:clamp(30px,3.5vw,46px)}
+.bn-dots{grid-column:1;grid-row:2;justify-self:center;display:flex;padding:0}
+.bn-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bn-dots button::before{content:"";width:7px;height:7px;border-radius:7px;background:rgba(143,24,52,.3);transition:width .25s,background .25s}
+.bn-dots button[aria-current="true"]::before{width:18px;background:var(--terra)}
+@media (max-width:700px){
+ .gh-bn{grid-template-columns:minmax(0,47%) minmax(0,1fr);min-height:0;border-radius:18px}
+ .bn-photos{min-height:210px}
+ .bn-a img{-webkit-mask-image:none;mask-image:none}
+ .bn-dots button{width:24px;height:44px}
+ .bn-copy{padding:6px 12px 8px 2px;gap:10px}
+ .gh-bn .gh-cta{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:20px}.gh-bn .gh-cta .btn{flex:none;width:100%;min-height:42px;padding-inline:8px;font-size:13.5px}
+ .gh-bn .bn-copy h1{font-size:23px}
+ .bn-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bn-sl.is-on:not(.bn-init),.bn-sl.is-on:not(.bn-init) img{animation:none}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
 @property --gl{syntax:"<angle>";inherits:false;initial-value:0deg}
 section[aria-labelledby="gh-loved"] .card,section[aria-labelledby="gh-best"] .card{position:relative}
@@ -5253,11 +5288,21 @@ function giftBoxesHTML(id) {
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
 const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives (also on product pages)'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
 function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
-// the opening carousel: the pieces the owner listed (Settings → Home), else the featured and new pieces, then the rest; only pieces with a photo, at most 8
+// the opening banner: slides come from the photos that are uploaded, not from a fixed list. Product gallery photos (the first photo of each piece, then second photos...) with an Our Story photo
+// (Ashi, the story, making it) after every third one. If the owner lists pieces (Settings → Home), only those pieces show, in that order. At most 12 slides (6 on a phone), each with a link.
 function heroSlides() {
-  const own = pickIds(SET.heroSlides).map((id) => byId[id]); const feat = pickIds(SET.featured).concat(pickIds(SET.newIn)).map((id) => byId[id]);
-  const order = (own.length ? own : feat.concat(P)).filter((p, i, a) => p && a.indexOf(p) === i);
-  return order.map((p) => { const m = coverOf(p, 0); const src = m ? mUrl(m) : p.img; return src ? { p, src } : null; }).filter(Boolean).slice(0, 8);
+  const CAP = matchMedia('(max-width: 700px)').matches ? 6 : 12; // a phone gets 6 pictures: fewer to download, and the dots fit beside the photo
+  const pr = (p, m) => { const src = m ? mUrl(m) : p.img; return src ? { src, alt: (m && m.alt) || p.name, href: '#p-' + p.id, cap: p.name + ' · ' + priceFrom(p), p } : null; };
+  const own = pickIds(SET.heroSlides).map((id) => byId[id]).filter(Boolean);
+  if (own.length) return own.map((p) => pr(p, coverOf(p, 0))).filter(Boolean).slice(0, Math.min(8, CAP));
+  const order = pickIds(SET.featured).concat(pickIds(SET.newIn)).map((id) => byId[id]).concat(P).filter((p, i, a) => p && a.indexOf(p) === i);
+  const photos = order.map((p) => mediaFor(p.id, { kind: 'photo' }));
+  const prods = []; for (let r = 0; r < 4; r++) order.forEach((p, k) => { const m = photos[k][r]; const x = r === 0 ? pr(p, m || null) : m ? pr(p, m) : null; if (x) prods.push(x); });
+  const story = mediaFor('brand', { kind: 'photo', role: ['founder', 'story', 'process'] }).map((m) => ({ src: mUrl(m), alt: m.alt || 'BUD & THINGS by Ashi', href: '#story', cap: m.alt || 'Our story' }));
+  const out = []; let si = 0;
+  prods.forEach((x, k) => { if (out.length >= CAP) return; out.push(x); if (k % 3 === 2 && story[si]) { if (out.length < CAP) out.push(story[si]); si++; } });
+  while (si < story.length && out.length < CAP) out.push(story[si++]);
+  return out.filter((x, k, a) => a.findIndex((y) => y.src === x.src) === k).slice(0, CAP);
 }
 function viewGiftHome() {
   const G = UI.gh; const t = totals(); const sub = t.sub || 0; const free = +SET.freeOver || 0;
@@ -5271,15 +5316,17 @@ function viewGiftHome() {
   const pack = brandImgs('packaging', []); // the home section is hidden until real packaging photos are uploaded (Owner view → Photos & videos)
   const BLOCKS = {
     hero: () => { const slides = heroSlides(); const fallback = `<div class="gh-ph"><img src="${esc(hero ? mUrl(hero) : IMG.box)}" alt="${esc(hero ? hero.alt : 'Handmade BUD & THINGS pieces.')}"></div>`;
-      const car = slides.length ? `<div class="gh-carwrap"><div class="gh-ph gh-car" role="region" aria-roledescription="carousel" aria-label="Our pieces">
-        <ul class="car-track">${slides.map((x, i) => `<li role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="tile car-slide" href="#p-${x.p.id}" aria-label="${esc(x.p.name)}"><img class="fill" src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="car-cap">${esc(x.p.name)} · ${priceFrom(x.p)}</span></a></li>`).join('')}</ul></div>
-        ${slides.length > 1 ? `<div class="car-dots" role="group" aria-label="Choose a piece">${slides.map((x, i) => `<button type="button" data-act="car-go" data-i="${i}" aria-label="Show ${esc(x.p.name)}" aria-current="${i === 0}"></button>`).join('')}</div><span class="car-count" aria-hidden="true">1 / ${slides.length}</span>` : ''}</div>` : '';
-      return `  <section class="wrap gh-hero" aria-labelledby="gh-h">
-    ${car || fallback}
-    <div style="display:flex;flex-direction:column;gap:16px">
+      const words = `<div class="bn-copy">
       <h1 id="gh-h" class="gh-rise">${T('ghome.title')}</h1>
       <p class="muted gh-rise d1" style="font-size:16px;max-width:520px">${T('ghome.sub')}</p>
       <div class="gh-cta gh-rise d2"><a class="btn gh-shine" href="#gifting">${T('ghome.cta1')}</a><a class="btn ghost" href="#shop">${T('ghome.cta2')}</a></div>
+    </div>`;
+      if (!slides.length) return `  <section class="wrap gh-hero" aria-labelledby="gh-h">${fallback}<div style="display:flex;flex-direction:column;gap:16px">${words}</div></section>`;
+      return `  <section class="wrap gh-hero gh-bn-wrap" aria-labelledby="gh-h">
+    <div class="gh-bn" role="region" aria-roledescription="carousel" aria-label="Our pieces">
+      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="bn-tag">${esc(x.cap)}</span></a></li>`).join('')}</ul></div>
+      ${words}
+      ${slides.length > 1 ? `<div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
   </section>`; },
     note: () => { if (!window.BTFest) return ''; const q = BTFest.quote(); return `  <section class="wrap ft-note" aria-label="Today’s note"><span class="eyebrow" id="ft-nk">${esc(q.k)}</span><blockquote id="ft-nq">${q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join('')}</blockquote><button type="button" class="ft-spark" data-act="ft-note" aria-label="Show another note" title="Another note">${hl('spark', 22)}</button></section>`; },
@@ -5765,6 +5812,7 @@ document.addEventListener('click', (e) => {
     case 'bulk-go': { const f = document.getElementById('bulk-form'); if (f) { e.preventDefault(); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.querySelector('input')?.focus({ preventScroll: true }); } break; }
     case 'acct-go': if (UI.acct && UI.acct.done) acctIn(UI.acct.email, UI.acct.next); break;
     case 'car-go': carGo(+d.i); break;
+    case 'bn-go': bnShow(+d.i); BN.pause = Date.now() + 10000; break;
     case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
     case 'combo-add': { let n = 0; d.skus.split(',').forEach((sku) => { if (skuMap[sku] && addToCart(sku, 1, { quiet: true, source: 'combo' })) n++; }); if (n) { showAdded({ text: `The set (${n} piece${n > 1 ? 's' : ''})` }); renderChrome(); renderOverlay(); track('combo_add', { items: n }); } break; }
@@ -6327,6 +6375,30 @@ function carInit() {
   try { new IntersectionObserver((en) => { inView = en[0].isIntersecting; }).observe(tr); } catch (e) { /* no observer: keep going */ }
   CAR.t = setInterval(() => { if (stopped || hover || !inView || document.hidden || !document.contains(tr)) return; tr.scrollTo({ left: ((idx() + 1) % n) * tr.clientWidth, behavior: 'smooth' }); }, 5000);
 }
+// the opening banner: a new picture fades in softly over the old one, with a slow gentle zoom. It turns by itself about every 5 s, and waits while the pointer is on it,
+// a finger or a dot was just used, the tab is hidden or the banner is off screen; with "reduce motion" on it never moves by itself. A swipe (or a drag) left or right changes the picture.
+const BN = { pause: 0, t: null, x0: 0, y0: 0, down: false, swiped: 0 };
+function bnShow(j) {
+  const root = document.querySelector('.gh-bn'); if (!root) return; const sl = [...root.querySelectorAll('.bn-sl')]; const n = sl.length; if (n < 2) return;
+  j = ((j % n) + n) % n; const cur = sl.findIndex((x) => x.classList.contains('is-on')); if (j === cur) return;
+  sl.forEach((x) => { x.classList.remove('is-prev', 'bn-init'); });
+  if (cur >= 0) { sl[cur].classList.remove('is-on'); sl[cur].classList.add('is-prev'); sl[cur].querySelector('a').tabIndex = -1; }
+  sl[j].classList.add('is-on'); sl[j].querySelector('a').tabIndex = 0;
+  root.querySelectorAll('.bn-dots button').forEach((b, k) => b.setAttribute('aria-current', String(k === j)));
+  clearTimeout(BN.t); BN.t = setTimeout(() => { if (cur >= 0) sl[cur].classList.remove('is-prev'); }, 1700);
+}
+const bnIndex = () => [...document.querySelectorAll('.gh-bn .bn-sl')].findIndex((x) => x.classList.contains('is-on'));
+setInterval(() => {
+  const r = document.querySelector('.gh-bn'); if (!r || document.hidden || Date.now() < BN.pause || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = r.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight || r.matches(':hover') || r.contains(document.activeElement)) return;
+  bnShow(bnIndex() + 1);
+}, 5000);
+document.addEventListener('pointerdown', (e) => { const r = e.target.closest && e.target.closest('.gh-bn'); BN.down = !!r; if (r) { BN.x0 = e.clientX; BN.y0 = e.clientY; BN.pause = Date.now() + 10000; } });
+document.addEventListener('pointerup', (e) => {
+  if (!BN.down) return; BN.down = false; const dx = e.clientX - BN.x0, dy = e.clientY - BN.y0;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { bnShow(bnIndex() + (dx < 0 ? 1 : -1)); BN.swiped = Date.now(); }
+});
+document.addEventListener('click', (e) => { if (Date.now() - BN.swiped < 500 && e.target.closest && e.target.closest('.gh-bn')) { e.preventDefault(); e.stopPropagation(); } }, true);
 function carGo(i) { const tr = document.querySelector('.car-track'); if (!tr) return; const n = tr.children.length; tr.scrollTo({ left: ((i % n) + n) % n * tr.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 
 // the welcome gift: one small pop-up at the bottom, once per visitor, after 15 seconds or the first scroll (whichever comes first).

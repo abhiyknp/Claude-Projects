@@ -22,7 +22,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     for (const id of await p.evaluate(() => BTFest.scenes.map((s) => s.id))) {
       await p.evaluate((i) => { scrollTo(0, 0); BTFest.start(i, { preview: true }); }, id); await p.waitForTimeout(1100);
       ok(tag + ': ' + id + ' starts', await p.evaluate((i) => BTFest.active() === i && document.getElementById('ft-layer').children[1].children.length > 0 || i === 'ny' || i === 'holi' || i === 'eid', id));
-      ok(tag + ': ' + id + ' never covers the product photo or heading', await p.evaluate(() => { const L = document.getElementById('ft-layer').getBoundingClientRect(); const ph = document.querySelector('.gh-ph'), h1 = document.querySelector('.gh-hero h1'); return (!ph || L.bottom <= ph.getBoundingClientRect().top + 1) && (!h1 || L.bottom <= h1.getBoundingClientRect().top + 1); }));
+      ok(tag + ': ' + id + ' never covers the product photo or heading', await p.evaluate(() => { const L = document.getElementById('ft-layer').getBoundingClientRect(); const ph = document.querySelector('.gh-ph, .bn-photos'), h1 = document.querySelector('.gh-hero h1'); return (!ph || L.bottom <= ph.getBoundingClientRect().top + 1) && (!h1 || L.bottom <= h1.getBoundingClientRect().top + 1); }));
       await p.evaluate(() => BTFest.stop());
     }
     await p.goto(url + '#admin'); await p.waitForTimeout(700);
