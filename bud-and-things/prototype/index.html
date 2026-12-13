@@ -1461,34 +1461,39 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 #app:has(.gh-hero) .card > .tile::after,.ph::after{inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);background-size:auto;background-position:0 0;transform:translate3d(-130%,0,0);will-change:transform;animation:gh-shine-x 5.5s 1.5s infinite}
 .ph::after{animation-duration:3.4s;animation-delay:1.2s}
 @keyframes gh-shine-x{0%{transform:translate3d(-130%,0,0)}60%,100%{transform:translate3d(320%,0,0)}}
-/* round-13: the opening banner (cream wash). The photo fills the left, whole and never cropped, a cream wash sits behind the words on the right. The new picture opens like our arch. */
+/* round-13: the opening banner. A clean split: the picture sits in its own rounded panel on the left, the words on plain cream on the right, no gradient between them. The photo is shown whole;
+   what is left around it is filled with a soft blur of the same photo, so there are no hard bars. The new picture fades in softly over the old one. */
 .gh-hero.gh-bn-wrap{display:block!important;padding-block:12px 0}
-.gh-bn{position:relative;overflow:hidden;border-radius:18px;background:#F8F0E4;display:grid;grid-template-columns:52% 1fr;min-height:clamp(380px,36vw,500px);touch-action:pan-y;isolation:isolate}
-.bn-photos{position:relative;grid-column:1;grid-row:1;background:var(--sand);overflow:hidden;min-height:inherit}
+.gh-bn{position:relative;overflow:hidden;border-radius:20px;background:#F8F0E4;display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);grid-template-rows:1fr auto;min-height:clamp(380px,36vw,500px);touch-action:pan-y;isolation:isolate}
+.bn-photos{position:relative;grid-column:1;grid-row:1;overflow:hidden;min-height:calc(clamp(380px,36vw,500px) - 40px);transform:translateZ(0);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 68%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 68%,transparent 100%)}
 .bn-list{list-style:none;margin:0;padding:0;position:absolute;inset:0}
 .bn-sl{position:absolute;inset:0;opacity:0;z-index:1}
 .bn-sl.is-prev{opacity:1;z-index:2}
 .bn-sl.is-on{opacity:1;z-index:3}
-.bn-sl.is-on:not(.bn-init){animation:bn-arch 1.15s cubic-bezier(.22,.7,.2,1) both}
-.bn-sl.is-on:not(.bn-init) img{animation:bn-zoom 6.5s ease-out both}
-@keyframes bn-arch{from{clip-path:inset(16% 26% 0 26% round 999px 999px 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}
-@keyframes bn-zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.bn-sl:not(.is-on):not(.is-prev) .bn-bg{display:none}
+.bn-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) saturate(.95) brightness(1.06);transform:scale(1.1)}
+.bn-sl.is-on:not(.bn-init){animation:bn-fade 1.5s ease-in-out both}
+.bn-sl.is-on:not(.bn-init) img{animation:bn-zoom 7s ease-out both}
+@keyframes bn-fade{from{opacity:0}to{opacity:1}}
+@keyframes bn-zoom{from{transform:scale(1.05)}to{transform:scale(1)}}
 .bn-a{position:absolute;inset:0;display:block}
-.bn-a img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;display:block}
+.bn-a img{position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;height:100%;width:auto;max-width:100%;object-fit:contain;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .bn-tag{position:absolute;left:12px;bottom:14px;z-index:5;background:rgba(248,240,228,.95);color:#150206;font:600 12px var(--body);padding:5px 11px;border-radius:99px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bn-wash{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent 40%,#F8F0E4 58%)}
-.bn-copy{grid-column:2;grid-row:1;position:relative;z-index:5;align-self:center;padding:24px clamp(16px,3vw,44px) 40px 0;display:flex;flex-direction:column;gap:16px}
-.bn-dots{position:absolute;z-index:6;left:26%;bottom:4px;transform:translateX(-50%);display:flex}
-.bn-dots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bn-copy{grid-column:2;grid-row:1/3;position:relative;z-index:5;align-self:center;padding:8px clamp(16px,3vw,44px) 34px clamp(0px,.5vw,8px);display:flex;flex-direction:column;gap:16px}
+.gh-bn .bn-copy h1{font-size:clamp(30px,3.5vw,46px)}
+.bn-dots{grid-column:1;grid-row:2;justify-self:center;display:flex;padding:0}
+.bn-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .bn-dots button::before{content:"";width:7px;height:7px;border-radius:7px;background:rgba(143,24,52,.3);transition:width .25s,background .25s}
 .bn-dots button[aria-current="true"]::before{width:18px;background:var(--terra)}
 @media (max-width:700px){
- .gh-bn{display:block;min-height:0}
- .bn-photos{height:min(86vw,340px);min-height:0}
- .bn-wash{background:linear-gradient(180deg,transparent calc(min(86vw,340px) - 90px),#F8F0E4 min(86vw,340px))}
- .bn-copy{padding:18px 16px 46px}
+ .gh-bn{grid-template-columns:minmax(0,47%) minmax(0,1fr);min-height:0;border-radius:18px}
+ .bn-photos{min-height:210px}
+ .bn-a img{-webkit-mask-image:none;mask-image:none}
+ .bn-dots button{width:24px;height:44px}
+ .bn-copy{padding:6px 12px 8px 2px;gap:10px}
+ .gh-bn .gh-cta{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:20px}.gh-bn .gh-cta .btn{flex:none;width:100%;min-height:42px;padding-inline:8px;font-size:13.5px}
+ .gh-bn .bn-copy h1{font-size:23px}
  .bn-tag{display:none}
- .bn-dots{left:50%;bottom:6px}.bn-dots button{width:24px}
 }
 @media (prefers-reduced-motion:reduce){.bn-sl.is-on:not(.bn-init),.bn-sl.is-on:not(.bn-init) img{animation:none}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
@@ -5284,19 +5289,20 @@ function giftBoxesHTML(id) {
 const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives (also on product pages)'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
 function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
 // the opening banner: slides come from the photos that are uploaded, not from a fixed list. Product gallery photos (the first photo of each piece, then second photos...) with an Our Story photo
-// (Ashi, the story, making it) after every third one. If the owner lists pieces (Settings → Home), only those pieces show, in that order. At most 12 slides, each with a link.
+// (Ashi, the story, making it) after every third one. If the owner lists pieces (Settings → Home), only those pieces show, in that order. At most 12 slides (6 on a phone), each with a link.
 function heroSlides() {
+  const CAP = matchMedia('(max-width: 700px)').matches ? 6 : 12; // a phone gets 6 pictures: fewer to download, and the dots fit beside the photo
   const pr = (p, m) => { const src = m ? mUrl(m) : p.img; return src ? { src, alt: (m && m.alt) || p.name, href: '#p-' + p.id, cap: p.name + ' · ' + priceFrom(p), p } : null; };
   const own = pickIds(SET.heroSlides).map((id) => byId[id]).filter(Boolean);
-  if (own.length) return own.map((p) => pr(p, coverOf(p, 0))).filter(Boolean).slice(0, 8);
+  if (own.length) return own.map((p) => pr(p, coverOf(p, 0))).filter(Boolean).slice(0, Math.min(8, CAP));
   const order = pickIds(SET.featured).concat(pickIds(SET.newIn)).map((id) => byId[id]).concat(P).filter((p, i, a) => p && a.indexOf(p) === i);
   const photos = order.map((p) => mediaFor(p.id, { kind: 'photo' }));
   const prods = []; for (let r = 0; r < 4; r++) order.forEach((p, k) => { const m = photos[k][r]; const x = r === 0 ? pr(p, m || null) : m ? pr(p, m) : null; if (x) prods.push(x); });
   const story = mediaFor('brand', { kind: 'photo', role: ['founder', 'story', 'process'] }).map((m) => ({ src: mUrl(m), alt: m.alt || 'BUD & THINGS by Ashi', href: '#story', cap: m.alt || 'Our story' }));
   const out = []; let si = 0;
-  prods.forEach((x, k) => { if (out.length >= 12) return; out.push(x); if (k % 3 === 2 && story[si]) { if (out.length < 12) out.push(story[si]); si++; } });
-  while (si < story.length && out.length < 12) out.push(story[si++]);
-  return out.filter((x, k, a) => a.findIndex((y) => y.src === x.src) === k).slice(0, 12);
+  prods.forEach((x, k) => { if (out.length >= CAP) return; out.push(x); if (k % 3 === 2 && story[si]) { if (out.length < CAP) out.push(story[si]); si++; } });
+  while (si < story.length && out.length < CAP) out.push(story[si++]);
+  return out.filter((x, k, a) => a.findIndex((y) => y.src === x.src) === k).slice(0, CAP);
 }
 function viewGiftHome() {
   const G = UI.gh; const t = totals(); const sub = t.sub || 0; const free = +SET.freeOver || 0;
@@ -5318,8 +5324,7 @@ function viewGiftHome() {
       if (!slides.length) return `  <section class="wrap gh-hero" aria-labelledby="gh-h">${fallback}<div style="display:flex;flex-direction:column;gap:16px">${words}</div></section>`;
       return `  <section class="wrap gh-hero gh-bn-wrap" aria-labelledby="gh-h">
     <div class="gh-bn" role="region" aria-roledescription="carousel" aria-label="Our pieces">
-      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="bn-tag">${esc(x.cap)}</span></a></li>`).join('')}</ul></div>
-      <div class="bn-wash" aria-hidden="true"></div>
+      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span class="bn-tag">${esc(x.cap)}</span></a></li>`).join('')}</ul></div>
       ${words}
       ${slides.length > 1 ? `<div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
@@ -6370,7 +6375,7 @@ function carInit() {
   try { new IntersectionObserver((en) => { inView = en[0].isIntersecting; }).observe(tr); } catch (e) { /* no observer: keep going */ }
   CAR.t = setInterval(() => { if (stopped || hover || !inView || document.hidden || !document.contains(tr)) return; tr.scrollTo({ left: ((idx() + 1) % n) * tr.clientWidth, behavior: 'smooth' }); }, 5000);
 }
-// the opening banner: a new picture opens like our arch (the arch of the logo) while the old one stays underneath. It turns by itself about every 5 s, and waits while the pointer is on it,
+// the opening banner: a new picture fades in softly over the old one, with a slow gentle zoom. It turns by itself about every 5 s, and waits while the pointer is on it,
 // a finger or a dot was just used, the tab is hidden or the banner is off screen; with "reduce motion" on it never moves by itself. A swipe (or a drag) left or right changes the picture.
 const BN = { pause: 0, t: null, x0: 0, y0: 0, down: false, swiped: 0 };
 function bnShow(j) {
@@ -6380,7 +6385,7 @@ function bnShow(j) {
   if (cur >= 0) { sl[cur].classList.remove('is-on'); sl[cur].classList.add('is-prev'); sl[cur].querySelector('a').tabIndex = -1; }
   sl[j].classList.add('is-on'); sl[j].querySelector('a').tabIndex = 0;
   root.querySelectorAll('.bn-dots button').forEach((b, k) => b.setAttribute('aria-current', String(k === j)));
-  clearTimeout(BN.t); BN.t = setTimeout(() => { if (cur >= 0) sl[cur].classList.remove('is-prev'); }, 1300);
+  clearTimeout(BN.t); BN.t = setTimeout(() => { if (cur >= 0) sl[cur].classList.remove('is-prev'); }, 1700);
 }
 const bnIndex = () => [...document.querySelectorAll('.gh-bn .bn-sl')].findIndex((x) => x.classList.contains('is-on'));
 setInterval(() => {
