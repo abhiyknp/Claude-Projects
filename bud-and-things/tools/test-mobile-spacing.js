@@ -1,5 +1,5 @@
 // Mobile spacing: every page at 360, 390 and 414 px wide. For each page it checks that nothing makes the page wider than the screen, nothing sticks out past the screen edge,
-// the left and right gutters are the same on every page section, text is never cut off, and neighbouring blocks never overlap. Needs a preview server (tools/preview.sh).
+// the left and right gutters are the same on every page section (the opening banner runs the full width on purpose), text is never cut off, and neighbouring blocks never overlap. Needs a preview server (tools/preview.sh).
 // Pass ROUTES=home,shop to check only some pages; SHOTS=/some/folder to save a screenshot of each page and width.
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const url = process.env.BT_URL || 'http://localhost:8765/page.html';
@@ -21,7 +21,7 @@ const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : ALL;
         const app = document.querySelector('#app'); const all = [...app.querySelectorAll('*')].filter((e) => vis(e) && !skip(e));
         all.forEach((e) => { const r = e.getBoundingClientRect(); if ((r.right > W + 1 || r.left < -1) && !clipped(e)) out.push('sticks out: ' + (e.tagName + '.' + (e.className && e.className.baseVal === undefined ? String(e.className).split(' ')[0] : '')) + ' ' + Math.round(r.left) + '..' + Math.round(r.right) + ' ' + (e.textContent || '').trim().slice(0, 24)); });
         // gutters: every ordinary section must start and end at the same distance from the screen edges
-        const wraps = [...app.querySelectorAll(':scope > .wrap, :scope > section.wrap, :scope > div > .wrap')].filter(vis).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return { l: Math.round(r.left + parseFloat(s.paddingLeft)), rr: Math.round(W - (r.right - parseFloat(s.paddingRight))), cls: String(e.className).split(' ').slice(0, 2).join('.'), t: (e.textContent || '').trim().slice(0, 18) }; });
+        const wraps = [...app.querySelectorAll(':scope > .wrap, :scope > section.wrap, :scope > div > .wrap')].filter((e) => vis(e) && !e.classList.contains('gh-bn-wrap')).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return { l: Math.round(r.left + parseFloat(s.paddingLeft)), rr: Math.round(W - (r.right - parseFloat(s.paddingRight))), cls: String(e.className).split(' ').slice(0, 2).join('.'), t: (e.textContent || '').trim().slice(0, 18) }; });
         const L = wraps.map((x) => x.l); const mode = L.sort((a, b) => L.filter((v) => v === b).length - L.filter((v) => v === a).length)[0];
         wraps.forEach((x) => { if (Math.abs(x.l - mode) > 1) out.push('uneven left gutter ' + x.l + ' (page uses ' + mode + '): ' + x.cls + ' ' + x.t); if (Math.abs(x.l - x.rr) > 1) out.push('left ' + x.l + ' and right ' + x.rr + ' gutters differ: ' + x.cls + ' ' + x.t); if (x.l < 12) out.push('gutter under 12 px (' + x.l + '): ' + x.cls + ' ' + x.t); });
         // cut-off text

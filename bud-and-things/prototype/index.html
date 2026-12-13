@@ -1175,7 +1175,7 @@ body.app .why-band { padding-bottom: 96px; }
 .ft-cel .linkbtn, .ft-note .linkbtn { min-height: 44px; padding: 0 6px; }
 /* festive looks, daily note, owner ease */
 .ft-note{text-align:center;padding-block:8px var(--section)}
-.ft-note blockquote{margin:12px auto;max-width:640px;font-family:var(--display);font-style:italic;font-size:clamp(22px,3.2vw,30px);line-height:1.35}
+.ft-note blockquote{margin:12px auto;max-width:min(100%,1100px);text-wrap:balance;font-family:var(--display);font-style:italic;font-size:clamp(22px,3.2vw,30px);line-height:1.35}
 .ft-note blockquote span{opacity:0;display:inline-block;transform:translateY(8px);animation:ft-wi .7s cubic-bezier(.2,.7,.2,1) forwards}
 .ft-note .linkbtn{min-height:44px}
 .ft-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 14px;border-radius:30px;background:#150206;color:#f3dca6;border:1px solid #D6A34A;box-shadow:0 10px 40px rgba(0,0,0,.4);font-size:14px}
@@ -1461,10 +1461,12 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 #app:has(.gh-hero) .card > .tile::after,.ph::after{inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);background-size:auto;background-position:0 0;transform:translate3d(-130%,0,0);will-change:transform;animation:gh-shine-x 5.5s 1.5s infinite}
 .ph::after{animation-duration:3.4s;animation-delay:1.2s}
 @keyframes gh-shine-x{0%{transform:translate3d(-130%,0,0)}60%,100%{transform:translate3d(320%,0,0)}}
+.nav .nav-home{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:44px;padding:0 4px}
+.nav .nav-home svg{display:block}
 /* round-13: the opening banner. A clean split: the picture sits in its own rounded panel on the left, the words on plain cream on the right, no gradient between them. The photo is shown whole;
    what is left around it is filled with a soft blur of the same photo, so there are no hard bars. The new picture slides in from the side like a camera roll. */
-.gh-hero.gh-bn-wrap{display:block!important;padding-block:12px 0}
-.gh-bn{position:relative;overflow:hidden;border-radius:20px;background:#F8F0E4;display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);grid-template-rows:1fr auto;min-height:clamp(380px,36vw,500px);touch-action:pan-y;isolation:isolate}
+.gh-hero.gh-bn-wrap{display:block!important;padding:0!important;max-width:none!important;width:100%}
+.gh-bn{position:relative;overflow:hidden;border-radius:0;background:#F8F0E4;display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);grid-template-rows:1fr auto;min-height:clamp(380px,36vw,500px);touch-action:pan-y;isolation:isolate}
 .bn-photos{position:relative;grid-column:1;grid-row:1;overflow:hidden;min-height:calc(clamp(380px,36vw,500px) - 40px);transform:translateZ(0);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 68%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 68%,transparent 100%)}
 .bn-list{list-style:none;margin:0;padding:0;position:absolute;inset:0}
 .bn-sl{position:absolute;inset:0;visibility:hidden;z-index:1;will-change:transform}
@@ -1491,7 +1493,7 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .bn-dots button::before{content:"";width:7px;height:7px;border-radius:7px;background:rgba(143,24,52,.3);transition:width .25s,background .25s}
 .bn-dots button[aria-current="true"]::before{width:18px;background:var(--terra)}
 @media (max-width:700px){
- .gh-bn{grid-template-columns:minmax(0,54%) minmax(0,1fr);min-height:0;border-radius:18px}
+ .gh-bn{grid-template-columns:minmax(0,54%) minmax(0,1fr);min-height:0}
  .bn-photos{min-height:0}
  .bn-a img{top:0;bottom:0;left:0;right:0;margin:auto 0;width:100%;height:auto;max-height:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
  .bn-dots button{width:24px;height:44px}
@@ -2557,7 +2559,7 @@ setInterval(() => { const b = document.querySelector('.ft-spark'); if (!b || doc
 window.addEventListener('hashchange', () => megaShow(''));
 function renderChrome() {
   const r = route(); const cur = (k) => (r === k || (k === 'shop' && ['candles', 'collection'].concat(Object.keys(SUBS)).includes(r)) || (k === 'shop' && r.startsWith('p-'))) ? ' aria-current="page"' : '';
-  $('#nav').innerHTML = listOf('navList').map(([k, l]) => linkA(k, l, cur(k) + (MEGA[k] ? ` data-mega="${k}" aria-haspopup="true" aria-expanded="false"` : ''))).join('');
+  $('#nav').innerHTML = `<a class="nav-home" href="#home" aria-label="Home" title="Home"${cur('home')}>${hl('home', 20)}</a>` + listOf('navList').map(([k, l]) => linkA(k, l, cur(k) + (MEGA[k] ? ` data-mega="${k}" aria-haspopup="true" aria-expanded="false"` : ''))).join('');
   const mg = document.getElementById('mega'); if (mg) { mg.innerHTML = megaPanels(); mg.hidden = true; }
   $('#mobile-menu-inner').innerHTML = mobileMenu();
   $('#mobile-menu').hidden = !UI.menu; $('#menu-btn').setAttribute('aria-expanded', String(UI.menu)); $('#menu-btn').setAttribute('aria-label', UI.menu ? 'Close menu' : 'Open menu'); $('#menu-btn').querySelector('svg').innerHTML = UI.menu ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 8h16M4 16h16"/>'; lockPage();
@@ -4610,7 +4612,7 @@ function catTiles(id) {
     return ['#' + k, SUBS[k].label, list.length + ' ' + SUBS[k].noun, im, ''];
   }).filter(Boolean);
   return `<section class="wrap section" aria-labelledby="${id}"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><h2 id="${id}">${T('home.cats')}</h2><span class="muted">${T('home.catsSub')}</span></div><a href="#shop" style="font-weight:600">Shop all ${P.length} →</a></div>
-    <div class="cat-tiles" style="--cols:${Math.min(tiles.length, 4)}">${tiles.map(([h, l, s, im, alt]) => `<a class="cat-tile" href="${h}"><span class="tile${alt ? ' alt' : ''}${/<img src/.test(im) ? ' photo-tile' : ''}">${im}</span><span class="cat-label"><strong>${l}</strong><span>${esc(s)}&nbsp;→</span></span></a>`).join('')}</div></section>`;
+    <div class="cat-tiles" style="--cols:${Math.min(tiles.length, 5)}">${tiles.map(([h, l, s, im, alt]) => `<a class="cat-tile" href="${h}"><span class="tile${alt ? ' alt' : ''}${/<img src/.test(im) ? ' photo-tile' : ''}">${im}</span><span class="cat-label"><strong>${l}</strong><span>${esc(s)}&nbsp;→</span></span></a>`).join('')}</div></section>`;
 }
 
 function newArrivals(id) {
