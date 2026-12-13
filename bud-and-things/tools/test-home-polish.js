@@ -57,7 +57,7 @@ const DB = 'http://localhost:54321';
     const bannerOverlap = (pg) => (pg.evaluate(() => { const R = (e) => (e && e.offsetWidth ? e.getBoundingClientRect() : null); const btn = [...document.querySelectorAll('.gh-bn .gh-cta .btn')];
       const items = { heading: R(document.querySelector('.gh-bn h1')), line: R(document.querySelector('.gh-bn .bn-copy p')), shopGifts: R(btn[0]), shopAll: R(btn[1]), dots: R(document.querySelector('.gh-bn .bn-dots')), photo: R(document.querySelector('.gh-bn .bn-photos')) };
       const names = Object.keys(items).filter((k) => items[k]); const hit = []; for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = items[names[i]], b = items[names[j]]; if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) hit.push(names[i] + ' x ' + names[j]); }
-      const bn = document.querySelector('.gh-bn').getBoundingClientRect(); const out = names.filter((k) => items[k].left < bn.left - 1 || items[k].right > bn.right + 1 || items[k].bottom > bn.bottom + 1); return { hit, out }; }));
+      const bn = document.querySelector('.gh-bn').getBoundingClientRect(); const out = names.filter((k) => items[k].left < bn.left - 1 || items[k].right > bn.right + 1 || items[k].bottom > bn.bottom + 1); const cp = document.querySelector('.gh-bn .bn-copy').getBoundingClientRect(); const same = Math.abs(items.photo.height - cp.height) <= 1; return { hit, out, same, photoH: Math.round(items.photo.height), copyH: Math.round(cp.height) }; }));
     c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(4500);
     const dotIdx = () => p.evaluate(() => [...document.querySelectorAll('.bn-dots button')].findIndex((d) => d.getAttribute('aria-current') === 'true'));
     const cr = await p.evaluate(() => { const li = [...document.querySelectorAll('.bn-sl')]; const dots = [...document.querySelectorAll('.bn-dots button')];
@@ -66,7 +66,7 @@ const DB = 'http://localhost:54321';
     ok('the hero is a sliding banner of 2 to 12 pictures with one dot each', cr.slides >= 2 && cr.slides <= 12 && cr.dots === cr.slides, JSON.stringify(cr));
     ok('each slide links to a piece or the story, and the photo is whole', /^#(p-|story)/.test(cr.first || '') && cr.fit === 'contain');
     ok('the heading and both buttons are on the banner, and the page is not wider than the screen', cr.words && cr.wide);
-    { const ov = await bannerOverlap(p); ok('phone banner: the heading, buttons, dots and photo never overlap and nothing sticks out', !ov.hit.length && !ov.out.length, JSON.stringify(ov)); }
+    { const ov = await bannerOverlap(p); ok('phone banner: the heading, buttons, dots and photo never overlap, nothing sticks out, and the photo and the words are the same height', !ov.hit.length && !ov.out.length && ov.same, JSON.stringify(ov)); }
     ok('the hero has no left and right arrow buttons (swipe on a phone, dots on a computer)', await p.evaluate(() => ![...document.querySelectorAll('.car-btn, .bn-arrow')].some((b) => b.offsetWidth > 0)));
     await p.dispatchEvent('.gh-bn', 'pointerdown', { clientX: 300, clientY: 300, bubbles: true }); // a finger on the picture, then a swipe to the left
     await p.dispatchEvent('.gh-bn', 'pointerup', { clientX: 120, clientY: 305, bubbles: true }); await p.waitForTimeout(900);
@@ -78,7 +78,7 @@ const DB = 'http://localhost:54321';
     c = await newCtx({ viewport: { width: 1280, height: 900 } }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(4500);
     await p.click('.bn-dots button:nth-child(4)'); await p.waitForTimeout(900);
     ok('on a computer a dot jumps to that picture', (await dotIdx()) === 3);
-    { const ov = await bannerOverlap(p); ok('computer banner: the heading, line, buttons, dots and photo never overlap and nothing sticks out', !ov.hit.length && !ov.out.length, JSON.stringify(ov)); }
+    { const ov = await bannerOverlap(p); ok('computer banner: the heading, line, buttons, dots and photo never overlap, nothing sticks out, and the photo and the words are the same height', !ov.hit.length && !ov.out.length && ov.same, JSON.stringify(ov)); }
     await c.close();
     // the festive character makes its host button overflow: visible; the shine on that button must never widen the page (it did: 518 px on a 390 px phone)
     c = await newCtx(); p = await c.newPage(); await p.goto(url); await p.waitForTimeout(3500);
