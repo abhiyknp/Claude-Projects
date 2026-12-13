@@ -71,7 +71,9 @@ const DB = 'http://localhost:54321';
     await p.dispatchEvent('.gh-bn', 'pointerdown', { clientX: 300, clientY: 300, bubbles: true }); // a finger on the picture, then a swipe to the left
     await p.dispatchEvent('.gh-bn', 'pointerup', { clientX: 120, clientY: 305, bubbles: true }); await p.waitForTimeout(900);
     ok('a swipe moves to the second picture and the dot follows', (await dotIdx()) === 1);
-    ok('the new picture fades in softly and the old one stays under it for a moment', await p.evaluate(() => { const on = document.querySelector('.bn-sl.is-on'); return !!on && !on.classList.contains('bn-init') && getComputedStyle(on).animationName === 'bn-fade'; }));
+    ok('a swipe to the left slides the next picture in from the right (camera roll) and the old one out to the left', await p.evaluate(() => { const r = document.querySelector('.gh-bn'); const on = document.querySelector('.bn-sl.is-on'); return r.dataset.dir === 'next' && !!on && !on.classList.contains('bn-init') && getComputedStyle(on).animationName === 'bn-in-r'; }));
+    await p.dispatchEvent('.gh-bn', 'pointerdown', { clientX: 120, clientY: 300, bubbles: true }); await p.dispatchEvent('.gh-bn', 'pointerup', { clientX: 320, clientY: 302, bubbles: true }); await p.waitForTimeout(900);
+    ok('a swipe to the right brings the previous picture in from the left', await p.evaluate(() => document.querySelector('.gh-bn').dataset.dir === 'prev' && getComputedStyle(document.querySelector('.bn-sl.is-on')).animationName === 'bn-in-l') && (await dotIdx()) === 0);
     await c.close();
     c = await newCtx({ viewport: { width: 1280, height: 900 } }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(4500);
     await p.click('.bn-dots button:nth-child(4)'); await p.waitForTimeout(900);
