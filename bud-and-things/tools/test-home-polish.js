@@ -96,6 +96,28 @@ const DB = 'http://localhost:54321';
     ok('the Owner view list (Settings → Home) sets the pieces and the order', (await p.evaluate(() => [...document.querySelectorAll('.bn-a')].map((a) => a.getAttribute('href')))).join() === '#p-bnt-prd-mc-002,#p-bnt-prd-cg-001');
     await c.close();
     await post('settings', [{ key: 'heroSlides', value: '' }]);
+    // banner promo slides (offers) and banner-only pictures
+    { const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'); const CLU = 'https://res.cloudinary.com/demo/image/upload/v1/banner-test.jpg';
+      await post('media', [{ id: 'bn-test-1', product_id: 'brand', kind: 'photo', role: 'banner', path: CLU, alt: 'Banner test picture', published: true, sort: 0 }]);
+      const slidesOf = async () => { const cx = await newCtx(); await cx.route('https://res.cloudinary.com/**', (r) => r.fulfill({ contentType: 'image/png', body: PNG })); const pg = await cx.newPage(); await pg.goto(url); await pg.waitForTimeout(4500); const r = await pg.evaluate(() => [...document.querySelectorAll('.bn-sl')].map((li) => ({ href: li.querySelector('a').getAttribute('href'), tag: (li.querySelector('.bn-tag') || {}).textContent || '' }))); await cx.close(); return r; };
+      await post('settings', [{ key: 'promoSlides', value: [] }]);
+      let sl = await slidesOf();
+      ok('a picture added as "Home banner picture" slides in on its own, no label, linking to the shop', sl.some((x) => x.href === '#shop' && x.tag === 'Banner test picture'), JSON.stringify(sl));
+      await post('settings', [{ key: 'promoSlides', value: [{ id: 'p1', pic: 'bn-test-1', label: '10% off your first order', href: '#giftcard', from: '', to: '', on: true, first: true }, { id: 'p2', pic: 'bn-test-1', label: 'Old offer', href: '#shop', from: '2020-01-01', to: '2020-02-01', on: true }, { id: 'p3', pic: 'bn-test-1', label: 'Not yet', href: '#shop', from: '2099-01-01', to: '', on: true }, { id: 'p4', pic: 'bn-test-1', label: 'Switched off', href: '#shop', from: '', to: '', on: false }, { id: 'p5', pic: 'bn-test-1', label: 'Bad link', href: 'javascript:alert(1)', from: '', to: '', on: true }] }]);
+      sl = await slidesOf();
+      ok('a promo slide marked "first" leads, with its label and link', sl[0] && sl[0].href === '#giftcard' && /10% off your first order/.test(sl[0].tag), JSON.stringify(sl[0]));
+      ok('promo slides outside their dates, switched off, or with an unsafe link never show as written', !sl.some((x) => /Old offer|Not yet|Switched off/.test(x.tag)) && !sl.some((x) => /^javascript:/i.test(x.href)), JSON.stringify(sl));
+      // the Owner view: Home page tab has the promo editor, and "Home banner picture" is a choice in Photos & videos
+      { const cx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await cx.addInitScript(() => { try { localStorage.setItem('bt-adm-mode', 'full'); localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* ok */ } }); await cx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG={};' }));
+        const pg = await cx.newPage(); await pg.goto(url + '#admin'); await pg.waitForTimeout(2000); await pg.click('[data-act="adm-tab"][data-v="media"]'); await pg.waitForTimeout(500);
+        ok('Photos & videos offers "Home banner picture"', await pg.evaluate(() => [...document.querySelectorAll('#up-role option')].some((o) => /Home banner picture/.test(o.textContent))));
+        await pg.click('[data-act="adm-tab"][data-v="homepage"]'); await pg.waitForTimeout(500);
+        ok('the Home page tab has the promo slide editor', await pg.evaluate(() => /Banner promo slides/.test(document.body.innerText)));
+        await pg.click('[data-act="adm-bn-add"]'); await pg.waitForTimeout(600); await pg.fill('#bn-0-l', '10% off your first order'); await pg.click('#bn-0-f'); await pg.waitForTimeout(500);
+        ok('adding a promo slide keeps what is typed', await pg.evaluate(() => document.querySelectorAll('[data-bn]').length === 1 && document.querySelector('.b-label').value === '10% off your first order'));
+        await pg.click('[data-act="adm-bn-del"]'); await pg.waitForTimeout(500); ok('a promo slide can be removed', await pg.evaluate(() => document.querySelectorAll('[data-bn]').length === 0));
+        await cx.close(); }
+      await post('settings', [{ key: 'promoSlides', value: [] }]); await post('media', [{ id: 'bn-test-1', product_id: 'brand', kind: 'photo', role: 'banner', path: CLU, alt: 'Banner test picture', published: false, sort: 0 }]); }
     // the shop page and a product page: photos whole there too
     c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForTimeout(3500);
     ok('#shop: no photo uses cover', await p.evaluate(() => [...document.querySelectorAll('.tile img.fill')].filter((i) => getComputedStyle(i).objectFit === 'cover').length === 0));
