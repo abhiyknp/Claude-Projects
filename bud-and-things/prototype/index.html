@@ -1518,10 +1518,14 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .is-poster .bn-photos{display:block;min-height:0;aspect-ratio:var(--ar,2.4);-webkit-mask-image:none;mask-image:none;overflow:hidden}
 .is-poster .bn-a img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;object-fit:contain;-webkit-mask-image:none;mask-image:none}
 .is-poster .bn-a picture{display:block;position:absolute;inset:0}
+/* the dots and arrows stay hidden until the pointer is on the poster, or for a moment after a slide change, a touch or a scroll */
+.is-poster .bn-dots,.is-poster .bn-arr{opacity:0;transition:opacity .3s}
+.is-poster:hover .bn-dots,.is-poster:hover .bn-arr,.is-poster:focus-within .bn-dots,.is-poster:focus-within .bn-arr,.is-poster.bn-hint .bn-dots,.is-poster.bn-hint .bn-arr{opacity:1}
+@media (hover:none){.is-poster .bn-dots{pointer-events:none}.is-poster.bn-hint .bn-dots button{pointer-events:auto}}
 .is-poster .bn-dots{position:absolute;left:0;right:0;bottom:12px;z-index:6;justify-content:center;width:auto;background:none;pointer-events:none}
-.is-poster .bn-dots button{pointer-events:auto;width:30px;height:28px}
-.is-poster .bn-dots button::before{width:22px;height:6px;border-radius:6px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.is-poster .bn-dots button[aria-current="true"]::before{width:60px;background:#D6A34A}
+.is-poster .bn-dots button{pointer-events:auto;width:18px;height:22px}
+.is-poster .bn-dots button::before{width:12px;height:4px;border-radius:4px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.is-poster .bn-dots button[aria-current="true"]::before{width:30px;background:#D6A34A}
 .bn-arr{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:56px;height:56px;border-radius:50%;border:0;background:rgba(248,240,228,.96);color:#8F1834;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;align-items:center;justify-content:center;padding:0}
 .bn-arr svg{display:block;width:22px;height:22px}
 .bn-arr.l{left:18px}.bn-arr.r{right:18px}
@@ -1543,7 +1547,7 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .poster-card .ft-host{position:relative}
 body:has(.is-poster) .ft-gift{display:none!important}
 .poster-card .ft-sit{left:50%!important;margin-left:-28px;bottom:calc(100% - 2px)!important}
-@media (max-width:700px){.gh-poster .poster-strip{padding:54px 10px 18px!important;min-height:0}.poster-card{padding:20px 14px 16px;border-radius:14px}.poster-card .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.poster-card .bn-copy h1{padding-bottom:0;font-size:22px}.poster-card .bn-copy h1::after{display:none}.poster-card .bn-copy p{display:none}.poster-orn{display:flex;align-items:center;justify-content:center;width:150px;height:12px;background:linear-gradient(#D6A34A,#D6A34A) left center/58px 1px no-repeat,linear-gradient(#D6A34A,#D6A34A) right center/58px 1px no-repeat}.poster-orn::after{content:"";width:7px;height:7px;background:#D6A34A;transform:rotate(45deg)}.poster-card .gh-cta{width:100%;gap:8px;margin-top:4px}.poster-card .gh-cta .btn{flex:1;padding-inline:8px;min-height:44px;font-size:13px}.poster-card .gh-cta .btn,.poster-card .ft-room,.poster-card .bn-copy,.poster-card h1,.poster-card .gh-cta{position:static!important}.poster-card .ft-host{position:static}.poster-card .gh-cta{position:static}.poster-card .ft-sit{left:auto!important;right:10px!important;margin-left:0;top:-44px!important;bottom:auto!important;width:68px!important;height:63px!important}.is-poster .bn-arr{display:none}.is-poster .bn-dots{bottom:6px}.is-poster .bn-dots button{height:22px}}
+@media (max-width:700px){.gh-poster .poster-strip{padding:22px 10px 18px!important;min-height:0}.poster-card{padding:20px 14px 16px;border-radius:14px}.poster-card .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.poster-card .bn-copy h1{padding-bottom:0;font-size:22px}.poster-card .bn-copy h1::after{display:none}.poster-card .bn-copy p{display:none}.poster-orn{display:flex;align-items:center;justify-content:center;width:150px;height:12px;background:linear-gradient(#D6A34A,#D6A34A) left center/58px 1px no-repeat,linear-gradient(#D6A34A,#D6A34A) right center/58px 1px no-repeat}.poster-orn::after{content:"";width:7px;height:7px;background:#D6A34A;transform:rotate(45deg)}.poster-card .gh-cta{width:100%;gap:8px;margin-top:4px}.poster-card .gh-cta .btn{flex:1;padding-inline:8px;min-height:44px;font-size:13px}.poster-card .gh-cta:has(.ft-host){margin-top:40px}.poster-card .ft-sit{left:30px!important;right:auto!important;margin-left:0;top:auto!important;bottom:calc(100% - 3px)!important;width:68px!important;height:63px!important}.is-poster .bn-arr{display:none}.is-poster .bn-dots{bottom:4px}.is-poster .bn-dots button{width:16px;height:44px;margin:-11px 0}.is-poster .bn-dots button::before{width:10px}.is-poster .bn-dots button[aria-current="true"]::before{width:24px}}
 @media (prefers-reduced-motion:reduce){.gh-bn .bn-sl{animation:none!important}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
 @property --gl{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -6490,16 +6494,19 @@ function bnShow(j, dir) {
   sl[j].classList.add('is-on'); sl[j].querySelector('a').tabIndex = 0;
   root.querySelectorAll('.bn-dots button').forEach((b, k) => b.setAttribute('aria-current', String(k === j)));
   clearTimeout(BN.t); BN.t = setTimeout(() => { if (cur >= 0) sl[cur].classList.remove('is-prev'); }, 1000);
+  bnHint(root);
 }
 // poster mode: the banner takes the shape of the picture on show, so no poster is ever cropped
 setInterval(() => { const r = document.querySelector('.gh-bn.is-poster'); if (!r) return; const im = r.querySelector('.bn-sl.is-on img'); if (im && im.naturalWidth > 0) { const v = String(Math.round(im.naturalWidth / im.naturalHeight * 1000) / 1000); if (r.style.getPropertyValue('--ar') !== v) r.style.setProperty('--ar', v); } }, 200);
+function bnHint(r) { r = r || document.querySelector('.gh-bn.is-poster'); if (!r) return; r.classList.add('bn-hint'); clearTimeout(BN.h); BN.h = setTimeout(() => r.classList.remove('bn-hint'), 2500); }
+window.addEventListener('scroll', () => { const r = document.querySelector('.gh-bn.is-poster'); if (!r) return; const b = r.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) bnHint(r); }, { passive: true });
 const bnIndex = () => [...document.querySelectorAll('.gh-bn .bn-sl')].findIndex((x) => x.classList.contains('is-on'));
 setInterval(() => {
   const r = document.querySelector('.gh-bn'); if (!r || document.hidden || Date.now() < BN.pause || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const b = r.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight || r.matches(':hover') || r.contains(document.activeElement)) return;
   bnShow(bnIndex() + 1, 'next');
 }, 5000);
-document.addEventListener('pointerdown', (e) => { const r = e.target.closest && e.target.closest('.gh-bn'); BN.down = !!r; if (r) { BN.x0 = e.clientX; BN.y0 = e.clientY; BN.pause = Date.now() + 10000; } });
+document.addEventListener('pointerdown', (e) => { const r = e.target.closest && e.target.closest('.gh-bn'); BN.down = !!r; if (r) { bnHint(r); BN.x0 = e.clientX; BN.y0 = e.clientY; BN.pause = Date.now() + 10000; } });
 document.addEventListener('pointerup', (e) => {
   if (!BN.down) return; BN.down = false; const dx = e.clientX - BN.x0, dy = e.clientY - BN.y0;
   if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { bnShow(bnIndex() + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); BN.swiped = Date.now(); }
