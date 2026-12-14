@@ -10,8 +10,8 @@ const DB = 'http://localhost:54321'; const [dir, out] = [process.argv[2], proces
   const post = (t, rows) => fetch(DB + '/rest/v1/' + t, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, apikey: 'anon', Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify(rows) });
   const files = fs.readdirSync(dir).filter((f) => /\.(webp|jpg|png)$/.test(f)).slice(0, 4);
   const U = (f) => 'https://res.cloudinary.com/demo/image/upload/v1/' + f;
-  await post('settings', [{ key: 'comingSoon', value: false }, { key: 'promoSlides', value: files.map((f, i) => ({ id: 'p' + i, pic: 'w' + i, picM: 'm' + i, label: f, href: '#shop', on: true, poster: true })) }]);
-  await post('media', files.flatMap((f, i) => [{ id: 'w' + i, product_id: 'brand', kind: 'photo', role: 'poster', path: U(f), alt: 'Poster ' + f, published: true, sort: i }, { id: 'm' + i, product_id: 'brand', kind: 'photo', role: 'posterm', path: U(f), alt: 'Poster phone ' + f, published: true, sort: i }]));
+  await post('settings', [{ key: 'comingSoon', value: false }, { key: 'promoSlides', value: files.map((f, i) => ({ id: 'p' + i, pic: 'w' + i, label: f, href: '#shop', on: true, poster: true })) }]);
+  await post('media', files.map((f, i) => ({ id: 'w' + i, product_id: 'brand', kind: 'photo', role: 'poster', path: U(f), alt: 'Poster ' + f, published: true, sort: i })));
   for (const [w, h, n] of [[1900, 1000, 'desktop'], [390, 844, 'phone']]) {
     const c = await b.newContext({ viewport: { width: w, height: h } }); await c.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CFG }));
     await c.route('https://res.cloudinary.com/**', (r) => r.fulfill({ contentType: 'image/webp', body: fs.readFileSync(path.join(dir, decodeURIComponent(r.request().url().split('/').pop()))) }));
