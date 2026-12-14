@@ -5388,7 +5388,7 @@ function heroSlides() {
   // posters: pictures that carry their own words. When there are any, the banner is only posters, full width, one slide each; a phone shows the same pictures, scaled down.
   const pm = DATA.media.filter((r) => r.product_id === 'brand' && r.kind === 'photo' && r.published !== false);
   const posters = promos.filter((x) => x.poster).concat(pm.filter((r) => r.role === 'poster' && !used.has(String(r.id))).map((r) => ({ src: mUrl(r), poster: true, alt: r.alt || 'BUD & THINGS by Ashi', href: '#shop', cap: '' })));
-  if (posters.length) return posters.slice(0, 8);
+  if (posters.length) return posters.slice(0, 15);
   const banner = mediaFor('brand', { kind: 'photo', role: 'banner' }).filter((m) => !used.has(String(m.id))).map((m) => ({ src: mUrl(m), alt: m.alt || 'BUD & THINGS by Ashi', href: '#shop', cap: m.alt || '' }));
   const mix = banner.concat(story); const out = []; let si = 0;
   prods.forEach((x, k) => { if (out.length >= CAP) return; out.push(x); if (k % 3 === 2 && mix[si]) { if (out.length < CAP) out.push(mix[si]); si++; } });
