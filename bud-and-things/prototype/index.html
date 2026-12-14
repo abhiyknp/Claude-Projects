@@ -1512,19 +1512,38 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
  .gh-bn .bn-copy h1{font-size:21px;line-height:1.08}
  .bn-tag{display:none}
 }
-/* poster mode: the pictures carry their own words, so they fill the whole width and slide like a camera roll; no heading or buttons on top */
-/* the words sit in a slim cream band under the posters; the posters sit above the snow so no flake lands on them */
+/* poster mode: the pictures carry their own words. They run edge to edge (each in its own shape, nothing cropped) and slide like a camera roll; the heading sits on a maroon strip under a gold line. The posters sit above the snow. */
 .gh-poster .gh-bn{z-index:20}
-.poster-band{background:#F8F0E4;border-block:1px solid #D6A34A;padding:0 clamp(16px,4vw,48px)}
-.poster-band .bn-copy{position:static;grid-column:auto;grid-row:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(24px,3.5vw,56px);max-width:1100px;min-height:150px;margin:0 auto;padding:22px 0}
-.poster-band .bn-copy h1{font-size:clamp(26px,2.5vw,34px);line-height:1.12;margin:0;padding-bottom:12px;position:relative}
-.poster-band .bn-copy h1::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:2px;background:#D6A34A}
-.poster-band .bn-copy p{display:block;margin:0!important;font-size:15.5px!important;max-width:460px!important;line-height:1.55}
-.poster-band .gh-cta{margin:0;display:flex;flex-direction:row;flex-wrap:nowrap;gap:10px;align-items:center}
-.poster-band .gh-cta .btn{flex:none;width:auto;padding-inline:24px;min-height:46px;position:relative}
-.poster-band .ft-spacer{display:none!important}
-.poster-band .ft-sit{left:16px!important;bottom:calc(100% - 1px)!important}.poster-band:has(.ft-host) .bn-copy{padding-top:60px}
-@media (max-width:700px){.poster-band{padding:0 16px}.poster-band .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px;min-height:0;padding:34px 0 16px}.poster-band .bn-copy h1{font-size:21px;padding-bottom:10px}.poster-band .bn-copy h1::after{left:50%;margin-left:-28px}.poster-band .bn-copy p{font-size:13.5px!important}.poster-band .gh-cta{width:100%;gap:8px}.poster-band .gh-cta .btn{flex:1;padding-inline:8px;min-height:44px;font-size:13px}.poster-band:has(.ft-host) .bn-copy{padding-top:34px}.poster-band .gh-cta:has(.ft-host){margin-top:34px}.poster-band .ft-sit{left:6px!important}}
+.gh-bn.is-poster{display:block;background:#150206;min-height:0;border-bottom:3px solid #D6A34A;overflow:visible}
+.is-poster .bn-photos{display:block;min-height:0;aspect-ratio:var(--ar,2.4);-webkit-mask-image:none;mask-image:none;overflow:hidden}
+.is-poster .bn-a img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;object-fit:contain;-webkit-mask-image:none;mask-image:none}
+.is-poster .bn-a picture{display:block;position:absolute;inset:0}
+.is-poster .bn-dots{position:absolute;left:0;right:0;bottom:12px;z-index:6;justify-content:center;width:auto;background:none;pointer-events:none}
+.is-poster .bn-dots button{pointer-events:auto;width:30px;height:28px}
+.is-poster .bn-dots button::before{width:22px;height:6px;border-radius:6px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.is-poster .bn-dots button[aria-current="true"]::before{width:60px;background:#D6A34A}
+.bn-arr{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:56px;height:56px;border-radius:50%;border:0;background:rgba(248,240,228,.96);color:#8F1834;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;align-items:center;justify-content:center;padding:0}
+.bn-arr svg{display:block;width:22px;height:22px}
+.bn-arr.l{left:18px}.bn-arr.r{right:18px}
+.is-poster .bn-arr{display:flex}
+.bn-arr:hover{background:#fff}
+.poster-strip{position:relative;background:radial-gradient(circle 2px at 8% 30%,rgba(214,163,74,.7),transparent 100%),radial-gradient(circle 1.5px at 22% 78%,rgba(214,163,74,.55),transparent 100%),radial-gradient(circle 2px at 41% 18%,rgba(214,163,74,.5),transparent 100%),radial-gradient(circle 1.5px at 63% 84%,rgba(214,163,74,.6),transparent 100%),radial-gradient(circle 2px at 78% 26%,rgba(214,163,74,.7),transparent 100%),radial-gradient(circle 1.5px at 93% 70%,rgba(214,163,74,.55),transparent 100%),linear-gradient(180deg,#340914,#601426);padding:44px 20px 36px;min-height:230px;display:flex;align-items:center;box-sizing:border-box}
+.poster-card{position:relative;width:min(1240px,100%);margin:0 auto;background:#F8F0E4;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);padding:32px 48px}
+.poster-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(214,163,74,.8);border-radius:10px;pointer-events:none}
+.poster-card .bn-copy{position:static;grid-column:auto;grid-row:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 36px;padding:0}
+.poster-card .bn-copy h1{font-size:clamp(26px,2.4vw,34px);line-height:1.14;margin:0;padding-bottom:12px;position:relative;color:#7A1229}
+.poster-card .bn-copy h1::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:2px;background:#D6A34A}
+.poster-card .bn-copy p{display:block;margin:0!important;max-width:none!important;font-size:15px!important;line-height:1.55;padding-left:36px;border-left:1px solid rgba(214,163,74,.9)}
+.poster-card .gh-cta{margin:0;display:flex;flex-direction:row;flex-wrap:nowrap;gap:12px;align-items:center}
+.poster-card .gh-cta .btn{flex:none;width:auto;min-height:48px;padding-inline:26px;border-radius:99px;position:relative;white-space:nowrap}
+.poster-card .gh-cta .btn.ghost{background:#F8F0E4;border:1.5px solid #150206;color:#150206}
+.poster-orn{display:none}
+.poster-card .ft-spacer{display:none!important}
+.poster-card .gh-rise{animation:none!important;transform:none!important;will-change:auto}
+.poster-card .ft-host{position:relative}
+body:has(.is-poster) .ft-gift{display:none!important}
+.poster-card .ft-sit{left:50%!important;margin-left:-28px;bottom:calc(100% - 2px)!important}
+@media (max-width:700px){.gh-poster .poster-strip{padding:54px 10px 18px!important;min-height:0}.poster-card{padding:20px 14px 16px;border-radius:14px}.poster-card .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.poster-card .bn-copy h1{padding-bottom:0;font-size:22px}.poster-card .bn-copy h1::after{display:none}.poster-card .bn-copy p{display:none}.poster-orn{display:flex;align-items:center;justify-content:center;width:150px;height:12px;background:linear-gradient(#D6A34A,#D6A34A) left center/58px 1px no-repeat,linear-gradient(#D6A34A,#D6A34A) right center/58px 1px no-repeat}.poster-orn::after{content:"";width:7px;height:7px;background:#D6A34A;transform:rotate(45deg)}.poster-card .gh-cta{width:100%;gap:8px;margin-top:4px}.poster-card .gh-cta .btn{flex:1;padding-inline:8px;min-height:44px;font-size:13px}.poster-card .gh-cta .btn,.poster-card .ft-room,.poster-card .bn-copy,.poster-card h1,.poster-card .gh-cta{position:static!important}.poster-card .ft-host{position:static}.poster-card .gh-cta{position:static}.poster-card .ft-sit{left:auto!important;right:10px!important;margin-left:0;top:-44px!important;bottom:auto!important;width:68px!important;height:63px!important}.is-poster .bn-arr{display:none}.is-poster .bn-dots{bottom:6px}.is-poster .bn-dots button{height:22px}}
 @media (prefers-reduced-motion:reduce){.gh-bn .bn-sl{animation:none!important}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
 @property --gl{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -5394,9 +5413,9 @@ function viewGiftHome() {
       if (slides.length && slides[0].poster) return `  <section class="wrap gh-hero gh-bn-wrap gh-poster" aria-labelledby="gh-h">
     <div class="gh-bn is-poster" role="region" aria-roledescription="carousel" aria-label="Offers and ideas">
       <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><picture><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture></a></li>`).join('')}</ul></div>
-      ${slides.length > 1 ? `<div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
+      ${slides.length > 1 ? `<button type="button" class="bn-arr l" data-act="bn-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="bn-arr r" data-act="bn-next" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
-    <div class="poster-band">${words}</div>
+    <div class="poster-strip"><div class="poster-card">${words.replace('<div class="gh-cta', '<span class="poster-orn" aria-hidden="true"></span><div class="gh-cta')}</div></div>
   </section>`;
       if (!slides.length) return `  <section class="wrap gh-hero" aria-labelledby="gh-h">${fallback}<div style="display:flex;flex-direction:column;gap:16px">${words}</div></section>`;
       return `  <section class="wrap gh-hero gh-bn-wrap" aria-labelledby="gh-h">
@@ -5894,6 +5913,8 @@ document.addEventListener('click', (e) => {
     case 'acct-go': if (UI.acct && UI.acct.done) acctIn(UI.acct.email, UI.acct.next); break;
     case 'car-go': carGo(+d.i); break;
     case 'bn-go': bnShow(+d.i); BN.pause = Date.now() + 10000; break;
+    case 'bn-prev': bnShow(bnIndex() - 1, 'prev'); BN.pause = Date.now() + 10000; break;
+    case 'bn-next': bnShow(bnIndex() + 1, 'next'); BN.pause = Date.now() + 10000; break;
     case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
     case 'combo-add': { let n = 0; d.skus.split(',').forEach((sku) => { if (skuMap[sku] && addToCart(sku, 1, { quiet: true, source: 'combo' })) n++; }); if (n) { showAdded({ text: `The set (${n} piece${n > 1 ? 's' : ''})` }); renderChrome(); renderOverlay(); track('combo_add', { items: n }); } break; }
@@ -6470,6 +6491,8 @@ function bnShow(j, dir) {
   root.querySelectorAll('.bn-dots button').forEach((b, k) => b.setAttribute('aria-current', String(k === j)));
   clearTimeout(BN.t); BN.t = setTimeout(() => { if (cur >= 0) sl[cur].classList.remove('is-prev'); }, 1000);
 }
+// poster mode: the banner takes the shape of the picture on show, so no poster is ever cropped
+setInterval(() => { const r = document.querySelector('.gh-bn.is-poster'); if (!r) return; const im = r.querySelector('.bn-sl.is-on img'); if (im && im.naturalWidth > 0) { const v = String(Math.round(im.naturalWidth / im.naturalHeight * 1000) / 1000); if (r.style.getPropertyValue('--ar') !== v) r.style.setProperty('--ar', v); } }, 200);
 const bnIndex = () => [...document.querySelectorAll('.gh-bn .bn-sl')].findIndex((x) => x.classList.contains('is-on'));
 setInterval(() => {
   const r = document.querySelector('.gh-bn'); if (!r || document.hidden || Date.now() < BN.pause || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
