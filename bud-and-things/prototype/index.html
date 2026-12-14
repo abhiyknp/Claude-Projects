@@ -1518,6 +1518,10 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .is-poster .bn-photos{display:block;min-height:0;aspect-ratio:var(--ar,2.4);-webkit-mask-image:none;mask-image:none;overflow:hidden}
 .is-poster .bn-a img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;object-fit:contain;-webkit-mask-image:none;mask-image:none}
 .is-poster .bn-a picture{display:block;position:absolute;inset:0}
+/* the dots and arrows stay hidden until the pointer is on the poster, or for a moment after a slide change, a touch or a scroll */
+.is-poster .bn-dots,.is-poster .bn-arr{opacity:0;transition:opacity .3s}
+.is-poster:hover .bn-dots,.is-poster:hover .bn-arr,.is-poster:focus-within .bn-dots,.is-poster:focus-within .bn-arr,.is-poster.bn-hint .bn-dots,.is-poster.bn-hint .bn-arr{opacity:1}
+@media (hover:none){.is-poster .bn-dots{pointer-events:none}.is-poster.bn-hint .bn-dots button{pointer-events:auto}}
 .is-poster .bn-dots{position:absolute;left:0;right:0;bottom:12px;z-index:6;justify-content:center;width:auto;background:none;pointer-events:none}
 .is-poster .bn-dots button{pointer-events:auto;width:18px;height:22px}
 .is-poster .bn-dots button::before{width:12px;height:4px;border-radius:4px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.4)}
@@ -6490,16 +6494,19 @@ function bnShow(j, dir) {
   sl[j].classList.add('is-on'); sl[j].querySelector('a').tabIndex = 0;
   root.querySelectorAll('.bn-dots button').forEach((b, k) => b.setAttribute('aria-current', String(k === j)));
   clearTimeout(BN.t); BN.t = setTimeout(() => { if (cur >= 0) sl[cur].classList.remove('is-prev'); }, 1000);
+  bnHint(root);
 }
 // poster mode: the banner takes the shape of the picture on show, so no poster is ever cropped
 setInterval(() => { const r = document.querySelector('.gh-bn.is-poster'); if (!r) return; const im = r.querySelector('.bn-sl.is-on img'); if (im && im.naturalWidth > 0) { const v = String(Math.round(im.naturalWidth / im.naturalHeight * 1000) / 1000); if (r.style.getPropertyValue('--ar') !== v) r.style.setProperty('--ar', v); } }, 200);
+function bnHint(r) { r = r || document.querySelector('.gh-bn.is-poster'); if (!r) return; r.classList.add('bn-hint'); clearTimeout(BN.h); BN.h = setTimeout(() => r.classList.remove('bn-hint'), 2500); }
+window.addEventListener('scroll', () => { const r = document.querySelector('.gh-bn.is-poster'); if (!r) return; const b = r.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) bnHint(r); }, { passive: true });
 const bnIndex = () => [...document.querySelectorAll('.gh-bn .bn-sl')].findIndex((x) => x.classList.contains('is-on'));
 setInterval(() => {
   const r = document.querySelector('.gh-bn'); if (!r || document.hidden || Date.now() < BN.pause || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const b = r.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight || r.matches(':hover') || r.contains(document.activeElement)) return;
   bnShow(bnIndex() + 1, 'next');
 }, 5000);
-document.addEventListener('pointerdown', (e) => { const r = e.target.closest && e.target.closest('.gh-bn'); BN.down = !!r; if (r) { BN.x0 = e.clientX; BN.y0 = e.clientY; BN.pause = Date.now() + 10000; } });
+document.addEventListener('pointerdown', (e) => { const r = e.target.closest && e.target.closest('.gh-bn'); BN.down = !!r; if (r) { bnHint(r); BN.x0 = e.clientX; BN.y0 = e.clientY; BN.pause = Date.now() + 10000; } });
 document.addEventListener('pointerup', (e) => {
   if (!BN.down) return; BN.down = false; const dx = e.clientX - BN.x0, dy = e.clientY - BN.y0;
   if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { bnShow(bnIndex() + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); BN.swiped = Date.now(); }
