@@ -1515,19 +1515,16 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 /* poster mode: the pictures carry their own words, so they fill the whole width and slide like a camera roll; no heading or buttons on top */
 /* the words sit in a slim cream band under the posters; the posters sit above the snow so no flake lands on them */
 .gh-poster .gh-bn{z-index:20}
-.poster-band{background:#F8F0E4;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:20px clamp(16px,4vw,64px)}
-.poster-band .bn-copy{grid-column:auto;grid-row:auto;position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;padding:0;width:100%;max-width:1200px;margin:0 auto}
-.poster-band .bn-copy h1{font-size:clamp(22px,2.6vw,34px);margin:0;flex:1 1 360px}
-.poster-band .bn-copy p{display:block;flex:1 1 320px;margin:0!important;font-size:15px!important;max-width:none!important}
-.poster-band .gh-cta{margin:0;flex:0 0 auto;flex-direction:row;flex-wrap:nowrap;gap:10px;align-items:flex-end}.poster-band .gh-cta .btn{flex:none;width:auto;padding-inline:26px}
-@media (max-width:700px){.poster-band{padding:14px 16px}.poster-band .bn-copy{flex-direction:column;align-items:stretch;gap:10px}.poster-band .bn-copy h1{font-size:20px;text-align:center;flex:none}.poster-band .bn-copy p{font-size:13px!important;text-align:center;flex:none}.poster-band .gh-cta{gap:8px}.poster-band .gh-cta:has(.ft-host){margin-top:64px}.poster-band .gh-cta .btn{flex:1;width:auto;min-height:42px;font-size:12.5px;padding:0 8px}}
-.gh-bn.is-poster{display:block;background:#150206;min-height:0}
-.is-poster .bn-photos{display:block;min-height:0;aspect-ratio:5/2;-webkit-mask-image:none;mask-image:none}
-.is-poster .bn-a img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;object-fit:cover;-webkit-mask-image:none;mask-image:none}
-.is-poster .bn-a picture{display:block;position:absolute;inset:0}
-.is-poster .bn-dots{background:#150206;justify-content:center;width:100%}
-.is-poster .bn-dots button::before{background:rgba(248,240,228,.4)}
-.is-poster .bn-dots button[aria-current="true"]::before{background:#D6A34A}
+.poster-band{background:#F8F0E4;border-block:1px solid #D6A34A;padding:0 clamp(16px,4vw,48px)}
+.poster-band .bn-copy{position:static;grid-column:auto;grid-row:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(24px,3.5vw,56px);max-width:1100px;min-height:150px;margin:0 auto;padding:22px 0}
+.poster-band .bn-copy h1{font-size:clamp(26px,2.5vw,34px);line-height:1.12;margin:0;padding-bottom:12px;position:relative}
+.poster-band .bn-copy h1::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:2px;background:#D6A34A}
+.poster-band .bn-copy p{display:block;margin:0!important;font-size:15.5px!important;max-width:460px!important;line-height:1.55}
+.poster-band .gh-cta{margin:0;display:flex;flex-direction:row;flex-wrap:nowrap;gap:10px;align-items:center}
+.poster-band .gh-cta .btn{flex:none;width:auto;padding-inline:24px;min-height:46px;position:relative}
+.poster-band .ft-spacer{display:none!important}
+.poster-band .ft-sit{left:16px!important;bottom:calc(100% - 1px)!important}.poster-band:has(.ft-host) .bn-copy{padding-top:60px}
+@media (max-width:700px){.poster-band{padding:0 16px}.poster-band .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px;min-height:0;padding:34px 0 16px}.poster-band .bn-copy h1{font-size:21px;padding-bottom:10px}.poster-band .bn-copy h1::after{left:50%;margin-left:-28px}.poster-band .bn-copy p{font-size:13.5px!important}.poster-band .gh-cta{width:100%;gap:8px}.poster-band .gh-cta .btn{flex:1;padding-inline:8px;min-height:44px;font-size:13px}.poster-band:has(.ft-host) .bn-copy{padding-top:34px}.poster-band .gh-cta:has(.ft-host){margin-top:34px}.poster-band .ft-sit{left:6px!important}}
 @media (prefers-reduced-motion:reduce){.gh-bn .bn-sl{animation:none!important}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
 @property --gl{syntax:"<angle>";inherits:false;initial-value:0deg}
