@@ -1513,7 +1513,14 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
  .bn-tag{display:none}
 }
 /* poster mode: the pictures carry their own words, so they fill the whole width and slide like a camera roll; no heading or buttons on top */
-.gh-poster .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the words sit in a slim cream band under the posters; the posters sit above the snow so no flake lands on them */
+.gh-poster .gh-bn{z-index:20}
+.poster-band{background:#F8F0E4;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:20px clamp(16px,4vw,64px)}
+.poster-band .bn-copy{grid-column:auto;grid-row:auto;position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;padding:0;width:100%;max-width:1200px;margin:0 auto}
+.poster-band .bn-copy h1{font-size:clamp(22px,2.6vw,34px);margin:0;flex:1 1 360px}
+.poster-band .bn-copy p{display:block;flex:1 1 320px;margin:0!important;font-size:15px!important;max-width:none!important}
+.poster-band .gh-cta{margin:0;flex:0 0 auto;flex-direction:row;flex-wrap:nowrap;gap:10px;align-items:flex-end}.poster-band .gh-cta .btn{flex:none;width:auto;padding-inline:26px}
+@media (max-width:700px){.poster-band{padding:14px 16px}.poster-band .bn-copy{flex-direction:column;align-items:stretch;gap:10px}.poster-band .bn-copy h1{font-size:20px;text-align:center;flex:none}.poster-band .bn-copy p{font-size:13px!important;text-align:center;flex:none}.poster-band .gh-cta{gap:8px}.poster-band .gh-cta:has(.ft-host){margin-top:64px}.poster-band .gh-cta .btn{flex:1;width:auto;min-height:42px;font-size:12.5px;padding:0 8px}}
 .gh-bn.is-poster{display:block;background:#150206;min-height:0}
 .is-poster .bn-photos{display:block;min-height:0;aspect-ratio:5/2;-webkit-mask-image:none;mask-image:none}
 .is-poster .bn-a img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;object-fit:cover;-webkit-mask-image:none;mask-image:none}
@@ -5388,11 +5395,11 @@ function viewGiftHome() {
       <div class="gh-cta gh-rise d2"><a class="btn gh-shine" href="#gifting">${T('ghome.cta1')}</a><a class="btn ghost" href="#shop">${T('ghome.cta2')}</a></div>
     </div>`;
       if (slides.length && slides[0].poster) return `  <section class="wrap gh-hero gh-bn-wrap gh-poster" aria-labelledby="gh-h">
-    <h1 id="gh-h" class="sr-only">${T('ghome.title')}</h1>
     <div class="gh-bn is-poster" role="region" aria-roledescription="carousel" aria-label="Offers and ideas">
       <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><picture><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture></a></li>`).join('')}</ul></div>
       ${slides.length > 1 ? `<div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
+    <div class="poster-band">${words}</div>
   </section>`;
       if (!slides.length) return `  <section class="wrap gh-hero" aria-labelledby="gh-h">${fallback}<div style="display:flex;flex-direction:column;gap:16px">${words}</div></section>`;
       return `  <section class="wrap gh-hero gh-bn-wrap" aria-labelledby="gh-h">
