@@ -1512,6 +1512,16 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
  .gh-bn .bn-copy h1{font-size:21px;line-height:1.08}
  .bn-tag{display:none}
 }
+/* poster mode: the pictures carry their own words, so they fill the whole width and slide like a camera roll; no heading or buttons on top */
+.gh-poster .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gh-bn.is-poster{display:block;background:#150206;min-height:0}
+.is-poster .bn-photos{display:block;min-height:0;aspect-ratio:5/2;-webkit-mask-image:none;mask-image:none}
+.is-poster .bn-a img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;object-fit:cover;-webkit-mask-image:none;mask-image:none}
+.is-poster .bn-a picture{display:block;position:absolute;inset:0}
+.is-poster .bn-dots{background:#150206;justify-content:center;width:100%}
+.is-poster .bn-dots button::before{background:rgba(248,240,228,.4)}
+.is-poster .bn-dots button[aria-current="true"]::before{background:#D6A34A}
+@media (max-width:700px){.is-poster .bn-photos{aspect-ratio:4/5}.is-poster .bn-a img{width:100%;height:100%;margin:0}}
 @media (prefers-reduced-motion:reduce){.gh-bn .bn-sl{animation:none!important}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
 @property --gl{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -2190,7 +2200,7 @@ async function visitorSend(table, row) {
 }
 
 // ---------- photos and videos ----------
-const ROLE_ORDER = ['packshot', 'lifestyle', 'lit', 'detail', 'hand', 'loop', 'packaging', 'gift', 'unboxing', 'ritual', 'founder', 'process', 'story', 'banner', 'cutout', 'logo-wide', 'logo-stack', 'logo-leaf', 'favicon', 'share', 'signature'];
+const ROLE_ORDER = ['packshot', 'lifestyle', 'lit', 'detail', 'hand', 'loop', 'packaging', 'gift', 'unboxing', 'ritual', 'founder', 'process', 'story', 'banner', 'poster', 'posterm', 'cutout', 'logo-wide', 'logo-stack', 'logo-leaf', 'favicon', 'share', 'signature'];
 const mUrl = (m) => BTDB.fileUrl(m.path);
 const BAD_PHOTO = new Set(); let badTimer = 0; // photo addresses that failed to load this visit
 function mediaFor(pid, o) {
@@ -3230,9 +3240,9 @@ const ADM_TABS = [['start', 'Launch checklist'], ['orders', 'Orders'], ['invoice
 const ARTS = [['jar', 'Candle jar'], ['pillar', 'Pillar candle'], ['tray', 'Tray'], ['dish', 'Ring dish'], ['archtray', 'Arched catch-all'], ['pebbles', 'Coasters'], ['arch', 'Sculptural arch'], ['plate', 'Candle plate']];
 // what each product needs before it can go live with real photography (see the photo checklist doc)
 const NEED = { candles: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['lit', 'photo', 'Lit, close'], ['detail', 'photo', 'Label and lid'], ['loop', 'video', 'Flame loop']], other: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['hand', 'photo', 'In the hand'], ['detail', 'photo', 'Texture'], ['loop', 'video', 'Turntable loop']], brand: [['packaging', 'photo', 'Packaging'], ['gift', 'photo', 'Gift card and wrap'], ['unboxing', 'video', 'Unboxing'], ['founder', 'photo', 'Ashi'], ['process', 'photo', 'Pouring and casting'], ['story', 'photo', 'Home page story band'], ['logo-wide', 'photo', 'Logo, wide (header)'], ['logo-stack', 'photo', 'Logo, stacked (footer)'], ['logo-leaf', 'photo', 'Logo, leaf only (phone header)'], ['favicon', 'photo', 'Browser tab icon'], ['share', 'photo', 'Link preview picture'], ['signature', 'photo', 'Signature and seal (invoices)']] };
-const ROLE_LABEL = { packshot: 'Pack shot, plain background', lifestyle: 'In a room', lit: 'Lit candle', detail: 'Close-up detail', hand: 'In the hand', loop: 'Short looping video', packaging: 'Packaging', gift: 'Gift wrap and card', unboxing: 'Unboxing', ritual: 'Ritual pairing', founder: 'Ashi', process: 'Making it', story: 'Home page story band', banner: 'Home banner picture (shows only on the home banner)', cutout: 'Cut-out, no background (for See it in your room)', 'logo-wide': 'Logo, wide (header)', 'logo-stack': 'Logo, stacked (footer, coming soon)', 'logo-leaf': 'Logo, leaf only (phone header)', favicon: 'Browser tab icon (square PNG)', share: 'Link preview picture (1200 × 630)', signature: 'Signature and seal (printed on invoices)' };
+const ROLE_LABEL = { packshot: 'Pack shot, plain background', lifestyle: 'In a room', lit: 'Lit candle', detail: 'Close-up detail', hand: 'In the hand', loop: 'Short looping video', packaging: 'Packaging', gift: 'Gift wrap and card', unboxing: 'Unboxing', ritual: 'Ritual pairing', founder: 'Ashi', process: 'Making it', story: 'Home page story band', banner: 'Home banner picture (shows only on the home banner)', poster: 'Home banner poster, wide, words are in the picture', posterm: 'Home banner poster, phone version, words are in the picture', cutout: 'Cut-out, no background (for See it in your room)', 'logo-wide': 'Logo, wide (header)', 'logo-stack': 'Logo, stacked (footer, coming soon)', 'logo-leaf': 'Logo, leaf only (phone header)', favicon: 'Browser tab icon (square PNG)', share: 'Link preview picture (1200 × 630)', signature: 'Signature and seal (printed on invoices)' };
 // best size for each kind of picture, shown beside the choice so uploads come out sharp
-const ROLE_SIZE = { banner: '1600 × 1200 px, landscape or square, product or scene on a plain light ground', packshot: '2000 × 2000 px, square', lifestyle: '2000 × 1500 px, landscape', lit: '2000 × 2000 px, square', detail: '2000 × 2000 px, square', hand: '2000 × 2000 px, square', loop: 'video, up to 15 s, MP4', packaging: '1600 × 1100 px, landscape', gift: '1600 × 1100 px, landscape', unboxing: 'video, up to 30 s, MP4', ritual: '2000 × 1500 px, landscape', founder: '1600 × 2000 px, portrait', process: '1600 × 1100 px, landscape', story: '2000 × 1200 px, wide', cutout: 'PNG with clear background', 'logo-wide': 'about 1200 × 300 px, clear background', 'logo-stack': 'about 800 × 800 px, clear background', 'logo-leaf': 'about 400 × 400 px, clear background', favicon: '512 × 512 px, square', share: '1200 × 630 px, JPG', signature: 'PNG with clear background, about 600 × 300 px' };
+const ROLE_SIZE = { poster: '2400 × 960 px, 5:2', posterm: '1080 × 1350 px, 4:5', banner: '1600 × 1200 px, landscape or square, product or scene on a plain light ground', packshot: '2000 × 2000 px, square', lifestyle: '2000 × 1500 px, landscape', lit: '2000 × 2000 px, square', detail: '2000 × 2000 px, square', hand: '2000 × 2000 px, square', loop: 'video, up to 15 s, MP4', packaging: '1600 × 1100 px, landscape', gift: '1600 × 1100 px, landscape', unboxing: 'video, up to 30 s, MP4', ritual: '2000 × 1500 px, landscape', founder: '1600 × 2000 px, portrait', process: '1600 × 1100 px, landscape', story: '2000 × 1200 px, wide', cutout: 'PNG with clear background', 'logo-wide': 'about 1200 × 300 px, clear background', 'logo-stack': 'about 800 × 800 px, clear background', 'logo-leaf': 'about 400 × 400 px, clear background', favicon: '512 × 512 px, square', share: '1200 × 630 px, JPG', signature: 'PNG with clear background, about 600 × 300 px' };
 const roleOpts = (sel) => ROLE_ORDER.map((r) => `<option value="${r}" ${sel === r ? 'selected' : ''}>${ROLE_LABEL[r] || r}${ROLE_SIZE[r] ? ' (' + ROLE_SIZE[r] + ')' : ''}</option>`).join('');
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 60);
 const uuid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16)));
@@ -3794,17 +3804,18 @@ function admFestive() {
       : `<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" type="button" data-act="ft-prev" data-v="${s.id}">Preview only</button><button class="btn small" type="button" data-act="ft-ask" data-v="${s.id}">Apply for customers</button></span>`}</div>`; }).join('')}</div>`;
 }
 // banner promo slides (offers, rewards, adverts): a picture from Photos & videos (Brand, "Home banner picture"), a label, a link and dates. Shown on the home banner between the dates.
-const bannerPics = () => (DATA.media || []).filter((m) => m.product_id === 'brand' && m.role === 'banner' && m.kind === 'photo');
+const bannerPics = () => (DATA.media || []).filter((m) => m.product_id === 'brand' && ['banner', 'poster', 'posterm'].includes(m.role) && m.kind === 'photo');
 const promoList = () => (Array.isArray(SET.promoSlides) ? SET.promoSlides : []);
 function bnBox(x, i, n) {
   const id = 'bn-' + i; const pics = bannerPics();
   return `<div class="adm-card" data-bn="${esc(x.id)}"><div class="form">
     <span class="field"><label for="${id}-p">Picture <span class="hint">add it first in Photos &amp; videos, For: Brand, What it shows: Home banner picture</span></label><select id="${id}-p" class="b-pic" data-act="adm-bn"><option value="">Choose a picture</option>${pics.map((m) => `<option value="${esc(m.id)}" ${String(x.pic) === String(m.id) ? 'selected' : ''}>${esc(m.alt || 'Picture ' + String(m.id).slice(0, 6))}</option>`).join('')}</select></span>
+    <span class="field"><label for="${id}-m">Phone picture <span class="hint">only for a poster: a tall version (Home banner poster, phone version)</span></label><select id="${id}-m" class="b-picm" data-act="adm-bn"><option value="">None</option>${pics.map((m) => `<option value="${esc(m.id)}" ${String(x.picM) === String(m.id) ? 'selected' : ''}>${esc(m.alt || 'Picture ' + String(m.id).slice(0, 6))}</option>`).join('')}</select></span>
     <span class="field"><label for="${id}-l">Label on the picture <span class="hint">a few words, for example 10% off your first order</span></label><input id="${id}-l" class="b-label" data-act="adm-bn" value="${esc(x.label || '')}"></span>
     <span class="field"><label for="${id}-h">Link <span class="hint">a page such as #shop, #occ-christmas or #giftcard</span></label><input id="${id}-h" class="b-href" list="route-hints" data-act="adm-bn" value="${esc(x.href || '')}"></span>
     <span class="field"><label for="${id}-f">Show from <span class="hint">empty = now</span></label><input id="${id}-f" class="b-from" type="date" data-act="adm-bn" value="${esc(x.from || '')}"></span>
     <span class="field"><label for="${id}-t">Show until <span class="hint">empty = no end</span></label><input id="${id}-t" class="b-to" type="date" data-act="adm-bn" value="${esc(x.to || '')}"></span>
-    <span class="field full"><label class="check"><input type="checkbox" class="b-on" data-act="adm-bn" ${x.on === false ? '' : 'checked'}> Show it</label> <label class="check"><input type="checkbox" class="b-first" data-act="adm-bn" ${x.first ? 'checked' : ''}> Show it first</label></span>
+    <span class="field full"><label class="check"><input type="checkbox" class="b-on" data-act="adm-bn" ${x.on === false ? '' : 'checked'}> Show it</label> <label class="check"><input type="checkbox" class="b-first" data-act="adm-bn" ${x.first ? 'checked' : ''}> Show it first</label> <label class="check"><input type="checkbox" class="b-poster" data-act="adm-bn" ${x.poster ? 'checked' : ''}> Poster (the words are in the picture)</label></span>
     <span class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" type="button" data-act="adm-bn-move" data-i="${i}" data-v="-1" aria-label="Move earlier">↑</button><button class="btn small ghost" type="button" data-act="adm-bn-move" data-i="${i}" data-v="1" aria-label="Move later">↓</button><button class="btn small ghost danger" type="button" data-act="adm-bn-del" data-i="${i}">Remove</button></span></div></div>`;
 }
 function admBanner() {
@@ -3815,7 +3826,7 @@ function admBanner() {
 }
 function readBanner() {
   const box = document.getElementById('ls-banner'); if (!box) return promoList().map((x) => Object.assign({}, x));
-  return [...box.querySelectorAll('[data-bn]')].map((d) => ({ id: d.dataset.bn, pic: d.querySelector('.b-pic').value, label: d.querySelector('.b-label').value.trim(), href: d.querySelector('.b-href').value.trim(), from: d.querySelector('.b-from').value, to: d.querySelector('.b-to').value, on: d.querySelector('.b-on').checked, first: d.querySelector('.b-first').checked }));
+  return [...box.querySelectorAll('[data-bn]')].map((d) => ({ id: d.dataset.bn, pic: d.querySelector('.b-pic').value, label: d.querySelector('.b-label').value.trim(), href: d.querySelector('.b-href').value.trim(), from: d.querySelector('.b-from').value, to: d.querySelector('.b-to').value, on: d.querySelector('.b-on').checked, first: d.querySelector('.b-first').checked, poster: d.querySelector('.b-poster').checked, picM: d.querySelector('.b-picm').value }));
 }
 const saveBanner = (list) => { SET.promoSlides = list; return dbPut('settings', { key: 'promoSlides', value: list }); };
 function admHome() {
@@ -5348,13 +5359,17 @@ function heroSlides() {
   const story = mediaFor('brand', { kind: 'photo', role: ['founder', 'story', 'process'] }).map((m) => ({ src: mUrl(m), alt: m.alt || 'BUD & THINGS by Ashi', href: '#story', cap: m.alt || 'Our story' }));
   const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // today in India
   const promoRows = (Array.isArray(SET.promoSlides) ? SET.promoSlides : []).filter((x) => x && x.on !== false && x.pic && (!x.from || x.from <= today) && (!x.to || x.to >= today));
-  const used = new Set(); const promos = promoRows.map((x) => { const m = DATA.media.find((r) => String(r.id) === String(x.pic) && r.published !== false && r.kind === 'photo'); if (!m) return null; used.add(String(m.id)); const cap = x.label || m.alt || ''; return { src: mUrl(m), alt: cap || 'BUD & THINGS by Ashi', href: /^(#|https:\/\/)/.test(x.href || '') ? x.href : '#shop', cap, first: !!x.first }; }).filter(Boolean);
+  const used = new Set(); const promos = promoRows.map((x) => { const m = DATA.media.find((r) => String(r.id) === String(x.pic) && r.published !== false && r.kind === 'photo'); if (!m) return null; used.add(String(m.id)); const cap = x.label || m.alt || ''; const mm = x.picM && DATA.media.find((r) => String(r.id) === String(x.picM) && r.published !== false && r.kind === 'photo'); if (mm) used.add(String(mm.id)); return { src: mUrl(m), srcM: mm ? mUrl(mm) : '', poster: !!x.poster, alt: cap || m.alt || 'BUD & THINGS by Ashi', href: /^(#|https:\/\/)/.test(x.href || '') ? x.href : '#shop', cap: x.poster ? '' : cap, first: !!x.first }; }).filter(Boolean);
+  // posters: pictures that carry their own words. When there are any, the banner is only posters, full width, one slide each; on a phone only the ones with a phone picture show.
+  const phone = matchMedia('(max-width: 700px)').matches; const pm = DATA.media.filter((r) => r.product_id === 'brand' && r.kind === 'photo' && r.published !== false);
+  const posters = promos.filter((x) => x.poster).concat(pm.filter((r) => r.role === 'poster' && !used.has(String(r.id))).map((r) => ({ src: mUrl(r), srcM: '', poster: true, alt: r.alt || 'BUD & THINGS by Ashi', href: '#shop', cap: '' }))).filter((x) => !phone || x.srcM);
+  if (posters.length) return posters.slice(0, 8);
   const banner = mediaFor('brand', { kind: 'photo', role: 'banner' }).filter((m) => !used.has(String(m.id))).map((m) => ({ src: mUrl(m), alt: m.alt || 'BUD & THINGS by Ashi', href: '#shop', cap: m.alt || '' }));
   const mix = banner.concat(story); const out = []; let si = 0;
   prods.forEach((x, k) => { if (out.length >= CAP) return; out.push(x); if (k % 3 === 2 && mix[si]) { if (out.length < CAP) out.push(mix[si]); si++; } });
   while (si < mix.length && out.length < CAP) out.push(mix[si++]);
   // promo slides (offers, rewards): the ones marked "first" lead; the rest come in after the first, fourth, seventh... picture
-  promos.filter((x) => x.first).reverse().forEach((x) => out.unshift(x)); promos.filter((x) => !x.first).forEach((x, k) => out.splice(Math.min(1 + k * 3, out.length), 0, x));
+  promos.filter((x) => x.first && !x.poster).reverse().forEach((x) => out.unshift(x)); promos.filter((x) => !x.first && !x.poster).forEach((x, k) => out.splice(Math.min(1 + k * 3, out.length), 0, x));
   return out.filter((x, k, a) => a.findIndex((y) => y.src === x.src && y.href === x.href) === k).slice(0, CAP);
 }
 function viewGiftHome() {
@@ -5374,6 +5389,13 @@ function viewGiftHome() {
       <p class="muted gh-rise d1" style="font-size:16px;max-width:520px">${T('ghome.sub')}</p>
       <div class="gh-cta gh-rise d2"><a class="btn gh-shine" href="#gifting">${T('ghome.cta1')}</a><a class="btn ghost" href="#shop">${T('ghome.cta2')}</a></div>
     </div>`;
+      if (slides.length && slides[0].poster) return `  <section class="wrap gh-hero gh-bn-wrap gh-poster" aria-labelledby="gh-h">
+    <h1 id="gh-h" class="sr-only">${T('ghome.title')}</h1>
+    <div class="gh-bn is-poster" role="region" aria-roledescription="carousel" aria-label="Offers and ideas">
+      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><picture>${x.srcM ? `<source media="(max-width:700px)" srcset="${esc(x.srcM)}">` : ''}<img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture></a></li>`).join('')}</ul></div>
+      ${slides.length > 1 ? `<div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
+    </div>
+  </section>`;
       if (!slides.length) return `  <section class="wrap gh-hero" aria-labelledby="gh-h">${fallback}<div style="display:flex;flex-direction:column;gap:16px">${words}</div></section>`;
       return `  <section class="wrap gh-hero gh-bn-wrap" aria-labelledby="gh-h">
     <div class="gh-bn" role="region" aria-roledescription="carousel" aria-label="Our pieces">
