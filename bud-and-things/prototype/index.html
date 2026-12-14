@@ -1469,6 +1469,8 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .mega-feat:not(.mega-wa) img{grid-row:1/3;width:96px;height:96px;max-height:none;aspect-ratio:1;object-fit:contain!important;background:rgba(214,163,74,.08)}
 .mega-feat:not(.mega-wa) .eyebrow{grid-column:2;align-self:end;line-height:1.3}
 .mega-feat:not(.mega-wa) strong{grid-column:2;align-self:start;font-size:15px;line-height:1.3}
+/* the dark offers strip runs edge to edge on every page (on pages where it sits inside the content column it steps out of it) */
+.gh-strip.offers{width:100vw;margin-inline:calc(50% - 50vw)}
 .nav .nav-home{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:44px;padding:0 4px}
 .nav .nav-home svg{display:block}
 /* round-13: the opening banner. A clean split: the picture sits in its own rounded panel on the left, the words on plain cream on the right, no gradient between them. The photo is shown whole;
