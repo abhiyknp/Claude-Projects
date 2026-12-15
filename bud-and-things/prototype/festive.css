@@ -322,9 +322,9 @@ body.ft-world #ft-foot:after{content:"";position:absolute;left:0;right:0;top:-1p
 @media (max-width:640px){
   #ft-strap{min-height:0;padding:7px 8px 7px 12px;gap:8px;flex-wrap:nowrap}
   #ft-strap .ft-sbg{display:none}
-  #ft-strap .ft-sin{flex:1 1 auto;min-width:0;flex-wrap:nowrap;gap:8px;overflow:hidden}
+  #ft-strap .ft-sin{flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:2px 8px;overflow:hidden}
   #ft-strap .ft-sn{flex:none;font-size:11px;letter-spacing:.12em}
-  #ft-strap .ft-soff{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+  #ft-strap .ft-soff{min-width:0;flex:1 1 100%;order:5;white-space:normal;overflow:visible;text-overflow:clip;font-size:11.5px;line-height:1.25}
   #ft-strap .ft-scta{display:inline-flex!important;flex:none;min-height:32px;padding:0 10px;font-size:12px}
   #ft-strap .ft-clock{flex:none;font-size:12px}
 }
