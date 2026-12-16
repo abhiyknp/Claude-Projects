@@ -2523,7 +2523,7 @@ function addToCart(sku, qty, opts) {
 // unless the mouse or keyboard is on it. The cart opens from the cart button, or from the card.
 let addedTimer = 0;
 function showAdded(info) {
-  UI.added = info; clearTimeout(addedTimer);
+  UI.added = info; clearTimeout(addedTimer); welcomeGuard();
   const hide = () => { if (document.querySelector('.added-pop:hover, .added-pop:focus-within')) { addedTimer = setTimeout(hide, 3000); return; } UI.added = null; renderOverlay(); };
   addedTimer = setTimeout(hide, 6000);
   const cb = $('#cart-btn'); if (cb) { cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
@@ -6515,7 +6515,11 @@ function carGo(i) { const tr = document.querySelector('.car-track'); if (!tr) re
 // the welcome gift: one small pop-up at the bottom, once per visitor, after 15 seconds or the first scroll (whichever comes first).
 // It is the only place besides the offers strip where the code is pushed (checkout and the newsletter thank-you still show it).
 const WPOP = { done: false, timer: null };
-function welcomeReady() { const r = route(); return !WPOP.done && SET.welcomeCode && +SET.welcomeOff && homeOrder().includes('welcome') && !gated() && !BTDB.owner() && !/^(admin|checkout|cart|pay|bill|order|i|b|account|track)(-|$)/.test(r) && !(S.account) && !(S.orders && S.orders.length); }
+const WELCOME_OFF = /^(admin|checkout|cart|pay|bill|order|i|b|account|track)(-|$)/;
+// the welcome gift must never sit on top of the cart, checkout or sign-in, or on top of the "added to your cart" note
+function welcomeGuard() { const el = document.getElementById('welcome-pop'); if (el && (WELCOME_OFF.test(route()) || UI.added || UI.drawer)) { el.remove(); WPOP.done = true; } }
+window.addEventListener('hashchange', welcomeGuard);
+function welcomeReady() { const r = route(); return !WPOP.done && SET.welcomeCode && +SET.welcomeOff && homeOrder().includes('welcome') && !gated() && !BTDB.owner() && !WELCOME_OFF.test(r) && !(S.account) && !(S.orders && S.orders.length); }
 function welcomeShow() {
   if (!welcomeReady() || document.getElementById('welcome-pop')) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* private window: it shows once per visit */ } WPOP.done = true;
   const el = document.createElement('aside'); el.id = 'welcome-pop'; el.className = 'wpop'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Your welcome gift');
