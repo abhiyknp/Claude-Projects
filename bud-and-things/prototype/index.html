@@ -2452,6 +2452,8 @@ const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 const minPrice = (p) => Math.min(...p.variants.map((v) => v.price));
 const priceFrom = (p) => (new Set(p.variants.map((v) => v.price)).size > 1 ? 'from ' : '') + inr(minPrice(p));
 const stockOf = (sku) => (S.stock[sku] ?? 0);
+// "Limited stock": only for best selling, selling fast or limited pieces, and only when the real stock (all sizes together) is 1 to 3
+const lowLeft = (p) => { const n = p.variants.reduce((a, v) => a + Math.max(0, stockOf(v.sku)), 0); const hot = ['limited', 'best', 'fast'].includes(p.tag) || (AUTO().best || []).includes(p.id); return hot && n >= 1 && n <= 3; };
 const inStock = (p) => p.variants.some((v) => stockOf(v.sku) > 0);
 // Each event is kept in this browser (the demo's Analytics reads these) and, on the live site, sent to the database for
 // Owner view → Analytics in small batches. The owner's own clicks are never sent.
@@ -2809,7 +2811,7 @@ function tileArt(p, vi, sc) { const m = coverOf(p, vi); return m ? `<img class="
 function card(p, i) {
   const saved = S.saved.includes(p.id); const out = !inStock(p); const ph = mediaFor(p.id, { kind: 'photo' });
   const sw = p.art === 'jar' || p.variants.length < 2 ? '' : `<span class="swatches" role="img" aria-label="${p.variants.length} options">${p.variants.map((v, vi) => `<span style="background:${colorFor(p, vi)}"></span>`).join('')}</span>`;
-  return `<div class="card"><a class="tile${i % 2 ? ' alt' : ''}${ph.length ? ' has-ph' : ''}${out ? ' is-out' : ''}" href="#p-${p.id}" aria-label="${esc(p.name)}">${tileArt(p, 0, 1)}${ph[1] ? `<img class="fill hover-ph" src="${esc(mUrl(ph[1]))}" alt="" loading="lazy">` : ''}${out ? '<span class="badge out">Sold out</span>' : tagOf(p) ? `<span class="badge hot">${esc(tagOf(p))}</span>` : isNew(p) ? '<span class="badge new">New</span>' : popOf(p) ? '<span class="badge hot">Popular</span>' : ''}</a>
+  return `<div class="card"><a class="tile${i % 2 ? ' alt' : ''}${ph.length ? ' has-ph' : ''}${out ? ' is-out' : ''}" href="#p-${p.id}" aria-label="${esc(p.name)}">${tileArt(p, 0, 1)}${ph[1] ? `<img class="fill hover-ph" src="${esc(mUrl(ph[1]))}" alt="" loading="lazy">` : ''}${out ? '<span class="badge out">Sold out</span>' : lowLeft(p) ? '<span class="badge hot">Limited stock</span>' : tagOf(p) ? `<span class="badge hot">${esc(tagOf(p))}</span>` : isNew(p) ? '<span class="badge new">New</span>' : popOf(p) ? '<span class="badge hot">Popular</span>' : ''}</a>
     <span class="eyebrow">${esc(p.type)}</span>
     <a class="name" href="#p-${p.id}">${esc(p.name)}</a>${stars(p.id)}${sw}
     <span class="row"><span class="num" style="font-weight:600">${priceFrom(p)}</span><span style="display:flex;gap:4px"><button class="icon-btn" type="button" data-act="save" data-id="${p.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove ' + esc(p.name) + ' from saved' : 'Save ' + esc(p.name)}">${HEART(saved)}</button>${out ? '' : `<button class="btn ghost small" type="button" data-act="quick-add" data-id="${p.id}">Add</button>`}</span></span></div>`;
@@ -2908,7 +2910,7 @@ function viewProduct(id) {
   if (!p.variants[st.vi]) st.vi = 0;
   const v = p.variants[st.vi]; const left = stockOf(v.sku); const saved = S.saved.includes(p.id);
   if (!st.viewed) { st.viewed = true; track('product_view', { id }); }
-  const stockNote = left === 0 ? '<span class="pill out">Sold out</span>' : left <= 3 ? `<span class="pill low">Only ${left} left in this batch</span>` : '<span class="pill">In stock</span>';
+  const stockNote = left === 0 ? '<span class="pill out">Sold out</span>' : left <= 3 && lowLeft(p) ? '<span class="pill low">Limited stock</span>' : '<span class="pill">In stock</span>';
   const own = mediaFor(id, { variant: v.label }).filter((m) => m.role !== 'packshot' || !m.variant || m.variant === v.label);
   const packs = brandImgs('packaging', []); // real packaging photos only; none uploaded means nothing is shown
   const gal = own.length ? own.map((m) => ({ m, label: m.alt || m.role })) : p.img ? [{ src: p.img, label: p.name }] : [{ render: true, label: p.name + ', ' + v.label }].concat((p.cat === 'candles' ? [[IMG.jar, 'Label and lid direction']] : []).concat(packs.map((x) => [x[0], x[2]])).slice(0, 3).map(([src, label]) => ({ src, label })));

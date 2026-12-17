@@ -237,6 +237,7 @@ function watchWorld(){if(WL.mo)return;const app=document.getElementById('app');i
 /* ---- the offer strap (every page), the footer ribbon, and the clock ---- */
 const SB={xmas:{bg:'garland.webp',orn:['bauble-maroon.webp','bauble-gold.webp','bauble-silver.webp']},ny:{bg:'fireworks.webp',orn:[]},eid:{orn:['lantern-a.webp','lantern-b.webp']},diw:{bg:'lamps-diwali.webp',orn:[]}};
 const STXT={xmas:'Gift boxes wrapped by hand, with your note inside.',ny:'Begin the year with something that glows.',val:'A flame says it for you. Gifts wrapped with a note.',diw:'Light up their Diwali with hand-poured gifts.',holi:'Bright, happy gifts for a colourful day.',eid:'Warm gifts for a gathering. Eid Mubarak.',bday:'Gifts for every birthday, wrapped by hand.'};
+function fmtLeft2(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return d?p(d)+'d : '+p(h)+'h : '+p(m)+'m'+(reduce?'':' : '+p(x)+'s'):s<10800?p(h)+':'+p(m)+(reduce?'':':'+p(x)):p(h)+'h : '+p(m)+'m'+(reduce?'':' : '+p(x)+'s')}
 function fmtLeft(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (d?d+'d ':'')+p(h)+':'+p(m)+(reduce?'':':'+p(x))}
 const offer=()=>((cfg.offer&&fest&&cfg.offer(fest.id))||{});
 function mountStrap(){if(strapEl)return;strapEl=document.createElement('div');strapEl.id='ft-strap';strapEl.setAttribute('role','region');strapEl.setAttribute('aria-label','Festive offer');strapEl.style.display='none';
@@ -253,7 +254,7 @@ function renderStrap(){if(!strapEl||!fest)return;const o=fest,i=offer(),sb=SB[o.
  footEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+`<div class="ft-fin"><strong>${esc(o.ey)}</strong><span>${txt}</span><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a></div>`;
  tickClock()}
 function tickClock(){const c=document.getElementById('ft-clock');if(!c||!fest)return;const i=offer();if(!i.endsAt){c.textContent='';c.hidden=true;return}const ms=i.endsAt-Date.now();c.hidden=false;c.classList.toggle('ft-clock-on',!!i.showClock);
- if(ms<=0){if(strapEl&&i.showClock){strapEl.style.display='none';place()}return}const lb=i.label==='Orders close in'?fest.name+' orders close in':(i.label||'Ends in');c.textContent=lb+' '+fmtLeft(ms)}
+ if(ms<=0){if(strapEl&&i.showClock){strapEl.style.display='none';place()}return}const lb=i.label==='Orders close in'?fest.name+' orders close in':(i.label||'Ends in');const st=ms<10800000?'last':ms<86400000?'late':'';if(strapEl){strapEl.classList.toggle('ft-late',st==='late');strapEl.classList.toggle('ft-last',st==='last')}c.innerHTML=(st==='last'?'<i class="ft-pulse"></i>Last call · ':st==='late'?'Last day · ':'')+esc(lb)+' <b>'+fmtLeft2(ms)+'</b>'}
 function startClock(){clearInterval(clockT);tickClock();clockT=setInterval(()=>{if(!document.hidden)tickClock()},reduce?30000:1000)}
 function thanks(o){const d=document.createElement('div');d.className='ft-thx';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Thank you');
  const line=fest&&SQ[fest.id]?SQ[fest.id]:THX[Math.floor(Math.random()*THX.length)];
