@@ -29,8 +29,8 @@ const DB = 'http://localhost:54321'; const url = process.env.BT_URL || 'http://l
     ok(w + ': it is light cream and gold, one slim line', r.lum > 0.8 && r.h <= 44, 'lum ' + r.lum + ' h ' + r.h);
     ok(w + ': the garland takes no room (the banner is not pushed down)', r.heroMargin === 0 && r.layer, 'margin ' + r.heroMargin); }
   await setFest({ orderBy: day(-2) }); let r = await look(390);
-  ok('once the last-order date has passed the strap is gone by itself, the look carries on', !r.vis && r.layer, JSON.stringify(r));
-  await setFest({}); r = await look(390); ok('with no last-order date there is no strap either', !r.vis);
+  ok('once the last-order date has passed the strap keeps counting while the look is on (to the festival), never claiming orders close', r.vis && r.layer && !/orders close/i.test(r.text), JSON.stringify(r));
+  await setFest({}); r = await look(390); ok('with no last-order date the strap still counts down while the look is on', r.vis, JSON.stringify(r));
   await setFest({ scene: '' }); r = await look(390); ok('with the festive look off, no strap and no garland', !r.vis && !r.layer, JSON.stringify(r));
   await b.close(); mock.kill(); ok('no page errors', !errs.length, errs.slice(0, 2).join('|')); if (fails) { console.log(fails + ' failed'); process.exit(1); } console.log('Top strap checks passed.');
 })();

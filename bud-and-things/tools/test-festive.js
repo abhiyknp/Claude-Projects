@@ -48,7 +48,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     ok(tag + ': customers now see the look', await p.evaluate(() => BTFest.active() === 'ny'));
     await p.goto(url + '#shop'); await p.waitForTimeout(900);
     ok(tag + ': the offer text and code are not in the top strap (offers live in the strip under the banner)', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none' || !/TEST15|Test offer line/.test(s.textContent); }));
-    ok(tag + ': without a last-order date there is no top strap (the countdown strap is tested in test-top-strap.js)', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none'; }));
+    ok(tag + ': without a last-order date the strap still counts down while the look is on', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !!s && s.style.display !== 'none' && !/orders close/i.test(s.textContent); }));
     ok(tag + ': the footer ribbon shows', await p.evaluate(() => { const f = document.getElementById('ft-foot'); return !!f && f.style.display !== 'none'; }));
     await p.goto(url + '#admin'); await p.waitForTimeout(500);
     ok(tag + ': no strap in the Owner view', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none'; }));

@@ -3827,7 +3827,8 @@ function festOfferInfo(id) {
   if (until && id !== 'bday') { let d = new Date(until + 'T23:59:59'); if (s && s.m >= 0) d = new Date(d.getTime() - 2 * 864e5); endsAt = d.getTime(); label = code ? 'Offer ends in' : (s ? s.name + ' in' : 'Ends in'); }
   // last order date: until it passes, the strap counts down to it and nudges people to order now
   const orderBy = String(SET.festiveOrderBy || ''); if (SET.festiveScene === id && /^\d{4}-\d{2}-\d{2}$/.test(orderBy) && todayISO() <= orderBy && !code) return { text: text || 'Hurry, order now so it arrives in time.', code, endsAt: new Date(orderBy + 'T23:59:59').getTime(), label: 'Orders close in', showClock: true, href: '#gifting', cta: 'Order now' };
-  return { text, code, endsAt, label, href: '#gifting', cta: 'Shop gifts' };
+  // no last-order date running: while the look is on, the strap still counts down (to the festival, or to the end of the offer)
+  return { text, code, endsAt, label, showClock: !!endsAt, href: '#gifting', cta: 'Shop gifts' };
 }
 const couponKnown = (c) => { try { const rows = BTDB.on ? (UI.adm && UI.adm.rows && UI.adm.rows.coupons) : localCoupons(); if (!rows) return null; return rows.some((x) => String(x.code || '').toUpperCase() === c); } catch (e) { return null; } };
 const daysTo = (m, d) => { const n = new Date(); const ds = new Date(n.getFullYear(), n.getMonth(), n.getDate()); let x = new Date(n.getFullYear(), m, d); if (x < ds) x = new Date(n.getFullYear() + 1, m, d); return Math.round((x - ds) / 864e5); };
