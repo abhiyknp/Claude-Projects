@@ -14,12 +14,12 @@ ok('the strap only runs while the festive look is on', /const on=!!fest&&strapOn
 ok('gold and dark strap styles exist', /#ft-strap\.ft-late/.test(fc) && /#ft-strap\.ft-last/.test(fc));
 const low = ix.match(/const lowLeft = [^\n]*/)[0]; const c2 = { AUTO: () => ({ best: ['p-best'] }), stockOf: (s) => ({ a: 3, b: 4, c: 0, d: 1 })[s] ?? 0 }; vm.createContext(c2); vm.runInContext(low + ';this.l=lowLeft', c2);
 const P = (o, ...s) => ({ ...o, variants: s.map((sku) => ({ sku })) });
-ok('low stock on a limited piece shows Few left', c2.l(P({ tag: 'limited' }, 'a')) === true);
-ok('low stock on a best seller (automatic) shows Few left', c2.l(P({ id: 'p-best' }, 'a')) === true);
+ok('low stock on a limited piece shows Limited stock', c2.l(P({ tag: 'limited' }, 'a')) === true);
+ok('low stock on a best seller (automatic) shows Limited stock', c2.l(P({ id: 'p-best' }, 'a')) === true);
 ok('low stock on an ordinary piece shows nothing', c2.l(P({}, 'a')) === false);
 ok('plenty of stock shows nothing', c2.l(P({ tag: 'best' }, 'b')) === false);
 ok('sold out shows nothing here (Sold out handles it)', c2.l(P({ tag: 'best' }, 'c')) === false);
 ok('stock is added across sizes', c2.l(P({ tag: 'fast' }, 'd', 'c')) === true);
-ok('the card says Few left, not a number', /<span class="badge hot">Few left<\/span>/.test(ix));
+ok('the card says Limited stock, not a number', /<span class="badge hot">Limited stock<\/span>/.test(ix));
 ok('Sold out wins over the tag on the card', /out \? '<span class="badge out">Sold out<\/span>' : lowLeft\(p\) \?/.test(ix));
 process.exit(fails ? 1 : 0);
