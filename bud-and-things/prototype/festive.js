@@ -7,6 +7,8 @@ const cfg={products:()=>[],toast:()=>{},photo:'assets/pack-jar.webp',photos:[],a
 let routeOK=true;
 const FX=.514,FY=.185,IW=1100,IH=733;
 let thxAt=null,fest=null,fxRun=0,parts=[],bursts=[],scDispose=[];
+/* a festive picture that fails to load removes itself (inline onerror handlers are blocked by the site's security rules, so one listener does it) */
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.ftrm){const n=t.dataset.ftrm==='parent'?t.parentNode:t;if(n&&n.remove)n.remove()}},true);
 const cv=document.createElement('canvas');cv.className='ftfx';cv.setAttribute('aria-hidden','true');const cx=cv.getContext('2d');const scene=document.createElement('div');scene.className='ft-scene';const tintEl=document.createElement('div');tintEl.className='ft-tint';
 function fit(){const r=Math.min(devicePixelRatio||1,1.5);cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}addEventListener('resize',fit);fit();
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -92,7 +94,7 @@ function bokeh(cols,n,seed){let s='';for(let i=0;i<n;i++){const r=(Math.sin(i*12
 const SCENES=[
  {id:'xmas',name:'Christmas',when:'25 December',m:11,d:25,line:'Snow falls, string lights twinkle and gifts wait to be opened.',h:'Wrapped with love this Christmas',ey:'Merry Christmas',p:'Tap a gift to see an idea.',kind:'snow',col:['#ffffff','#fff3dc'],n:60,tint:'radial-gradient(120% 90% at 50% 0%,rgba(214,163,74,.35),rgba(143,24,52,.25) 60%,rgba(20,40,60,.35))',
   decor(){const a=[bokeh(['rgba(255,190,100,.7)','rgba(255,90,90,.5)','rgba(255,230,170,.6)','rgba(120,210,160,.45)'],16,1),bulbs(['#ff5a5f','#ffd36a','#fff3dc','#7ad0a0'],20)];[[8,34,'#8F1834'],[22,60,'#D6A34A'],[40,28,'#fff3dc'],[60,52,'#8F1834'],[78,36,'#D6A34A'],[92,62,'#7a1229']].forEach(([x,h,c])=>a.push(`<div class="ft-bauble" style="left:${x}%;--h:${h}px;--c:${c};animation-delay:${x/20}s"><i></i></div>`));
-   if(cfg.assets&&cfg.assets.sleigh)a.push(`<img class="ft-sleigh" alt="" src="${esc(cfg.assets.sleigh)}" onerror="this.remove()">`);
+   if(cfg.assets&&cfg.assets.sleigh)a.push(`<img class="ft-sleigh" alt="" src="${esc(cfg.assets.sleigh)}" data-ftrm="self">`);
    a.push(`<svg class="ft-drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q150 6 300 34T600 30T900 34T1200 26V70H0Z" fill="#f7f1e6"/><path d="M0 52Q200 24 400 48T800 44T1200 46V70H0Z" fill="#fff" opacity=".9"/></svg>`);
    const PP=(cfg.products()||[]).filter(p=>p&&p.name);const G0=PP[0],G1=PP[1]||PP[0];const gifts=PP.length?[[4,'#8F1834','#D6A34A',G1],[12,'#D6A34A','#8F1834',G0],[84,'#fff3dc','#8F1834',G1],[92,'#8F1834','#fff3dc',G0]]:[];
    gifts.forEach(([x,c1,c2,pr],i)=>a.push(`<button class="ft-gift ft-pe" data-i="${i}" style="left:${x}%" aria-label="Open a gift">${(cfg.photos&&cfg.photos.length)?`<img alt="" src="${esc(cfg.photos[i%cfg.photos.length])}" style="width:62px;height:62px;object-fit:cover;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4);border:2px solid rgba(243,220,166,.85)">`:giftSVG(c1,c2)}<span class="ft-gp" style="${x<20?'left:0;transform:translate(0,10px)':x>80?'left:auto;right:0;transform:translate(0,10px)':''}">Gift idea: ${esc(pr.name)} · ₹${pr.price}<br>${pr.stock?'In stock':'Back soon'}</span></button>`));
@@ -124,7 +126,7 @@ const SCENES=[
 
 /* ---- real-photo layer: photographed decorations replace drawn ones (CC0 photos, see assets/festive/CREDITS.md) ---- */
 const AS=f=>(cfg.assets.base||'assets/festive/')+f;
-const imgOrn=(x,h,f,w,i)=>`<div class="ft-orn${i%2?' ft-wide':''}" style="left:${x}%;--h:${h}px;width:${w}px;animation-delay:${-i*1.3}s"><img alt="" src="${AS(f)}" onerror="this.parentNode.remove()"></div>`;
+const imgOrn=(x,h,f,w,i)=>`<div class="ft-orn${i%2?' ft-wide':''}" style="left:${x}%;--h:${h}px;width:${w}px;animation-delay:${-i*1.3}s"><img alt="" src="${AS(f)}" data-ftrm="parent"></div>`;
 const pick=()=>{const PP=(cfg.products()||[]).filter(p=>p&&p.name);return PP[0]||null};
 const S_=id=>SCENES.find(s=>s.id===id);
 const XM=S_('xmas');
@@ -183,7 +185,7 @@ function page(o){homeOn=!!o.home;strapOn=!!o.strap&&!dismissed();routeOK=homeOn|
 let CH=null,chP=null;
 function loadChars(){if(chP)return chP;chP=fetch('assets/festive/chars/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{CH=j||{};return CH});return chP}
 function pickChar(scene,pose,not){const l=(((CH||{})[scene]||{})[pose])||[];let pool=l.filter(f=>!(not||[]).includes(f));if(!pool.length)return null;let last='';try{last=sessionStorage.getItem('ft-lastchar-'+pose)||''}catch(e){}const p2=pool.filter(f=>f!==last);if(p2.length)pool=p2;const f=pool[Math.floor(Math.random()*pool.length)];try{sessionStorage.setItem('ft-lastchar-'+pose,f)}catch(e){}return f}
-const sitHTML=(f,cls)=>'<span class="ft-sit '+(cls||'')+'" aria-hidden="true"><img alt="" src="assets/festive/chars/'+esc(f)+'" onerror="this.parentNode.remove()"></span>';
+const sitHTML=(f,cls)=>'<span class="ft-sit '+(cls||'')+'" aria-hidden="true"><img alt="" src="assets/festive/chars/'+esc(f)+'" data-ftrm="parent"></span>';
 const HAT='<span class="ft-hat" aria-hidden="true"><svg viewBox="0 0 52 40" width="48" height="37"><path d="M6 30q-2-20 18-26t20 24q-10-8-20-7T6 30z" fill="#e0283f"/><path d="M6 30q-2-20 18-26" fill="none" stroke="#ff6b78" stroke-width="2" opacity=".6"/><rect x="4" y="27" width="40" height="9" rx="4.5" fill="#fff"/><path d="M40 8q8 3 7 13" stroke="#e0283f" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="46" cy="22" r="4.5" fill="#fff"/></svg></span>';
 const WL={on:false,cv:null,cx:null,flakes:[],raf:0,mo:null,lights:null,t:0};
 const worldWanted=()=>!!fest&&fest.id==='xmas'&&strapOn;
@@ -243,7 +245,7 @@ function mountStrap(){if(strapEl)return;strapEl=document.createElement('div');st
 function ensureStrap(){const h=document.querySelector('.site-head');if(h&&strapEl.previousElementSibling!==h)h.after(strapEl)}
 function ensureFoot(){const f=document.querySelector('.site-foot');if(f&&footEl.nextElementSibling!==f)f.before(footEl)}
 function renderStrap(){if(!strapEl||!fest)return;const o=fest,i=offer(),sb=SB[o.id]||{};
- const L=[1.5,6.5,12],Rr=[];const orn=(sb.orn||[]).slice(0,3).map((f,k)=>`<img class="ft-so" alt="" style="left:${L[k]}%;--h:${[8,16,6][k]}px" src="${AS(f)}" onerror="this.remove()"><img class="ft-so ft-so2" alt="" style="left:${Rr[k]}%;--h:${[10,5,14][k]}px" src="${AS(f)}" onerror="this.remove()">`).join('');
+ const L=[1.5,6.5,12],Rr=[];const orn=(sb.orn||[]).slice(0,3).map((f,k)=>`<img class="ft-so" alt="" style="left:${L[k]}%;--h:${[8,16,6][k]}px" src="${AS(f)}" data-ftrm="self"><img class="ft-so ft-so2" alt="" style="left:${Rr[k]}%;--h:${[10,5,14][k]}px" src="${AS(f)}" data-ftrm="self">`).join('');
  const txt=esc(i.text||STXT[o.id]||o.line);const code=i.code?`<button type="button" class="ft-scode" data-act="copy-code" data-v="${esc(i.code)}" aria-label="Copy the code ${esc(i.code)}">${esc(i.code)}</button>`:'';
  strapEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+orn+`<div class="ft-sin"><strong class="ft-sn">${esc(o.name)}</strong><span class="ft-soff">${txt}</span>${code}<span class="ft-clock" id="ft-clock"></span></div><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a><button type="button" class="ft-sx" aria-label="Hide this banner for now">&times;</button>`;
  footEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+`<div class="ft-fin"><strong>${esc(o.ey)}</strong><span>${txt}</span><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a></div>`;
@@ -254,7 +256,7 @@ function startClock(){clearInterval(clockT);tickClock();clockT=setInterval(()=>{
 function thanks(o){const d=document.createElement('div');d.className='ft-thx';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Thank you');
  const line=fest&&SQ[fest.id]?SQ[fest.id]:THX[Math.floor(Math.random()*THX.length)];
  d.innerHTML='<div class="ft-cam" aria-hidden="true"><img alt="" src="'+esc(cfg.photo)+'"><i></i><i></i></div><div><h2>Thank you.</h2><p>'+esc(o.text||'')+'</p>'+(o.points?'<p>You will earn '+o.points+' Bud Points on delivery.</p>':'')+'<div class="q">'+esc(line)+'</div><p style="margin-top:22px"><button class="ft-btn" type="button">Continue</button></p></div>';
- {const wf=fest?pickChar(fest.id,'wave'):null;if(wf)d.insertAdjacentHTML('afterbegin','<img class="ft-thxchar" alt="" src="assets/festive/chars/'+esc(wf)+'" onerror="this.remove()">')}
+ {const wf=fest?pickChar(fest.id,'wave'):null;if(wf)d.insertAdjacentHTML('afterbegin','<img class="ft-thxchar" alt="" src="assets/festive/chars/'+esc(wf)+'" data-ftrm="self">')}
  mount();document.body.appendChild(d);cv.classList.add('ft-top');cv.style.display='';
  const W=innerWidth,H=innerHeight,sc=Math.max(W*1.08/IW,H*1.08/IH),ox=(W*1.08-IW*sc)*.5-W*.04,oy=(H*1.08-IH*sc)*.22-H*.04,fx0=ox+FX*IW*sc,fy0=oy+FY*IH*sc;
  $$('i',d.firstChild).forEach(i=>{i.style.left=(fx0+W*.04)+'px';i.style.top=(fy0+H*.04)+'px'});
