@@ -3040,7 +3040,7 @@ function viewCheckout() {
     main = `<h1 tabindex="-1" style="font-size:38px">Contact</h1><p class="muted">Signed in as <strong>${esc(S.account.email)}</strong>. We use these only for your delivery and order updates.</p>
       <form data-form="contact" class="form" novalidate>${field('name', 'Full name', co.contact.name || (S.account && S.account.name) || '', { ac: 'name', full: true })}${field('phone', 'Mobile number', co.contact.phone, { type: 'tel', mode: 'tel', ac: 'tel-national', max: 20, hint: '10 digits, for delivery and WhatsApp updates' })}
       <label class="check full"><input type="checkbox" data-co="optin" ${co.optin ? 'checked' : ''}> ${T('co.optin')}</label>
-      <label class="check full" style="font-size:14px"><input type="checkbox" id="co-agree" ${co.agree ? 'checked' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>. We use my details only to deliver my order.</span></label>
+      <label class="check full" style="font-size:14px"><input type="checkbox" id="co-agree" ${co.agree ? 'checked' : ''} ${co.errors.agree ? 'aria-invalid="true" aria-describedby="co-agree-err"' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>. We use my details only to deliver my order.</span></label>${co.errors.agree ? `<span class="err full" id="co-agree-err">${esc(co.errors.agree)}</span>` : ''}
       <span class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Continue to delivery</button><a class="btn ghost" href="#cart">Back to cart</a></span></form>`;
   } else if (co.step === 'address') {
     const err = co.errors.state;
@@ -5156,7 +5156,7 @@ function acctHero(a, list, pm) {
   const hr = new Date().getHours(), part = hr < 5 ? 'Still up' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening', first = a.name ? a.name.split(' ')[0] : '';
   const active = list.find((o) => ['Placed', 'Packed', 'Shipped'].includes(o.status)), last = list.find((o) => o.status === 'Delivered');
   const story = active ? ({ Placed: 'Your order is in. We are getting it ready by hand.', Packed: 'Your pieces are packed and waiting for the courier.', Shipped: 'Your parcel is on its way to you.' })[active.status]
-    : last ? 'Your last order has arrived. Something new for the shelf?' : list.length ? 'Nothing is on its way right now. Something new for the shelf?' : 'Welcome. Your first order starts your Bud Points.';
+    : last ? 'Your last order has arrived. Something new for the shelf?' : list.some((o) => o.status === 'Awaiting payment') ? 'You have an order waiting for payment. Open it below to finish paying.' : list.length ? 'Nothing is on its way right now. Something new for the shelf?' : 'Welcome. Your first order starts your Bud Points.';
   const c = 2 * Math.PI * 34, mark = pm.available % 100, off = c * (1 - mark / 100);
   const embers = [8, 22, 35, 51, 64, 78, 90].map((x, k) => `<i style="--x:${x};--d:${(k * 0.9).toFixed(1)}s"></i>`).join('');
   return `<section class="acct-hero"><span class="embers" aria-hidden="true">${embers}</span>
@@ -6423,7 +6423,7 @@ document.addEventListener('submit', (e) => {
     const ph = asPhone(c.phone || ''); if (!ph) co.errors.phone = 'Check the country code and number. For +91, enter 10 digits starting with 6, 7, 8 or 9.'; else c.phone = ph;
     c.email = S.account ? S.account.email : c.email; if (!c.name && S.account && S.account.name) c.name = S.account.name;
     if (Object.keys(co.errors).length) { render(); focusFirstError(); return; }
-    if (!$('#co-agree') || !$('#co-agree').checked) { say('Please tick the box to agree to the terms and privacy policy.'); $('#co-agree')?.focus(); return; }
+    if (!$('#co-agree') || !$('#co-agree').checked) { co.errors.agree = 'Please tick the box to agree to the terms and privacy policy.'; render(); focusFirstError(); return; }
     co.agree = true; co.step = 'address'; track('checkout_step', { step: 'delivery' }); render(true); return;
   }
   if (kind === 'address') {
