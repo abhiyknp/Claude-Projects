@@ -25,8 +25,8 @@ body.hold #app, body.hold .site-head, body.hold .site-foot, body.hold #offers-sl
   --gutter: clamp(20px, 4vw, 40px);
   --section: clamp(20px, 2.4vw, 28px);
   --section-sm: clamp(28px, 3.4vw, 40px);
-  --fs-h1: clamp(32px, 4.2vw, 50px);
-  --fs-h2: clamp(26px, 2.8vw, 34px);
+  --fs-h1: clamp(28px, 3.2vw, 40px);
+  --fs-h2: clamp(22px, 2.2vw, 28px);
   color-scheme: light;
 }
 /* Themes: Signature, Monsoon, Silk and Evening. Everyday, Festive and Gifting live on in abhiyknp/pixelpatra (kits/theme-kit). Product colours never change. */
@@ -277,7 +277,7 @@ body.app .site-foot { display: none; }
 .tile { display: flex; align-items: center; justify-content: center; gap: 14px; background: var(--linen); position: relative; overflow: hidden; text-decoration: none; }
 .tile.alt { background: var(--sand2); }
 .card .tile { height: 280px; }
-.card .name { font-family: var(--display); font-weight: 300; font-size: 24px; text-decoration: none; line-height: 1.2; }
+.card .name { font-family: var(--display); font-weight: 300; font-size: clamp(18px, 1.5vw, 20px); text-decoration: none; line-height: 1.2; }
 .card .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 /* product cards are a panel: the words and buttons sit inside it with room on every side, never against its edge */
 .grid > .card { background: var(--card); border: 1px solid var(--line); gap: 8px; padding-bottom: var(--s4); }
@@ -339,7 +339,7 @@ label { font-size: 14px; font-weight: 600; }
 /* finder */
 .finder { display: flex; flex-wrap: wrap; min-height: 70vh; }
 .finder-side { flex: 1 1 360px; background: var(--terra-ink); color: var(--ivory); padding: clamp(32px, 5vw, 48px) var(--gutter); display: flex; flex-direction: column; gap: 20px; }
-.finder-side h1 { font-size: clamp(30px, 3.4vw, 42px); }
+.finder-side h1 { font-size: clamp(26px, 2.8vw, 34px); }
 .finder-side .eyebrow { color: var(--ivory); }
 .progress { display: flex; gap: 4px; }
 .progress span { flex: 1; height: 3px; background: var(--ivory); opacity: .35; }
@@ -747,7 +747,7 @@ body.cs main { padding-bottom: 0; }
 .gh-hero .gh-ph { overflow: hidden; aspect-ratio: 1 / 1; max-width: 480px; width: 100%; justify-self: center; background: var(--sand); position: relative; }
 .gh-hero .gh-ph { border-radius: 18px !important; }
 .gh-hero .gh-ph img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; border-radius: inherit !important; }
-.gh-hero h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.02; margin: 0; }
+.gh-hero h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.02; margin: 0; }
 .gh-hero .gh-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .gh-hero .gh-cta .btn { flex: 1 1 200px; }
 .gh-badge { position: absolute; left: 12px; top: 12px; background: var(--card); color: var(--terra-ink); font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 999px; display: inline-flex; gap: 6px; align-items: center; }
@@ -862,7 +862,7 @@ body.app .why-band { padding-bottom: 96px; }
 .promo-terra { background: var(--terra-ink); }
 .promo-terra::before { background-image: url(assets/pattern-arches-terra.png); opacity: .25; }
 .promo .eyebrow { color: var(--glow); }
-.promo strong { font-family: var(--display); font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.05; }
+.promo strong { font-family: var(--display); font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; line-height: 1.05; }
 .promo-acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .code-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1.5px dashed currentColor; background: transparent; color: inherit; font-weight: 700; letter-spacing: .08em; cursor: pointer; }
 .offers-card .code-chip { min-height: 44px; padding: 0 10px; color: var(--terra-ink); letter-spacing: .06em; }
@@ -876,7 +876,7 @@ body.app .why-band { padding-bottom: 96px; }
 .festive-copy { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 40px; justify-content: center; }
 .festive-copy::after { content: ""; position: absolute; inset: 0; background: url(assets/pattern-leaf-gold.png) right bottom / 240px auto; opacity: .28; pointer-events: none; }
 .festive-copy .eyebrow { color: var(--glow); }
-.festive-copy strong { font-family: var(--display); font-size: clamp(32px, 4vw, 50px); font-weight: 500; line-height: 1.04; }
+.festive-copy strong { font-family: var(--display); font-size: clamp(26px, 3vw, 38px); font-weight: 500; line-height: 1.04; }
 .festive:hover { color: var(--ivory); }
 .festive .btn.light { color: var(--choc); }
 @media (max-width: 760px) { .festive { grid-template-columns: 1fr; } .festive img { aspect-ratio: 16 / 10; height: auto; } .festive-copy { padding: 26px 22px; } }
@@ -1017,7 +1017,8 @@ body.app .why-band { padding-bottom: 96px; }
 .acc-ic::before, .acc-ic::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: currentColor; transition: transform .25s; }
 .acc-ic::after { transform: rotate(90deg); }
 .acc[open] .acc-ic::after { transform: rotate(0); }
-.acc-body { padding: 0 0 18px 32px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.acc-body { padding: 0 0 18px 32px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.acc-body p,.acc-body li,.acc-body dd,.acc-body dt,.acc-body span{font-size:14px}
 .spec { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; margin: 0; }
 .spec dt { font-weight: 700; } .spec dd { margin: 0; color: var(--choc2); }
 .care { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--choc2); }
@@ -1515,6 +1516,10 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 }
 /* poster mode: the pictures carry their own words. One calm frame (never taller than 480 px), each poster shown whole and sharp in the middle, the sides filled by a soft blur of the same poster so it still runs edge to edge. The heading sits on a maroon strip under a gold line. The posters sit above the snow; the festive friend sits in front of the card. */
 .gh-poster .gh-bn{z-index:20}
+/* the poster banner keeps its full width but not the very edge: a small side margin that grows with the screen (10 px on phones, up to 32 px on desktop) */
+.gh-hero.gh-bn-wrap.gh-poster{padding-inline:clamp(10px,2.5vw,32px)!important;padding-top:10px!important;background:#F8F0E4}
+.gh-poster .gh-bn.is-poster{border-radius:12px 12px 0 0;overflow:hidden}
+.gh-poster .poster-strip{border-radius:0 0 12px 12px}
 .gh-bn.is-poster{display:block;background:#150206;min-height:0;border-bottom:3px solid #D6A34A;overflow:visible}
 .is-poster .bn-photos{display:block;min-height:0;height:min(480px,45.5vw);-webkit-mask-image:none;mask-image:none;overflow:hidden;background:#150206}
 .is-poster .bn-bg{filter:blur(26px) brightness(.82) saturate(1.05)}
@@ -1554,10 +1559,21 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
 @media (min-width:701px){.gh-poster .poster-strip:has(.ft-sit){padding-top:56px!important}}
 @media (max-width:700px){.gh-poster .poster-strip{padding:14px 10px 18px!important}.poster-card{padding:16px 14px 14px;border-radius:12px}.poster-card .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.poster-card .bn-copy h1{padding-bottom:0;font-size:20px}.poster-card .bn-copy h1::after{display:none}.poster-card .bn-copy p{display:none}.poster-orn{display:flex;align-items:center;justify-content:center;width:130px;height:10px;background:linear-gradient(#D6A34A,#D6A34A) left center/50px 1px no-repeat,linear-gradient(#D6A34A,#D6A34A) right center/50px 1px no-repeat}.poster-orn::after{content:"";width:6px;height:6px;background:#D6A34A;transform:rotate(45deg)}.poster-card .gh-cta{width:100%;gap:8px;margin-top:2px}.poster-card .gh-cta .btn{flex:1;padding-inline:8px;min-height:42px;font-size:13px}.poster-card .ft-sit{scale:.85}.poster-card .gh-cta:has(.ft-host){margin-top:58px}.is-poster .bn-arr{display:none}.is-poster .bn-dots button{width:16px;height:28px}}
 @media (max-width:700px){.steps{flex-wrap:nowrap;gap:8px;justify-content:space-between;font-size:clamp(11.5px,3.4vw,14px)}.steps li{white-space:nowrap}}
+/* the shop filter buttons sit in an even two-column grid on phones (the last one, if alone, takes the full row) */
+@media (max-width:700px){.group:has(> .chip){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.group:has(> .chip) > .chip{width:100%!important;min-width:0!important;flex:none!important;padding-inline:6px!important}.group:has(> .chip) > .chip:last-child:nth-child(odd){grid-column:1/-1}}
+/* the "complete the pair" card on the product page */
+.pair-card{background:var(--linen);padding:14px;margin-block:12px;display:flex;flex-direction:column;gap:8px}
+.pair-card .pc-h{font-size:15px}.pair-card p{margin:0;font-size:14px}
+.pair-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pair-card li{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pair-card .tile{width:48px;height:54px;flex:none;background:var(--plaster);position:relative;overflow:hidden}
+.pair-card .meta{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+/* round-18: the size pass. Headings and card names are a step smaller, desktop buttons 40 px; phones keep 44 px buttons and the 13 px label floor */
+@media (min-width:1025px){.btn{min-height:40px;padding-inline:20px;font-size:14px}.btn.small{min-height:36px;padding-inline:14px}.btn.add,button.add{min-height:44px}}
 /* round-16: phone touch targets (44 px, the look unchanged) and a 13 px floor for small labels */
 @media (max-width:700px){
  .card .name{position:relative}.card .name::after{content:"";position:absolute;inset:-12px 0}
- #ft-strap .ft-scta{position:relative}#ft-strap .ft-scta::after{content:"";position:absolute;inset:-6px}
+
  .linkbtn{min-height:44px;display:inline-flex;align-items:center}
  .check{min-height:44px;align-items:center}
  .is-poster .bn-dots button{width:20px;height:40px;margin:-9px 0}
@@ -1936,6 +1952,8 @@ const TEXT = {
   'pdp.restock': ['Leave your email or WhatsApp number and we’ll tell you when the next batch is poured.', 'Product: restock alert text'],
   'cart.freeShip': ['Add {gap} more for free shipping', 'Cart: free shipping nudge'],
   'cart.freeShipDone': ['You’ve unlocked free shipping', 'Cart: free shipping reached'],
+  'pdp.pairTitle': ['Complete the pair and save {ritualOff}%', 'Product page: pair card heading'],
+  'pdp.pairRule': ['A candle with any other piece (not two candles, not a gift box) takes {ritualOff}% off both.', 'Product page: pair card rule'],
   'cart.ritual': ['Pair a candle with an object and save {ritualOff}% on both', 'Cart: ritual saving hint'],
   'cart.gift': ['Sending it as a gift? Add a note, wrapping and a delivery date at checkout.', 'Cart: gift hint'],
   'co.giftTitle': ['Send it as a gift', 'Checkout: gift option'],
@@ -2037,7 +2055,7 @@ const TEXT_GROUPS = [['seo.', 'Search & sharing (SEO)'], ['bar.', 'Offers bar'],
 // settings: money in ₹, lists of product ids separated by commas
 const SET_META = [
   ['shipFee', 'Shipping fee (₹)', 'num'], ['freeOver', 'Free shipping over (₹, 0 for never)', 'num'], ['shipAuto', 'Live shipping rates: show each customer the quickest courier’s price for their PIN code. Off means the flat fee above', 'bool'], ['shipRound', 'Live rates: round the fee up to the next (₹)', 'num'], ['shipBuffer', 'Live rates: add to every fee (₹)', 'num'], ['shipMin', 'Live rates: lowest fee (₹)', 'num'], ['shipMax', 'Live rates: highest fee (₹, 0 for no limit)', 'num'], ['pieceG', 'Weight of a piece that has none set (grams)', 'num'], ['packG', 'Weight of the box and wrap in one parcel (grams)', 'num'], ['autoBook', 'Book the courier by itself when a payment is confirmed (otherwise use the Book button on each order)', 'bool'], ['deliveryDays', 'Delivery time', 'text'], ['orderBy', 'Delivery promise on product pages, e.g. Ships within 24 hours (empty to hide; only while it is true)', 'text'],
-  ['exchangeDays', 'Replacement window (days)', 'num'], ['onlineOn', 'Offer online payment (Razorpay). Keep this off until Razorpay is live', 'bool'], ['upiQrOn', 'Offer manual UPI QR payment (the way customers pay while online payment is off)', 'bool'], ['qrFirst', 'Open checkout on the UPI QR option (when online payment is on too)', 'bool'], ['upiId', 'UPI ID for the QR (for example name@bank)', 'text'], ['upiName', 'Name shown in the UPI app (up to 30 characters)', 'text'], ['codOn', 'Offer cash on delivery', 'bool'], ['codFee', 'Cash on delivery fee (₹)', 'num'],
+  ['exchangeDays', 'Replacement window (days)', 'num'], ['onlineOn', 'Offer online payment (Razorpay). Keep this off until Razorpay is live', 'bool'], ['upiQrOn', 'Offer manual UPI QR payment (the way customers pay while online payment is off)', 'bool'], ['qrFirst', 'Open checkout on the UPI QR option (when online payment is on too)', 'bool'], ['hideNoPhoto', 'Hide pieces that have no photo yet (they come back when a photo is added)', 'bool'], ['upiId', 'UPI ID for the QR (for example name@bank)', 'text'], ['upiName', 'Name shown in the UPI app (up to 30 characters)', 'text'], ['codOn', 'Offer cash on delivery', 'bool'], ['codFee', 'Cash on delivery fee (₹)', 'num'],
   ['wrapFee', 'Gift wrap price (₹)', 'num'], ['ritualOff', 'Ritual saving: % off a candle and object bought together (0 for none)', 'num'],
   ['welcomeCode', 'Welcome code for newsletter sign-ups', 'text'], ['welcomeOff', 'Welcome code saving (%)', 'num'], ['repourPrice', 'Jar re-pour price (₹, 0 to hide)', 'num'], ['rewardPct', 'Bud Points: % of each paid order given back as points (1 point = ₹1; 0 to hide)', 'num'],
   ['featured', 'Home: featured product ids', 'text'], ['heroSlides', 'Home: pieces in the opening picture carousel (product ids, up to 8, in order; empty = featured and new pieces)', 'text'], ['giftPicks', 'Gifting: popular product ids', 'text'], ['homeRitual', 'Home: ritual pairing id', 'text'], ['newIn', 'Home: new arrival product ids', 'text'], ['spotlight', 'Home: spotlight product id', 'text'],
@@ -2057,7 +2075,7 @@ const THEME_KEYS = ['theme', 'homeStyle'];
 const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
-const SET_DEFAULTS = { qrFirst: true, pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 10, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
+const SET_DEFAULTS = { qrFirst: true, hideNoPhoto: false, pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 10, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
   otpLength: 6, bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: '', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
@@ -2170,6 +2188,8 @@ let SHEET_ROWS = false;
 function applyData() {
   SHEET_ROWS = !!(DATA.products && DATA.products.some((r) => skusOf(r).some((k) => LIVE_SKU.test(k))));
   P = DATA.products && DATA.products.filter(notDraft).length ? DATA.products.filter(notDraft).filter((r) => r.live !== false && !(r.data && r.data.upcoming)).sort(bySort).map((r) => normProduct(r.id, r.data)).filter((p) => p.variants.length) : BASE_P.slice();
+  // Owner switch (Settings): leave out pieces that have no photo yet; they come back by themselves when a photo is added
+  if (DATA.settings && DATA.settings.hideNoPhoto) P = P.filter((p) => p.img || mediaFor(p.id, { kind: 'photo' }).length);
   indexProducts();
   PAIRINGS = (DATA.pairings && DATA.pairings.length ? DATA.pairings.filter((r) => r.live !== false).sort(bySort).map((r) => Object.assign({ name: r.id, why: '', items: [] }, r.data, { id: r.id })) : BASE_PAIRINGS.slice())
     .filter((x) => x.items.length === 2 && x.items.every(([pid, vi]) => byId[pid] && byId[pid].variants[vi]));
@@ -2907,8 +2927,8 @@ function viewProduct(id) {
     <div class="thumbs" role="group" aria-label="Images">${gal.map((x, i) => `<button type="button" data-act="pdp-img" data-id="${id}" data-i="${i}" aria-pressed="${i === gi}" aria-label="${esc(x.label)}">${thumb(x)}</button>`).join('')}</div>
     </div>
   <div class="pdp-info"><span class="eyebrow">${p.cat === 'candles' ? SUBS[subOf(p)].label.replace(/s$/, '') : 'Handcast'} · ${p.notes && p.notes.length ? esc(p.notes.join(', ')) : esc(p.type)}</span>
-    <h1 tabindex="-1">${esc(p.name)}</h1>${stars(id, true)}<p class="line">${esc(p.line)}</p>
-    ${pdpDesc(p) ? `<p class="pdp-desc">${esc(pdpDesc(p))}</p>` : ''}
+    <h1 tabindex="-1">${esc(p.name)}</h1>${stars(id, true)}
+    ${(descOf(p) || scentText(p)) ? `<p class="pdp-desc">${esc(descOf(p).trim())}${scentText(p) ? ` <strong class="pdp-scent">Scent:</strong> ${esc(scentText(p))}` : ''}</p>` : ''}
     <ul class="hl-row">${highlightsOf(p).map(([i, t]) => `<li>${hl(i, 22)}<span>${esc(t)}</span></li>`).join('')}</ul>
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="price num">${inr(v.price)}</span>${stockNote}${left !== 0 && (tagOf(p) || popOf(p)) ? `<span class="pill low">${esc(tagOf(p) || 'Popular')}</span>` : ''}${batchLine(p, left)}<span class="muted" style="font-size:14px">Inclusive of all taxes</span></div>
     ${left === 0 ? `<p class="soldnote"><strong>Sold out.</strong> ${T('pdp.soldout')}</p>` : ''}
@@ -2917,9 +2937,9 @@ function viewProduct(id) {
     <div class="buy">${left > 0 ? `<span class="qty"><button type="button" data-act="pdp-qty" data-id="${id}" data-d="-1" aria-label="Decrease quantity">−</button><span class="num" aria-live="polite">${st.qty}</span><button type="button" data-act="pdp-qty" data-id="${id}" data-d="1" aria-label="Increase quantity">+</button></span><button class="btn add" type="button" data-act="add" data-id="${id}">Add to cart · <span class="num">${inr(v.price * st.qty)}</span></button>` : `<button class="btn add ${S.notify[v.sku] ? 'ghost' : ''}" type="button" data-act="notify" data-sku="${v.sku}">${S.notify[v.sku] ? 'We’ll tell you when it’s back' : 'Notify me when it’s back'}</button>`}
       <button class="icon-btn" style="border:1px solid var(--line2);width:52px;height:52px" type="button" data-act="save" data-id="${id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save ' + esc(p.name)}">${HEART(saved)}</button></div>
     ${left === 0 && UI.restock === v.sku && !S.notify[v.sku] ? `<form data-form="restock" data-sku="${v.sku}" class="restock" novalidate><label for="rs-${id}">${T('pdp.restock')}</label><span style="display:flex;gap:10px;flex-wrap:wrap"><input id="rs-${id}" type="text" inputmode="email" autocomplete="email" placeholder="Email or WhatsApp number" style="flex:1 1 220px"><button class="btn ghost" type="submit">Tell me</button></span></form>` : ''}
-    ${offersCard(p, v)}
+    ${offersCard(p, v, pairPicks(p, v).length > 0)}
+    ${pairCard(p, v)}
     ${deliveryCard(id, st)}
-    ${pz ? `<div class="scent"><span class="eyebrow">The scent</span>${p.smellsLike ? `<p class="smells">${esc(p.smellsLike)}</p>` : ''}<div class="pyramid">${[['Top', pz.top], ['Heart', pz.heart], ['Base', pz.base]].map(([l, n]) => `<div><strong>${l}</strong><span class="muted">${esc((n || []).join(', '))}</span></div>`).join('')}</div></div>` : ''}
     <div class="accs">
       ${acc('size', 'ruler', p.cat === 'gifts' ? 'What’s inside' : 'Size &amp; material', `<dl class="spec">${p.notes && p.notes.length && !pz ? `<dt>Scent</dt><dd>${esc(p.notes.join(' · '))}</dd>` : ''}${p.size ? `<dt>Size</dt><dd>${esc(p.size)}</dd>` : ''}${p.material ? `<dt>${p.cat === 'gifts' ? 'Inside' : 'Material'}</dt><dd>${esc(p.material)}</dd>` : ''}${p.colour ? `<dt>Colour</dt><dd>${esc(p.colour)}</dd>` : ''}${p.weight > 0 ? `<dt>Weight</dt><dd>${Math.round(+p.weight)} g</dd>` : ''}${p.packaging ? `<dt>Packaging</dt><dd>${esc(p.packaging)}</dd>` : ''}${one ? '' : `<dt>${optName === 'Finish' ? 'Finishes' : optName + 's'}</dt><dd>${p.variants.map((x) => esc(x.label)).join(', ')}</dd>`}</dl>`, true)}
       ${acc('care', 'leaf', p.cat === 'jesmonite' ? 'Care' : 'Burn &amp; care', `<ul class="care">${care}</ul>${isJar(p) && +SET.repourPrice ? `<p class="repour">${T('pdp.repour')}</p>` : ''}`)}
@@ -3044,14 +3064,14 @@ function viewCheckout() {
   const side = `<aside class="checkout-side${co.sumOpen ? ' open' : ''}" aria-label="Order summary"><button class="sum-toggle" type="button" data-act="co-sum" aria-expanded="${co.sumOpen ? 'true' : 'false'}" aria-controls="sum-body"><span class="sum-lbl">Order summary <span class="muted">· code</span></span><span class="sum-amt"><strong class="num sum-bar-total">${totalText(t)}</strong> <i class="sum-chev" aria-hidden="true">▾</i></span></button><div class="sum-body" id="sum-body"><strong>Order summary</strong>${shipBar(t)}${lines.map((l) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>${esc(nameLabel(l.p.name, l.v.label))} × ${l.qty}</span><span class="num">${inr(l.v.price * l.qty)}</span></div>`).join('')}${codeBox}${ptsBox(t)}${totalsHTML(t)}${giftSummary(g)}${co.address.pin ? `<span class="muted" id="co-deliv" style="font-size:14px">Delivering to ${esc(co.address.city || '')} ${esc(co.address.pin)}</span>` : ''}</div></aside>`;
   let main = '';
   if (co.step === 'contact') {
-    main = `<h1 tabindex="-1" style="font-size:38px">Contact</h1><p class="muted">Signed in as <strong>${esc(S.account.email)}</strong>. We use these only for your delivery and order updates.</p>
+    main = `<h1 tabindex="-1" style="font-size:30px">Contact</h1><p class="muted">Signed in as <strong>${esc(S.account.email)}</strong>. We use these only for your delivery and order updates.</p>
       <form data-form="contact" class="form" novalidate>${field('name', 'Full name', co.contact.name || (S.account && S.account.name) || '', { ac: 'name', full: true })}${field('phone', 'Mobile number', co.contact.phone, { type: 'tel', mode: 'tel', ac: 'tel-national', max: 20, hint: '10 digits, for delivery and WhatsApp updates' })}
       <label class="check full"><input type="checkbox" data-co="optin" ${co.optin ? 'checked' : ''}> ${T('co.optin')}</label>
       <label class="check full" style="font-size:14px"><input type="checkbox" id="co-agree" ${co.agree ? 'checked' : ''} ${co.errors.agree ? 'aria-invalid="true" aria-describedby="co-agree-err"' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>. We use my details only to deliver my order.</span></label>${co.errors.agree ? `<span class="err full" id="co-agree-err">${esc(co.errors.agree)}</span>` : ''}
       <span class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Continue to delivery</button><a class="btn ghost" href="#cart">Back to cart</a></span></form>`;
   } else if (co.step === 'address') {
     const err = co.errors.state;
-    main = `<h1 tabindex="-1" style="font-size:38px">Delivery</h1>
+    main = `<h1 tabindex="-1" style="font-size:30px">Delivery</h1>
       <form data-form="address" class="form" novalidate>
       <div class="gift-box full"><label class="check"><input type="checkbox" id="co-g-on" data-co="g-on" data-act="gift-toggle" ${g.on ? 'checked' : ''}> <strong>${T('co.giftTitle')}</strong></label>
         ${g.on ? `<p class="muted" style="font-size:14px">${T('co.giftNote')}</p><div class="form" style="padding:0">${field('g-name', 'Their name', g.name, { ac: 'off' })}${field('g-phone', 'Their mobile', g.phone, { type: 'tel', mode: 'tel', ac: 'off', max: 20, hint: 'optional, for the courier' })}
@@ -3084,7 +3104,7 @@ function viewCheckout() {
       <span class="field"><label for="co-ccvv">CVV</label><input id="co-ccvv" data-co="ccvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" value="${esc(c.ccvv || '')}" ${e.ccvv ? 'aria-invalid="true" aria-describedby="co-ccvv-err"' : ''}>${e.ccvv ? `<span class="err" id="co-ccvv-err">${esc(e.ccvv)}</span>` : ''}</span></div>
       <button class="btn" type="submit">Pay ${inr(t.total)} by card</button><span class="hint">In the real site this form belongs to the payment gateway. BUD &amp; THINGS never sees card details.</span></div></form>`; }
     else if (m === 'cod') panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay when it arrives</strong><span class="muted">${T('co.cod')}</span><button class="btn" type="button" data-act="pay-success" data-via="Cash on delivery">Place order · pay <span class="num">${inr(t.total)}</span> on delivery</button></div></div>`;
-    main = `<h1 tabindex="-1" style="font-size:38px">Pay <span class="num">${t.shipWait ? '…' : inr(t.total)}</span></h1>${co.payErr ? `<div class="status err" role="alert">${esc(co.payErr)}</div>` : ''}${BTDB.on ? ((SET.codOn || upiQrOk()) && t.total ? `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${(() => { const o = SET.onlineOn ? tab('online', 'Pay online<small>UPI, cards, net banking</small>') : ''; const q = upiQrOk() ? tab('upiqr', 'UPI QR<small>Scan and pay, we confirm by hand</small>') : ''; return qrFirst() ? q + o : o + q; })()}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>` : '') : `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${tab('qr', 'UPI QR')}${tab('app', 'UPI app')}${tab('upi', 'UPI ID')}${tab('card', 'Card')}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>`}${panel}<button class="linkbtn" type="button" data-act="co-step" data-v="address">Back to delivery</button>`;
+    main = `<h1 tabindex="-1" style="font-size:30px">Pay <span class="num">${t.shipWait ? '…' : inr(t.total)}</span></h1>${co.payErr ? `<div class="status err" role="alert">${esc(co.payErr)}</div>` : ''}${BTDB.on ? ((SET.codOn || upiQrOk()) && t.total ? `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${(() => { const o = SET.onlineOn ? tab('online', 'Pay online<small>UPI, cards, net banking</small>') : ''; const q = upiQrOk() ? tab('upiqr', 'UPI QR<small>Scan and pay, we confirm by hand</small>') : ''; return qrFirst() ? q + o : o + q; })()}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>` : '') : `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${tab('qr', 'UPI QR')}${tab('app', 'UPI app')}${tab('upi', 'UPI ID')}${tab('card', 'Card')}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>`}${panel}<button class="linkbtn" type="button" data-act="co-step" data-v="address">Back to delivery</button>`;
   }
   return `<div class="wrap"><div class="checkout"><div class="checkout-main">${steps}${main}</div>${side}</div></div>`;
 }
@@ -4617,7 +4637,8 @@ function highlightsOf(p) {
 }
 const descOf = (p) => p.desc || (BASE_BYID[p.id] || {}).desc || [p.line, p.material].filter(Boolean).join(' ');
 // on the product page the line already shows above the description, so the description leaves it out instead of repeating it
-const pdpDesc = (p) => { const d = descOf(p).trim(); const line = (p.line || '').trim(); if (!line || !d.startsWith(line)) return d; return d.slice(line.length).trim(); };
+// the scent story and notes, one sentence each, for the description (the page no longer has a separate scent card)
+const scentText = (p) => { const pz = p.pyramid; const parts = []; if (p.smellsLike) parts.push(String(p.smellsLike).trim().replace(/[.!]*$/, '.')); if (pz && ((pz.top || []).length || (pz.heart || []).length || (pz.base || []).length)) { const l = (a) => (a || []).join(', ').toLowerCase(); parts.push(['Top ' + l(pz.top), 'heart ' + l(pz.heart), 'base ' + l(pz.base)].filter((x) => !/ $/.test(x)).join(', ') + '.'); } return parts.join(' '); };
 const NEW_DAYS = 30; // a piece counts as new for this many days after the date it was added
 const addedRecently = (p) => { if (!p || !p.addedOn) return false; const t = new Date(p.addedOn + 'T12:00:00').getTime(); return t && Date.now() - t < NEW_DAYS * 864e5 && t <= Date.now() + 864e5; };
 const newList = () => { const auto = Object.values(byId).filter((p) => p && !p.hidden && addedRecently(p)).sort((a, b) => String(b.addedOn).localeCompare(String(a.addedOn))); return auto.length ? auto : idList('newIn').map((x) => byId[x]).filter(Boolean); };
@@ -5192,9 +5213,22 @@ function viewAccount() {
 
 // ---------- product page parts ----------
 function arriveRange() { const n = String(SET.deliveryDays).match(/\d+/g) || ['4', '7']; const d = (k) => { const x = new Date(); x.setDate(x.getDate() + +k + 1); return x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }; return n.length > 1 ? d(n[0]) + ' and ' + d(n[1]) : d(n[0]); }
-function offersCard(p, v) {
+// "Complete the pair": up to two pieces of the other kind (candle with object, object with candle), in stock, with the saving worked out
+// by the same function the cart and the database use, so what is shown is what is charged. It hides itself when the saving is 0.
+function pairPicks(p, v) {
+  if (!+SET.ritualOff || p.cat === 'gifts' || stockOf(v.sku) <= 0) return [];
+  const isC = p.cat === 'candles', feat = idList('featured').map((x) => byId[x]).filter(Boolean);
+  return feat.concat(P.filter((x) => !feat.includes(x))).filter((x) => x.id !== p.id && x.cat !== 'gifts' && (x.cat === 'candles') !== isC && inStock(x)).slice(0, 2).map((x) => {
+    const xv = x.variants.find((y) => stockOf(y.sku) > 0); const save = ritualSaving([{ p, v, qty: 1 }, { p: x, v: xv, qty: 1 }]); return { x, xv, save, total: v.price + xv.price - save };
+  });
+}
+function pairCard(p, v) {
+  const picks = pairPicks(p, v); if (!picks.length) return '';
+  return `<div class="pair-card"><strong class="pc-h">${T('pdp.pairTitle')}</strong><p class="muted">${T('pdp.pairRule')}</p><ul>${picks.map(({ x, xv, save, total }) => `<li><span class="tile">${tileArt(x, x.variants.indexOf(xv), .3)}</span><span class="meta"><strong>${esc(nameLabel(x.name, xv.label))}</strong><span class="muted num">${inr(xv.price)}${save ? ` · you save ${inr(save)}` : ''}</span></span><button class="btn small ghost" type="button" data-act="pair-add" data-id="${p.id}" data-with="${xv.sku}">Add both · ${inr(total)}</button></li>`).join('')}</ul></div>`;
+}
+function offersCard(p, v, noPair) {
   const o = [];
-  if (+SET.ritualOff && p.cat !== 'gifts') o.push(`<li>${hl('spark', 20)}<span><strong>Pair and save ${esc(SET.ritualOff)}%</strong> when you buy it with ${p.cat === 'candles' ? 'any handcast object' : 'any candle'}. <a href="#ritual">Build a pair</a></span></li>`);
+  if (+SET.ritualOff && p.cat !== 'gifts' && !noPair) o.push(`<li>${hl('spark', 20)}<span><strong>Pair and save ${esc(SET.ritualOff)}%</strong> when you buy it with ${p.cat === 'candles' ? 'any handcast object' : 'any candle'}. <a href="#ritual">Build a pair</a></span></li>`);
   if (+SET.freeOver) o.push(`<li>${hl('truck', 20)}<span><strong>Free shipping</strong> on orders over ${inr(SET.freeOver)}${v.price < +SET.freeOver ? `, ${inr(+SET.freeOver - v.price)} more to go` : ', and this one qualifies'}.</span></li>`);
   if (+SET.rewardPct && pts(v.price) >= 1) o.push(`<li>${hl('star', 20)}<span>${esc(fill(Tx('pdp.rewards')).replace('{points}', pts(v.price)).replace('{pointsValue}', inr(pts(v.price))))}</span></li>`);
   return o.length ? `<div class="offers-card"><strong class="oc-h">${T('pdp.offers')}</strong><ul>${o.join('')}</ul></div>` : '';
@@ -5219,7 +5253,7 @@ function combosFor(p) {
   return sets.map((s) => ({ items: s, why: s.length === 2 && pr ? pr.why : 'A little set that looks good together and saves more.' }));
 }
 function comboHTML(p) {
-  const sets = +SET.ritualOff ? combosFor(p) : []; // sets only while a pair discount is on
+  const sets = +SET.ritualOff && PAIRINGS.some((x) => x.items.some(([pid]) => pid === p.id)) ? combosFor(p) : []; // sets only while a pair discount is on, and only for pieces the Owner has paired
   if (!sets.length) return '';
   return `<section class="section" aria-labelledby="combo-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="combo-h">${T('pdp.combo')}</h2>${+SET.ritualOff ? `<span class="muted" style="font-size:14px">Candle and object together save ${esc(SET.ritualOff)}%</span>` : ''}</div>
     <div class="combos">${sets.map((c) => { const rp = ritualPrice(c.items); return `<div class="combo"><span class="combo-tiles">${c.items.map(([x, vi], i) => `${i ? '<span class="plus" aria-hidden="true">+</span>' : ''}<a class="tile${i % 2 ? ' alt' : ''}" href="#p-${x.id}" aria-label="${esc(x.name)}">${tileArt(x, vi, .55)}</a>`).join('')}</span>
@@ -5228,6 +5262,7 @@ function comboHTML(p) {
 }
 function bestWith(p) {
   if (!+SET.ritualOff) return ''; // pairings are off until there are real pairs
+  { const vv = p.variants.find((y) => stockOf(y.sku) > 0); if (vv && pairPicks(p, vv).length) return ''; } // the Complete the pair card already suggests pieces
   const score = (x) => x.mood.filter((m) => p.mood.includes(m)).length * 2 + x.space.filter((s) => p.space.includes(s)).length + x.occ.filter((s) => p.occ.includes(s)).length;
   const list = P.filter((x) => x.id !== p.id && x.cat !== p.cat && x.cat !== 'gifts' && inStock(x)).sort((a, b) => score(b) - score(a)).slice(0, 3);
   if (!list.length) return '';
@@ -5256,7 +5291,7 @@ function payBadges() {
 
 function viewNotFound(kind) {
   const title = kind === 'product' ? T('err.product') : kind === 'order' ? T('err.order') : kind === 'article' ? T('err.article') : T('err.title');
-  return `<div class="wrap" style="padding-block:var(--section) calc(var(--section) + 20px)"><div class="empty" style="gap:14px">${EMPTY_IMG.notfound}<span class="eyebrow">${T('err.eyebrow')}</span><h1 tabindex="-1" style="font-size:38px">${title}</h1><p class="muted" style="margin:0;max-width:52ch">${T('err.text')}</p>
+  return `<div class="wrap" style="padding-block:var(--section) calc(var(--section) + 20px)"><div class="empty" style="gap:14px">${EMPTY_IMG.notfound}<span class="eyebrow">${T('err.eyebrow')}</span><h1 tabindex="-1" style="font-size:30px">${title}</h1><p class="muted" style="margin:0;max-width:52ch">${T('err.text')}</p>
     <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="#shop">See all products</a><a class="btn small ghost" href="#feeling">Find Your Feeling</a><a class="btn small ghost" href="#gifting">Gifting</a><a class="btn small ghost" href="#help">Contact us</a><button class="btn small ghost" type="button" data-act="search">Search</button></span></div></div>`;
 }
 
@@ -5991,6 +6026,7 @@ document.addEventListener('click', (e) => {
     case 'notify': if (S.notify[d.sku]) { say('You’re already on the list for this one.'); break; } UI.restock = d.sku; render(); setTimeout(() => $('.restock input')?.focus(), 0); break;
     case 'share-copy': navigator.clipboard?.writeText(Tx('share.msg') + ' ' + location.origin + location.pathname + (UI.share && UI.share.ref ? '?ref=' + UI.share.ref : '')).then(() => say('Copied.'), () => say('Couldn’t copy. Select the message and copy it.')); track('share', { via: 'copy' }); break;
     case 'share-wa': track('share', { via: 'whatsapp' }); break;
+    case 'pair-add': { const st = UI.pdp[d.id], p = byId[d.id]; if (addToCart(p.variants[st.vi].sku, 1, { source: 'pair', quiet: true }) !== false) addToCart(d.with, 1, { source: 'pair' }); break; }
     case 'add-sku': addToCart(d.sku, 1, { source: 'suggest' }); break;
     case 'reorder': { const o = S.orders.find((x) => x.id === d.id); if (!o) break; let n = 0; o.items.forEach((l) => { if (skuMap[l.sku] && stockOf(l.sku) > 0 && addToCart(l.sku, l.qty, { quiet: true, source: 'reorder' })) n++; }); if (n) { UI.drawer = true; UI.drawerMsg = n === o.items.length ? 'Your last order is back in the cart.' : `Added ${n} of ${o.items.length} pieces; the rest are sold out.`; renderOverlay(); track('reorder', { order: o.id }); setTimeout(() => $('#drawer-close')?.focus(), 0); } else say('Sorry, those pieces are sold out right now.'); break; }
     case 'walk-again': e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); track('walk_again', {}); break;

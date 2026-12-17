@@ -171,12 +171,12 @@ function start(id,opt){opt=opt||{};const o=SCENES.find(s=>s.id===id);if(!o){stop
  const n=(innerWidth<640?.5:1)*o.n*(fullUntil?1.8:1);parts=reduce?[]:Array.from({length:Math.round(n)},(_,i)=>spawn(o.kind2&&i%3===0?o.kind2:o.kind,o.col,false));if(fullUntil&&!reduce)for(let q=0;q<(innerWidth<640?36:80);q++)parts.push(spawn('snow',o.col,false,o.id!=='xmas'));
  o.init();const tS=setTimeout(()=>{if(fest===o)parts=parts.slice(0,Math.ceil(parts.length*.5))},30000);scDispose.push(()=>clearTimeout(tS));page({home:homeOn,strap:strapOn});if(reduce)cfg.toast('Your device asks for less motion, so this look stays calm and still.');else if(parts.length)loop();return true}
 let stopTok=0;function stop(quiet){scDispose.forEach(f=>f());scDispose=[];const was=!!fest;fest=null;fullUntil=0;fading=false;parts=[];bursts=[];fxRun=0;clearInterval(clockT);if(strapEl)strapEl.style.display='none';if(footEl)footEl.style.display='none';document.body.classList.remove('ft-hasstrap');cleanWorld();document.body.classList.remove('ft-scn');delete document.body.dataset.ftScene;if(!layer)return;titleEl.textContent='';const tok=++stopTok;const clear=()=>{if(tok!==stopTok)return;cx.clearRect(0,0,innerWidth,innerHeight);scene.innerHTML='';document.body.style.setProperty('--ft-band','0px')};if(quiet||!was||reduce)clear();else setTimeout(clear,700)}
-let lastTop=0,pt=0;const bandH=()=>{const b=(fest&&fest.band)||[120,110];const v=innerWidth<640?b[1]:b[0];return document.querySelector('.is-poster')?Math.round(v*.36):v};function bandBottom(){return lastTop+bandH()-scrollY}
-function place(){if(!layer)return;const h=(strapEl&&strapEl.style.display!=='none'&&strapOn)?strapEl:document.querySelector('.site-head');if(h){const st=getComputedStyle(h).position;/* the band sits under the strap in the page itself, so measure from the top of the document, not from where the window happens to be scrolled */lastTop=(st==='sticky'||st==='fixed')?Math.round(h.offsetHeight):Math.max(0,Math.round(h.getBoundingClientRect().bottom+scrollY))}layer.style.top=lastTop+'px';const b=bandH();layer.style.height=b+'px';document.body.style.setProperty('--ft-band',b+'px')}addEventListener('resize',place);addEventListener('load',()=>setTimeout(place,300));
+let lastTop=0,pt=0;const bandH=()=>innerWidth<640?36:46;function bandBottom(){return lastTop+bandH()-scrollY}
+function place(){if(!layer)return;const h=document.querySelector('.site-head');if(h){const st=getComputedStyle(h).position;const sh=(strapEl&&strapEl.style.display!=='none')?strapEl.offsetHeight:0;/* the garland hangs over the header's lower edge and takes no room of its own */lastTop=Math.max(0,((st==='sticky'||st==='fixed')?Math.round(h.offsetHeight)+sh:Math.round(h.getBoundingClientRect().bottom+scrollY))-18)}layer.style.top=lastTop+'px';const b=bandH();layer.style.height=b+'px';document.body.style.setProperty('--ft-band',b+'px')}addEventListener('resize',place);addEventListener('load',()=>setTimeout(place,300));
 function setVisible(v){page({home:v,strap:v})}
 function dismissed(){try{return sessionStorage.getItem('ft-sx')==='1'}catch(e){return false}}
 function page(o){homeOn=!!o.home;strapOn=!!o.strap&&!dismissed();routeOK=homeOn||strapOn;if(!layer)return;
- const on=!!fest&&strapOn;if(strapEl){strapEl.style.display=on?'':'none';if(on)ensureStrap()}if(footEl){footEl.style.display=on?'':'none';if(on)ensureFoot()}
+ const on=!!fest&&strapOn;if(strapEl){const cd=on&&countdownOn();strapEl.style.display=cd?'':'none';if(cd)ensureStrap()}if(footEl){footEl.style.display=on?'':'none';if(on)ensureFoot()}
  document.body.classList.toggle('ft-hasstrap',on);
  layer.style.display=(homeOn&&fest)?'':'none';place();
  cv.style.display=(routeOK||bursts.length||fullUntil>Date.now())?'':'none';if(on)startClock();else clearInterval(clockT);watchWorld();decorate();if(fest&&!fxRun)loop()}
@@ -219,7 +219,7 @@ function pickSanta(app){const h=(location.hash||'#home').slice(1)||'home';let bt
  else if((h==='cart'||h==='gifting')&&innerWidth>=640)btn=app.querySelector('.btn:not(.ghost):not(.small)');
  return btn}
 function decorate(){const app0=document.getElementById('app');if(fest&&strapOn&&app0)placeChars(app0);if(!worldWanted()){cleanWorld(!!(fest&&strapOn));return}const app=app0;if(!app)return;wStart();document.body.classList.add('ft-world');
- if(strapEl&&strapEl.style.display!=='none'&&strapEl.nextElementSibling!==lightsEl())strapEl.after(lightsEl());
+ {const h=document.querySelector('.site-head');if(h&&h.nextElementSibling!==lightsEl())h.after(lightsEl())}
  const lg=document.getElementById('cart-btn');if(lg&&!lg.querySelector('.ft-hat')){lg.classList.add('ft-lg');lg.insertAdjacentHTML('beforeend',HAT)}
  app.querySelectorAll('.card:not(.ft-capped)').forEach((el,i)=>{if(i<30){el.classList.add('ft-capped');el.insertAdjacentHTML('afterbegin','<i class="ft-cap" aria-hidden="true"></i>')}});
  app.querySelectorAll('.btn:not(.ghost):not(.small):not(.ft-capped)').forEach((el,i)=>{if(i<4&&!el.disabled){el.classList.add('ft-capped');el.insertAdjacentHTML('afterbegin','<i class="ft-cap ft-cap-s" aria-hidden="true"></i>')}});
@@ -242,16 +242,18 @@ const offer=()=>((cfg.offer&&fest&&cfg.offer(fest.id))||{});
 function mountStrap(){if(strapEl)return;strapEl=document.createElement('div');strapEl.id='ft-strap';strapEl.setAttribute('role','region');strapEl.setAttribute('aria-label','Festive offer');strapEl.style.display='none';
  strapEl.addEventListener('click',e=>{if(e.target.closest('.ft-sx')){try{sessionStorage.setItem('ft-sx','1')}catch(x){}page({home:homeOn,strap:strapOn})}});
  footEl=document.createElement('div');footEl.id='ft-foot';footEl.setAttribute('role','region');footEl.setAttribute('aria-label','Festive offer reminder');footEl.style.display='none'}
-function ensureStrap(){const h=document.querySelector('.site-head');if(h&&strapEl.previousElementSibling!==h)h.after(strapEl)}
+const countdownOn=()=>{const i=offer();return !!(i.showClock&&i.endsAt&&i.endsAt>Date.now())};
+function ensureStrap(){const h=document.querySelector('.site-head');if(h&&strapEl.nextElementSibling!==h)h.before(strapEl)}
 function ensureFoot(){const f=document.querySelector('.site-foot');if(f&&footEl.nextElementSibling!==f)f.before(footEl)}
 function renderStrap(){if(!strapEl||!fest)return;const o=fest,i=offer(),sb=SB[o.id]||{};
  const L=[1.5,6.5,12],Rr=[];const orn=(sb.orn||[]).slice(0,3).map((f,k)=>`<img class="ft-so" alt="" style="left:${L[k]}%;--h:${[8,16,6][k]}px" src="${AS(f)}" data-ftrm="self"><img class="ft-so ft-so2" alt="" style="left:${Rr[k]}%;--h:${[10,5,14][k]}px" src="${AS(f)}" data-ftrm="self">`).join('');
  const txt=esc(i.text||STXT[o.id]||o.line);const code=i.code?`<button type="button" class="ft-scode" data-act="copy-code" data-v="${esc(i.code)}" aria-label="Copy the code ${esc(i.code)}">${esc(i.code)}</button>`:'';
- strapEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+orn+`<div class="ft-sin"><strong class="ft-sn">${esc(o.name)}</strong><span class="ft-soff">${txt}</span>${code}<span class="ft-clock" id="ft-clock"></span></div><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a><button type="button" class="ft-sx" aria-label="Hide this banner for now">&times;</button>`;
+ /* the top strap is only the last-order countdown; the whole strap is one link and offers live in the strip under the banner */
+ strapEl.innerHTML=`<a class="ft-sin" href="${esc(i.href||'#gifting')}"><span class="ft-clock ft-clock-on" id="ft-clock"></span></a>`;
  footEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+`<div class="ft-fin"><strong>${esc(o.ey)}</strong><span>${txt}</span><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a></div>`;
  tickClock()}
 function tickClock(){const c=document.getElementById('ft-clock');if(!c||!fest)return;const i=offer();if(!i.endsAt){c.textContent='';c.hidden=true;return}const ms=i.endsAt-Date.now();c.hidden=false;c.classList.toggle('ft-clock-on',!!i.showClock);
- if(ms<=0){c.textContent='Happy '+fest.name;return}c.textContent=(i.label||'Ends in')+' '+fmtLeft(ms)}
+ if(ms<=0){if(strapEl&&i.showClock){strapEl.style.display='none';place()}return}const lb=i.label==='Orders close in'?fest.name+' orders close in':(i.label||'Ends in');c.textContent=lb+' '+fmtLeft(ms)}
 function startClock(){clearInterval(clockT);tickClock();clockT=setInterval(()=>{if(!document.hidden)tickClock()},reduce?30000:1000)}
 function thanks(o){const d=document.createElement('div');d.className='ft-thx';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Thank you');
  const line=fest&&SQ[fest.id]?SQ[fest.id]:THX[Math.floor(Math.random()*THX.length)];
