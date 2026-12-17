@@ -1561,6 +1561,13 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
 @media (max-width:700px){.steps{flex-wrap:nowrap;gap:8px;justify-content:space-between;font-size:clamp(11.5px,3.4vw,14px)}.steps li{white-space:nowrap}}
 /* the shop filter buttons sit in an even two-column grid on phones (the last one, if alone, takes the full row) */
 @media (max-width:700px){.group:has(> .chip){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.group:has(> .chip) > .chip{width:100%!important;min-width:0!important;flex:none!important;padding-inline:6px!important}.group:has(> .chip) > .chip:last-child:nth-child(odd){grid-column:1/-1}}
+/* the "complete the pair" card on the product page */
+.pair-card{background:var(--linen);padding:14px;margin-block:12px;display:flex;flex-direction:column;gap:8px}
+.pair-card .pc-h{font-size:15px}.pair-card p{margin:0;font-size:14px}
+.pair-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pair-card li{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pair-card .tile{width:48px;height:54px;flex:none;background:var(--plaster);position:relative;overflow:hidden}
+.pair-card .meta{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
 /* round-16: phone touch targets (44 px, the look unchanged) and a 13 px floor for small labels */
 @media (max-width:700px){
  .card .name{position:relative}.card .name::after{content:"";position:absolute;inset:-12px 0}
@@ -1943,6 +1950,8 @@ const TEXT = {
   'pdp.restock': ['Leave your email or WhatsApp number and we’ll tell you when the next batch is poured.', 'Product: restock alert text'],
   'cart.freeShip': ['Add {gap} more for free shipping', 'Cart: free shipping nudge'],
   'cart.freeShipDone': ['You’ve unlocked free shipping', 'Cart: free shipping reached'],
+  'pdp.pairTitle': ['Complete the pair and save {ritualOff}%', 'Product page: pair card heading'],
+  'pdp.pairRule': ['A candle with any other piece (not two candles, not a gift box) takes {ritualOff}% off both.', 'Product page: pair card rule'],
   'cart.ritual': ['Pair a candle with an object and save {ritualOff}% on both', 'Cart: ritual saving hint'],
   'cart.gift': ['Sending it as a gift? Add a note, wrapping and a delivery date at checkout.', 'Cart: gift hint'],
   'co.giftTitle': ['Send it as a gift', 'Checkout: gift option'],
@@ -2924,7 +2933,8 @@ function viewProduct(id) {
     <div class="buy">${left > 0 ? `<span class="qty"><button type="button" data-act="pdp-qty" data-id="${id}" data-d="-1" aria-label="Decrease quantity">−</button><span class="num" aria-live="polite">${st.qty}</span><button type="button" data-act="pdp-qty" data-id="${id}" data-d="1" aria-label="Increase quantity">+</button></span><button class="btn add" type="button" data-act="add" data-id="${id}">Add to cart · <span class="num">${inr(v.price * st.qty)}</span></button>` : `<button class="btn add ${S.notify[v.sku] ? 'ghost' : ''}" type="button" data-act="notify" data-sku="${v.sku}">${S.notify[v.sku] ? 'We’ll tell you when it’s back' : 'Notify me when it’s back'}</button>`}
       <button class="icon-btn" style="border:1px solid var(--line2);width:52px;height:52px" type="button" data-act="save" data-id="${id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save ' + esc(p.name)}">${HEART(saved)}</button></div>
     ${left === 0 && UI.restock === v.sku && !S.notify[v.sku] ? `<form data-form="restock" data-sku="${v.sku}" class="restock" novalidate><label for="rs-${id}">${T('pdp.restock')}</label><span style="display:flex;gap:10px;flex-wrap:wrap"><input id="rs-${id}" type="text" inputmode="email" autocomplete="email" placeholder="Email or WhatsApp number" style="flex:1 1 220px"><button class="btn ghost" type="submit">Tell me</button></span></form>` : ''}
-    ${offersCard(p, v)}
+    ${offersCard(p, v, pairPicks(p, v).length > 0)}
+    ${pairCard(p, v)}
     ${deliveryCard(id, st)}
     <div class="accs">
       ${acc('size', 'ruler', p.cat === 'gifts' ? 'What’s inside' : 'Size &amp; material', `<dl class="spec">${p.notes && p.notes.length && !pz ? `<dt>Scent</dt><dd>${esc(p.notes.join(' · '))}</dd>` : ''}${p.size ? `<dt>Size</dt><dd>${esc(p.size)}</dd>` : ''}${p.material ? `<dt>${p.cat === 'gifts' ? 'Inside' : 'Material'}</dt><dd>${esc(p.material)}</dd>` : ''}${p.colour ? `<dt>Colour</dt><dd>${esc(p.colour)}</dd>` : ''}${p.weight > 0 ? `<dt>Weight</dt><dd>${Math.round(+p.weight)} g</dd>` : ''}${p.packaging ? `<dt>Packaging</dt><dd>${esc(p.packaging)}</dd>` : ''}${one ? '' : `<dt>${optName === 'Finish' ? 'Finishes' : optName + 's'}</dt><dd>${p.variants.map((x) => esc(x.label)).join(', ')}</dd>`}</dl>`, true)}
@@ -5199,9 +5209,22 @@ function viewAccount() {
 
 // ---------- product page parts ----------
 function arriveRange() { const n = String(SET.deliveryDays).match(/\d+/g) || ['4', '7']; const d = (k) => { const x = new Date(); x.setDate(x.getDate() + +k + 1); return x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }; return n.length > 1 ? d(n[0]) + ' and ' + d(n[1]) : d(n[0]); }
-function offersCard(p, v) {
+// "Complete the pair": up to two pieces of the other kind (candle with object, object with candle), in stock, with the saving worked out
+// by the same function the cart and the database use, so what is shown is what is charged. It hides itself when the saving is 0.
+function pairPicks(p, v) {
+  if (!+SET.ritualOff || p.cat === 'gifts' || stockOf(v.sku) <= 0) return [];
+  const isC = p.cat === 'candles', feat = idList('featured').map((x) => byId[x]).filter(Boolean);
+  return feat.concat(P.filter((x) => !feat.includes(x))).filter((x) => x.id !== p.id && x.cat !== 'gifts' && (x.cat === 'candles') !== isC && inStock(x)).slice(0, 2).map((x) => {
+    const xv = x.variants.find((y) => stockOf(y.sku) > 0); const save = ritualSaving([{ p, v, qty: 1 }, { p: x, v: xv, qty: 1 }]); return { x, xv, save, total: v.price + xv.price - save };
+  });
+}
+function pairCard(p, v) {
+  const picks = pairPicks(p, v); if (!picks.length) return '';
+  return `<div class="pair-card"><strong class="pc-h">${T('pdp.pairTitle')}</strong><p class="muted">${T('pdp.pairRule')}</p><ul>${picks.map(({ x, xv, save, total }) => `<li><span class="tile">${tileArt(x, x.variants.indexOf(xv), .3)}</span><span class="meta"><strong>${esc(nameLabel(x.name, xv.label))}</strong><span class="muted num">${inr(xv.price)}${save ? ` · you save ${inr(save)}` : ''}</span></span><button class="btn small ghost" type="button" data-act="pair-add" data-id="${p.id}" data-with="${xv.sku}">Add both · ${inr(total)}</button></li>`).join('')}</ul></div>`;
+}
+function offersCard(p, v, noPair) {
   const o = [];
-  if (+SET.ritualOff && p.cat !== 'gifts') o.push(`<li>${hl('spark', 20)}<span><strong>Pair and save ${esc(SET.ritualOff)}%</strong> when you buy it with ${p.cat === 'candles' ? 'any handcast object' : 'any candle'}. <a href="#ritual">Build a pair</a></span></li>`);
+  if (+SET.ritualOff && p.cat !== 'gifts' && !noPair) o.push(`<li>${hl('spark', 20)}<span><strong>Pair and save ${esc(SET.ritualOff)}%</strong> when you buy it with ${p.cat === 'candles' ? 'any handcast object' : 'any candle'}. <a href="#ritual">Build a pair</a></span></li>`);
   if (+SET.freeOver) o.push(`<li>${hl('truck', 20)}<span><strong>Free shipping</strong> on orders over ${inr(SET.freeOver)}${v.price < +SET.freeOver ? `, ${inr(+SET.freeOver - v.price)} more to go` : ', and this one qualifies'}.</span></li>`);
   if (+SET.rewardPct && pts(v.price) >= 1) o.push(`<li>${hl('star', 20)}<span>${esc(fill(Tx('pdp.rewards')).replace('{points}', pts(v.price)).replace('{pointsValue}', inr(pts(v.price))))}</span></li>`);
   return o.length ? `<div class="offers-card"><strong class="oc-h">${T('pdp.offers')}</strong><ul>${o.join('')}</ul></div>` : '';
@@ -5998,6 +6021,7 @@ document.addEventListener('click', (e) => {
     case 'notify': if (S.notify[d.sku]) { say('You’re already on the list for this one.'); break; } UI.restock = d.sku; render(); setTimeout(() => $('.restock input')?.focus(), 0); break;
     case 'share-copy': navigator.clipboard?.writeText(Tx('share.msg') + ' ' + location.origin + location.pathname + (UI.share && UI.share.ref ? '?ref=' + UI.share.ref : '')).then(() => say('Copied.'), () => say('Couldn’t copy. Select the message and copy it.')); track('share', { via: 'copy' }); break;
     case 'share-wa': track('share', { via: 'whatsapp' }); break;
+    case 'pair-add': { const st = UI.pdp[d.id], p = byId[d.id]; if (addToCart(p.variants[st.vi].sku, 1, { source: 'pair', quiet: true }) !== false) addToCart(d.with, 1, { source: 'pair' }); break; }
     case 'add-sku': addToCart(d.sku, 1, { source: 'suggest' }); break;
     case 'reorder': { const o = S.orders.find((x) => x.id === d.id); if (!o) break; let n = 0; o.items.forEach((l) => { if (skuMap[l.sku] && stockOf(l.sku) > 0 && addToCart(l.sku, l.qty, { quiet: true, source: 'reorder' })) n++; }); if (n) { UI.drawer = true; UI.drawerMsg = n === o.items.length ? 'Your last order is back in the cart.' : `Added ${n} of ${o.items.length} pieces; the rest are sold out.`; renderOverlay(); track('reorder', { order: o.id }); setTimeout(() => $('#drawer-close')?.focus(), 0); } else say('Sorry, those pieces are sold out right now.'); break; }
     case 'walk-again': e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); track('walk_again', {}); break;
