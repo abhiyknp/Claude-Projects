@@ -1017,7 +1017,8 @@ body.app .why-band { padding-bottom: 96px; }
 .acc-ic::before, .acc-ic::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: currentColor; transition: transform .25s; }
 .acc-ic::after { transform: rotate(90deg); }
 .acc[open] .acc-ic::after { transform: rotate(0); }
-.acc-body { padding: 0 0 18px 32px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.acc-body { padding: 0 0 18px 32px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.acc-body p,.acc-body li,.acc-body dd,.acc-body dt,.acc-body span{font-size:14px}
 .spec { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; margin: 0; }
 .spec dt { font-weight: 700; } .spec dd { margin: 0; color: var(--choc2); }
 .care { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--choc2); }
@@ -1515,6 +1516,10 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 }
 /* poster mode: the pictures carry their own words. One calm frame (never taller than 480 px), each poster shown whole and sharp in the middle, the sides filled by a soft blur of the same poster so it still runs edge to edge. The heading sits on a maroon strip under a gold line. The posters sit above the snow; the festive friend sits in front of the card. */
 .gh-poster .gh-bn{z-index:20}
+/* the poster banner keeps its full width but not the very edge: a small side margin that grows with the screen (10 px on phones, up to 32 px on desktop) */
+.gh-hero.gh-bn-wrap.gh-poster{padding-inline:clamp(10px,2.5vw,32px)!important;padding-top:10px!important;background:#F8F0E4}
+.gh-poster .gh-bn.is-poster{border-radius:12px 12px 0 0;overflow:hidden}
+.gh-poster .poster-strip{border-radius:0 0 12px 12px}
 .gh-bn.is-poster{display:block;background:#150206;min-height:0;border-bottom:3px solid #D6A34A;overflow:visible}
 .is-poster .bn-photos{display:block;min-height:0;height:min(480px,45.5vw);-webkit-mask-image:none;mask-image:none;overflow:hidden;background:#150206}
 .is-poster .bn-bg{filter:blur(26px) brightness(.82) saturate(1.05)}
@@ -1554,6 +1559,8 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
 @media (min-width:701px){.gh-poster .poster-strip:has(.ft-sit){padding-top:56px!important}}
 @media (max-width:700px){.gh-poster .poster-strip{padding:14px 10px 18px!important}.poster-card{padding:16px 14px 14px;border-radius:12px}.poster-card .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.poster-card .bn-copy h1{padding-bottom:0;font-size:20px}.poster-card .bn-copy h1::after{display:none}.poster-card .bn-copy p{display:none}.poster-orn{display:flex;align-items:center;justify-content:center;width:130px;height:10px;background:linear-gradient(#D6A34A,#D6A34A) left center/50px 1px no-repeat,linear-gradient(#D6A34A,#D6A34A) right center/50px 1px no-repeat}.poster-orn::after{content:"";width:6px;height:6px;background:#D6A34A;transform:rotate(45deg)}.poster-card .gh-cta{width:100%;gap:8px;margin-top:2px}.poster-card .gh-cta .btn{flex:1;padding-inline:8px;min-height:42px;font-size:13px}.poster-card .ft-sit{scale:.85}.poster-card .gh-cta:has(.ft-host){margin-top:58px}.is-poster .bn-arr{display:none}.is-poster .bn-dots button{width:16px;height:28px}}
 @media (max-width:700px){.steps{flex-wrap:nowrap;gap:8px;justify-content:space-between;font-size:clamp(11.5px,3.4vw,14px)}.steps li{white-space:nowrap}}
+/* the shop filter buttons sit in an even two-column grid on phones (the last one, if alone, takes the full row) */
+@media (max-width:700px){.group:has(> .chip){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.group:has(> .chip) > .chip{width:100%!important;min-width:0!important;flex:none!important;padding-inline:6px!important}.group:has(> .chip) > .chip:last-child:nth-child(odd){grid-column:1/-1}}
 /* round-16: phone touch targets (44 px, the look unchanged) and a 13 px floor for small labels */
 @media (max-width:700px){
  .card .name{position:relative}.card .name::after{content:"";position:absolute;inset:-12px 0}
@@ -2907,8 +2914,8 @@ function viewProduct(id) {
     <div class="thumbs" role="group" aria-label="Images">${gal.map((x, i) => `<button type="button" data-act="pdp-img" data-id="${id}" data-i="${i}" aria-pressed="${i === gi}" aria-label="${esc(x.label)}">${thumb(x)}</button>`).join('')}</div>
     </div>
   <div class="pdp-info"><span class="eyebrow">${p.cat === 'candles' ? SUBS[subOf(p)].label.replace(/s$/, '') : 'Handcast'} · ${p.notes && p.notes.length ? esc(p.notes.join(', ')) : esc(p.type)}</span>
-    <h1 tabindex="-1">${esc(p.name)}</h1>${stars(id, true)}<p class="line">${esc(p.line)}</p>
-    ${pdpDesc(p) ? `<p class="pdp-desc">${esc(pdpDesc(p))}</p>` : ''}
+    <h1 tabindex="-1">${esc(p.name)}</h1>${stars(id, true)}
+    ${(descOf(p) || scentText(p)) ? `<p class="pdp-desc">${esc(descOf(p).trim())}${scentText(p) ? ` <strong class="pdp-scent">Scent:</strong> ${esc(scentText(p))}` : ''}</p>` : ''}
     <ul class="hl-row">${highlightsOf(p).map(([i, t]) => `<li>${hl(i, 22)}<span>${esc(t)}</span></li>`).join('')}</ul>
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="price num">${inr(v.price)}</span>${stockNote}${left !== 0 && (tagOf(p) || popOf(p)) ? `<span class="pill low">${esc(tagOf(p) || 'Popular')}</span>` : ''}${batchLine(p, left)}<span class="muted" style="font-size:14px">Inclusive of all taxes</span></div>
     ${left === 0 ? `<p class="soldnote"><strong>Sold out.</strong> ${T('pdp.soldout')}</p>` : ''}
@@ -2919,7 +2926,6 @@ function viewProduct(id) {
     ${left === 0 && UI.restock === v.sku && !S.notify[v.sku] ? `<form data-form="restock" data-sku="${v.sku}" class="restock" novalidate><label for="rs-${id}">${T('pdp.restock')}</label><span style="display:flex;gap:10px;flex-wrap:wrap"><input id="rs-${id}" type="text" inputmode="email" autocomplete="email" placeholder="Email or WhatsApp number" style="flex:1 1 220px"><button class="btn ghost" type="submit">Tell me</button></span></form>` : ''}
     ${offersCard(p, v)}
     ${deliveryCard(id, st)}
-    ${pz ? `<div class="scent"><span class="eyebrow">The scent</span>${p.smellsLike ? `<p class="smells">${esc(p.smellsLike)}</p>` : ''}<div class="pyramid">${[['Top', pz.top], ['Heart', pz.heart], ['Base', pz.base]].map(([l, n]) => `<div><strong>${l}</strong><span class="muted">${esc((n || []).join(', '))}</span></div>`).join('')}</div></div>` : ''}
     <div class="accs">
       ${acc('size', 'ruler', p.cat === 'gifts' ? 'What’s inside' : 'Size &amp; material', `<dl class="spec">${p.notes && p.notes.length && !pz ? `<dt>Scent</dt><dd>${esc(p.notes.join(' · '))}</dd>` : ''}${p.size ? `<dt>Size</dt><dd>${esc(p.size)}</dd>` : ''}${p.material ? `<dt>${p.cat === 'gifts' ? 'Inside' : 'Material'}</dt><dd>${esc(p.material)}</dd>` : ''}${p.colour ? `<dt>Colour</dt><dd>${esc(p.colour)}</dd>` : ''}${p.weight > 0 ? `<dt>Weight</dt><dd>${Math.round(+p.weight)} g</dd>` : ''}${p.packaging ? `<dt>Packaging</dt><dd>${esc(p.packaging)}</dd>` : ''}${one ? '' : `<dt>${optName === 'Finish' ? 'Finishes' : optName + 's'}</dt><dd>${p.variants.map((x) => esc(x.label)).join(', ')}</dd>`}</dl>`, true)}
       ${acc('care', 'leaf', p.cat === 'jesmonite' ? 'Care' : 'Burn &amp; care', `<ul class="care">${care}</ul>${isJar(p) && +SET.repourPrice ? `<p class="repour">${T('pdp.repour')}</p>` : ''}`)}
@@ -4617,7 +4623,8 @@ function highlightsOf(p) {
 }
 const descOf = (p) => p.desc || (BASE_BYID[p.id] || {}).desc || [p.line, p.material].filter(Boolean).join(' ');
 // on the product page the line already shows above the description, so the description leaves it out instead of repeating it
-const pdpDesc = (p) => { const d = descOf(p).trim(); const line = (p.line || '').trim(); if (!line || !d.startsWith(line)) return d; return d.slice(line.length).trim(); };
+// the scent story and notes, one sentence each, for the description (the page no longer has a separate scent card)
+const scentText = (p) => { const pz = p.pyramid; const parts = []; if (p.smellsLike) parts.push(String(p.smellsLike).trim().replace(/[.!]*$/, '.')); if (pz && ((pz.top || []).length || (pz.heart || []).length || (pz.base || []).length)) { const l = (a) => (a || []).join(', ').toLowerCase(); parts.push(['Top ' + l(pz.top), 'heart ' + l(pz.heart), 'base ' + l(pz.base)].filter((x) => !/ $/.test(x)).join(', ') + '.'); } return parts.join(' '); };
 const NEW_DAYS = 30; // a piece counts as new for this many days after the date it was added
 const addedRecently = (p) => { if (!p || !p.addedOn) return false; const t = new Date(p.addedOn + 'T12:00:00').getTime(); return t && Date.now() - t < NEW_DAYS * 864e5 && t <= Date.now() + 864e5; };
 const newList = () => { const auto = Object.values(byId).filter((p) => p && !p.hidden && addedRecently(p)).sort((a, b) => String(b.addedOn).localeCompare(String(a.addedOn))); return auto.length ? auto : idList('newIn').map((x) => byId[x]).filter(Boolean); };
