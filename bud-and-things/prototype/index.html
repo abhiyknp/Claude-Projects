@@ -1522,8 +1522,8 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .is-poster .bn-a picture{display:block;position:absolute;inset:0}
 .is-poster .bn-dots{position:static;display:flex;justify-content:center;width:100%;background:#150206;padding:0}
 .is-poster .bn-dots button{width:18px;height:22px}
-.is-poster .bn-dots button::before{width:12px;height:4px;border-radius:4px;background:rgba(255,255,255,.5)}
-.is-poster .bn-dots button[aria-current="true"]::before{width:30px;background:#D6A34A}
+.is-poster .bn-dots button::before{width:5px;height:5px;border-radius:5px;background:rgba(255,255,255,.45)}
+.is-poster .bn-dots button[aria-current="true"]::before{width:13px;background:#D6A34A}
 .bn-arr{display:none;position:absolute;top:calc(min(480px,45.5vw)/2);transform:translateY(-50%);z-index:7;width:36px;height:36px;border-radius:50%;border:0;background:rgba(248,240,228,.94);color:#8F1834;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer;align-items:center;justify-content:center;padding:0;opacity:0;transition:opacity .3s}
 .bn-arr svg{display:block;width:16px;height:16px}
 .bn-arr.l{left:12px}.bn-arr.r{right:12px}
@@ -1532,7 +1532,6 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 .bn-arr:hover{background:#fff}
 .poster-strip{position:relative;background:radial-gradient(circle 2px at 8% 30%,rgba(214,163,74,.7),transparent 100%),radial-gradient(circle 1.5px at 22% 78%,rgba(214,163,74,.55),transparent 100%),radial-gradient(circle 2px at 41% 18%,rgba(214,163,74,.5),transparent 100%),radial-gradient(circle 1.5px at 63% 84%,rgba(214,163,74,.6),transparent 100%),radial-gradient(circle 2px at 78% 26%,rgba(214,163,74,.7),transparent 100%),radial-gradient(circle 1.5px at 93% 70%,rgba(214,163,74,.55),transparent 100%),linear-gradient(180deg,#340914,#601426);box-sizing:border-box}
 .gh-poster .poster-strip{padding:20px 20px 24px!important}
-.gh-poster .poster-strip:has(.ft-sit){padding-top:78px!important}
 .poster-card{position:relative;width:min(1100px,100%);margin:0 auto;background:#F8F0E4;border:1px solid #D6A34A;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:24px 36px}
 .poster-card .bn-copy{position:static;grid-column:auto;grid-row:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 28px;padding:0}
 .poster-card .bn-copy h1{font-size:clamp(22px,2vw,28px);line-height:1.15;margin:0;padding-bottom:10px;position:relative;color:#7A1229}
@@ -1547,11 +1546,13 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 body:has(.is-poster) .ft-gift{display:none!important}
 body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!important;mask-image:none!important}
 /* the festive friend: in front, on the card's top-right corner, clear of every word and button */
-.poster-card .gh-cta .btn,.poster-card .ft-room,.poster-card .bn-copy,.poster-card .gh-cta{position:static!important}
-.poster-card .ft-host{position:static}
-.poster-card .ft-sit{left:auto!important;right:22px!important;top:auto!important;margin:0!important;bottom:calc(100% - 3px)!important;scale:.8;transform-origin:100% 100%;z-index:30}
-@media (min-width:701px){.poster-card .ft-sit{scale:.6;bottom:calc(100% - 22px)!important}}
-@media (max-width:700px){.gh-poster .poster-strip{padding:14px 10px 18px!important}.gh-poster .poster-strip:has(.ft-sit){padding-top:48px!important}.poster-card{padding:16px 14px 14px;border-radius:12px}.poster-card .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.poster-card .bn-copy h1{padding-bottom:0;font-size:20px}.poster-card .bn-copy h1::after{display:none}.poster-card .bn-copy p{display:none}.poster-orn{display:flex;align-items:center;justify-content:center;width:130px;height:10px;background:linear-gradient(#D6A34A,#D6A34A) left center/50px 1px no-repeat,linear-gradient(#D6A34A,#D6A34A) right center/50px 1px no-repeat}.poster-orn::after{content:"";width:6px;height:6px;background:#D6A34A;transform:rotate(45deg)}.poster-card .gh-cta{width:100%;gap:8px;margin-top:2px}.poster-card .gh-cta .btn{flex:1;padding-inline:8px;min-height:42px;font-size:13px}.poster-card .ft-sit{right:14px!important}.is-poster .bn-arr{display:none}.is-poster .bn-dots button{width:16px;height:28px}.is-poster .bn-dots button::before{width:10px}.is-poster .bn-dots button[aria-current="true"]::before{width:24px}}
+.poster-card .ft-room,.poster-card .bn-copy,.poster-card .gh-cta{position:static!important}
+.poster-card .gh-cta .btn.ft-host{position:relative!important}
+/* the festive friend peeks over the top edge of the Shop gifts button (centred on it, hands on the edge, no floating or gliding), clear of the words next to it */
+.poster-card .ft-sit{left:50%!important;right:auto!important;width:max-content!important;transform:none!important;translate:-50% 0;margin:0!important;top:auto!important;bottom:calc(100% - 4px)!important;scale:.58;transform-origin:50% 100%;z-index:30;animation:none!important}.poster-card .ft-sit svg,.poster-card .ft-sit img{animation:none!important}
+.poster-card:has(.ft-sit) .bn-copy p{padding-right:34px}
+@media (min-width:701px){.gh-poster .poster-strip:has(.ft-sit){padding-top:56px!important}}
+@media (max-width:700px){.gh-poster .poster-strip{padding:14px 10px 18px!important}.poster-card{padding:16px 14px 14px;border-radius:12px}.poster-card .bn-copy{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.poster-card .bn-copy h1{padding-bottom:0;font-size:20px}.poster-card .bn-copy h1::after{display:none}.poster-card .bn-copy p{display:none}.poster-orn{display:flex;align-items:center;justify-content:center;width:130px;height:10px;background:linear-gradient(#D6A34A,#D6A34A) left center/50px 1px no-repeat,linear-gradient(#D6A34A,#D6A34A) right center/50px 1px no-repeat}.poster-orn::after{content:"";width:6px;height:6px;background:#D6A34A;transform:rotate(45deg)}.poster-card .gh-cta{width:100%;gap:8px;margin-top:2px}.poster-card .gh-cta .btn{flex:1;padding-inline:8px;min-height:42px;font-size:13px}.poster-card .ft-sit{scale:.85}.poster-card .gh-cta:has(.ft-host){margin-top:58px}.is-poster .bn-arr{display:none}.is-poster .bn-dots button{width:16px;height:28px}}
 @media (max-width:700px){.steps{flex-wrap:nowrap;gap:8px;justify-content:space-between;font-size:clamp(11.5px,3.4vw,14px)}.steps li{white-space:nowrap}}
 /* round-16: phone touch targets (44 px, the look unchanged) and a 13 px floor for small labels */
 @media (max-width:700px){
@@ -1559,7 +1560,7 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
  #ft-strap .ft-scta{position:relative}#ft-strap .ft-scta::after{content:"";position:absolute;inset:-6px}
  .linkbtn{min-height:44px;display:inline-flex;align-items:center}
  .check{min-height:44px;align-items:center}
- .is-poster .bn-dots button{width:20px;height:40px}
+ .is-poster .bn-dots button{width:20px;height:40px;margin:-9px 0}
  .badge,.eyebrow,figcaption,.photo figcaption,.pack-grid figcaption,.pill,.fcol-h{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.gh-bn .bn-sl{animation:none!important}.bn-dots button::before{transition:none}}
