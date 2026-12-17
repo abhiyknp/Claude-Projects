@@ -1577,7 +1577,7 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
  .linkbtn{min-height:44px;display:inline-flex;align-items:center}
  .check{min-height:44px;align-items:center}
  .is-poster .bn-dots button{width:20px;height:40px;margin:-9px 0}
- .badge,.eyebrow,figcaption,.photo figcaption,.pack-grid figcaption,.pill,.fcol-h{font-size:13px}
+ .badge,.eyebrow,.suggest .eyebrow,.best-item .eyebrow,figcaption,.photo figcaption,.pack-grid figcaption,.pill,.fcol-h{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.gh-bn .bn-sl{animation:none!important}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
@@ -5253,7 +5253,7 @@ function combosFor(p) {
   return sets.map((s) => ({ items: s, why: s.length === 2 && pr ? pr.why : 'A little set that looks good together and saves more.' }));
 }
 function comboHTML(p) {
-  const sets = +SET.ritualOff ? combosFor(p) : []; // sets only while a pair discount is on
+  const sets = +SET.ritualOff && PAIRINGS.some((x) => x.items.some(([pid]) => pid === p.id)) ? combosFor(p) : []; // sets only while a pair discount is on, and only for pieces the Owner has paired
   if (!sets.length) return '';
   return `<section class="section" aria-labelledby="combo-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="combo-h">${T('pdp.combo')}</h2>${+SET.ritualOff ? `<span class="muted" style="font-size:14px">Candle and object together save ${esc(SET.ritualOff)}%</span>` : ''}</div>
     <div class="combos">${sets.map((c) => { const rp = ritualPrice(c.items); return `<div class="combo"><span class="combo-tiles">${c.items.map(([x, vi], i) => `${i ? '<span class="plus" aria-hidden="true">+</span>' : ''}<a class="tile${i % 2 ? ' alt' : ''}" href="#p-${x.id}" aria-label="${esc(x.name)}">${tileArt(x, vi, .55)}</a>`).join('')}</span>
@@ -5262,6 +5262,7 @@ function comboHTML(p) {
 }
 function bestWith(p) {
   if (!+SET.ritualOff) return ''; // pairings are off until there are real pairs
+  { const vv = p.variants.find((y) => stockOf(y.sku) > 0); if (vv && pairPicks(p, vv).length) return ''; } // the Complete the pair card already suggests pieces
   const score = (x) => x.mood.filter((m) => p.mood.includes(m)).length * 2 + x.space.filter((s) => p.space.includes(s)).length + x.occ.filter((s) => p.occ.includes(s)).length;
   const list = P.filter((x) => x.id !== p.id && x.cat !== p.cat && x.cat !== 'gifts' && inStock(x)).sort((a, b) => score(b) - score(a)).slice(0, 3);
   if (!list.length) return '';
