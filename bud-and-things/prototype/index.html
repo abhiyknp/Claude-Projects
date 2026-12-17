@@ -2056,7 +2056,7 @@ const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
 const SET_DEFAULTS = { qrFirst: true, pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 0, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
-  otpLength: 6, bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: 'bnt-prd-cg-001', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
+  otpLength: 6, bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: '', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
   theme: 'silk', homeStyle: 'gift', comingSoon: true, homeHide: [], previewHash: '', soonPages: [], newSections: [] };
@@ -4701,7 +4701,9 @@ function festiveBanner() {
 }
 
 function spotlight(id) {
-  const p = byId[String(SET.spotlight || '').trim()] || idList('featured').map((x) => byId[x])[0]; if (!p) return '';
+  // the spotlight is the Owner's pick; otherwise the first featured piece that Most loved is not already showing
+  const own = byId[String(SET.spotlight || '').trim()], feat = idList('featured').map((x) => byId[x]).filter(Boolean), loved = homeOrder().includes('loved') ? feat.slice(0, 4) : [];
+  const p = own || feat.find((x) => !loved.includes(x)) || P.find((x) => !loved.includes(x)) || feat[0]; if (!p) return '';
   const vi = p.variants.length > 1 && p.art === 'jar' ? 1 : 0; const ph = mediaFor(p.id, { kind: 'photo', role: ['lifestyle', 'lit'] })[0] || coverOf(p, vi); const pic = ph ? mUrl(ph) : p.img; const picAlt = ph ? ph.alt : p.name;
   return `<section class="spot" aria-labelledby="${id}"><div class="wrap section"><div class="split">
     <a class="spot-ph tile${pic ? ' photo-tile' : ''}" href="#p-${p.id}" aria-label="${esc(p.name)}">${pic ? `<img src="${esc(pic)}" alt="${esc(picAlt)}" loading="lazy">` : art(p, vi, 1.9)}</a>
@@ -5469,8 +5471,8 @@ function viewGiftHome() {
       <span style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="num" style="font-weight:600">${rp.save ? `<s class="muted">${inr(rp.sum)}</s> ` : ''}${inr(rp.sum - rp.save)}</span><button class="btn small" type="button" data-act="gh-pair" data-v="${fo.id}">Add the pair</button></span></span></div>`; }).join('')}</div></div></section>` : ''}`,
     spotlight: () => spotlight('gh-spot'),
     reviews: () => homeReviews('gh-rev'),
-    packaging: () => `  <section class="wrap" aria-labelledby="gh-arrive" style="padding-bottom:var(--section)"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${T('home.arriveEyebrow')}</span><h2 id="gh-arrive">${T('home.arrive')}</h2></div></div>
-    <div class="pack-grid">${pack.length ? pack.slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('') : packPh()}</div></section>`,
+    packaging: () => !pack.length ? '' : `  <section class="wrap" aria-labelledby="gh-arrive" style="padding-bottom:var(--section)"><div class="section-head"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${T('home.arriveEyebrow')}</span><h2 id="gh-arrive">${T('home.arrive')}</h2></div></div>
+    <div class="pack-grid">${pack.slice(0, 4).map(([src, alt, cap]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>`,
     story: () => storyBand('gh-story'),
     journal: () => homeJournal('gh-jr'),
     discover: () => discover('gh-disc'),
