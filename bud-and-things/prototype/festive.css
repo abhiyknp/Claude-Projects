@@ -349,3 +349,6 @@ body.ft-world #ft-foot:after{content:"";position:absolute;left:0;right:0;top:-1p
 #ft-strap .ft-clock{display:inline!important;color:#7A1229!important;font:600 13px Montserrat,sans-serif!important;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #ft-strap .ft-sin:focus-visible{outline:2px solid #8F1834;outline-offset:2px}
 body.ft-scn .gh-hero{margin-top:0!important}
+
+/* the garland hangs over the banner too (the poster banner sits at z-index 20) */
+#ft-layer{z-index:25}
