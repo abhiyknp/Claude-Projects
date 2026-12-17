@@ -352,3 +352,11 @@ body.ft-scn .gh-hero{margin-top:0!important}
 
 /* the garland hangs over the banner too (the poster banner sits at z-index 20) */
 #ft-layer{z-index:25}
+
+/* countdown stages: cream (days left), gold (last day), dark with a pulsing dot (last 3 hours) */
+#ft-strap .ft-clock b{font-variant-numeric:tabular-nums;color:#7A1229}
+#ft-strap.ft-late{background:linear-gradient(#fff4d6,#f4d98f)!important}
+#ft-strap.ft-last{background:#150206!important;border-color:#D6A34A!important}
+#ft-strap.ft-last .ft-clock{color:#f3dca6!important}#ft-strap.ft-last .ft-clock b{color:#D6A34A;font-size:1.1em}
+.ft-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#D6A34A;margin-right:8px;animation:ft-pl 1.4s infinite}
+@keyframes ft-pl{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ft-pulse{animation:none}}
