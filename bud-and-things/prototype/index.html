@@ -1561,7 +1561,7 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
  .linkbtn{min-height:44px;display:inline-flex;align-items:center}
  .check{min-height:44px;align-items:center}
  .is-poster .bn-dots button{width:20px;height:40px;margin:-9px 0}
- .badge,.eyebrow,figcaption,.photo figcaption,.pack-grid figcaption,.pill,.fcol-h{font-size:13px}
+ .badge,.eyebrow,.suggest .eyebrow,.best-item .eyebrow,figcaption,.photo figcaption,.pack-grid figcaption,.pill,.fcol-h{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.gh-bn .bn-sl{animation:none!important}.bn-dots button::before{transition:none}}
 /* round-12: card shine ideas. Gold thread + sparkle dust on the Most loved / Best sellers cards; a warm wax gleam across the photos. Only transform/opacity move (the ring turns an angle on a thin border). */
@@ -2057,7 +2057,7 @@ const THEME_KEYS = ['theme', 'homeStyle'];
 const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
-const SET_DEFAULTS = { qrFirst: true, pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 0, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
+const SET_DEFAULTS = { qrFirst: true, pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 10, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
   otpLength: 6, bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: '', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
@@ -2686,7 +2686,7 @@ function searchResults(q, res) {
 // Ritual saving: every candle bought with a Jesmonite object takes SET.ritualOff % off the pair (largest pairs first).
 function ritualSaving(lines) {
   const off = +SET.ritualOff || 0; if (!off) return 0; const c = [], o = [];
-  lines.forEach((l) => { for (let i = 0; i < l.qty; i++) if (l.p.cat !== 'gifts') (l.p.cat === 'candles' ? c : o).push(l.v.price); });
+  lines.forEach((l) => { for (let i = 0; i < l.qty; i++) (l.p.cat === 'candles' ? c : o).push(l.v.price); }); // the database counts every piece that is not a candle as the object, so the page does too
   c.sort((a, b) => b - a); o.sort((a, b) => b - a); let s = 0; for (let i = 0; i < Math.min(c.length, o.length); i++) s += c[i] + o[i];
   return Math.round(s * off / 100);
 }
