@@ -1,4 +1,4 @@
-// Layout: the shop filter buttons are an even grid on phones; the poster banner keeps a side margin that grows with the screen. Needs tools/preview.sh.
+// Layout: the shop filter buttons are an even grid on phones; the poster banner runs edge to edge. Needs tools/preview.sh.
 const { spawn } = require('child_process'); const path = require('path'); const fs = require('fs');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const DB = 'http://localhost:54321'; const url = process.env.BT_URL || 'http://localhost:8765/page.html';
@@ -14,13 +14,13 @@ const DB = 'http://localhost:54321'; const url = process.env.BT_URL || 'http://l
   await post('media', [{ id: 'w0', product_id: 'brand', kind: 'photo', role: 'poster', path: 'https://res.cloudinary.com/demo/image/upload/v1/p.jpg', alt: 'Poster', published: true, sort: 0 }]);
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
   const errs = [];
-  for (const [w, margin] of [[390, 10], [820, 20.5], [1440, 32]]) {
+  for (const [w, margin] of [[390, 0], [820, 0], [1440, 0]]) {
     const c = await b.newContext({ viewport: { width: w, height: 800 } }); await c.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CFG })); await c.route('https://res.cloudinary.com/**', (r) => r.fulfill({ contentType: 'image/png', body: PNG }));
     await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1'));
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(url + '#home'); await p.waitForTimeout(3500);
     const r = await p.evaluate(() => { const g = document.querySelector('.gh-poster .gh-bn'); const b = g.getBoundingClientRect(); return { left: Math.round(b.left * 10) / 10, right: Math.round((innerWidth - b.right) * 10) / 10 }; });
-    ok(w + ' px: the banner has a side margin of about ' + margin + ' px on both sides', Math.abs(r.left - margin) <= 2 && Math.abs(r.right - margin) <= 2, JSON.stringify(r));
+    ok(w + ' px: the banner runs edge to edge (margin ' + margin + ' px)', Math.abs(r.left - margin) <= 2 && Math.abs(r.right - margin) <= 2, JSON.stringify(r));
     if (w === 390) {
       await p.goto(url + '#shop'); await p.waitForTimeout(2000);
       const wd = await p.evaluate(() => { const g = [...document.querySelectorAll('.group')].find((x) => x.querySelector(':scope > .chip')); const cs = [...g.querySelectorAll(':scope > .chip')].map((c) => Math.round(c.getBoundingClientRect().width)); return cs; });

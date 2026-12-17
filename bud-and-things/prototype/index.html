@@ -1516,10 +1516,10 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:48px}
 }
 /* poster mode: the pictures carry their own words. One calm frame (never taller than 480 px), each poster shown whole and sharp in the middle, the sides filled by a soft blur of the same poster so it still runs edge to edge. The heading sits on a maroon strip under a gold line. The posters sit above the snow; the festive friend sits in front of the card. */
 .gh-poster .gh-bn{z-index:20}
-/* the poster banner keeps its full width but not the very edge: a small side margin that grows with the screen (10 px on phones, up to 32 px on desktop) */
-.gh-hero.gh-bn-wrap.gh-poster{padding-inline:clamp(10px,2.5vw,32px)!important;padding-top:10px!important;background:#F8F0E4}
-.gh-poster .gh-bn.is-poster{border-radius:12px 12px 0 0;overflow:hidden}
-.gh-poster .poster-strip{border-radius:0 0 12px 12px}
+/* the poster banner runs full width, edge to edge, no side margin and no rounded corners */
+.gh-hero.gh-bn-wrap.gh-poster{padding-inline:0!important;padding-top:0!important}
+.gh-poster .gh-bn.is-poster{border-radius:0;overflow:hidden}
+.gh-poster .poster-strip{border-radius:0}
 .gh-bn.is-poster{display:block;background:#150206;min-height:0;border-bottom:3px solid #D6A34A;overflow:visible}
 .is-poster .bn-photos{display:block;min-height:0;height:min(480px,45.5vw);-webkit-mask-image:none;mask-image:none;overflow:hidden;background:#150206}
 .is-poster .bn-bg{filter:blur(26px) brightness(.82) saturate(1.05)}
