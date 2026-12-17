@@ -341,3 +341,11 @@ body.ft-world #ft-foot:after{content:"";position:absolute;left:0;right:0;top:-1p
 @media (max-width:640px){.ft-hat{left:50%!important;margin-left:-24px!important;top:1px!important}}
 /* snow caps removed from cards and buttons: they read as a glitch; the falling snow and lights stay */
 .ft-cap{display:none!important}
+
+/* round-17: the top strap is the last-order countdown only, light cream and gold, above the menu; the garland and lights are thin overlays with no room of their own */
+#ft-strap{background:linear-gradient(90deg,#F8F0E4,#F1DDAE 50%,#F8F0E4)!important;color:#7A1229!important;min-height:36px!important;padding:6px 12px!important;border-bottom:1px solid #D6A34A!important;display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important}
+#ft-strap:before,#ft-strap .ft-sbg,#ft-strap .ft-so{display:none!important}
+#ft-strap .ft-sin{display:flex!important;justify-content:center;align-items:center;flex:0 1 auto!important;min-width:0;gap:6px;overflow:visible!important;flex-wrap:nowrap!important;text-decoration:none;color:#7A1229!important}
+#ft-strap .ft-clock{display:inline!important;color:#7A1229!important;font:600 13px Montserrat,sans-serif!important;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ft-strap .ft-sin:focus-visible{outline:2px solid #8F1834;outline-offset:2px}
+body.ft-scn .gh-hero{margin-top:0!important}

@@ -47,15 +47,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     await p.goto(url + '#home'); await p.waitForTimeout(900);
     ok(tag + ': customers now see the look', await p.evaluate(() => BTFest.active() === 'ny'));
     await p.goto(url + '#shop'); await p.waitForTimeout(900);
-    ok(tag + ': the offer strap shows on other pages too', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !!s && s.style.display !== 'none' && /Test offer line/.test(s.textContent) && /TEST15/.test(s.textContent); }));
-    ok(tag + ': the strap has a live countdown', await p.evaluate(() => /\d\d:\d\d/.test((document.getElementById('ft-clock') || {}).textContent || '')));
-    ok(tag + ': the strap sits under the menu and above the page', await p.evaluate(() => { const s = document.getElementById('ft-strap'), h = document.querySelector('.site-head'); return s.getBoundingClientRect().top >= h.getBoundingClientRect().bottom - 1; }));
+    ok(tag + ': the offer text and code are not in the top strap (offers live in the strip under the banner)', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none' || !/TEST15|Test offer line/.test(s.textContent); }));
+    ok(tag + ': without a last-order date there is no top strap (the countdown strap is tested in test-top-strap.js)', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none'; }));
     ok(tag + ': the footer ribbon shows', await p.evaluate(() => { const f = document.getElementById('ft-foot'); return !!f && f.style.display !== 'none'; }));
     await p.goto(url + '#admin'); await p.waitForTimeout(500);
-    ok(tag + ': no strap in the Owner view', await p.evaluate(() => document.getElementById('ft-strap').style.display === 'none'));
+    ok(tag + ': no strap in the Owner view', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none'; }));
     await p.goto(url + '#shop'); await p.waitForTimeout(500);
-    await p.click('#ft-strap .ft-sx'); await p.waitForTimeout(300);
-    ok(tag + ': the strap can be hidden', await p.evaluate(() => document.getElementById('ft-strap').style.display === 'none'));
     await p.evaluate(() => sessionStorage.removeItem('ft-sx'));
     await p.goto(url + '#shop'); await p.waitForTimeout(300);
     ok(tag + ': look is hidden away from the home page', await p.evaluate(() => document.getElementById('ft-layer').style.display === 'none'));
