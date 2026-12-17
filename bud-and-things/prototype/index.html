@@ -25,8 +25,8 @@ body.hold #app, body.hold .site-head, body.hold .site-foot, body.hold #offers-sl
   --gutter: clamp(20px, 4vw, 40px);
   --section: clamp(20px, 2.4vw, 28px);
   --section-sm: clamp(28px, 3.4vw, 40px);
-  --fs-h1: clamp(32px, 4.2vw, 50px);
-  --fs-h2: clamp(26px, 2.8vw, 34px);
+  --fs-h1: clamp(28px, 3.2vw, 40px);
+  --fs-h2: clamp(22px, 2.2vw, 28px);
   color-scheme: light;
 }
 /* Themes: Signature, Monsoon, Silk and Evening. Everyday, Festive and Gifting live on in abhiyknp/pixelpatra (kits/theme-kit). Product colours never change. */
@@ -277,7 +277,7 @@ body.app .site-foot { display: none; }
 .tile { display: flex; align-items: center; justify-content: center; gap: 14px; background: var(--linen); position: relative; overflow: hidden; text-decoration: none; }
 .tile.alt { background: var(--sand2); }
 .card .tile { height: 280px; }
-.card .name { font-family: var(--display); font-weight: 300; font-size: 24px; text-decoration: none; line-height: 1.2; }
+.card .name { font-family: var(--display); font-weight: 300; font-size: clamp(18px, 1.5vw, 20px); text-decoration: none; line-height: 1.2; }
 .card .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 /* product cards are a panel: the words and buttons sit inside it with room on every side, never against its edge */
 .grid > .card { background: var(--card); border: 1px solid var(--line); gap: 8px; padding-bottom: var(--s4); }
@@ -339,7 +339,7 @@ label { font-size: 14px; font-weight: 600; }
 /* finder */
 .finder { display: flex; flex-wrap: wrap; min-height: 70vh; }
 .finder-side { flex: 1 1 360px; background: var(--terra-ink); color: var(--ivory); padding: clamp(32px, 5vw, 48px) var(--gutter); display: flex; flex-direction: column; gap: 20px; }
-.finder-side h1 { font-size: clamp(30px, 3.4vw, 42px); }
+.finder-side h1 { font-size: clamp(26px, 2.8vw, 34px); }
 .finder-side .eyebrow { color: var(--ivory); }
 .progress { display: flex; gap: 4px; }
 .progress span { flex: 1; height: 3px; background: var(--ivory); opacity: .35; }
@@ -747,7 +747,7 @@ body.cs main { padding-bottom: 0; }
 .gh-hero .gh-ph { overflow: hidden; aspect-ratio: 1 / 1; max-width: 480px; width: 100%; justify-self: center; background: var(--sand); position: relative; }
 .gh-hero .gh-ph { border-radius: 18px !important; }
 .gh-hero .gh-ph img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; border-radius: inherit !important; }
-.gh-hero h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.02; margin: 0; }
+.gh-hero h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.02; margin: 0; }
 .gh-hero .gh-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .gh-hero .gh-cta .btn { flex: 1 1 200px; }
 .gh-badge { position: absolute; left: 12px; top: 12px; background: var(--card); color: var(--terra-ink); font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 999px; display: inline-flex; gap: 6px; align-items: center; }
@@ -862,7 +862,7 @@ body.app .why-band { padding-bottom: 96px; }
 .promo-terra { background: var(--terra-ink); }
 .promo-terra::before { background-image: url(assets/pattern-arches-terra.png); opacity: .25; }
 .promo .eyebrow { color: var(--glow); }
-.promo strong { font-family: var(--display); font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.05; }
+.promo strong { font-family: var(--display); font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; line-height: 1.05; }
 .promo-acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .code-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1.5px dashed currentColor; background: transparent; color: inherit; font-weight: 700; letter-spacing: .08em; cursor: pointer; }
 .offers-card .code-chip { min-height: 44px; padding: 0 10px; color: var(--terra-ink); letter-spacing: .06em; }
@@ -876,7 +876,7 @@ body.app .why-band { padding-bottom: 96px; }
 .festive-copy { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 40px; justify-content: center; }
 .festive-copy::after { content: ""; position: absolute; inset: 0; background: url(assets/pattern-leaf-gold.png) right bottom / 240px auto; opacity: .28; pointer-events: none; }
 .festive-copy .eyebrow { color: var(--glow); }
-.festive-copy strong { font-family: var(--display); font-size: clamp(32px, 4vw, 50px); font-weight: 500; line-height: 1.04; }
+.festive-copy strong { font-family: var(--display); font-size: clamp(26px, 3vw, 38px); font-weight: 500; line-height: 1.04; }
 .festive:hover { color: var(--ivory); }
 .festive .btn.light { color: var(--choc); }
 @media (max-width: 760px) { .festive { grid-template-columns: 1fr; } .festive img { aspect-ratio: 16 / 10; height: auto; } .festive-copy { padding: 26px 22px; } }
@@ -1568,6 +1568,8 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
 .pair-card li{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .pair-card .tile{width:48px;height:54px;flex:none;background:var(--plaster);position:relative;overflow:hidden}
 .pair-card .meta{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+/* round-18: the size pass. Headings and card names are a step smaller, desktop buttons 40 px; phones keep 44 px buttons and the 13 px label floor */
+@media (min-width:1025px){.btn{min-height:40px;padding-inline:20px;font-size:14px}.btn.small{min-height:36px;padding-inline:14px}.btn.add,button.add{min-height:44px}}
 /* round-16: phone touch targets (44 px, the look unchanged) and a 13 px floor for small labels */
 @media (max-width:700px){
  .card .name{position:relative}.card .name::after{content:"";position:absolute;inset:-12px 0}
@@ -3060,14 +3062,14 @@ function viewCheckout() {
   const side = `<aside class="checkout-side${co.sumOpen ? ' open' : ''}" aria-label="Order summary"><button class="sum-toggle" type="button" data-act="co-sum" aria-expanded="${co.sumOpen ? 'true' : 'false'}" aria-controls="sum-body"><span class="sum-lbl">Order summary <span class="muted">· code</span></span><span class="sum-amt"><strong class="num sum-bar-total">${totalText(t)}</strong> <i class="sum-chev" aria-hidden="true">▾</i></span></button><div class="sum-body" id="sum-body"><strong>Order summary</strong>${shipBar(t)}${lines.map((l) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>${esc(nameLabel(l.p.name, l.v.label))} × ${l.qty}</span><span class="num">${inr(l.v.price * l.qty)}</span></div>`).join('')}${codeBox}${ptsBox(t)}${totalsHTML(t)}${giftSummary(g)}${co.address.pin ? `<span class="muted" id="co-deliv" style="font-size:14px">Delivering to ${esc(co.address.city || '')} ${esc(co.address.pin)}</span>` : ''}</div></aside>`;
   let main = '';
   if (co.step === 'contact') {
-    main = `<h1 tabindex="-1" style="font-size:38px">Contact</h1><p class="muted">Signed in as <strong>${esc(S.account.email)}</strong>. We use these only for your delivery and order updates.</p>
+    main = `<h1 tabindex="-1" style="font-size:30px">Contact</h1><p class="muted">Signed in as <strong>${esc(S.account.email)}</strong>. We use these only for your delivery and order updates.</p>
       <form data-form="contact" class="form" novalidate>${field('name', 'Full name', co.contact.name || (S.account && S.account.name) || '', { ac: 'name', full: true })}${field('phone', 'Mobile number', co.contact.phone, { type: 'tel', mode: 'tel', ac: 'tel-national', max: 20, hint: '10 digits, for delivery and WhatsApp updates' })}
       <label class="check full"><input type="checkbox" data-co="optin" ${co.optin ? 'checked' : ''}> ${T('co.optin')}</label>
       <label class="check full" style="font-size:14px"><input type="checkbox" id="co-agree" ${co.agree ? 'checked' : ''} ${co.errors.agree ? 'aria-invalid="true" aria-describedby="co-agree-err"' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>. We use my details only to deliver my order.</span></label>${co.errors.agree ? `<span class="err full" id="co-agree-err">${esc(co.errors.agree)}</span>` : ''}
       <span class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Continue to delivery</button><a class="btn ghost" href="#cart">Back to cart</a></span></form>`;
   } else if (co.step === 'address') {
     const err = co.errors.state;
-    main = `<h1 tabindex="-1" style="font-size:38px">Delivery</h1>
+    main = `<h1 tabindex="-1" style="font-size:30px">Delivery</h1>
       <form data-form="address" class="form" novalidate>
       <div class="gift-box full"><label class="check"><input type="checkbox" id="co-g-on" data-co="g-on" data-act="gift-toggle" ${g.on ? 'checked' : ''}> <strong>${T('co.giftTitle')}</strong></label>
         ${g.on ? `<p class="muted" style="font-size:14px">${T('co.giftNote')}</p><div class="form" style="padding:0">${field('g-name', 'Their name', g.name, { ac: 'off' })}${field('g-phone', 'Their mobile', g.phone, { type: 'tel', mode: 'tel', ac: 'off', max: 20, hint: 'optional, for the courier' })}
@@ -3100,7 +3102,7 @@ function viewCheckout() {
       <span class="field"><label for="co-ccvv">CVV</label><input id="co-ccvv" data-co="ccvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" value="${esc(c.ccvv || '')}" ${e.ccvv ? 'aria-invalid="true" aria-describedby="co-ccvv-err"' : ''}>${e.ccvv ? `<span class="err" id="co-ccvv-err">${esc(e.ccvv)}</span>` : ''}</span></div>
       <button class="btn" type="submit">Pay ${inr(t.total)} by card</button><span class="hint">In the real site this form belongs to the payment gateway. BUD &amp; THINGS never sees card details.</span></div></form>`; }
     else if (m === 'cod') panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay when it arrives</strong><span class="muted">${T('co.cod')}</span><button class="btn" type="button" data-act="pay-success" data-via="Cash on delivery">Place order · pay <span class="num">${inr(t.total)}</span> on delivery</button></div></div>`;
-    main = `<h1 tabindex="-1" style="font-size:38px">Pay <span class="num">${t.shipWait ? '…' : inr(t.total)}</span></h1>${co.payErr ? `<div class="status err" role="alert">${esc(co.payErr)}</div>` : ''}${BTDB.on ? ((SET.codOn || upiQrOk()) && t.total ? `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${(() => { const o = SET.onlineOn ? tab('online', 'Pay online<small>UPI, cards, net banking</small>') : ''; const q = upiQrOk() ? tab('upiqr', 'UPI QR<small>Scan and pay, we confirm by hand</small>') : ''; return qrFirst() ? q + o : o + q; })()}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>` : '') : `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${tab('qr', 'UPI QR')}${tab('app', 'UPI app')}${tab('upi', 'UPI ID')}${tab('card', 'Card')}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>`}${panel}<button class="linkbtn" type="button" data-act="co-step" data-v="address">Back to delivery</button>`;
+    main = `<h1 tabindex="-1" style="font-size:30px">Pay <span class="num">${t.shipWait ? '…' : inr(t.total)}</span></h1>${co.payErr ? `<div class="status err" role="alert">${esc(co.payErr)}</div>` : ''}${BTDB.on ? ((SET.codOn || upiQrOk()) && t.total ? `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${(() => { const o = SET.onlineOn ? tab('online', 'Pay online<small>UPI, cards, net banking</small>') : ''; const q = upiQrOk() ? tab('upiqr', 'UPI QR<small>Scan and pay, we confirm by hand</small>') : ''; return qrFirst() ? q + o : o + q; })()}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>` : '') : `<div class="pay-tabs" role="radiogroup" aria-label="Payment method">${tab('qr', 'UPI QR')}${tab('app', 'UPI app')}${tab('upi', 'UPI ID')}${tab('card', 'Card')}${SET.codOn ? tab('cod', 'Cash on delivery') : ''}</div>`}${panel}<button class="linkbtn" type="button" data-act="co-step" data-v="address">Back to delivery</button>`;
   }
   return `<div class="wrap"><div class="checkout"><div class="checkout-main">${steps}${main}</div>${side}</div></div>`;
 }
@@ -5286,7 +5288,7 @@ function payBadges() {
 
 function viewNotFound(kind) {
   const title = kind === 'product' ? T('err.product') : kind === 'order' ? T('err.order') : kind === 'article' ? T('err.article') : T('err.title');
-  return `<div class="wrap" style="padding-block:var(--section) calc(var(--section) + 20px)"><div class="empty" style="gap:14px">${EMPTY_IMG.notfound}<span class="eyebrow">${T('err.eyebrow')}</span><h1 tabindex="-1" style="font-size:38px">${title}</h1><p class="muted" style="margin:0;max-width:52ch">${T('err.text')}</p>
+  return `<div class="wrap" style="padding-block:var(--section) calc(var(--section) + 20px)"><div class="empty" style="gap:14px">${EMPTY_IMG.notfound}<span class="eyebrow">${T('err.eyebrow')}</span><h1 tabindex="-1" style="font-size:30px">${title}</h1><p class="muted" style="margin:0;max-width:52ch">${T('err.text')}</p>
     <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="#shop">See all products</a><a class="btn small ghost" href="#feeling">Find Your Feeling</a><a class="btn small ghost" href="#gifting">Gifting</a><a class="btn small ghost" href="#help">Contact us</a><button class="btn small ghost" type="button" data-act="search">Search</button></span></div></div>`;
 }
 
