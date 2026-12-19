@@ -285,6 +285,7 @@ body.app .site-foot { display: none; }
 .grid > .card > .tile { margin: -1px -1px 4px; }
 .badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; background: var(--ivory); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
 .badge.out { background: var(--choc); color: var(--ivory); }
+.search-panel .chip.on { background: #8F1834; color: #fff; border-color: #8F1834; }
 .seo-prev { border: 1px solid #e2e2e2; border-radius: 8px; padding: 10px 14px; background: #fff; }
 .seo-prev .seo-u { font-size: 13px; color: #1a6b3a; margin-top: 4px; }
 .seo-prev .seo-t { font-size: 18px; color: #1a0dab; margin: 2px 0; }
@@ -2747,13 +2748,11 @@ function renderOverlay() {
       ${shipBar(at)}<div class="added-actions"><button class="btn small" type="button" data-act="open-cart">View cart (${cartCount()})</button><a class="btn small ghost" href="#checkout" data-act="added-close">${S.account ? 'Checkout' : 'Sign in to checkout'}</a></div></div>`;
   }
   if (UI.search) {
-    const q = UI.searchQ.trim().toLowerCase();
-    const res = q ? P.filter((p) => (p.name + ' ' + p.type + ' ' + (p.notes || []).join(' ') + ' ' + p.line).toLowerCase().includes(q)) : [];
     h += `<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search"><div class="wrap">
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo"><span class="mark wordmark" aria-hidden="true"></span><span class="sr">BUD &amp; THINGS</span></span><button class="icon-btn" type="button" data-act="close-search" aria-label="Close search">${CLOSE}</button></div>
       <label for="search-q">Search candles and objects</label>
-      <input id="search-q" type="text" autocomplete="off" value="${esc(UI.searchQ)}" placeholder="Try “latte”, “tray” or “sunflower”">
-      <div id="search-res">${searchResults(q, res)}</div>
+      <input id="search-q" type="text" autocomplete="off" value="${esc(UI.searchQ)}" placeholder="Try “calm gift under 800” or “latte”">
+      <div id="search-res">${searchResults(UI.searchQ)}</div>
     </div></div>`;
   }
   if (UI.toast && !UI.drawer) h += `<div class="toast" role="status">${esc(UI.toast)}</div>`;
@@ -2762,10 +2761,67 @@ function renderOverlay() {
   if (UI.ov && !UI.ovFocused) { UI.ovFocused = true; const t = $('#ov-text'); if (t) { t.focus(); t.select(); } } if (!UI.ov) UI.ovFocused = false;
 }
 function lockPage() { document.documentElement.classList.toggle('lock', !!(UI.menu || UI.search || UI.drawer)); }
-function searchResults(q, res) {
-  if (!q) return '<p class="muted">Search by name, scent or type.</p><div class="gh-chips" style="flex-wrap:wrap" role="group" aria-label="Or look in">' + Object.keys(SUBS).filter((k) => P.some((x) => inSub(x, k))).map((k) => `<a class="chip" href="#${k}" data-act="close-search">${esc(SUBS[k].label)}</a>`).join('') + '</div>';
-  if (!res.length) return `<div class="empty"><strong>No match for “${esc(q)}”.</strong><span class="muted">Try a name (latte, sunflower), a type (tray, tealight) or a scent.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="#feeling" data-act="close-search">Find Your Feeling</a><a class="btn small ghost" href="#shop" data-act="close-search">See all products</a></span></div>`;
-  return res.map((p, i) => `<a class="result" href="#p-${p.id}" data-act="close-search"><span class="tile${i % 2 ? ' alt' : ''}">${art(p, 0, .36)}</span><span><strong>${esc(p.name)}</strong><br><span class="muted" style="font-size:14px">${esc(p.type)} · ${priceFrom(p)}</span></span></a>`).join('');
+// ---------- creative search ----------
+// Understands plain words: a feeling (calm), a room (bedroom), an occasion (housewarming), "gift" and a budget ("under 800"), forgives small
+// spelling slips, and searches the rest of the words in the names, types, scents and descriptions. It uses only what the owner has entered
+// for each piece (feelings, rooms, occasions, price), so it can never invent anything.
+const SEARCH_WORDS = {
+  mood: { calm: ['calm', 'calming', 'relax', 'relaxing', 'relaxed', 'peace', 'peaceful', 'grounded', 'zen', 'serene'], cosy: ['cosy', 'cozy', 'warm', 'snug', 'comfort', 'comforting'], fresh: ['fresh', 'uplifting', 'clean', 'bright'], creative: ['creative', 'playful', 'fun', 'colourful', 'colorful', 'expressive', 'quirky'], 'gift-ready': ['thoughtful'] },
+  space: { bedroom: ['bedroom'], living: ['living', 'lounge'], workspace: ['workspace', 'desk', 'office', 'study'], kitchen: ['kitchen'], entrance: ['entrance', 'entry', 'hallway'], bathroom: ['bathroom', 'bath'], dining: ['dining'] },
+  occ: { birthday: ['birthday', 'bday'], anniversary: ['anniversary'], housewarming: ['housewarming', 'newhome'], wedding: ['wedding', 'marriage'], 'new-baby': ['baby', 'newborn'], 'thank-you': ['thanks', 'thankyou'], festive: ['festive', 'festival', 'diwali', 'christmas', 'xmas', 'eid', 'holi'], milestone: ['milestone', 'graduation', 'promotion'], 'self-care': ['selfcare', 'pamper'] }
+};
+const SEARCH_GIFT = ['gift', 'gifts', 'gifting', 'present', 'presents'];
+const SEARCH_SKIP = new Set(['for', 'a', 'an', 'the', 'to', 'my', 'me', 'mum', 'mom', 'mother', 'dad', 'father', 'her', 'him', 'his', 'friend', 'with', 'and', 'of', 'in', 'on', 'something', 'some', 'looking', 'need', 'want', 'good', 'nice', 'best', 'idea', 'ideas', 'one', 'that', 'is', 'are', 'i', 'it', 'please']);
+function editDistance(a, b) { // number of letters to change to turn a into b (small words only)
+  if (Math.abs(a.length - b.length) > 2) return 9; const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; } for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const searchWords = (p) => [...new Set((p.name + ' ' + p.type + ' ' + (p.notes || []).join(' ') + ' ' + (p.line || '') + ' ' + (p.smellsLike || '') + ' ' + (p.material || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 1))];
+function smartSearch(raw, dropped) {
+  const drop = new Set(dropped || []); let q = String(raw || '').toLowerCase().replace(/’/g, "'").trim();
+  q = q.replace(/thank you/g, 'thankyou').replace(/house[\s-]?warming/g, 'housewarming').replace(/new home/g, 'newhome').replace(/new baby/g, 'baby').replace(/self[\s-]?care/g, 'selfcare').replace(/living room/g, 'living').replace(/gift\s*box(es)?/g, 'gift box');
+  const chips = []; let max = 0, min = 0; let m;
+  const num = (x, k) => Math.round(+String(x).replace(/,/g, '') * (k ? 1000 : 1));
+  if ((m = /(?:under|below|less than|within|upto|up to|max(?:imum)?|cheaper than|<=?)\s*(?:rs\.?|₹|inr)?\s*(\d[\d,]*)\s*(k)?/.exec(q))) { max = num(m[1], m[2]); q = q.replace(m[0], ' '); }
+  else if ((m = /(?:over|above|more than|from|>=?)\s*(?:rs\.?|₹|inr)?\s*(\d[\d,]*)\s*(k)?/.exec(q))) { min = num(m[1], m[2]); q = q.replace(m[0], ' '); }
+  else if ((m = /(?:₹|rs\.?\s*|inr\s*)(\d[\d,]*)\s*(k)?|(\d[\d,]*)\s*(?:rupees|rs\b)/.exec(q))) { max = num(m[1] || m[3], m[2]); q = q.replace(m[0], ' '); }
+  const words = q.replace(/[^a-z0-9'-]+/g, ' ').split(' ').filter(Boolean); const f = { mood: [], space: [], occ: [], gift: false }; const terms = [];
+  words.forEach((w) => {
+    let hit = false;
+    for (const grp of ['mood', 'space', 'occ']) for (const [k, list] of Object.entries(SEARCH_WORDS[grp])) if (list.includes(w) || w === k) { if (!f[grp].includes(k)) f[grp].push(k); hit = true; }
+    if (!hit && SEARCH_GIFT.includes(w)) { f.gift = true; hit = true; }
+    if (!hit && !SEARCH_SKIP.has(w) && !/^\d+$/.test(w)) terms.push(w.replace(/'s$/, '').replace(/^([a-z]{3,})s$/, '$1'));
+  });
+  const label = { mood: (k) => (MOODS.find((x) => x[0] === k) || [k, k])[1].split(' and ')[0], space: (k) => (SPACES.find((x) => x[0] === k) || [k, k])[1], occ: (k) => (OCCASIONS.find((x) => x[0] === k) || [k, k])[1] };
+  ['mood', 'space', 'occ'].forEach((g) => f[g].forEach((k) => { if (!drop.has(g + ':' + k)) chips.push({ k: g + ':' + k, g, v: k, label: ({ mood: 'Feeling: ', space: 'Room: ', occ: 'Occasion: ' })[g] + label[g](k) }); }));
+  if (f.gift && !drop.has('gift')) chips.push({ k: 'gift', g: 'gift', label: 'Gift' });
+  if (max && !drop.has('max')) chips.push({ k: 'max', g: 'max', label: 'Under ' + inr(max) }); if (min && !drop.has('min')) chips.push({ k: 'min', g: 'min', label: 'Over ' + inr(min) });
+  const on = (g) => chips.filter((c) => c.g === g).map((c) => c.v);
+  const keep = (p, relaxBudget) => { for (const g of ['mood', 'space', 'occ']) { const want = on(g); if (want.length && !want.some((v) => (p[g] || []).includes(v))) return false; }
+    if (chips.some((c) => c.g === 'gift') && p.gift === false) return false; const lo = minPrice(p); if (!relaxBudget && chips.some((c) => c.g === 'max') && lo > max) return false; if (chips.some((c) => c.g === 'min') && lo < min) return false; return true; };
+  const pool = P.filter((p) => keep(p, false));
+  const exact = (pl) => pl.filter((p) => { const w = searchWords(p); return terms.every((t) => w.some((x) => x.startsWith(t) || (t.length >= 4 && x.includes(t)))); });
+  let items = terms.length ? exact(pool) : pool.slice(); let fuzzy = [], relaxed = false;
+  if (terms.length && !items.length) { // small spelling slips: "vanila" finds vanilla
+    const sug = terms.map((t) => { for (const p of pool) for (const x of searchWords(p)) if (x.length >= 4 && t.length >= 4 && editDistance(x, t) <= (t.length >= 7 ? 2 : 1)) return x; return null; });
+    if (sug.every(Boolean)) { fuzzy = sug; items = pool.filter((p) => { const w = searchWords(p); return sug.every((t) => w.includes(t) || w.some((x) => x.startsWith(t))); }); }
+  }
+  if (!items.length && max && !drop.has('max')) { const alt = P.filter((p) => keep(p, true)); const alt2 = terms.length ? exact(alt) : alt; if (alt2.length) { items = alt2.slice().sort((a, b) => minPrice(a) - minPrice(b)); relaxed = true; } }
+  const nameFirst = (p) => (terms.length && terms.every((t) => p.name.toLowerCase().includes(t)) ? 0 : 1); items = items.slice().sort((a, b) => relaxed ? 0 : nameFirst(a) - nameFirst(b));
+  return { q: raw, chips, terms, items, fuzzy, relaxed, max, understood: chips.length > 0 };
+}
+const SEARCH_IDEAS = [['calm', 'Calm'], ['cosy', 'Cosy'], ['housewarming', 'Housewarming'], ['birthday gift', 'Birthday gifts'], ['gift under 999', 'Gifts under ₹999'], ['tealight', 'Tealights'], ['tray', 'Handcast trays']];
+function searchResults(raw) {
+  const q = String(raw || '').trim(); UI.searchDrop = UI.searchDrop || [];
+  if (!q) return `<p class="muted">Search by name, scent, feeling, occasion or budget. For example “calm gift under 800”.</p>
+    <div class="gh-chips" style="flex-wrap:wrap" role="group" aria-label="Popular searches">${SEARCH_IDEAS.map(([v, l]) => `<button class="chip" type="button" data-act="search-set" data-q="${esc(v)}">${esc(l)}</button>`).join('')}</div>
+    <p class="muted" style="margin-top:14px">Or look in</p><div class="gh-chips" style="flex-wrap:wrap" role="group" aria-label="Or look in">${Object.keys(SUBS).filter((k) => P.some((x) => inSub(x, k))).map((k) => `<a class="chip" href="#${k}" data-act="close-search">${esc(SUBS[k].label)}</a>`).join('')}</div>`;
+  const r = UI.searchLast = smartSearch(q, UI.searchDrop);
+  const chips = r.chips.length ? `<div class="gh-chips" style="flex-wrap:wrap;margin:10px 0" role="group" aria-label="What we understood">${r.chips.map((c) => `<button class="chip on" type="button" data-act="search-drop" data-k="${esc(c.k)}" aria-label="Remove ${esc(c.label)}">${esc(c.label)} ✕</button>`).join('')}</div>` : '';
+  if (!r.items.length) return `${chips}<div class="empty"><strong>Nothing matched “${esc(q)}”.</strong><span class="muted">Try a feeling (calm, cosy), an occasion (birthday, housewarming), a name or scent (latte, vanilla), or a budget (under 800).</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="#gifting" data-act="close-search">Browse gifting</a><a class="btn small ghost" href="#feeling" data-act="close-search">Find your feeling</a><a class="btn small ghost" href="#shop" data-act="close-search">See all products</a><a class="btn small ghost" href="mailto:${esc(SET.email || 'hello@budandthings.com')}?subject=${encodeURIComponent('Looking for: ' + q)}">Tell us what you were looking for</a></span></div>`;
+  const say = r.relaxed ? `Nothing under ${inr(r.max)} matched, so here are the closest pieces, cheapest first.` : r.fuzzy.length ? `Did you mean <b>${esc(r.fuzzy.join(' '))}</b>? Showing results for that.` : r.chips.length ? `Showing <b>${r.items.length} ${r.items.length === 1 ? 'piece' : 'pieces'}</b>. Tap a chip to remove it.` : '';
+  return `${chips}${say ? `<p class="muted" role="status" style="margin:6px 0 10px">${say}</p>` : ''}` + r.items.slice(0, 12).map((p, i) => `<a class="result" href="#p-${p.id}" data-act="close-search"><span class="tile${i % 2 ? ' alt' : ''}">${art(p, 0, .36)}</span><span><strong>${esc(p.name)}</strong><br><span class="muted" style="font-size:14px">${esc(p.type)} · ${priceFrom(p)}</span></span></a>`).join('') + (r.items.length > 12 ? `<p class="muted" style="margin-top:10px">Showing 12 of ${r.items.length}. <a href="#shop" data-act="close-search">See all products</a></p>` : '');
 }
 // ---------- money ----------
 // Ritual saving: every candle bought with a Jesmonite object takes SET.ritualOff % off the pair (largest pairs first).
@@ -6100,6 +6156,8 @@ document.addEventListener('click', (e) => {
     case 'menu': UI.menu = !UI.menu; renderChrome(); break;
     case 'menu-search': UI.menu = false; UI.search = true; renderChrome(); renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
     case 'search': UI.search = true; renderOverlay(); setTimeout(() => $('#search-q')?.focus(), 0); break;
+    case 'search-drop': UI.searchDrop = (UI.searchDrop || []).concat(d.k); { const r = $('#search-res'); if (r) r.innerHTML = searchResults(UI.searchQ); } break;
+    case 'search-set': UI.searchQ = d.q; UI.searchDrop = []; { const i = $('#search-q'), r = $('#search-res'); if (i) i.value = d.q; if (r) r.innerHTML = searchResults(d.q); track('search', { q: d.q, from: 'idea' }); } break;
     case 'close-search': UI.search = false; renderOverlay(); break;
     case 'added-close': hideAdded(); break;
     case 'open-cart': clearTimeout(addedTimer); UI.added = null; UI.drawer = true; UI.drawerMsg = null; renderOverlay(); setTimeout(() => $('#drawer-close')?.focus(), 0); break;
@@ -6332,7 +6390,7 @@ document.addEventListener('input', (e) => {
   if (ti.id === 'cf-q' || ti.id === 'rf-q') { (ti.id === 'cf-q' ? UI.adm.cf : UI.adm.rf).q = ti.value; clearTimeout(document.cq); document.cq = setTimeout(() => { render(); const el = $('#' + ti.id); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); return; }
   if (e.target.id === 'adm-find') { UI.adm.find = e.target.value; clearTimeout(document.fq); document.fq = setTimeout(() => { const box = $('#adm-find-res'); if (box) box.innerHTML = UI.adm.find ? findResults(UI.adm.find) : ''; }, 200); return; }
   if (e.target.id === 'tx-q') { UI.adm.q = e.target.value; clearTimeout(document.tq); document.tq = setTimeout(() => { render(); const el = $('#tx-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); return; }
-  if (e.target.id === 'search-q') { UI.searchQ = e.target.value; const q = UI.searchQ.trim().toLowerCase(); const res = q ? P.filter((p) => (p.name + ' ' + p.type + ' ' + (p.notes || []).join(' ') + ' ' + p.line).toLowerCase().includes(q)) : []; $('#search-res').innerHTML = searchResults(q, res); clearTimeout(document.st); document.st = setTimeout(() => { if (q) track(res.length ? 'search' : 'search_no_results', { q }); }, 900); }
+  if (e.target.id === 'search-q') { UI.searchQ = e.target.value; UI.searchDrop = []; const q = UI.searchQ.trim(); $('#search-res').innerHTML = searchResults(q); clearTimeout(document.st); document.st = setTimeout(() => { if (q) track(UI.searchLast && UI.searchLast.items.length ? 'search' : 'search_no_results', { q }); }, 900); }
 });
 // Owner view forms: the Save / Add button goes off while the save is under way, so one click can't send it twice, and stays
 // off once saved until something in the form changes. Runs ahead of the form's own handler.
