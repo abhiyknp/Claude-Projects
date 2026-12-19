@@ -417,6 +417,7 @@ label { font-size: 14px; font-weight: 600; }
 .oj-candle .oj-glow, .oj-candle .oj-flame, .oj-candle .oj-flame-in, .oj-candle .oj-wick, .oj-candle .oj-spark { opacity: 0; transition: opacity .6s, transform .6s; transform-box: fill-box; transform-origin: 50% 100%; }
 .oj-candle.s1 .oj-wick, .oj-candle.s2 .oj-wick, .oj-candle.s3 .oj-wick { opacity: 1; }
 .oj-candle.s2 .oj-flame, .oj-candle.s2 .oj-flame-in, .oj-candle.s3 .oj-flame, .oj-candle.s3 .oj-flame-in { opacity: 1; animation: ojFlame 2.4s ease-in-out infinite; }
+.oj-candle .oj-glow { filter: blur(11px); } /* a soft glow without a gradient reference (those break under a <base> tag) */
 .oj-candle.s2 { --s: .62; } .oj-candle.s2 .oj-glow { opacity: .45; } .oj-candle.s3 .oj-glow { opacity: 1; animation: ojGlow 3s ease-in-out infinite; } .oj-candle.s3 .oj-spark { opacity: 1; animation: ojSpark 2.8s ease-in-out infinite; }
 .oj-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; } .oj-steps li { display: flex; gap: 14px; padding-bottom: 20px; position: relative; } .oj-steps li:last-child { padding-bottom: 0; }
 .oj-steps li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 22px; bottom: -2px; width: 2px; background: var(--line, #E4D3B8); } .oj-steps li.done:not(:last-child)::after { background: #8F1834; } /* the line is drawn from each dot down to the next, so it stays joined when the words wrap on a narrow phone */
@@ -2164,7 +2165,8 @@ const pvSeesAll = () => !!BTDB.owner() || PV_OK;
 const gated = () => BTDB.on && !!SET.comingSoon && route() !== 'admin' && !/^(bill|pay)-/.test(route()) && !pvSeesAll();
 // the preview code is shown once, when it is made; this browser keeps it so the owner can copy the link again here
 const pvCode = () => { try { return localStorage.getItem('bt-preview-code') || ''; } catch (e) { return ''; } };
-const previewLink = () => location.origin + location.pathname + '?preview=' + encodeURIComponent(pvCode());
+const siteUrl = () => (REAL ? ROOT : location.origin + location.pathname);
+const previewLink = () => siteUrl() + '?preview=' + encodeURIComponent(pvCode());
 // Coming soon for single sections: pages the owner marks in Settings show a small Coming soon page instead
 const SOON_OPTS = [['shop', 'Shop (all products)'], ['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles'], ['jesmonite', 'Handcast Trays'], ['feeling', 'Find Your Feeling'], ['ritual', 'Build Your Ritual'], ['gifting', 'Gifting'], ['bulk', 'Corporate and bulk gifts'], ['giftcard', 'Gift cards'], ['journal', 'Journal'], ['share', 'Share with a friend'], ['story', 'Our Story'], ['why', 'Why buy from us']];
 // New sections the owner adds later (a new kind of product): a name, one line, and open or still Coming soon
@@ -2320,6 +2322,7 @@ function applySeo(r) {
   setMeta('name', 'keywords', kw);
   setMeta('name', 'description', desc); setMeta('property', 'og:title', ogt); setMeta('property', 'og:description', desc);
   const img = brandUrl('share'); if (img) setMeta('property', 'og:image', img);
+  if (REAL && /(^|\.)budandthings\.com$/.test(location.hostname)) { const p = pathOf(r); if (p != null) { const u = ROOT + (p ? p + '/' : ''); const c = document.head.querySelector('link[rel="canonical"]'); if (c) c.setAttribute('href', u); setMeta('property', 'og:url', u); } }
 }
 
 // ---------- every visible word can be changed in Owner view ----------
@@ -2575,7 +2578,36 @@ function toggleSave(id) { const i = S.saved.indexOf(id); if (i >= 0) { S.saved.s
 
 // ---------- routing ----------
 // old 3D-house links (#tour, #house-<piece>) land on the product or the home page
-function route() { const h = (location.hash || '#home').slice(1) || 'home'; if (h === 'tour') return 'home'; if (h.startsWith('house-')) return 'p-' + h.slice(6); return h; }
+// ---------- real links (only on the built site, where the page sets window.BT_REAL and a <base href="/">) ----------
+// A page has a real address (budandthings.com/candles/rose-glass-candle). Inside the app the route is still the # name; the address bar
+// shows the real address, and opening a real address (from Google, a shared link or a reload) lands on the same page.
+const REAL = !!window.BT_REAL; const ROOT = REAL ? new URL(document.querySelector('base') ? document.querySelector('base').href : '/', location.href).href : '';
+const pagePath = (r) => String(Tx('seo.u.' + r)).replace(/^\/+|\/+$/g, '') || r;
+function pathOf(r) { // route -> address without the slashes, '' for home, null when the page has no real address (cart, account, checkout…)
+  if (r === 'home') return ''; if (r.startsWith('p-')) { const p = byId[r.slice(2)]; return p ? seoPath(p) : null; }
+  return SEO_PAGES.some((x) => x[0] === r) ? pagePath(r) : null;
+}
+function routeOfPath(path) { // address -> route, '' when it is none we know
+  const a = String(path || '').replace(/^\/+|\/+$/g, ''); if (!a) return '';
+  const p = P.find((x) => seoPath(x) === a || ((x.seo && x.seo.old) || []).includes(a)); if (p) return 'p-' + p.id;
+  const pg = SEO_PAGES.find((x) => pagePath(x[0]) === a); return pg ? pg[0] : '';
+}
+const urlPath = () => { try { return decodeURIComponent(location.pathname.slice(new URL(ROOT).pathname.length)); } catch (e) { return ''; } };
+function syncUrl(r) { // show the real address for the page on screen
+  if (!REAL || r === 'admin') return; const p = pathOf(r); const base = new URL(ROOT).pathname;
+  const wantPath = base + (p ? p + '/' : ''), wantHash = p == null ? location.hash : '';
+  if (location.pathname !== wantPath || location.hash !== wantHash) { try { history.replaceState(null, '', wantPath + location.search + wantHash); } catch (e) { /* ignore */ } }
+}
+function realLinks(root) { // links to pages that have a real address carry it, so Google and "open in new tab" see real links
+  if (!REAL) return; (root || document).querySelectorAll('a[href^="#"]').forEach((a) => { const h = a.getAttribute('href').slice(1); if (!h || a.dataset.r) return; const p = pathOf(h); if (p != null) { a.dataset.r = h; a.setAttribute('href', ROOT + (p ? p + '/' : '')); } });
+}
+if (REAL) document.addEventListener('click', (e) => { // a # link must not follow the <base>: go to the page inside the app
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+  const raw = a.dataset.r ? '#' + a.dataset.r : a.getAttribute('href'); if (!raw || raw[0] !== '#') return; e.preventDefault(); if (raw === '#') { window.scrollTo(0, 0); return; }
+  if (location.hash === raw && route() === raw.slice(1)) { render(true); return; } location.hash = raw;
+});
+function route() { const h = location.hash.slice(1) || (REAL ? routeOfPath(urlPath()) : '') || 'home'; if (h === 'tour') return 'home'; if (h.startsWith('house-')) return 'p-' + h.slice(6); return h; }
+let lastRoute = ''; if (REAL) window.addEventListener('popstate', () => { if (route() !== lastRoute) { UI.menu = false; render(true); } }); // Back and Forward between real addresses
 window.addEventListener('hashchange', () => { UI.menu = false; DB.stale = false; UI.orderSync = {}; UI.invSync = {}; if (UI.watch && UI.watch.t) clearTimeout(UI.watch.t); UI.watch = null; render(true); track('page_view', { page: pageName(route()) }); });
 
 // ---------- chrome ----------
@@ -3171,8 +3203,8 @@ function orderJourney(o, { idx, unpaid, cod }) {
     ['Delivered. Time to light it.', idx >= 3 ? (pc.updated ? 'Delivered ' + dayOf(pc.updated) + '. We hope you love it.' : 'We hope you love it.') : 'Usually ' + esc(SET.deliveryDays) + ' from order'],
   ];
   const stage = Math.max(0, Math.min(3, idx));
-  const candle = `<svg viewBox="0 0 120 200" width="104" height="172" aria-hidden="true" focusable="false"><defs><radialGradient id="oj-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3dca6" stop-opacity=".95"/><stop offset="1" stop-color="#f3dca6" stop-opacity="0"/></radialGradient></defs>
-    <circle class="oj-glow" cx="60" cy="58" r="54" fill="url(#oj-g)"/><path class="oj-flame" d="M60 22C70 40 75 52 60 70C45 52 50 40 60 22Z" fill="#D6A34A"/><path class="oj-flame-in" d="M60 44C65 54 66 61 60 68C54 61 55 54 60 44Z" fill="#fff3d4"/>
+  const candle = `<svg viewBox="0 0 120 200" width="104" height="172" aria-hidden="true" focusable="false">
+    <circle class="oj-glow" cx="60" cy="58" r="40" fill="#f3dca6"/><path class="oj-flame" d="M60 22C70 40 75 52 60 70C45 52 50 40 60 22Z" fill="#D6A34A"/><path class="oj-flame-in" d="M60 44C65 54 66 61 60 68C54 61 55 54 60 44Z" fill="#fff3d4"/>
     <path class="oj-wick" d="M60 70v22" stroke="#150206" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="36" y="92" width="48" height="92" rx="4" fill="#F8F0E4" stroke="#D6A34A" stroke-width="1.5"/><rect x="36" y="118" width="48" height="24" fill="#8F1834"/><path d="M36 118h48M36 142h48" stroke="#D6A34A" stroke-width="1.5"/>
     <ellipse cx="60" cy="187" rx="42" ry="6" fill="rgba(21,2,6,.16)"/><g class="oj-spark" fill="#D6A34A"><circle cx="22" cy="44" r="2.2"/><circle cx="98" cy="36" r="2.6"/><circle cx="104" cy="74" r="1.8"/><circle cx="14" cy="80" r="1.8"/></g></svg>`;
   const route = idx === 2 && pc.awb ? `<div class="oj-route"><span class="oj-end">Our studio</span><span class="oj-line" aria-hidden="true"><i class="oj-truck">${hl('truck', 20)}</i></span><span class="oj-end">${esc(city)}</span><span class="muted oj-eta">${pc.etd ? 'Expected by ' + dayOf(pc.etd) : 'Usually ' + esc(SET.deliveryDays) + ' from order'}</span></div>` : '';
@@ -3258,7 +3290,7 @@ function reminderForm() {
       ${r.err ? `<span class="err full" role="alert">${esc(r.err)}</span>` : ''}<span class="full"><button class="btn ghost" type="submit">Remind me</button></span></form>`}</section>`;
 }
 function viewShare() {
-  const sh = UI.share = UI.share || {}; const link = location.origin + location.pathname + (sh.ref ? '?ref=' + sh.ref : ''); const msg = Tx('share.msg') + ' ' + link;
+  const sh = UI.share = UI.share || {}; const link = siteUrl() + (sh.ref ? '?ref=' + sh.ref : ''); const msg = Tx('share.msg') + ' ' + link;
   return `<div class="wrap" style="padding-bottom:var(--section);max-width:760px"><div class="page-head"><span class="eyebrow">${T('share.eyebrow')}</span><h1 tabindex="-1">${T('share.title')}</h1><p class="muted">${T('share.sub')}</p></div>
     <div class="adm-card" style="display:flex;flex-direction:column;gap:14px"><strong>Your message</strong><p class="muted" style="margin:0">${esc(msg)}</p>
       <span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-act="share-wa">Share on WhatsApp</a><button class="btn ghost" type="button" data-act="share-copy">Copy message</button></span></div>
@@ -3614,6 +3646,7 @@ function readProductForm(form, live) {
   const variants = []; for (let i = 0; form.elements['v-sku-' + i]; i++) { const sku = v('v-sku-' + i).toUpperCase(); if (sku) variants.push({ sku, label: v('v-label-' + i), price: Math.round(+v('v-price-' + i)) }); }
   const d = { name: v('name'), cat: v('cat'), type: v('type'), line: v('line'), variants, size: v('size'), material: v('material'), care: lineList(v('care')), mood: all('mood'), space: all('space'), occ: all('occ'), gift: form.elements.gift.checked, art: v('art'), c: v('c') };
   const sd = { slug: slug(v('seo-slug')), title: v('seo-title').slice(0, 120), desc: v('seo-desc').slice(0, 320), keywords: csvList(v('seo-keywords')).join(', ') }; Object.keys(sd).forEach((k) => { if (!sd[k]) delete sd[k]; }); if (Object.keys(sd).length) d.seo = sd;
+  const prev = form.dataset.id && byId[form.dataset.id]; if (prev) { const was = seoPath(prev), now = seoPath(Object.assign({ id: form.dataset.id }, d)); const old = ((prev.seo && prev.seo.old) || []).filter((x) => x !== now); if (was !== now) old.push(was); if (old.length) d.seo = Object.assign(d.seo || {}, { old: [...new Set(old)] }); } // an old address keeps working
   if (form.elements.upcoming && form.elements.upcoming.checked) d.upcoming = true;
   if (v('sec')) d.sec = v('sec');
   if (d.cat === 'gifts') { const old = form.dataset.id && byId[form.dataset.id]; d.img = (old && old.img) || IMG.box; if (old && old.popular) d.popular = true; }
@@ -4319,7 +4352,7 @@ function invoiceHTML(inv) {
   const when = new Date(d.date + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   // shop details that are not part of the tax record come from Settings when the invoice is shown
   const phone = String(SET.whatsapp || '').replace(/\D/g, '').slice(-10); const terms = String(SET.invTerms || '').trim() || 'Goods once sold are replaceable only as per our replacement policy on the website.';
-  const logo = new URL(brandUrl('logo-wide') || 'assets/silk/logo-horizontal.webp', location.href).href;
+  const logo = new URL(brandUrl('logo-wide') || 'assets/silk/logo-horizontal.webp', document.baseURI).href;
   const sigImg = brandUrl('signature'); const code = (() => { try { return window.BTInvoice ? BTInvoice.code128Svg(inv.id, { module: 2, height: 40 }) : ''; } catch (e) { return ''; } })();
   const qr = (() => { try { if (!window.qrcode) return ''; const q = window.qrcode(0, 'M'); q.addData(location.href.split('#')[0] + '#track'); q.make(); return q.createSvgTag(3, 0); } catch (e) { return ''; } })();
   const paid = d.method ? (d.method === 'Cash on delivery' ? 'Pay on delivery' : 'Paid · ' + esc(d.method)) : '';
@@ -4342,7 +4375,7 @@ function invoiceHTML(inv) {
       <p class="iv-note">${gst ? 'Prices include GST. Tax payable on reverse charge: No.' : 'Issued by a supplier not registered under GST. No tax is charged.'} ${d.method === 'Cash on delivery' ? 'To be paid on delivery.' : ''}</p><h2 style="margin-top:12px">Terms</h2><p class="iv-note">${esc(terms)}</p></div>
       <div class="iv-sum">${t.discount && gst ? sum('Discounts already taken off', '−' + rs(t.discount)) : ''}${gst ? sum('Taxable value', rs(t.taxable)) : ''}${gst && !d.inter ? sum('CGST', rs(t.cgst)) + sum('SGST', rs(t.sgst)) : ''}${gst && d.inter ? sum('IGST', rs(t.igst)) : ''}${sum(cn ? 'Total credited' : 'Total', rs(t.total), 'grand')}${off ? sum('Paid so far', '−' + rs(Math.round(paidSoFar * 100))) + sum(left > 0 ? 'Left to pay' : 'Fully paid', left > 0 ? rs(left * 100) : rs(0), 'grand') : ''}</div></div>${payBox}
     <div class="iv-codes"><div class="iv-bar">${code}<small>${esc(inv.id)} · scan to look this invoice up</small></div>${qr ? `<div class="iv-qr">${qr}<small>Scan to track your order</small></div>` : ''}
-      <div class="iv-sign"><div class="iv-stamp">${sigImg ? `<img src="${esc(new URL(sigImg, location.href).href)}" alt="Signature and seal">` : INV_SEAL + `<span class="iv-sig-name">${esc(SET.invSignName || 'Ashi')}</span>`}</div><small>For ${esc(sl.name)}<br>Authorised signatory</small></div></div>
+      <div class="iv-sign"><div class="iv-stamp">${sigImg ? `<img src="${esc(new URL(sigImg, document.baseURI).href)}" alt="Signature and seal">` : INV_SEAL + `<span class="iv-sig-name">${esc(SET.invSignName || 'Ashi')}</span>`}</div><small>For ${esc(sl.name)}<br>Authorised signatory</small></div></div>
     </div>
     <div class="iv-foot"><em>Made with thought. Given with feeling.</em><span>Thank you for choosing BUD &amp; THINGS · computer generated invoice</span></div></div>`;
 }
@@ -4783,7 +4816,7 @@ function reviewSummary(list) {
 }
 // what Google reads about a product (price, stock, star rating), so stars can show in search results. Sample reviews never count.
 function productLD(p, rv) {
-  const real = rv.filter((r) => !r.sample); const v = p.variants; const site = location.origin + location.pathname;
+  const real = rv.filter((r) => !r.sample); const v = p.variants; const site = siteUrl();
   const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: descOf(p), brand: { '@type': 'Brand', name: 'BUD & THINGS' }, url: site + '#p-' + p.id,
     offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.min(...v.map((x) => x.price)), highPrice: Math.max(...v.map((x) => x.price)), offerCount: v.length, availability: 'https://schema.org/' + (inStock(p) ? 'InStock' : 'OutOfStock') } };
   if (real.length) {
@@ -5028,7 +5061,7 @@ const b64u = (str) => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-'
 const unb64u = (str) => decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/'))));
 function billLink(o, kind) {
   const pay = [o.id, (o.contact || {}).name || '', String(o.placedAt || '').slice(2, 10).replace(/-/g, ''), o.items.map((l) => [nameLabel(l.name, l.label), l.qty, l.price]), o.ship || 0, o.codeOff || 0, o.paid || 0];
-  return location.origin + location.pathname + (kind === 'pay' ? '#pay-' : '#bill-') + b64u(JSON.stringify(pay));
+  return siteUrl() + (kind === 'pay' ? '#pay-' : '#bill-') + b64u(JSON.stringify(pay));
 }
 const PAY_CSS = `
 .bare .why-band,.bare .tabbar,.bare .app-tabs,.bare .site-head,.bare .site-foot,.bare #offers-slot,.bare .pv-bar,.bare #mobile-menu{display:none!important}
@@ -5074,7 +5107,7 @@ async function billShort(o, kind) {
   try {
     const long = full.slice(full.indexOf('#') + 1).replace(/^(pay|bill)-/, ''); const data = JSON.parse(unb64u(long)); const al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const rnd = new Uint8Array(8); crypto.getRandomValues(rnd);
     const code = Array.from(rnd, (n) => al[n % al.length]).join(''); await BTDB.upsert('bills', [{ code, order_id: o.id, data }]);
-    return location.origin + location.pathname + '#' + (kind === 'pay' ? 'i-' : 'b-') + code;
+    return siteUrl() + '#' + (kind === 'pay' ? 'i-' : 'b-') + code;
   } catch (e) { return full; } // the bills table is not set up yet: use the long link
 }
 function viewShort(kind, code) {
@@ -5415,7 +5448,7 @@ function roomCompose() {
     roomStamp(c, x); c.toBlob(res, 'image/jpeg', .9); }; bg.src = ROOM.bg; });
 }
 async function roomShare() {
-  const p = roomPiece(); const blob = await roomCompose(); if (!blob) return; const file = new File([blob], p.id + '-in-my-room.jpg', { type: 'image/jpeg' }); const url = location.origin + location.pathname + '#p-' + p.id;
+  const p = roomPiece(); const blob = await roomCompose(); if (!blob) return; const file = new File([blob], p.id + '-in-my-room.jpg', { type: 'image/jpeg' }); const url = siteUrl() + '#p-' + p.id;
   track('room_share', { id: p.id, mode: ROOM.mode });
   if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `Should I get this? ${p.name} from BUD & THINGS ${url}` }); } catch (e) { /* closed the share sheet */ } return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); say('Saved to your downloads. Send it to a friend and ask what they think.');
@@ -5604,12 +5637,13 @@ function render(nav) {
   pvRender(r); festSync(r);
   if (r !== 'admin') { applyText(app, r); ['.site-head', '.site-foot', '#mobile-menu', '#offers-slot'].forEach((q) => applyText($(q), 'every page')); }
   if (!cs) { consentSync(); adsLoad(); }
-  if (cs) { if (nav) window.scrollTo(0, 0); return; }
+  if (cs) { if (nav) window.scrollTo(0, 0); lastRoute = r; return; }
   if (r === 'home') carInit();
   acctTimer();
   if (r === 'checkout' && UI.co.step === 'pay' && UI.co.method === 'qr') drawQR();
   drawMfaQR(); drawUpiQR();
   if (nav) { window.scrollTo(0, 0); const h = app.querySelector('h1[tabindex]'); if (h && r !== 'home') h.focus({ preventScroll: true }); }
+  lastRoute = r; if (REAL) { realLinks(document); syncUrl(r); }
 }
 
 if (window.BTFest) BTFest.config({ offer: (id) => festOfferInfo(id), toast: (m) => say(m), photo: 'assets/pack-jar.webp', photos: ['assets/pack-box.webp', 'assets/pack-pouch.webp', 'assets/pack-seal.webp', 'assets/pack-tag.webp'], products: () => P.filter((p) => p.variants.some((v) => stockOf(v.sku) > 0)).slice(0, 2).map((p) => ({ name: p.name, price: minPrice(p), stock: true, href: '#p-' + String(p.id).toLowerCase() })) });
@@ -6058,7 +6092,7 @@ document.addEventListener('click', (e) => {
     case 'pdp-qty': { const st = UI.pdp[d.id]; const v = byId[d.id].variants[st.vi]; st.qty = Math.max(1, Math.min(stockOf(v.sku), st.qty + +d.d)); render(); break; }
     case 'add': { const st = UI.pdp[d.id]; addToCart(byId[d.id].variants[st.vi].sku, st.qty, { source: 'product' }); break; }
     case 'notify': if (S.notify[d.sku]) { say('You’re already on the list for this one.'); break; } UI.restock = d.sku; render(); setTimeout(() => $('.restock input')?.focus(), 0); break;
-    case 'share-copy': navigator.clipboard?.writeText(Tx('share.msg') + ' ' + location.origin + location.pathname + (UI.share && UI.share.ref ? '?ref=' + UI.share.ref : '')).then(() => say('Copied.'), () => say('Couldn’t copy. Select the message and copy it.')); track('share', { via: 'copy' }); break;
+    case 'share-copy': navigator.clipboard?.writeText(Tx('share.msg') + ' ' + siteUrl() + (UI.share && UI.share.ref ? '?ref=' + UI.share.ref : '')).then(() => say('Copied.'), () => say('Couldn’t copy. Select the message and copy it.')); track('share', { via: 'copy' }); break;
     case 'share-wa': track('share', { via: 'whatsapp' }); break;
     case 'pair-add': { const st = UI.pdp[d.id], p = byId[d.id]; if (addToCart(p.variants[st.vi].sku, 1, { source: 'pair', quiet: true }) !== false) addToCart(d.with, 1, { source: 'pair' }); break; }
     case 'add-sku': addToCart(d.sku, 1, { source: 'suggest' }); break;
