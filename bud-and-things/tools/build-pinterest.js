@@ -70,6 +70,7 @@ function patchHome(d, fileUrl) {
   const title = String(tx['seo.title'] || '').trim(); const desc = String(tx['seo.desc'] || '').trim();
   if (title) { swap(/(<title>)[^<]*(<\/title>)/, esc(title), 'title'); swap(/(<meta property="og:title" content=")[^"]*(")/, esc(title), 'og:title'); swap(/(<meta property="og:site_name" content=")[^"]*(")/, esc(title), 'site name'); }
   if (desc) { swap(/(<meta name="description" content=")[^"]*(")/, esc(desc), 'description'); swap(/(<meta property="og:description" content=")[^"]*(")/, esc(desc), 'og:description'); }
+  const kws = String(tx['seo.keywords'] || '').trim(); if (kws) { const n = h.replace(/(<meta name="description" content="[^"]*">)/, (m) => m + `<meta name="keywords" content="${esc(kws)}">`); if (n !== h) { h = n; done.push('keywords'); } }
   const share = brand('share'); if (share) swap(/(<meta property="og:image" content=")[^"]*(")/, esc(share), 'share picture');
   const icon = brand('favicon');
   if (icon) { const n = h.replace(/<link rel="icon"[^>]*>\s*<link rel="icon"[^>]*>\s*<link rel="apple-touch-icon"[^>]*>/, () => `<link rel="icon" href="${esc(icon)}"><link rel="apple-touch-icon" href="${esc(icon)}">`); if (n !== h) { h = n; done.push('tab icon'); } }
@@ -81,7 +82,9 @@ function productPage(p, qty) {
   const prices = p.variants.map((v) => v.price);
   const inStock = p.variants.some((v) => (qty[v.sku] || 0) > 0);
   const img = p.photos[0] ? p.photos[0].url : SITE + '/assets/share-v2.jpg';
-  const title = `${p.name} · ${BRAND} by Ashi`;
+  const seo = p.seo || {};
+  const title = seo.title || `${p.name} · ${BRAND} by Ashi`; // the owner's own title wins
+  const metaDesc = seo.desc || p.text;
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.text, url: p.link,
     image: p.photos.length ? p.photos.map((x) => x.url) : [img], brand: { '@type': 'Brand', name: BRAND }, category: p.type,
@@ -95,12 +98,12 @@ function productPage(p, qty) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(p.text)}">
-<link rel="canonical" href="${esc(p.link)}">
+<meta name="description" content="${esc(metaDesc)}">
+${seo.keywords ? `<meta name="keywords" content="${esc(seo.keywords)}">\n` : ''}<link rel="canonical" href="${esc(p.link)}">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="${esc(BRAND)} by Ashi">
-<meta property="og:title" content="${esc(p.name)}">
-<meta property="og:description" content="${esc(p.text)}">
+<meta property="og:title" content="${esc(seo.title || p.name)}">
+<meta property="og:description" content="${esc(metaDesc)}">
 <meta property="og:url" content="${esc(p.link)}">
 <meta property="og:image" content="${esc(img)}">
 <meta property="product:price:amount" content="${Math.min(...prices)}">

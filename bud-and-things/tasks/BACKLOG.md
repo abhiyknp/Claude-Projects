@@ -33,3 +33,7 @@ Taken from `../../audit/legal/TODO.md`, `../../audit/26_MASTER_FINDINGS_REGISTER
 | O-007 | Raise HSTS to 6 months after a week with no problems | F-06/F-18 |
 | O-008 | Fragrance SDS and IFRA certificate, product liability insurance quote, trademark | legal TODO |
 | O-009 | Final product photos to replace the temporary sheet images; original logo files | README |
+
+## T-017 Real links and Search & links (started)
+Done (stage 1): every product has a "Search and link" box (page address, meta title, description, keywords); every page has keywords and an address under Site text → Search & sharing; new Owner tab "Search & links" lists them all; the title, description and keywords reach the page and the built `/p/<id>/` pages and the home page.
+Next (stage 2): real paths (`/candles/rose-glass-candle`, category and page paths) built per page with sitemap, the app reading real paths, old `#` and old addresses redirecting. Next (stage 3): rebuild by itself when a product or an SEO field is saved (needs a GitHub token kept as a Supabase secret; the owner creates it).
