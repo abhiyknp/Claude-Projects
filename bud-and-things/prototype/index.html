@@ -2255,8 +2255,18 @@ const RB = { t: 0, state: '', at: 0 };
 const rebuildWorthy = (table, rows) => table === 'products' || (table === 'site_text' && [].concat(rows).some((r) => /^seo\./.test(r.key || r))) || (table === 'settings' && [].concat(rows).some((r) => r.key === 'comingSoon'));
 function queueRebuild(now) { if (!BTDB.on) return; clearTimeout(RB.t); RB.state = 'wait'; RB.t = setTimeout(sendRebuild, now ? 0 : (window.BT_REBUILD_WAIT || 20000)); }
 async function sendRebuild() { try { const r = await BTDB.fn('rebuild', {}); RB.state = r && r.ok ? 'sent' : r && r.reason === 'not_set_up' ? 'off' : 'error'; } catch (e) { RB.state = 'error'; } RB.at = Date.now(); if (route() === 'admin' && UI.adm && UI.adm.tab === 'seo') render(); }
+const seoClean = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9\/\s-]+/g, '').trim().replace(/[\s]+/g, '-').replace(/-+/g, '-').replace(/\/+/g, '/').replace(/^[\/-]+|[\/-]+$/g, '');
+// a page whose address changes keeps its old one working: the old addresses are remembered (settings → seoOld) and the built site sends them to the new one
+async function rememberPageAddress(rows) {
+  const list = [].concat(rows).filter((r) => /^seo\.u\./.test(r.key || '')); if (!list.length) return;
+  const old = Object.assign({}, SET.seoOld || {}); let changed = false;
+  list.forEach((r) => { const route = r.key.slice(6); const was = pagePath(route); const now = r.value == null ? pagePath(route) : seoClean(r.value) || (SEO_PATH[route] || route);
+    if (was && now && was !== now) { old[route] = [...new Set([...(old[route] || []), was])].filter((x) => x !== now); changed = true; } });
+  if (changed) await dbPut('settings', { key: 'seoOld', value: old });
+}
 async function dbPut(table, rows) {
   rows = [].concat(rows);
+  if (table === 'site_text') { rows = rows.map((r) => (/^seo\.u\./.test(r.key) ? Object.assign({}, r, { value: seoClean(r.value) || (SEO_PATH[r.key.slice(6)] || r.key.slice(6)) }) : r)); await rememberPageAddress(rows); }
   if (LOGGED[table]) { const col = LOGGED[table]; await logChange(table, rows.map((r) => ({ key: r[col], old: snapOld(table, r[col]), new: r }))); }
   // the first edit to products or rituals also saves the built-in ones, so nothing disappears from the site
   if ((table === 'products' || table === 'pairings') && !(DATA[table] && DATA[table].length)) { const base = table === 'products' ? BASE_P.map(baseRow) : BASE_PAIRINGS.map(pairRow); rows = base.filter((b) => !rows.some((r) => r.id === b.id)).concat(rows); }
@@ -2265,6 +2275,7 @@ async function dbPut(table, rows) {
   if (rebuildWorthy(table, rows)) queueRebuild();
 }
 async function dbDel(table, col, val) {
+  if (table === 'site_text' && /^seo\.u\./.test(val)) await rememberPageAddress([{ key: val, value: null }]);
   if (LOGGED[table] && LOGGED[table] === col) await logChange(table, [{ key: val, old: snapOld(table, val), new: null }]);
   if (BTDB.on) await BTDB.remove(table, col + '=eq.' + encodeURIComponent(val));
   if (table === 'site_text') delete DATA.text[val]; else if (table === 'settings') delete DATA.settings[val];
@@ -2597,7 +2608,7 @@ function pathOf(r) { // route -> address without the slashes, '' for home, null 
 function routeOfPath(path) { // address -> route, '' when it is none we know
   const a = String(path || '').replace(/^\/+|\/+$/g, ''); if (!a) return '';
   const p = P.find((x) => seoPath(x) === a || ((x.seo && x.seo.old) || []).includes(a)); if (p) return 'p-' + p.id;
-  const pg = SEO_PAGES.find((x) => pagePath(x[0]) === a); return pg ? pg[0] : '';
+  const pg = SEO_PAGES.find((x) => pagePath(x[0]) === a || ((SET.seoOld || {})[x[0]] || []).includes(a)); return pg ? pg[0] : '';
 }
 const urlPath = () => { try { return decodeURIComponent(location.pathname.slice(new URL(ROOT).pathname.length)); } catch (e) { return ''; } };
 function syncUrl(r) { // show the real address for the page on screen
@@ -6296,7 +6307,7 @@ document.addEventListener('change', (e) => {
   if (d.act === 'adm-home') { const hide = (SET.homeHide || []).filter((x) => x !== d.id); if (!t.checked) hide.push(d.id); admDo(async () => { await saveHome(homeOrder(true), hide); render(); }, 'Saved.'); }
   if (d.act === 'adm-list') { const key = d.k; admDo(async () => { await saveList(key, readList(key)); renderChrome(); }, 'Saved.'); }
   if (d.act === 'adm-ov') { const k = d.k; admDo(async () => { if (!t.value.trim() || t.value === SEEN[k].d) { if (k in TXT) await dbDel('site_text', 'key', k); } else await dbPut('site_text', { key: k, value: t.value }); UI.adm.open = 'x.'; renderChrome(); }, 'Saved.'); }
-  if (d.act === 'adm-text') { const k = d.k; admDo(async () => { if (t.value === TEXT[k][0]) { if (k in TXT) await dbDel('site_text', 'key', k); } else await dbPut('site_text', { key: k, value: t.value }); renderChrome(); }, 'Saved.'); }
+  if (d.act === 'adm-text') { const k = d.k; admDo(async () => { if (t.value === TEXT[k][0]) { if (k in TXT) await dbDel('site_text', 'key', k); } else { if (/^seo\.u\./.test(k)) { const a = seoClean(t.value); if (a && (P.some((x) => seoPath(x) === a) || SEO_PAGES.some((x) => x[0] !== k.slice(6) && pagePath(x[0]) === a))) throw new Error('Another page or product already uses that address. Choose a different one.'); } await dbPut('site_text', { key: k, value: t.value }); } renderChrome(); }, 'Saved.'); }
   if (d.act === 'rv-sort') { UI.rvSort = t.value; render(); $('#rv-sort')?.focus(); }
   if (d.act === 'adm-cf') { UI.adm.cf[d.k] = t.type === 'checkbox' ? t.checked : t.value; render(); $('#' + t.id)?.focus(); }
   if (d.act === 'adm-rf') { UI.adm.rf[d.k] = d.k === 'star' ? +t.value : t.value; UI.adm.rsel = {}; render(); $('#' + t.id)?.focus(); }
