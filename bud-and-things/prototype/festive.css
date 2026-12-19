@@ -360,3 +360,13 @@ body.ft-scn .gh-hero{margin-top:0!important}
 #ft-strap.ft-last .ft-clock{color:#f3dca6!important}#ft-strap.ft-last .ft-clock b{color:#D6A34A;font-size:1.1em}
 .ft-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#D6A34A;margin-right:8px;animation:ft-pl 1.4s infinite}
 @keyframes ft-pl{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ft-pulse{animation:none}}
+
+/* Christmas: the tall garland picture and the snow bank covered the banner. Now a string of lights hangs from the menu with a few baubles,
+   and it follows the menu as the page scrolls. */
+body[data-ft-scene="xmas"] #ft-layer{position:fixed;height:0!important;overflow:visible;border-bottom:0;isolation:auto}
+body[data-ft-scene="xmas"] .ft-drift,body[data-ft-scene="xmas"] .ft-gift{display:none!important}
+body[data-ft-scene="xmas"] .ft-orn{top:0!important}
+body[data-ft-scene="xmas"] .ft-orn:before{height:calc(var(--h) * .3)}
+body[data-ft-scene="xmas"] .ft-orn img{width:78%;display:block;margin:0 auto}
+body.ft-world #ft-lights{position:sticky;top:var(--ft-head,76px)}
+body[data-ft-scene="xmas"] .ft-scene{overflow:visible}

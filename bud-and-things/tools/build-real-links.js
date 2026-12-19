@@ -68,6 +68,8 @@ async function main() {
       const title = T('seo.t.' + r) + suffix; put(pp, pageHtml(shell, { title, ogTitle: T('seo.t.' + r), desc: T('seo.d.' + r) || siteDesc, keywords: T('seo.k.' + r), url }), 'page'); urls.push(url);
     }
     // old addresses (renamed products, changed addresses) send people to the new one
+    const oldPages = (d.settings.find((x) => x.key === 'seoOld') || {}).value || {};
+    for (const [r, list] of Object.entries(oldPages)) { const pp = clean(T('seo.u.' + r)) || clean(R.SEO_PATH[r] || r); if (!R.SEO_PAGES.some((x) => x[0] === r)) continue; for (const old of [].concat(list)) { const o = clean(old); if (o && o !== pp && /^[a-z0-9][a-z0-9\-\/]*$/.test(o)) put(o, stub(`${SITE}/${pp}/`), 'moved'); } }
     for (const p of products) for (const old of ((p.seo && p.seo.old) || [])) { const o = clean(old); if (o && /^[a-z0-9][a-z0-9\-\/]*$/.test(o)) put(o, stub(`${SITE}/${clean(R.seoPath(p))}/`), 'moved'); }
   }
   fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n${urls.map((u) => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
