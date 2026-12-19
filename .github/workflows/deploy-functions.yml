@@ -18,7 +18,8 @@ on:
           - pay
           - delivery
           - notify
-          - all three
+          - rebuild
+          - all four
 
 permissions:
   contents: read
@@ -44,7 +45,7 @@ jobs:
         run: |
           case "$WHICH" in
             "pay and delivery") list="pay delivery" ;;
-            "all three") list="pay delivery notify" ;;
+            "all four") list="pay delivery notify rebuild" ;;
             *) list="$WHICH" ;;
           esac
           for f in $list; do

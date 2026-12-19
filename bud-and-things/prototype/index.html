@@ -2250,6 +2250,11 @@ async function logChange(table, entries) {
   const rows = entries.filter((e) => JSON.stringify(e.old) !== JSON.stringify(e.new)).map((e) => ({ tbl: table, key: e.key, old: e.old, new: e.new })); if (!rows.length) return;
   try { if (BTDB.on) await BTDB.insert('change_log', rows); else { S.db = S.db || {}; S.db.log = rows.map((r) => Object.assign({ id: 'L' + Date.now() + r.key, at: new Date().toISOString() }, r)).concat(S.db.log || []).slice(0, 200); save(); } } catch (e) { /* history table not set up yet */ }
 }
+// the real pages are built into the site by GitHub: after the owner saves a product or a Search & links field, ask for a rebuild (one, 20 seconds after the last save)
+const RB = { t: 0, state: '', at: 0 };
+const rebuildWorthy = (table, rows) => table === 'products' || (table === 'site_text' && [].concat(rows).some((r) => /^seo\./.test(r.key || r))) || (table === 'settings' && [].concat(rows).some((r) => r.key === 'comingSoon'));
+function queueRebuild(now) { if (!BTDB.on) return; clearTimeout(RB.t); RB.state = 'wait'; RB.t = setTimeout(sendRebuild, now ? 0 : (window.BT_REBUILD_WAIT || 20000)); }
+async function sendRebuild() { try { const r = await BTDB.fn('rebuild', {}); RB.state = r && r.ok ? 'sent' : r && r.reason === 'not_set_up' ? 'off' : 'error'; } catch (e) { RB.state = 'error'; } RB.at = Date.now(); if (route() === 'admin' && UI.adm && UI.adm.tab === 'seo') render(); }
 async function dbPut(table, rows) {
   rows = [].concat(rows);
   if (LOGGED[table]) { const col = LOGGED[table]; await logChange(table, rows.map((r) => ({ key: r[col], old: snapOld(table, r[col]), new: r }))); }
@@ -2257,6 +2262,7 @@ async function dbPut(table, rows) {
   if ((table === 'products' || table === 'pairings') && !(DATA[table] && DATA[table].length)) { const base = table === 'products' ? BASE_P.map(baseRow) : BASE_PAIRINGS.map(pairRow); rows = base.filter((b) => !rows.some((r) => r.id === b.id)).concat(rows); }
   if (BTDB.on) await BTDB.upsert(table, rows); else if (table === 'stock') { rows.forEach((r) => { S.stock[r.sku] = r.qty; }); save(); }
   mergeRows(table, rows); persistLocal(); applyData();
+  if (rebuildWorthy(table, rows)) queueRebuild();
 }
 async function dbDel(table, col, val) {
   if (LOGGED[table] && LOGGED[table] === col) await logChange(table, [{ key: val, old: snapOld(table, val), new: null }]);
@@ -2264,6 +2270,7 @@ async function dbDel(table, col, val) {
   if (table === 'site_text') delete DATA.text[val]; else if (table === 'settings') delete DATA.settings[val];
   else if (DATA[table]) DATA[table] = DATA[table].filter((r) => r[col] !== val);
   persistLocal(); applyData();
+  if (rebuildWorthy(table, [{ key: val }])) queueRebuild();
 }
 // what visitors send (reviews, sign-ups, restock requests): the database when connected, else this browser
 async function visitorSend(table, row) {
@@ -3895,8 +3902,8 @@ function admToday() {
   return `<div class="adm-today"><div class="adm-card"><span class="eyebrow">${g}</span><h2 style="font-size:24px;margin:4px 0 6px">What would you like to do?</h2><p class="muted" style="margin:0 0 12px;font-style:italic">${esc(B ? B.ownerNote() : '')}</p>${occ}
     <div class="adm-tiles">${tiles.map(([k, a, b, n]) => `<button type="button" data-act="adm-tab" data-v="${k}"><strong>${a}${n ? ` <span class="nb">${n}</span>` : ''}</strong><span>${b}</span></button>`).join('')}</div></div></div>`;
 }
-const ADM_SIMPLE = ['start', 'orders', 'enquiries', 'products', 'stock', 'media', 'festive', 'occasions', 'settings', 'guide'];
-const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews', 'enquiries']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'lists', 'policies', 'journal', 'occasions', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
+const ADM_SIMPLE = ['start', 'orders', 'enquiries', 'products', 'seo', 'stock', 'media', 'festive', 'occasions', 'settings', 'guide'];
+const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews', 'enquiries']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'seo', 'lists', 'policies', 'journal', 'occasions', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
 const TAB_HELP = { occasions: 'One page for each festival or life moment. Pages stay hidden until you switch on Show on the website.', start: 'Your starting point: quick jumps, what is coming up, and the launch checklist.', orders: 'New orders, packing, shipping and delays. Move an order along one step at a time.', invoices: 'Bills and tax invoices for paid orders.', products: 'Add or change products, prices, scents and sizes.', import: 'Bring many products in at once from a spreadsheet.', pairings: 'Ready-made sets of products shown together.', media: 'Photos and videos for products and the whole site.', text: 'Every line of words on the site. Click, type, done.', lists: 'Menus, footer links and the questions people ask.', policies: 'Privacy, terms, shipping and refund pages.', journal: 'Stories and articles.', filters: 'The filters and the Find Your Feeling quiz.', homepage: 'Choose which sections show on the Home page and in what order.', festive: 'Seasonal looks for the Home page. Preview first, then apply when you are ready.', history: 'Every change that was saved, with a way to put it back.', guide: 'Plain-English steps for common jobs.', stock: 'How many of each piece are left. Change a number and leave the box to save.', settings: 'Shop details: contact, shipping, payment, tax and switches.', reviews: 'Read, publish or hide customer reviews.', people: 'Newsletter and restock sign-ups.', coupons: 'Discount codes.', rewards: 'Bud Points and referrals.', cards: 'Gift cards sold and used.', events: 'What visitors do on the site.', setup: 'Technical set-up: database, payments, courier, email.' };
 function admTabsHTML(A) {
   let mode = A.mode; if (!mode) { try { mode = localStorage.getItem('bt-adm-mode'); } catch (e) { /* private window */ } mode = mode === 'full' ? 'full' : 'simple'; A.mode = mode; }
@@ -4052,7 +4059,8 @@ function admSeo() {
   const pages = [['Home', '/', Tx('seo.title'), Tx('seo.desc'), Tx('seo.keywords')]].concat(SEO_PAGES.map(([r, label]) => [label, '/' + Tx('seo.u.' + r).replace(/^\/+/, ''), Tx('seo.t.' + r), Tx('seo.d.' + r), Tx('seo.k.' + r)]));
   const prods = prodRows().filter((r) => r.data).map((r) => { const p = Object.assign({ id: r.id }, r.data); return [r, p, (p.seo && p.seo.title) || p.name || r.id, (p.seo && p.seo.desc) || descOf(p) || '', (p.seo && p.seo.keywords) || '']; });
   return `<p class="muted">What Google shows for every page, and each page's address. Pages are edited under Site text, in the group "Search &amp; sharing (SEO)". Products have a "Search and link" box in their own form. Google ignores keywords; the title and description matter most.</p>
-    <div class="adm-bar"><button class="btn small" type="button" data-act="adm-seo-pages">Edit page titles, descriptions, keywords and addresses</button></div>
+    <div class="adm-bar"><button class="btn small" type="button" data-act="adm-seo-pages">Edit page titles, descriptions, keywords and addresses</button> <button class="btn ghost small" type="button" data-act="adm-rebuild">Update the live site now</button></div>
+    <p class="status" role="status" id="rb-note">${{ '': 'After you save a product or a title, the live site updates by itself in about 3 minutes.', wait: 'Saved. The live site starts updating a few seconds after your last change, then needs about 3 minutes.', sent: 'The live site is updating. New addresses, titles and descriptions are live in about 3 minutes (started ' + new Date(RB.at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ').', off: 'Automatic updating is not set up yet. Until it is, the site still refreshes by itself once a day.', error: 'The update could not be started. Try again in a minute.' }[RB.state] || ''}</p>
     <div class="table-wrap"><table><thead><tr><th>Page</th><th>Address</th><th>Title</th><th>Keywords</th><th>Status</th><th></th></tr></thead><tbody>
     ${pages.map((x) => `<tr><td>${esc(x[0])}</td><td class="num">${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[4] || '')}</td><td>${st(x[2], x[3])}</td><td></td></tr>`).join('')}
     ${prods.map(([r, p, t, d, k]) => `<tr><td>${esc(p.name || r.id)}</td><td class="num">/${esc(seoPath(p))}</td><td>${esc(t)}</td><td>${esc(k)}</td><td>${st(t, d)}</td><td><button class="btn ghost small" type="button" data-act="adm-seo-prod" data-id="${esc(r.id)}">Edit</button></td></tr>`).join('')}
@@ -6122,6 +6130,7 @@ document.addEventListener('click', (e) => {
     case 'bill-copy-upi': { const done = () => say('UPI ID copied.'); try { navigator.clipboard.writeText(d.upi).then(done, () => say('UPI ID: ' + d.upi)); } catch (e) { say('UPI ID: ' + d.upi); } break; }
     case 'adm-bill-link': { const o = (admData('orders') || []).find((x) => x.id === d.id); if (!o) break; const say2 = d.kind === 'pay' ? 'WhatsApp message copied. Paste it in the chat.' : 'Invoice link copied. Send it by email.';
       billShort(o, d.kind).then((url) => { const text = d.kind === 'pay' ? billMessage(o, url) : url; const done = () => say(say2); try { navigator.clipboard.writeText(text).then(done, () => { prompt('Copy this message', text); }); } catch (e) { prompt('Copy this message', text); } }); break; }
+    case 'adm-rebuild': queueRebuild(true); render(); break;
     case 'adm-seo-pages': UI.adm.tab = 'text'; UI.adm.open = 'seo.'; UI.adm.q = ''; render(); break;
     case 'adm-seo-prod': UI.adm.tab = 'products'; UI.adm.edit = d.id; UI.adm.formErr = null; render(); $('.adm-body')?.scrollIntoView(); break;
     case 'adm-edit': UI.adm.edit = d.id; UI.adm.formErr = null; render(); $('.adm-body')?.scrollIntoView(); break;

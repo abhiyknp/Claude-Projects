@@ -274,3 +274,17 @@ Run `schema.sql` again in the SQL Editor to add them. It is safe to re-run.
 ## Mobile numbers (October 2026)
 
 Every mobile number is saved as `+` the country code and the number, such as `+919876543210` or `+447911123456` (E.164), in orders, saved accounts, gift recipients, sign-ups, restock requests, gift reminders and share links. Forms show an editable country code box (it starts at `91`) beside the number box, so a customer abroad can change it. India (`+91`) takes exactly 10 digits starting with 6, 7, 8 or 9; any other country takes 6 to 12 digits. A number typed without a country code, such as `9876543210`, `919876543210` or `09876543210`, is read as Indian. The database does the conversion (`norm_phone()` in `schema.sql`), so it holds whatever the page sends. Run `schema.sql` again to convert numbers saved earlier (already-correct ones are left alone). Exports and the Customers list show the `+` form, ready for WhatsApp providers and spreadsheets, and a country can be read from the start of the number. Razorpay and Shiprocket receive the plain 10 digits for an Indian number and the full digits for any other country.
+
+
+## Rebuild the site after a save (the `rebuild` function)
+
+The real pages (an address, title and description for every product and page) are built into the site by GitHub. When the owner saves a product or a Search & links field, the Owner view calls the `rebuild` function (20 seconds after the last save), which asks GitHub to build the site again. The new pages are live about three minutes later. Without this, the site still rebuilds by itself once a day.
+
+One-time setup:
+
+1. **Token.** GitHub → your profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Name it `bud-things-rebuild`, expiry one year (put a reminder in your calendar), Repository access: **Only select repositories** → `Claude-Projects`. Under Repository permissions set **Actions: Read and write** (nothing else). Generate and copy the token once. Never paste it in a chat, a file or the repository.
+2. **Secret.** Supabase dashboard → Edge Functions → Secrets → add `GITHUB_DISPATCH_TOKEN` with the token. (Or, from `bud-and-things`: `supabase secrets set GITHUB_DISPATCH_TOKEN=...`.)
+3. **Deploy.** GitHub → Actions → "Deploy shop functions (manual)" → Run workflow → choose `rebuild`.
+4. **Check.** Owner view → Search & links → "Update the live site now". The note under the button says the site is updating; the Actions tab shows a new "Prototype preview (GitHub Pages)" run.
+
+Until the secret is saved the function answers "not set up" and nothing else happens. When the token expires, the note says the update could not be started: make a new token and save it in the same place.
