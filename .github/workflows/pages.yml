@@ -10,6 +10,7 @@ on:
       - 'bud-and-things/catalogue/**'
       - '.github/workflows/pages.yml'
       - 'bud-and-things/tools/build-pinterest.js'
+      - 'bud-and-things/tools/build-real-links.js'
       - 'bud-and-things/tools/add-csp.js'
       - 'bud-and-things/tools/split-js.js'
       - 'bud-and-things/tools/prerender-soon.js'
@@ -87,6 +88,11 @@ jobs:
           npm init -y >/dev/null && npm i esbuild@0.24.0 >/dev/null
           cd "$GITHUB_WORKSPACE"
           ESBUILD_PATH="$RUNNER_TEMP/esbuild/node_modules/esbuild" node bud-and-things/tools/split-js.js _site
+      - name: Add real links (a real page and address for every product, category and page, and the sitemap)
+        # needs the split page above (each real page is a copy of it); if the database cannot be read the site is left as it was
+        env:
+          BT_REQUIRE_DB: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: node bud-and-things/tools/build-real-links.js _site
       - name: Draw the Coming soon screen into the home page (shows at once, not after the app script)
         # Only while Coming soon is on in the database. If anything goes wrong the page is left as it was and the site
         # still publishes, so this step can never stop a deploy.

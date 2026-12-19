@@ -158,7 +158,7 @@ function catalog(items, qty) {
   return [cols, ...rows].map((r) => r.map(csv).join(',')).join('\n') + '\n';
 }
 
-(async () => {
+async function main() {
   const c = config();
   if (!c.url || !c.key) { console.log('Pinterest: no database in config.js, nothing to build.'); return; }
   let d, lastErr;
@@ -188,4 +188,6 @@ function catalog(items, qty) {
   const noPhoto = products.filter((p) => !p.photos.length).map((p) => p.id);
   console.log(`Pinterest: ${products.length} product pages; ${ready.length} products in the feeds` +
     (comingSoon ? ' (Coming soon is on, so the feeds are empty).' : '.') + (noPhoto.length && !comingSoon ? ` No photo yet: ${noPhoto.join(', ')}.` : ''));
-})();
+}
+module.exports = { config, load, prepare, esc, SITE, BRAND };
+if (require.main === module) main();
