@@ -28,6 +28,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     answer = { ok: true }; calls = 0; await o.click('[data-act="adm-seo-pages"]'); await o.waitForTimeout(500);
     const box = o.locator('[data-act="adm-text"][data-k="seo.k.glass"]'); await box.fill('glass candles'); await box.blur(); await o.click('[data-act="adm-save-all"]'); await o.waitForTimeout(250); ok('it waits a moment before asking', calls === 0, String(calls));
     await box.fill('glass candles, scented'); await box.blur(); await o.click('[data-act="adm-save-all"]'); await o.waitForTimeout(2600); ok('two quick saves make one rebuild', calls === 1, 'calls ' + calls);
+    // changing a page's address remembers the old one
+    const addr = o.locator('[data-act="adm-text"][data-k="seo.u.glass"]'); await addr.fill('Glass Candles Shop!'); await addr.blur(); await o.click('[data-act="adm-save-all"]'); await o.waitForTimeout(1200);
+    const rows = await (await fetch('http://localhost:54321/rest/v1/settings?select=*&key=eq.seoOld', { headers: { apikey: 'anon' } })).json(); const old = rows[0] && rows[0].value;
+    ok('a changed page address is cleaned up (lower case, dashes)', (await (await fetch('http://localhost:54321/rest/v1/site_text?select=*&key=eq.seo.u.glass', { headers: { apikey: 'anon' } })).json())[0].value === 'glass-candles-shop');
+    ok('and the old address is remembered so it keeps working', old && old.glass && old.glass.includes('candles/glass'), JSON.stringify(old));
   } catch (e) { console.log('FAIL', e.message); fails++; }
   await b.close(); mock.kill(); ok('no page errors', !errs.length); if (fails) { console.log(fails + ' failed'); process.exit(1); } console.log('Rebuild checks passed.');
 })();
