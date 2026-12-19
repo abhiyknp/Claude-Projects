@@ -16,7 +16,7 @@ const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : ALL;
       const f = await p.evaluate(() => {
         const out = []; const W = innerWidth; const vis = (e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0 && s.opacity !== '0'; };
         const clipped = (e) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(s.overflowX)) return true; } return false; };
-        const skip = (e) => e.closest('#ft-layer, .ft-wcv, .ft-sit, .ft-scn, .ft-cap, svg, #welcome-pop, .toast, .scrim, #overlay, .site-head, .tabbar, #ft-strap, .gh-strip, .proto') || getComputedStyle(e).position === 'fixed';
+        const skip = (e) => e.closest('.sr, #ft-layer, .ft-wcv, .ft-sit, .ft-scn, .ft-cap, svg, #welcome-pop, .toast, .scrim, #overlay, .site-head, .tabbar, #ft-strap, .gh-strip, .proto') || getComputedStyle(e).position === 'fixed';
         if (document.documentElement.scrollWidth > W + 1) out.push('page is wider than the screen: ' + document.documentElement.scrollWidth + ' px');
         const app = document.querySelector('#app'); const all = [...app.querySelectorAll('*')].filter((e) => vis(e) && !skip(e));
         all.forEach((e) => { const r = e.getBoundingClientRect(); if ((r.right > W + 1 || r.left < -1) && !clipped(e)) out.push('sticks out: ' + (e.tagName + '.' + (e.className && e.className.baseVal === undefined ? String(e.className).split(' ')[0] : '')) + ' ' + Math.round(r.left) + '..' + Math.round(r.right) + ' ' + (e.textContent || '').trim().slice(0, 24)); });
