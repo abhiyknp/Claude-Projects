@@ -174,6 +174,7 @@ let lastTop=0,pt=0;const bandH=()=>innerWidth<640?36:46;function bandBottom(){re
 function place(){if(!layer)return;const h=document.querySelector('.site-head');const xm=getComputedStyle(layer).position==='fixed';
  /* the decoration hangs from the menu's lower edge and follows it (the menu sticks to the top while the page scrolls); it takes no room of its own */
  if(h){const hb=Math.max(0,Math.round(h.getBoundingClientRect().bottom));const fx=getComputedStyle(layer).position==='fixed';const st=getComputedStyle(h).position;const sh=(strapEl&&strapEl.style.display!=='none')?strapEl.offsetHeight:0;lastTop=fx?hb:Math.max(0,((st==='sticky'||st==='fixed')?Math.round(h.offsetHeight)+sh:Math.round(h.getBoundingClientRect().bottom+scrollY))-18);document.body.style.setProperty('--ft-head',Math.round(h.offsetHeight)+'px')}
+ document.body.style.setProperty('--ft-strap-h',(strapEl&&strapEl.style.display!=='none'&&strapEl.isConnected?Math.round(strapEl.offsetHeight):0)+'px');
  layer.style.top=lastTop+'px';const b=xm?0:bandH();layer.style.height=b+'px';document.body.style.setProperty('--ft-band',b+'px')}
 let stk=0;addEventListener('scroll',()=>{if(!layer||stk)return;stk=requestAnimationFrame(()=>{stk=0;if(layer.style.display!=='none')place()})},{passive:true});
 addEventListener('resize',place);addEventListener('load',()=>setTimeout(place,300));
