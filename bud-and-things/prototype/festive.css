@@ -370,3 +370,8 @@ body[data-ft-scene="xmas"] .ft-orn:before{height:calc(var(--h) * .3)}
 body[data-ft-scene="xmas"] .ft-orn img{width:78%;display:block;margin:0 auto}
 body.ft-world #ft-lights{position:sticky;top:var(--ft-head,76px)}
 body[data-ft-scene="xmas"] .ft-scene{overflow:visible}
+
+/* the countdown strap and the menu stay at the top together while the page scrolls */
+body.ft-hasstrap #ft-strap{position:sticky;top:env(safe-area-inset-top,0px);z-index:21}
+body.ft-hasstrap .site-head{top:calc(env(safe-area-inset-top,0px) + var(--ft-strap-h,0px))}
+body.ft-world #ft-lights{top:calc(var(--ft-head,76px) + var(--ft-strap-h,0px))}
