@@ -290,6 +290,20 @@ body.app .site-foot { display: none; }
 .cart-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); margin-top: 8px; }
 .cart-extra .code-form > span { display: flex; gap: 8px; }
 .cart-extra .code-form input { flex: 1; min-height: 44px; }
+.pdp-mini, .buybar { display: none; }
+@media (max-width: 700px) {
+  .pdp-mini { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 12px; }
+  .pdp-mini b { font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.2; }
+  .pdp-mini span { font-size: 15px; color: var(--muted, #6b5a5a); }
+  .buybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 24; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--ivory); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(21, 2, 6, .12); transform: translateY(110%); transition: transform .25s ease; }
+  .buybar.show { transform: none; }
+  .buybar .bb-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+  .buybar .bb-t b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buybar .bb-t span { font-size: 14px; color: var(--muted, #6b5a5a); }
+  .buybar .btn { min-height: 48px; white-space: nowrap; }
+  body.has-buybar .pdp { padding-bottom: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .buybar { transition: none; } }
 .seo-prev { border: 1px solid #e2e2e2; border-radius: 8px; padding: 10px 14px; background: #fff; }
 .seo-prev .seo-u { font-size: 13px; color: #1a6b3a; margin-top: 4px; }
 .seo-prev .seo-t { font-size: 18px; color: #1a0dab; margin: 2px 0; }
@@ -3062,6 +3076,7 @@ function viewProduct(id) {
   const acc = (key, icon, title, body, open) => `<details class="acc"${open ? ' open' : ''} data-acc="${key}"><summary>${hl(icon, 20)}<span>${title}</span><span class="acc-ic" aria-hidden="true"></span></summary><div class="acc-body">${body}</div></details>`;
   const care = p.care.map((c) => `<li>${esc(c)}</li>`).join('') + (p.burnTime && (p.cat === 'candles' || p.cat === 'gifts' && /candle/i.test(p.material)) ? `<li>${esc('Burn time: ' + p.burnTime + '.')}</li>` : '');
   return `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" style="padding-block:24px"><a href="#shop">Shop</a> / <a href="#${subOf(p)}">${SUBS[subOf(p)].label}</a> / ${esc(p.name)}</nav>
+  <div class="pdp-mini" aria-hidden="true"><b>${esc(p.name)}</b><span>${priceFrom(p)}${(p.notes || []).length ? ' · ' + esc((p.notes || []).slice(0, 2).join(' + ')) : ''}${String(p.size || '').trim() && String(p.size).length < 26 ? ' · ' + esc(String(p.size).trim().replace(/\.$/, '')) : ''}</span></div>
   <div class="pdp"><div class="pdp-gallery"><div class="gal-main">${main}
       ${isDiy(p) || !ROOM_VIEW_ON ? '' : `<button class="room-try" type="button" data-act="room-open" data-id="${id}">${hl('home', 18)}${T('pdp.room')}</button>`}</div>
     <div class="thumbs" role="group" aria-label="Images">${gal.map((x, i) => `<button type="button" data-act="pdp-img" data-id="${id}" data-i="${i}" aria-pressed="${i === gi}" aria-label="${esc(x.label)}">${thumb(x)}</button>`).join('')}</div>
@@ -3089,6 +3104,7 @@ function viewProduct(id) {
     </div></div></div>
   ${comboHTML(p)}
   ${bestWith(p)}
+  <div class="buybar" id="buybar" role="region" aria-label="Quick buy"><span class="bb-t"><b>${esc(p.name)}</b><span class="num">${inr(v.price * st.qty)}${p.variants.length > 1 ? ' · ' + esc(v.label) : ''}</span></span>${left > 0 ? `<button class="btn add" type="button" data-act="add" data-id="${id}">Add to cart</button>` : `<button class="btn add ${S.notify[v.sku] ? 'ghost' : ''}" type="button" data-act="notify" data-sku="${v.sku}">${S.notify[v.sku] ? 'We’ll tell you' : 'Notify me'}</button>`}</div>
   <section class="section" aria-labelledby="rev-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="rev-h">Reviews</h2>${rv.some((r) => r.sample) ? '<span class="muted" style="font-size:14px">Sample reviews in this preview</span>' : ''}</div>
     ${rv.length ? `${reviewSummary(rv)}${rv.length > 2 ? `<span class="field" style="max-width:220px"><label for="rv-sort">Sort reviews</label><select id="rv-sort" data-act="rv-sort">${[['new', 'Newest'], ['high', 'Highest rated'], ['low', 'Lowest rated']].map(([k, l]) => `<option value="${k}" ${rvSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>` : ''}<div class="reviews">${rv.slice(0, 12).map((r) => reviewCard(r)).join('')}</div>` : `<p class="muted">${T('pdp.reviewsEmpty')}</p>`}
     ${productLD(p, rv)}
@@ -5725,6 +5741,12 @@ function viewFor(r, cs) {
 }
 const PROTO_HTML = '<div class="proto" role="region" aria-label="Preview controls"><div class="wrap"><span><strong>Preview</strong> · draft products, demo payments, nothing is charged or shipped</span><span class="links"><span class="seg" role="group" aria-label="View as"><button type="button" data-act="mode" data-v="web" id="mode-web">Website</button><button type="button" data-act="mode" data-v="app" id="mode-app">Installed app</button></span><button type="button" data-act="edit-mode" id="edit-btn" aria-pressed="false">Edit text and photos</button><a href="#admin">Owner view</a><button type="button" data-act="reset">Reset demo</button></span></div></div>'; // the owner/demo preview bar: added to the page only outside public mode, so visitors and search tools never get its words
 function protoSync(pub) { const has = document.querySelector('.proto'); if (pub) { if (has) has.remove(); } else if (!has) document.body.insertAdjacentHTML('afterbegin', PROTO_HTML); }
+// phone product page: the quick-buy bar shows whenever the main Add to cart button is out of sight (so name, price and Add are always one tap away)
+let bbIO = null;
+function buyBarWatch() {
+  if (bbIO) { bbIO.disconnect(); bbIO = null; } const bar = document.getElementById('buybar'), main = document.querySelector('.pdp-info .buy .add'); if (!bar || !main || !('IntersectionObserver' in window)) return;
+  bbIO = new IntersectionObserver((en) => { const vis = en[0].isIntersecting; bar.classList.toggle('show', !vis); document.body.classList.toggle('has-buybar', !vis); }); bbIO.observe(main);
+}
 function render(nav) {
   const r = route(); let html; const cs = gated(); document.body.classList.toggle('cs', cs); document.body.classList.toggle('bare', /^(pay|bill|i|b)-/.test(r)); document.body.classList.toggle('framed', /[?&]frame=1/.test(location.search));
   const pub = BTDB.on && !BTDB.owner(); document.body.classList.toggle('public', pub); protoSync(pub); // the preview bar is for the owner and the demo only
@@ -5746,6 +5768,7 @@ function render(nav) {
   drawMfaQR(); drawUpiQR();
   if (nav) { window.scrollTo(0, 0); const h = app.querySelector('h1[tabindex]'); if (h && r !== 'home') h.focus({ preventScroll: true }); }
   lastRoute = r; if (REAL) { realLinks(document); syncUrl(r); }
+  buyBarWatch();
 }
 
 if (window.BTFest) BTFest.config({ offer: (id) => festOfferInfo(id), toast: (m) => say(m), photo: 'assets/pack-jar.webp', photos: ['assets/pack-box.webp', 'assets/pack-pouch.webp', 'assets/pack-seal.webp', 'assets/pack-tag.webp'], products: () => P.filter((p) => p.variants.some((v) => stockOf(v.sku) > 0)).slice(0, 2).map((p) => ({ name: p.name, price: minPrice(p), stock: true, href: '#p-' + String(p.id).toLowerCase() })) });
