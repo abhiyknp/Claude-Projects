@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:800}})).newPage();
+await p.goto('https://budandthings.com/',{waitUntil:'load'}).catch(()=>{});await p.waitForTimeout(3500);
+console.log(JSON.stringify(await p.evaluate(()=>{const q=document.querySelector('#ft-nq');return q?[q.innerText,q.textContent]:null})));
+console.log('slides',await p.evaluate(()=>document.querySelectorAll('[class*=hero] [role=tab],.hero-dots button,.dots button').length));
+console.log('imgs no wh',await p.evaluate(()=>[...document.images].filter(i=>!i.getAttribute('width')&&!i.getAttribute('height')).length+'/'+document.images.length),'lazy',await p.evaluate(()=>[...document.images].filter(i=>i.loading==='lazy').length));
+console.log('alt-missing',await p.evaluate(()=>[...document.images].filter(i=>!i.hasAttribute('alt')).length));
+await p.goto('https://budandthings.com/shop/',{waitUntil:'load'}).catch(()=>{});await p.waitForTimeout(3000);
+console.log(JSON.stringify(await p.evaluate(()=>({cards:document.querySelectorAll('[data-act="open"],.card').length,sel:[...document.querySelectorAll('select')].map(s=>[s.getAttribute('aria-label')||s.id,Math.round(s.getBoundingClientRect().width),Math.round(s.getBoundingClientRect().height),s.options[s.selectedIndex].text]),small:[...document.querySelectorAll('button,select,a.chip,.chip')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.height<44)&&r.top<4000}).map(e=>(e.innerText||'').trim().slice(0,20)+':'+Math.round(e.getBoundingClientRect().height)).slice(0,15)}))));
+await b.close()})();
