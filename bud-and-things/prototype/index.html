@@ -286,6 +286,9 @@ body.app .site-foot { display: none; }
 .badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; background: var(--ivory); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
 .badge.out { background: var(--choc); color: var(--ivory); }
 .search-panel .chip.on { background: #8F1834; color: #fff; border-color: #8F1834; }
+.cart-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); margin-top: 8px; }
+.cart-extra .code-form > span { display: flex; gap: 8px; }
+.cart-extra .code-form input { flex: 1; min-height: 44px; }
 .seo-prev { border: 1px solid #e2e2e2; border-radius: 8px; padding: 10px 14px; background: #fff; }
 .seo-prev .seo-u { font-size: 13px; color: #1a6b3a; margin-top: 4px; }
 .seo-prev .seo-t { font-size: 18px; color: #1a0dab; margin: 2px 0; }
@@ -1815,7 +1818,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 // the checkout draft: what the shopper has typed is kept on their own device until the order is placed (3 days at most), so opening a link, reloading or a phone closing the tab does not wipe it. Card numbers are never kept.
 const CO_KEY = 'bt-co-draft';
 function coSave() { try { const c = UI.co; if (!c || c.step === 'done') return; const has = Object.values(c.contact || {}).some(Boolean) || Object.values(c.address || {}).some(Boolean) || (c.gift && c.gift.on); if (!has) { localStorage.removeItem(CO_KEY); return; } localStorage.setItem(CO_KEY, JSON.stringify({ t: Date.now(), step: c.step, contact: c.contact, address: c.address, gift: c.gift, optin: !!c.optin, agree: !!c.agree, method: c.method })); } catch (e) { /* private window */ } }
-function coClear() { try { localStorage.removeItem(CO_KEY); } catch (e) { /* private window */ } }
+function coClear() { if (typeof S !== "undefined" && S && S.giftNote) { S.giftNote = ""; } try { localStorage.removeItem(CO_KEY); } catch (e) { /* private window */ } }
 function coLoad() { try { const d = JSON.parse(localStorage.getItem(CO_KEY) || 'null'); if (!d || !(Date.now() - d.t < 3 * 864e5)) { if (d) localStorage.removeItem(CO_KEY); return null; } return d; } catch (e) { return null; } }
 const coFresh = (contact, address) => ({ step: 'contact', contact: contact || {}, address: address || {}, errors: {}, method: 'qr', upi: '', card: {}, upiSent: false, appSheet: false, gift: { on: false, wrap: false, name: '', phone: '', note: '', date: '' }, code: '', codeErr: null, optin: false });
 const UI = { drawer: false, search: false, searchQ: '', menu: false, shop: { cat: 'all', type: 'all', occ: 'all', sort: 'featured' }, pdp: {}, finder: { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }, ritual: { preset: 'four-oclock', pick: {}, custom: { candle: 'chai-at-four', object: 'ghat-tray' } }, co: coFresh(), toast: null, review: {}, restock: null, orderSync: {}, invOf: {}, track: null, adm: { tab: 'start', rows: {}, edit: null, q: '' }, gh: { cat: 'all', open: false }, na: 'all', acct: {} };
@@ -2736,7 +2739,7 @@ function renderOverlay() {
     h += `<div class="scrim" data-act="close-cart"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h">
       <div class="drawer-head"><h2 id="drawer-h" style="font-size:24px">Your cart <span class="num">(${cartCount()})</span></h2><button class="icon-btn" type="button" data-act="close-cart" aria-label="Close cart" id="drawer-close">${CLOSE}</button></div>
       <div class="drawer-body">${UI.drawerMsg ? `<div class="status ok" role="status" style="margin-top:12px">${esc(UI.drawerMsg)}</div>` : ''}${shipBar(t)}
-      ${lines.length ? lines.map(lineItem).join('') + cartSuggest() : `<div class="empty" style="margin-top:16px">${EMPTY_IMG.cart}<strong>Your cart is empty.</strong><span class="muted">Start with a candle or a handcast piece.</span><a class="btn small" href="#shop" data-act="close-cart">Browse the shop</a></div>`}
+      ${lines.length ? lines.map(lineItem).join('') + cartExtras() + cartSuggest() : `<div class="empty" style="margin-top:16px">${EMPTY_IMG.cart}<strong>Your cart is empty.</strong><span class="muted">Start with a candle or a handcast piece.</span><a class="btn small" href="#shop" data-act="close-cart">Browse the shop</a></div>`}
       </div>
       ${lines.length ? `<div class="drawer-foot">${totalsHTML(t)}<a class="btn" href="#checkout" data-act="close-cart">${S.account ? 'Checkout' : 'Sign in to checkout'}</a><button class="btn ghost small" type="button" data-act="close-cart">Keep browsing</button></div>` : ''}
     </aside>`;
@@ -2759,6 +2762,19 @@ function renderOverlay() {
   h += ovSheet();
   $('#overlay').innerHTML = h; lockPage(); if (route() !== 'admin') applyText($('#overlay'), 'overlay');
   if (UI.ov && !UI.ovFocused) { UI.ovFocused = true; const t = $('#ov-text'); if (t) { t.focus(); t.select(); } } if (!UI.ov) UI.ovFocused = false;
+}
+// the cart's own discount code and gift note, so both work before signing in; what the visitor already entered is filled in again (and stays editable)
+function cartExtras() {
+  const co = UI.co, g = co.gift; const seen = (() => { try { return !!localStorage.getItem('bt-welcome-seen'); } catch (e) { return false; } })();
+  const pre = co.code || (seen && SET.welcomeCode ? String(SET.welcomeCode).trim().toUpperCase() : ''); const on = codeOk(co.code);
+  const note = g.note || S.giftNote || '';
+  return `<div class="cart-extra">
+    ${on ? `<div class="code-on"><span>Code <strong>${esc(String(co.code).toUpperCase())}</strong> applied</span><button class="linkbtn" type="button" data-act="code-remove">Remove</button></div>`
+      : `<form data-form="code" class="code-form" novalidate><label for="cart-code">Discount code</label><span><input id="cart-code" autocomplete="off" value="${esc(pre)}" ${co.codeErr ? 'aria-invalid="true" aria-describedby="cart-code-err"' : ''}><button class="btn small ghost" type="submit">Apply</button></span>${co.codeErr ? `<span class="err" id="cart-code-err">${esc(co.codeErr)}</span>` : ''}</form>`}
+    <label class="check"><input type="checkbox" data-act="cart-gift" ${g.on ? 'checked' : ''}> This is a gift</label>
+    ${g.on ? `<span class="field"><label for="cart-gift-note">Note for the card <span class="hint">up to 200 characters</span></label><textarea id="cart-gift-note" data-act="cart-gift-note" rows="2" maxlength="200">${esc(note)}</textarea></span>
+      <label class="check"><input type="checkbox" data-act="cart-gift-wrap" ${g.wrap ? 'checked' : ''}> Gift wrap it${+SET.wrapFee ? ' · <span class="num">' + inr(SET.wrapFee) + '</span>' : ''}</label>` : ''}
+  </div>`;
 }
 function lockPage() { document.documentElement.classList.toggle('lock', !!(UI.menu || UI.search || UI.drawer)); }
 // ---------- creative search ----------
@@ -6186,6 +6202,8 @@ document.addEventListener('click', (e) => {
     case 'gc-amt': UI.gc.amt = +d.v; render(); break;
     case 'co-sum': { UI.co.sumOpen = !UI.co.sumOpen; const sd = document.querySelector('.checkout-side'); if (sd) { sd.classList.toggle('open', UI.co.sumOpen); const sbtn = sd.querySelector('.sum-toggle'); if (sbtn) sbtn.setAttribute('aria-expanded', UI.co.sumOpen ? 'true' : 'false'); } break; }
     case 'card-remove': UI.co.gcard = null; render(); break;
+    case 'cart-gift': UI.co.gift.on = t.checked; if (t.checked && !UI.co.gift.note && S.giftNote) UI.co.gift.note = S.giftNote; renderOverlay(); setTimeout(() => $('#cart-gift-note')?.focus(), 0); break;
+    case 'cart-gift-wrap': UI.co.gift.wrap = t.checked; renderOverlay(); break;
     case 'code-remove': UI.co.code = ''; UI.co.coupon = null; UI.co.codeErr = null; render(); break;
     case 'ft-note': { { const sp = $('.ft-spark'); if (sp) { sp.classList.add('spin'); setTimeout(() => sp.classList.remove('spin'), 500); } } const q = BTFest.nextQuote(); const b = $('#ft-nq'); if (b) { b.innerHTML = q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join(''); } const k = $('#ft-nk'); if (k) k.textContent = q.k; break; }
     case 'ft-prev': UI.festPrev = d.v; if (route() === 'home') render(); else location.hash = '#home'; break;
@@ -6376,6 +6394,7 @@ document.addEventListener('change', (e) => {
   if (d.act === 'adm-rf') { UI.adm.rf[d.k] = d.k === 'star' ? +t.value : t.value; UI.adm.rsel = {}; render(); $('#' + t.id)?.focus(); }
   if (d.act === 'adm-up-prod') { UI.adm.upProd = t.value; UI.adm.upMsg = null; render(); $('#up-prod')?.focus(); }
   if (d.act === 'gift-toggle') { readCo(t.form); render(); $('#co-g-on')?.focus(); }
+  if (d.act === 'cart-gift-note') { UI.co.gift.note = t.value.slice(0, 200); S.giftNote = UI.co.gift.note; save(); renderOverlay(); }
 });
 document.addEventListener('input', (e) => {
   const ti = e.target;
@@ -6458,7 +6477,7 @@ document.addEventListener('submit', (e) => {
     if (R.err) { render(); return; }
     visitorSend('reviews', { product_id: id, name: R.name.slice(0, 60), rating: R.rating, body: R.body.slice(0, 1500), published: false }).then(() => { R.sent = true; R.open = false; track('review_sent', { id, rating: R.rating }); render(); }, (err) => { R.err = 'That didn’t go through (' + err.message + '). Please try again.'; render(); });
     return; }
-  if (kind === 'code') { const v = $('#co-code').value.trim(); const bad = 'That code isn’t valid. Check the spelling, or leave it empty.'; const done = () => { render(); if (co.codeErr) $('#co-code')?.focus(); };
+  if (kind === 'code') { const v = ((f.querySelector('input') || $('#co-code')) || { value: '' }).value.trim(); const bad = 'That code isn’t valid. Check the spelling, or leave it empty.'; const done = () => { render(); if (co.codeErr) ($('#cart-code') || $('#co-code'))?.focus(); };
     if (!v) { co.codeErr = 'Enter a code.'; done(); return; }
     const cl = cartLines(); const base = cl.reduce((a, l) => a + l.v.price * l.qty, 0) - ritualSaving(cl);
     checkCoupon(v, base).then((c) => { co.coupon = c; co.code = c.code; co.codeErr = null; track('code_applied', { code: c.code }); say('Code applied.'); celebrate($('#co-code')); done(); }, (err) => {
