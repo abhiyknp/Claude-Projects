@@ -1973,7 +1973,7 @@ const TEXT = {
   'pdp.reviewsEmpty': ['No reviews yet. If you have this piece, tell others what you think.', 'Product: no reviews yet'],
   'pdp.reviewThanks': ['Thank you. Your review will show here once we have read it.', 'Product: after a review is sent'],
   'pdp.soldout': ['A new batch is being prepared.', 'Product: sold-out note'],
-  'pdp.restock': ['Leave your email or WhatsApp number and we’ll tell you when the next batch is poured.', 'Product: restock alert text'],
+  'pdp.restock': ['Leave your email and we’ll tell you when the next batch is poured.', 'Product: restock alert text'],
   'cart.freeShip': ['Add {gap} more for free shipping', 'Cart: free shipping nudge'],
   'cart.freeShipDone': ['You’ve unlocked free shipping', 'Cart: free shipping reached'],
   'pdp.pairTitle': ['Complete the pair and save {ritualOff}%', 'Product page: pair card heading'],
@@ -3248,7 +3248,7 @@ function viewCheckout() {
     else if (t.shipWait) panel = '<div class="pay-panel"><span class="waiting" role="status">Working out your shipping. Your total and the pay button appear in a moment.</span></div>';
     else if (BTDB.on && !t.total) panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Nothing more to pay</strong><span class="muted">Your ${t.card ? 'gift card' : 'Bud Points'} cover${t.card ? 's' : ''} the whole order.</span><button class="btn" type="button" data-act="pay-success" data-via="Gift card or points">Place order</button></div></div>`;
     else if (BTDB.on && m === 'upiqr' && upiQrOk()) panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay by UPI QR</strong><span class="muted">We save your order first and start preparing it while you pay. Next you’ll see a UPI QR with <strong class="num">${inr(t.total)}</strong> and your order number filled in: scan it with any UPI app. We confirm your order as soon as the payment shows in our bank account, and it ships right after.</span><button class="btn" type="button" data-act="pay-success" data-via="UPI QR">Place order and show QR</button><span class="hint">Your pieces are held while we wait for the payment.</span></div></div>`;
-    else if (BTDB.on && !SET.onlineOn && m !== 'cod') panel = '<div class="pay-panel"><div class="info"><strong style="font-size:20px">Payment isn’t open just yet</strong><span class="muted">Please message us on WhatsApp and we’ll help you place and pay for this order.</span></div></div>';
+    else if (BTDB.on && !SET.onlineOn && m !== 'cod') panel = '<div class="pay-panel"><div class="info"><strong style="font-size:20px">Payment isn’t open just yet</strong><span class="muted">Please message us on Instagram or by email and we’ll help you place and pay for this order.</span></div></div>';
     else if (BTDB.on && m !== 'cod') panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay securely with Razorpay</strong><span class="muted">${T('co.payOnline')}</span><button class="btn" type="button" data-act="pay-success" data-via="Online">Pay <span class="num">${inr(t.total)}</span></button><span class="hint">Your order is saved first, so if the payment doesn’t go through you can try again from the order page.</span></div></div>`;
     else if (m === 'qr') panel = `<div class="pay-panel"><canvas id="qr" width="29" height="29" aria-label="Demo UPI QR code for ${inr(t.total)}"></canvas><div class="info"><strong style="font-size:20px">Scan with any UPI app</strong><span class="muted">Open your UPI app, scan the code and approve <strong class="num">${inr(t.total)}</strong>. The amount is fixed in the code, and this page updates on its own once the payment arrives.</span><span class="waiting" role="status">Waiting for your payment</span><span class="hint">Demo QR made for this order. It is not a real payment code.</span><button class="btn small demo" type="button" data-act="pay-success" data-via="UPI QR">Demo: simulate payment received</button></div></div>`;
     else if (m === 'app') panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay with a UPI app on this phone</strong><span class="muted">Opens the UPI apps installed on this phone. You approve <strong class="num">${inr(t.total)}</strong> and come straight back here.</span>${co.appSheet ? `<div class="status" role="status">Demo: your UPI app would now ask you to approve ${inr(t.total)} to BUD &amp; THINGS.</div><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small demo" type="button" data-act="pay-success" data-via="UPI app">Simulate: approved</button><button class="btn small ghost" type="button" data-act="pay-fail">Simulate: declined</button></span>` : '<button class="btn" type="button" data-act="pay-app">Open UPI app</button>'}<span class="hint">If you are shopping on a computer, use the QR code instead.</span></div></div>`;
@@ -3289,7 +3289,7 @@ function socialLinks(waText) {
 function payBox(o) {
   const P = UI.pay && UI.pay.id === o.id ? UI.pay : {};
   if (o.method === 'UPI QR') {
-    if (!upiQrOk()) return '<div class="pay-panel"><div class="info"><span class="muted">Please message us on WhatsApp and we’ll help you pay this order.</span></div></div>';
+    if (!upiQrOk()) return '<div class="pay-panel"><div class="info"><span class="muted">Please message us on Instagram or by email and we’ll help you pay this order.</span></div></div>';
     return `<div class="pay-panel"><canvas id="upi-qr" data-id="${esc(o.id)}" width="200" height="200" role="img" aria-label="UPI QR code for ${inr(o.total)}" style="width:200px;height:200px;max-width:100%"></canvas><div class="info"><strong style="font-size:20px">Scan and pay <span class="num">${inr(o.total)}</span></strong>
       <span class="muted">Open any UPI app, scan the code and approve <strong class="num">${inr(o.total)}</strong>. Don’t change the amount or the note. Paying from a phone? <a href="${esc(upiUri(o))}">Open your UPI app</a>.</span>
       <span class="hint">Or pay to UPI ID <strong>${esc(SET.upiId)}</strong> with the note <strong>Order ${esc(o.id)}</strong>.</span>
@@ -3337,7 +3337,7 @@ function viewOrder(id) {
       ${candles && +SET.repourPrice ? `<p class="repour">${T('pdp.repour')}</p>` : ''}
       ${o.status === 'Delivered' ? (() => { const ps = [...new Set(o.items.map((l) => skuMap[l.sku] && skuMap[l.sku].p).filter(Boolean))]; return ps.length ? `<div class="status ok rv-ask"><strong>How are you finding it?</strong><span>A few honest words help other people choose. You decide what to write, and we publish it only after we have read it.</span><span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${ps.map((p) => `<button class="btn small ghost" type="button" data-act="review-from-order" data-id="${esc(p.id)}">Write a review for ${esc(p.name)}</button>`).join('')}</span></div>` : ''; })() : ''}
       ${BTDB.on ? '' : '<p class="muted" style="font-size:14px">Preview: move this order along from the <a href="#admin">Owner view</a> to see the customer side update.</p>'}
-      <div class="status">Questions about this order? ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener">Message us on WhatsApp</a>` : 'Message us on WhatsApp'} or write to ${esc(SET.email)}.</div>
+      <div class="status">Questions about this order? ${/^[\w.]{1,30}$/.test(String(SET.instagram || '').replace(/^@/, '')) ? `<a href="https://instagram.com/${esc(String(SET.instagram).replace(/^@/, ''))}" target="_blank" rel="noopener">Message us on Instagram</a>` : 'Message us on Instagram'} or write to ${esc(SET.email)}.</div>
       <span style="display:flex;gap:10px;flex-wrap:wrap">${o.status === 'Delivered' ? `<button class="btn" type="button" data-act="reorder" data-id="${o.id}">Order these again</button>` : !unpaid && !gone && o.parcel && o.parcel.track ? `<a class="btn" href="${esc(o.parcel.track)}" target="_blank" rel="noopener">Track with the courier</a>` : ''}<a class="btn ghost" href="#shop">Explore the shop</a></span></div>
     <aside class="checkout-side"><strong>${o.id}</strong>${o.items.map((l) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>${esc(nameLabel(l.name, l.label))} × ${l.qty}</span><span class="num">${inr(l.price * l.qty)}</span></div>`).join('')}
       <div class="totals num">${row('Subtotal', inr(o.sub))}${o.ritual ? row('Ritual saving', '−' + inr(o.ritual), 'save') : ''}${o.codeOff ? row('Code ' + esc(o.code), '−' + inr(o.codeOff), 'save') : ''}${o.pointsUsed ? row('Bud Points', '−' + inr(o.pointsUsed), 'save') : ''}${row('Shipping', o.ship ? inr(o.ship) : 'Free')}${o.wrap ? row('Gift wrap', inr(o.wrap)) : ''}${o.cod ? row('Cash on delivery fee', inr(o.cod)) : ''}${o.cardOff ? row('Gift card ' + esc(o.card || ''), '−' + inr(o.cardOff), 'save') : ''}${row(cod ? 'To pay on delivery' : unpaid || gone ? 'Total' : 'Paid', inr(o.total), 'grand')}</div>
@@ -3396,7 +3396,7 @@ function reminderForm() {
       <span class="field"><label for="rem-occ">Occasion</label><select id="rem-occ">${occ.map(([k, l]) => `<option value="${k}" ${r.occ === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
       <span class="field"><label for="rem-name">Whose? <span class="hint">optional</span></label><input id="rem-name" autocomplete="off" maxlength="60" value="${esc(r.name || '')}"></span>
       <span class="field"><label for="rem-day">Date</label><input id="rem-day" type="date" value="${esc(r.day || '')}"></span>
-      <span class="field"><label for="rem-contact">Your email, or WhatsApp number (10 digits, +91 added)</label><input id="rem-contact" autocomplete="tel" value="${esc(r.contact || '')}"></span>
+      <span class="field"><label for="rem-contact">Your email</label><input id="rem-contact" autocomplete="tel" value="${esc(r.contact || '')}"></span>
       ${r.err ? `<span class="err full" role="alert">${esc(r.err)}</span>` : ''}<span class="full"><button class="btn ghost" type="submit">Remind me</button></span></form>`}</section>`;
 }
 function viewShare() {
@@ -4863,7 +4863,7 @@ function offersBar() {
 function whyItems() { return [['hand', 'why.1'], ['shield', 'why.2'], ['card', 'why.3'], ['truck', 'why.4'], ['gift', 'why.5'], ['star', 'why.6']].filter(([, k]) => k !== 'why.6' || +SET.rewardPct).map(([i, k]) => { const [h, t] = Tx(k).split('|'); return [i, h || '', t || '']; }); }
 function whyBand() {
   return `<section class="why-band" aria-labelledby="why-band-h"><div class="wrap"><div class="section-head"><h2 id="why-band-h">${T('why.title')}</h2><a href="#why" style="font-weight:600">More about us →</a></div>
-    <ul class="why-grid">${whyItems().map(([i, h, t]) => `<li><span class="why-ic">${hl(i, 26)}</span><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div></section>`;
+    <ul class="why-grid" tabindex="0" aria-label="Reasons to choose us">${whyItems().map(([i, h, t]) => `<li><span class="why-ic">${hl(i, 26)}</span><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div></section>`;
 }
 
 function catTiles(id) {
@@ -5133,7 +5133,7 @@ function viewWhy() {
       <div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${hl('hand', 20)} ${esc((w.hand || ['Made by hand'])[0])}</span><h2 style="font-size:clamp(30px,3.4vw,44px)">Small batches, real care</h2><p class="muted">${esc((w.hand || ['', ''])[1])} Each piece is then checked, wrapped and packed by hand. If something is not right when it reaches you, we put it right.</p>
       <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#story">Read our story</a><a class="btn ghost" href="#shipping">Shipping &amp; delivery</a></span></div></div>
     <h2 class="acct-h" style="margin-top:var(--section-sm)">What we promise</h2>
-    <ul class="why-grid big">${promises.map(([ic, extra]) => `<li><span class="why-ic">${hl(ic, 30)}</span><strong>${esc(w[ic][0])}</strong><span>${esc(w[ic][1])}</span>${extra ? `<span class="why-extra">${esc(extra)}</span>` : ''}</li>`).join('')}</ul>
+    <ul class="why-grid big" tabindex="0" aria-label="Our promises">${promises.map(([ic, extra]) => `<li><span class="why-ic">${hl(ic, 30)}</span><strong>${esc(w[ic][0])}</strong><span>${esc(w[ic][1])}</span>${extra ? `<span class="why-extra">${esc(extra)}</span>` : ''}</li>`).join('')}</ul>
     ${w.star ? `<section class="why-pts"><span class="why-ic">${hl('star', 30)}</span><div><strong>${esc(w.star[0])}</strong><span>${esc(w.star[1])} 1 point is ₹1 off.</span></div><a class="btn small ghost" href="#account">${S.account ? 'See your points' : 'Sign in to start'}</a></section>` : ''}
     <section class="why-ask"><div><strong>Questions before you order?</strong><span class="muted">Message us and we will write back.</span></div><span style="display:flex;gap:10px;flex-wrap:wrap">${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Message us on WhatsApp</a>` : ''}<a class="btn ghost" href="#help">Contact us</a><a class="btn ghost" href="#faq">FAQ</a></span></section></div>`;
 }
@@ -5653,7 +5653,7 @@ function viewGiftHome() {
     </div>`;
       if (slides.length && slides[0].poster) return `  <section class="wrap gh-hero gh-bn-wrap gh-poster" aria-labelledby="gh-h">
     <div class="gh-bn is-poster" role="region" aria-roledescription="carousel" aria-label="Offers and ideas">
-      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><picture><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture></a></li>`).join('')}</ul></div>
+      <div class="bn-photos"><div class="bn-list">${slides.map((x, i) => `<div class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><picture><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture></a></div>`).join('')}</div></div>
       ${slides.length > 1 ? `<button type="button" class="bn-arr l" data-act="bn-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="bn-arr r" data-act="bn-next" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
     <div class="poster-strip"><div class="poster-card">${words.replace('<div class="gh-cta', '<span class="poster-orn" aria-hidden="true"></span><div class="gh-cta')}</div></div>
@@ -5661,7 +5661,7 @@ function viewGiftHome() {
       if (!slides.length) return `  <section class="wrap gh-hero" aria-labelledby="gh-h">${fallback}<div style="display:flex;flex-direction:column;gap:16px">${words}</div></section>`;
       return `  <section class="wrap gh-hero gh-bn-wrap" aria-labelledby="gh-h">
     <div class="gh-bn" role="region" aria-roledescription="carousel" aria-label="Our pieces">
-      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>${x.cap ? `<span class="bn-tag">${esc(x.cap)}</span>` : ''}</a></li>`).join('')}</ul></div>
+      <div class="bn-photos"><div class="bn-list">${slides.map((x, i) => `<div class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>${x.cap ? `<span class="bn-tag">${esc(x.cap)}</span>` : ''}</a></div>`).join('')}</div></div>
       ${words}
       ${slides.length > 1 ? `<div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
@@ -5930,7 +5930,7 @@ async function sendUtr(id) {
   const P = UI.pay = { id, busy: false, err: null };
   if (!/^[A-Z0-9]{8,22}$/.test(ref)) { P.err = 'Please enter the transaction reference from your UPI app (usually 12 digits).'; render(); return; }
   try { await BTDB.rpc('note_payment', { order_id: id, phone_no: o.contact.phone, utr: ref }); o.utr = ref; P.sent = true; save(); }
-  catch (e) { P.err = /not_found/.test(e.message) ? 'This order is no longer waiting for payment. Please message us on WhatsApp.' : /bad_utr/.test(e.message) ? 'That reference doesn’t look right. Please check it in your UPI app.' : 'We couldn’t save that just now. Please try again, or message us on WhatsApp.'; }
+  catch (e) { P.err = /not_found/.test(e.message) ? 'This order is no longer waiting for payment. Please message us on Instagram or by email.' : /bad_utr/.test(e.message) ? 'That reference doesn’t look right. Please check it in your UPI app.' : 'We couldn’t save that just now. Please try again, or message us on WhatsApp.'; }
   render();
 }
 
@@ -5972,8 +5972,8 @@ async function placeOrder(via) {
       if (/ship_quote/.test(m)) { co.quote = null; co.quoteAsked = ''; co.payErr = 'Your shipping price was updated while you were paying. Please check the total and pay again.'; render(); return; }
       if (/bad_card/.test(m)) co.gcard = null;
       co.payErr = /bad_card/.test(m) ? 'That gift card has no balance left, so we took it off. Please check the total and pay again.' : /sold_out/.test(m) ? 'One of your pieces sold out while you were checking out. Please check your cart.' : /price_changed|unknown_item/.test(m) ? 'A price or a piece changed while you were checking out. Please check your cart and try again.'
-        : /too_many/.test(m) ? 'We’ve had a lot of orders from this connection or number. Please message us on WhatsApp and we’ll place it for you.' : /bad_quantity/.test(m) ? 'That’s more than we can send in one order. Please lower the quantities, or message us for a bulk order.'
-        : /bad_order:(upi_off|online_off|method)/.test(m) ? 'That payment method isn’t available right now. Please message us on WhatsApp and we’ll help you pay.' : /bad_order/.test(m) ? 'Something in your details doesn’t look right. Please check your name, mobile, address and PIN code.' : 'We couldn’t place the order (' + m + '). Nothing was charged; please try again.';
+        : /too_many/.test(m) ? 'We’ve had a lot of orders from this connection or number. Please message us on Instagram or by email and we’ll place it for you.' : /bad_quantity/.test(m) ? 'That’s more than we can send in one order. Please lower the quantities, or message us for a bulk order.'
+        : /bad_order:(upi_off|online_off|method)/.test(m) ? 'That payment method isn’t available right now. Please message us on Instagram or by email and we’ll help you pay.' : /bad_order/.test(m) ? 'Something in your details doesn’t look right. Please check your name, mobile, address and PIN code.' : 'We couldn’t place the order (' + m + '). Nothing was charged; please try again.';
       if (/sold_out|price_changed|unknown_item/.test(m)) loadData(); render(); return;
     }
     co.placing = false; if (via === 'Online' || via === 'UPI QR') o.status = 'Awaiting payment'; // until Razorpay confirms it, or the owner sees the UPI payment
@@ -6010,7 +6010,7 @@ async function payOnline(id) {
     await payCheck(id);
   } catch (e) {
     P.busy = false;
-    P.err = /not_awaiting|not_payable/.test(e.message) ? 'This order can’t be paid any more. If its pieces were released, please place it again.' : /not_set_up/.test(e.message) ? 'Online payment isn’t switched on yet. Please message us on WhatsApp to pay.' : 'We couldn’t open the payment just now. Please try again.';
+    P.err = /not_awaiting|not_payable/.test(e.message) ? 'This order can’t be paid any more. If its pieces were released, please place it again.' : /not_set_up/.test(e.message) ? 'Online payment isn’t switched on yet. Please message us on Instagram or by email to pay.' : 'We couldn’t open the payment just now. Please try again.';
     render();
   }
 }
@@ -6662,7 +6662,7 @@ document.addEventListener('submit', (e) => {
     if (!/^[1-9]\d{5}$/.test(st.pin)) { st.pinMsg = { ok: false, text: 'Enter a 6-digit PIN code, for example 560001.' }; render(); return; }
     if (!BTDB.on || !/^[1-9]\d{5}$/.test(String(SET.pickupPin || ''))) { st.pinMsg = yes(); render(); return; }
     st.pinMsg = { ok: true, text: 'Checking couriers for ' + st.pin + '…' }; render(); const pin = st.pin;
-    BTDB.fn('delivery', { action: 'pin', pin }).then((r) => { if (st.pin !== pin) return; st.pinMsg = r.ok ? yes(r.days ? ` (couriers take about ${r.days} day${r.days > 1 ? 's' : ''} from dispatch)` : '') : { ok: false, text: `Couriers don’t reach ${pin} yet. Message us on WhatsApp and we’ll find a way.` }; track('pin_check', { ok: !!r.ok }); render(); },
+    BTDB.fn('delivery', { action: 'pin', pin }).then((r) => { if (st.pin !== pin) return; st.pinMsg = r.ok ? yes(r.days ? ` (couriers take about ${r.days} day${r.days > 1 ? 's' : ''} from dispatch)` : '') : { ok: false, text: `Couriers don’t reach ${pin} yet. Message us on Instagram or by email and we’ll find a way.` }; track('pin_check', { ok: !!r.ok }); render(); },
       () => { if (st.pin !== pin) return; st.pinMsg = yes(); render(); });
     return; }
   readCo(f); co.errors = {};
