@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop filter preview</title>
+<style>
+:root{--maroon:#8F1834;--gold:#D6A34A;--cream:#F8F0E4;--ink:#150206}
+@media (prefers-color-scheme:dark){:root{--cream:#150206;--ink:#F8F0E4}}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;padding:20px 16px 48px;max-width:430px;margin-inline:auto}
+h1{font:600 24px Playfair Display,Georgia,serif;margin:0 0 4px}h2{font:600 15px system-ui;margin:28px 0 4px;color:var(--maroon)}
+p.n{font-size:13px;opacity:.75;margin:0 0 10px}.box{border:1px solid var(--gold);padding:14px;border-radius:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{min-height:44px;padding:0 16px;border:1px solid var(--gold);border-radius:22px;background:none;color:var(--ink);font:inherit;display:inline-flex;align-items:center;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--maroon);color:#fff;border-color:var(--maroon)}.sub .chip{min-height:44px;font-size:14px;border-style:dashed}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:10px}.bad{opacity:.55}
+</style></head><body>
+<h1>Shop filters: preview</h1><p class="n">Not live. Tap the chips. Counts are from the shop today (55 pieces).</p>
+<h2>Today (two rows say nearly the same thing)</h2><div class="box bad"><div class="row"><span class="chip">All</span><span class="chip">Glass Candles</span><span class="chip">Moulded Candles</span><span class="chip">Tealight Candles</span><span class="chip">Urli Candles</span><span class="chip">Handcast Trays</span></div><div class="lbl">Type</div><div class="row"><span class="chip">All types</span><span class="chip">Glass Candle</span><span class="chip">Urli Candle</span><span class="chip">Moulded candle</span><span class="chip">Tealight candle</span><span class="chip">Jesmonite tray</span><span class="chip">Jesmonite dish</span><span class="chip">DIY Paint Kit</span><span class="chip">Moulded candle set</span><span class="chip">DIY paint kit set</span></div></div>
+<h2>Option A (recommended): one row, a small second row only when it helps</h2><p class="n">Type is dropped for Glass, Tealight and Urli, where it repeated the tab. Handcast Trays and Moulded Candles keep a second row because they hold different kinds.</p>
+<div class="box" id="A"><div class="row" id="a1"></div><div class="row sub" id="a2"></div></div>
+<h2>Option B: one flat row, no second row</h2><p class="n">Simplest. Trays, dishes and kits become their own tabs; Moulded sets stay inside Moulded.</p>
+<div class="box"><div class="row" id="b1"></div></div>
+<script>
+const A={All:[],'Glass Candles (13)':[],'Moulded Candles (23)':['Single','Set'],'Tealight Candles (6)':[],'Urli Candles (5)':[],'Handcast Trays (8)':['Tray','Dish','DIY paint kit']};
+function chips(el,items,cur,cb){el.innerHTML='';items.forEach(t=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.setAttribute('aria-pressed',t===cur);b.onclick=()=>cb(t);el.append(b)})}
+let ca='All',sa='';function ra(){chips(a1,Object.keys(A),ca,t=>{ca=t;sa='';ra()});chips(a2,A[ca].length?['All '+ca.split(' (')[0].toLowerCase()].concat(A[ca]):[],sa||'All '+ca.split(' (')[0].toLowerCase(),t=>{sa=t;ra()});a2.style.display=A[ca].length?'flex':'none'}
+let cb='All';function rb(){chips(b1,['All','Glass Candles','Moulded Candles','Tealight Candles','Urli Candles','Trays','Dishes','DIY paint kits'],cb,t=>{cb=t;rb()})}
+ra();rb();
+</script></body></html>
