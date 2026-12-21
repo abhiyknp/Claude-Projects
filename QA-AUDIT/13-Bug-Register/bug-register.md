@@ -21,3 +21,12 @@ Severity: P0 critical, P1 high, P2 medium, P3 low (see master instruction, Part 
 
 Not bugs (checked): 1 H1 per page; no missing alt on home; no low-contrast buttons found; no sideways scroll at 360/1280; Christmas card readable. Checkout friction items are facts for the owner, see `outside-audit-verification.md`.
 Retest outcome: n/a (no fixes yet).
+
+## Added in Phase 2 (2026-12-21)
+| ID | Module | Title | Sev | Evidence | Status |
+|---|---|---|---|---|---|
+| BT-015 | Accessibility | "Why people buy" strip (`ul.why-grid`) flagged as a scrollable area that keyboard users cannot focus (axe, first run only) | P3 until confirmed | T (local) | Suspected: repeat run clean |
+| BT-016 | Accessibility | `ul.bn-list` on home has non-list children (axe, first run only) | P3 until confirmed | T (local) | Suspected |
+| BT-017 | Accessibility | "Copy code" button contrast fail on journal page, 1 hit, not repeated | P3 until confirmed | T (local) | Suspected; could relate to the outside audit's "invisible text" claim |
+| BT-018 | SEO | Meta descriptions: 1 over 170 characters (/candles/custom-name-urli/), 8 under 50 (category pages, two mini-bubble pages) | P3 | L (crawl) | Open |
+| BT-019 | Tests | `test-home-polish.js` and `test-pay-wait.js` fail if `mock-supabase.js` is running; CLAUDE.md suggests starting it for tests | P3 | T (local) | Open: note in WORKFLOW/CLAUDE.md |
