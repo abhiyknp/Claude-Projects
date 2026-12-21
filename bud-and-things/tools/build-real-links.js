@@ -20,6 +20,9 @@ function rules() {
   vm.runInContext(src.slice(a, e) + ';this.R={SEO_PAGES,SEO_PATH,seoPath,seoCat,seoSlug,TEXT}', ctx);
   return ctx.R;
 }
+// Search-result length: 70 to 160 characters. Too long is cut at a word; too short gets one plain sentence about the shop. An owner-written description (Search & links) is never changed.
+const DESC_TAIL = 'Handmade in small batches in India by BUD & THINGS by Ashi.';
+const fitDesc = (d) => { d = String(d || '').replace(/\s+/g, ' ').trim(); if (d.length > 160) { const c = d.slice(0, 157); return c.slice(0, c.lastIndexOf(' ')).replace(/[ ,.;:]+$/, '') + '…'; } return d.length && d.length < 70 ? (/[.!?]$/.test(d) ? d : d + '.') + ' ' + DESC_TAIL : d; };
 const clean = (p) => String(p || '').replace(/^\/+|\/+$/g, '');
 const swapTag = (h, re, val) => h.replace(re, (m, x, y) => x + esc(val) + (y || ''));
 
@@ -61,11 +64,11 @@ async function main() {
       const desc = seo.desc || p.desc || p.text || siteDesc; const img = p.photos[0] ? p.photos[0].url : '';
       const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: desc, url, image: p.photos.length ? p.photos.map((x) => x.url) : [SITE + '/assets/share-v2.jpg'], brand: { '@type': 'Brand', name: BRAND }, category: p.type,
         offers: p.variants.map((v) => ({ '@type': 'Offer', sku: v.sku, name: `${p.name}, ${v.label}`, price: v.price, priceCurrency: 'INR', url, availability: 'https://schema.org/' + ((qty[v.sku] || 0) > 0 ? 'InStock' : 'OutOfStock') })) };
-      put(sp, pageHtml(shell, { title: seo.title || p.name + suffix, ogTitle: seo.title || p.name, desc, keywords: seo.keywords || '', url, image: img, ld }), 'product'); urls.push(url);
+      put(sp, pageHtml(shell, { title: seo.title || p.name + suffix, ogTitle: seo.title || p.name, desc: seo.desc ? desc : fitDesc(desc), keywords: seo.keywords || '', url, image: img, ld }), 'product'); urls.push(url);
     }
     for (const [r, label, t, dsc] of R.SEO_PAGES) {
       if (r === 'track') continue; const pp = clean(T('seo.u.' + r)) || clean(R.SEO_PATH[r] || r); if (!/^[a-z0-9][a-z0-9\-\/]*$/.test(pp)) { warn.push(pp); continue; } const url = `${SITE}/${pp}/`;
-      const title = T('seo.t.' + r) + suffix; put(pp, pageHtml(shell, { title, ogTitle: T('seo.t.' + r), desc: T('seo.d.' + r) || siteDesc, keywords: T('seo.k.' + r), url }), 'page'); urls.push(url);
+      const title = T('seo.t.' + r) + suffix; put(pp, pageHtml(shell, { title, ogTitle: T('seo.t.' + r), desc: fitDesc(T('seo.d.' + r) || siteDesc), keywords: T('seo.k.' + r), url }), 'page'); urls.push(url);
     }
     // old addresses (renamed products, changed addresses) send people to the new one
     const oldPages = (d.settings.find((x) => x.key === 'seoOld') || {}).value || {};

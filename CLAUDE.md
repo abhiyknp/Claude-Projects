@@ -4,7 +4,7 @@ Read this first; open other files only when the task needs them. Owner-facing wr
 
 ## What lives here
 - `bud-and-things/` — the BUD & THINGS shop (budandthings.com): candles and Jesmonite objects, India, prices in ₹.
-  - `prototype/index.html` (~5,300 lines) — the whole shop **and** the Owner view (`#admin`). One file, plain JS, no framework, no build.
+  - `prototype/index.html` (~6,800 lines) — the whole shop **and** the Owner view (`#admin`). One file, plain JS, no framework, no build.
     Helpers: `db.js` (Supabase link, `window.BTDB`), `import.js` (sheet import), `invoice.js`, `festive.js`, `room3d.js`/`products3d.js` (three.js 0.160, vendored in `prototype/vendor/`), `config.js` (public values only).
   - `supabase/` — `schema.sql`, Edge Functions `pay` (Razorpay), `delivery` (Shiprocket), `notify` (Resend); setup in `supabase/README.md`; what is live outside the repo in `supabase/DEPLOYED_STATE.md`.
   - `tools/` — builds (`build-shop-data.py`, `build-catalogue.py`, …) and tests (`test-*.js`).
@@ -28,7 +28,7 @@ node bud-and-things/tools/mock-supabase.js &  # optional fake DB on :54321
 node bud-and-things/tools/scan-secrets.js && node bud-and-things/tools/check-syntax.js
 node bud-and-things/tools/test-flow.js        # main browser test; others: test-*.js (list in .github/workflows/audit.yml)
 ```
-Playwright is found via `PLAYWRIGHT_PATH` or the global npm root. Check UI at 1280 px and 390 px: no console errors, no sideways scroll.
+Run `test-home-polish.js` and `test-pay-wait.js` with the mock database **stopped** (they fail if `mock-supabase.js` is running); CI runs them without it. Playwright is found via `PLAYWRIGHT_PATH` or the global npm root. Check UI at 1280 px and 390 px: no console errors, no sideways scroll.
 
 ## Rules
 - Work on the session branch; never push to `main` without the owner's OK. Publishing = merge to `main` → `.github/workflows/pages.yml` deploys https://abhiyknp.github.io/Claude-Projects/.

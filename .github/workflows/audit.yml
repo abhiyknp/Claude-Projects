@@ -58,6 +58,7 @@ jobs:
           node bud-and-things/tools/test-functions.js
           node bud-and-things/tools/test-emails.js
           node bud-and-things/tools/test-csp.js
+          node bud-and-things/tools/test-meta-desc.js
           sh bud-and-things/tools/test-sql.sh
       - name: Run the shop flow test
         run: |
