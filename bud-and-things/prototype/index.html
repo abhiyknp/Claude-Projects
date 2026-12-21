@@ -327,6 +327,7 @@ body.app .site-foot { display: none; }
 .crumbs { font-size: 14px; color: var(--choc2); }
 .toolbar { border-block: 1px solid var(--line); padding-block: 12px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 30px; }
 .toolbar .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.type-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 select, input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input:not([type]) { min-height: 48px; border: 1px solid var(--line2); background: var(--card); padding: 0 12px; font-size: 16px; border-radius: 0; }
 /* one drop-down look everywhere: our own arrow, set in from the edge, so it never touches the border */
 select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px;
@@ -3027,9 +3028,10 @@ function viewShop(cat) {
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><h1 tabindex="-1">${title}</h1><p class="muted" style="max-width:520px">${blurb}</p></div></div>
     <div class="toolbar"><div class="group" role="group" aria-label="Category">
       ${[['all', 'All', 'shop']].concat(Object.keys(SUBS).map((k) => [k, SUBS[k].label, k])).filter((c) => c[0] === 'all' || P.some((p) => inSub(p, c[0]))).map(([k, l, h]) => `<a class="chip" href="#${h}"${sh.cat === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</div>
-      <div class="group filters"><span class="tf"><label for="f-type">Type</label><select id="f-type" data-act="shop-filter" data-k="type"><option value="all">All types</option>${types.map((t) => `<option ${sh.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></span>
+      <div class="group filters">
       <span class="tf"><label for="f-occ">Occasion</label><select id="f-occ" data-act="shop-filter" data-k="occ"><option value="all">Any</option>${occLive().map(([k, l]) => `<option value="${k}" ${sh.occ === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
       <span class="tf"><label for="f-sort">Sort</label><select id="f-sort" data-act="shop-filter" data-k="sort"><option value="featured" ${sh.sort === 'featured' ? 'selected' : ''}>Featured</option><option value="low" ${sh.sort === 'low' ? 'selected' : ''}>Price: low to high</option><option value="high" ${sh.sort === 'high' ? 'selected' : ''}>Price: high to low</option></select></span></div></div>
+    ${sh.cat !== 'all' && types.length > 1 ? `<div class="group type-chips" role="group" aria-label="Kind of piece" style="margin-bottom:14px">${['all'].concat(types).map((t) => `<button type="button" class="chip" id="f-type-${esc(String(t).replace(/\W+/g, '-'))}" value="${esc(t)}" data-act="shop-filter" data-k="type" aria-pressed="${sh.type === t}">${t === 'all' ? 'All' : esc(t)}</button>`).join('')}</div>` : ''}
     ${promoBanners().replace('wrap promos', 'promos slim')}
     <p class="muted num" style="margin-bottom:18px" role="status">${list.length} ${list.length === 1 ? 'piece' : 'pieces'}${+SET.ritualOff ? ` · <span class="save-note">Pair any candle with an object and save ${SET.ritualOff}%</span>` : ''}</p>
     ${list.length ? `<div class="grid" style="padding-bottom:var(--s7)">${cards.join('')}</div>` : `<div class="empty" style="margin-bottom:40px"><strong>Nothing matches these filters yet.</strong><span class="muted">Clear a filter, or try Find Your Feeling for suggestions.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" type="button" data-act="clear-filters">Clear filters</button><a class="btn small ghost" href="#feeling">Find Your Feeling</a></span></div>`}
@@ -6102,6 +6104,7 @@ document.addEventListener('mousemove', (e) => {
 document.addEventListener('click', (e) => {
   const wl = e.target.closest('a[href^="https://wa.me/"]'); if (wl && !/wa\.me\/\?/.test(wl.href) && route() !== 'admin') track('wa_click', { where: pageName(route()) });
   const t = e.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act; const d = t.dataset;
+  if (a === 'shop-filter' && t.tagName === 'BUTTON') { UI.shop[d.k] = t.value; render(); $('#' + t.id)?.focus(); return; } // the kind-of-piece chips
   const held = UI.adm && UI.adm.pending && UI.adm.pending.size;
   if (held) {
     if (['adm-tab', 'adm-goto', 'adm-find-go', 'adm-edit', 'adm-media-for'].includes(a) && !confirm('You have unsaved changes. Leave without saving them?')) return;
