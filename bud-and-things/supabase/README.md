@@ -288,3 +288,17 @@ One-time setup:
 4. **Check.** Owner view → Search & links → "Update the live site now". The note under the button says the site is updating; the Actions tab shows a new "Prototype preview (GitHub Pages)" run.
 
 Until the secret is saved the function answers "not set up" and nothing else happens. When the token expires, the note says the update could not be started: make a new token and save it in the same place.
+
+
+## Google sign-in (December 2026)
+
+The shop's sign-in page offers "Continue with Google" above the emailed code. The button appears by itself once Supabase's Google provider is switched on (the page asks Supabase), and stays hidden before that, so nothing breaks while you set it up. Google blocks sign-in inside Instagram and Facebook's built-in browsers, so there the page shows only the emailed code and a hint to open the page in the phone's browser. Someone who signs in with Google using the same email as before gets the same account (same orders and Bud Points) because Supabase links accounts with the same verified email.
+
+One-time set-up (about 30 to 45 minutes, free):
+
+1. **Google Cloud** (console.cloud.google.com): create a project, for example "BUD and THINGS". Open Google Auth Platform → Branding (the OAuth consent screen): choose **External**, set the app name, a support email, your logo, and the authorized domain `budandthings.com`; add `https://budandthings.com/privacy/` and `https://budandthings.com/terms/`. Under Data Access ask only for email and profile (no Google review needed). Create credentials → **OAuth client ID** → **Web application**; add the authorized redirect URI `https://cgccziskvqyatrjqdtka.supabase.co/auth/v1/callback`. Copy the Client ID and Client Secret. Set the app to **In production**.
+2. **Supabase:** Authentication → Sign In / Providers → **Google**: switch it on and paste the Client ID and Client Secret. Authentication → URL Configuration: Site URL `https://budandthings.com`, and add `https://budandthings.com/**` to the Redirect URLs. Keep "Link accounts with the same email" on.
+3. **Privacy page:** in Owner view → Policy pages add a line to "What we collect": *If you choose "Continue with Google", Google shares with us your name and email address (and nothing else), and we use them only to create your account and sign you in. We do not receive your Google password, and we do not read your Google contacts, mail or files. You can instead sign in with an emailed code at any time. To stop using Google sign-in, remove BUD & THINGS from your Google account's third-party access page, and write to us if you would like your account deleted.* Have your CA read it.
+4. **Try it once** on the live site from a normal phone browser: Account → Continue with Google. Never paste the Client Secret into chat or the repository.
+
+Customers who sign in with Google are customers only: owners still sign in with a password and the authenticator code, and `is_owner()` still checks the owners table.

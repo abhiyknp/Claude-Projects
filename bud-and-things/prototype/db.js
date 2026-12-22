@@ -127,6 +127,24 @@
       const done = !!(d && d.access_token && d.user && String(d.user.email || '').toLowerCase() === String(email).toLowerCase() && !d.user.new_email);
       if (done) keepCust(d); return { done, email: done ? cust.email : null };
     },
+    // Google sign-in (PKCE, no Google script on the page): offered only while Supabase's Google provider is switched on.
+    // googleStart sends the buyer to Google through Supabase; googleFinish runs on the way back (the address has ?code=) and keeps the customer session.
+    googleOn: (() => { let p; return () => p || (p = fetch(url + '/auth/v1/settings', { headers: { apikey: key } }).then((r) => r.json()).then((j) => !!(j && j.external && j.external.google)).catch(() => false)); })(),
+    googleStart: async (next, back) => {
+      const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const v = b64(crypto.getRandomValues(new Uint8Array(48))); const ch = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+      try { localStorage.setItem('bt-pkce', JSON.stringify({ v, next: next || '', at: Date.now() })); } catch (e) { /* storage unavailable */ }
+      location.assign(url + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back) + '&code_challenge=' + ch + '&code_challenge_method=s256');
+    },
+    googleFinish: async () => {
+      const q = new URLSearchParams(location.search); const code = q.get('code'), err = q.get('error_description') || q.get('error'); if (!code && !err) return null;
+      let st = null; try { st = JSON.parse(localStorage.getItem('bt-pkce') || 'null'); localStorage.removeItem('bt-pkce'); } catch (e) { st = null; }
+      if (!st) return null; // not our sign-in (another ?code= on the address): leave the address alone
+      ['code', 'error', 'error_code', 'error_description'].forEach((k) => q.delete(k)); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) { /* ignore */ }
+      if (err || !code || Date.now() - (st.at || 0) > 15 * 60e3) return { error: err || 'expired', next: st.next };
+      try { const d = await req('POST', '/auth/v1/token?grant_type=pkce', { auth_code: code, code_verifier: st.v }, null, key); keepCust(d); const m = (d.user && d.user.user_metadata) || {}; return { email: cust && cust.email, name: m.full_name || m.name || '', next: st.next }; }
+      catch (e) { return { error: 'failed', next: st.next }; }
+    },
     customer: () => (cust ? cust.email : null),
     // functions only a signed-in customer may call: place_order and my_orders. "sign_in" means the session has ended.
     custRpc: async (fn, args) => { const t = await custToken(); if (!t) { const e = new Error('sign_in'); e.status = 401; throw e; } return req('POST', '/rest/v1/rpc/' + fn, args || {}, null, t); },
