@@ -36,3 +36,5 @@ Never write a secret's value in this file. Names only.
 ## Status of those two changes (2026-11-16)
 - `orders_awb` index: **not yet run.** Optional; it only speeds up the courier tracking lookup once there are many orders. Safe to run any time: `create index if not exists orders_awb on orders ((data -> 'parcel' ->> 'awb'));`
 - `pay` and `delivery` redeploy: **merged in the repository, not deployed.** The owner chose to skip it because the live payment test passed on the deployed version. The only difference is how a request with no visitor address is rate limited. If you deploy it later, do it before launch day and place one more test order afterwards.
+
+| 2026-12-22 | Google sign-in code is in the shop (button hidden until Supabase's Google provider is on) | Owner: Google Cloud OAuth client + Supabase Google provider and redirect URLs; steps in `supabase/README.md` (Google sign-in) | Not done yet |

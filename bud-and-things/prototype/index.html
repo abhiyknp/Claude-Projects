@@ -286,6 +286,10 @@ body.app .site-foot { display: none; }
 .badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; background: var(--ivory); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
 .badge.out { background: var(--choc); color: var(--ivory); }
 .search-panel .chip.on { background: #8F1834; color: #fff; border-color: #8F1834; }
+.so-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; margin: 6px 0 4px; background: #fff; color: #1f1f1f; border: 1px solid #d0c3aa; border-radius: 12px; font: 600 15px var(--body, inherit); cursor: pointer; }
+.so-google:hover { background: #faf6ee; }
+.so-or { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; font-size: 13px; color: var(--muted, #6b5a5a); }
+.so-or::before, .so-or::after { content: ''; flex: 1; border-top: 1px solid currentColor; opacity: .3; }
 .card-meta { display: block; font-size: 14px; color: var(--muted, #6b5a5a); line-height: 1.35; margin-top: 2px; }
 .cart-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); margin-top: 8px; }
 .cart-extra .code-form > span { display: flex; gap: 8px; }
@@ -5327,6 +5331,7 @@ function emailChangeBox() {
       <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">${C.busy ? 'Checking…' : 'Confirm new email'}</button><button class="btn ghost" type="button" data-act="em-cancel">Cancel</button></span>`}
   </form>`;
 }
+const INAPP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Snapchat|MicroMessenger|Line\//i.test(navigator.userAgent || ''); // Google refuses sign-in inside these built-in browsers
 function signInBox(next) {
   const A = UI.acct; const n = Math.max(6, Math.min(10, Math.round(+SET.otpLength) || 6)); const val = String(A.code || '').replace(/\D/g, '').slice(0, 10); const tiles = Math.max(n, val.length);
   const leaf = `<img class="so-leaf" src="assets/silk/leaf.webp" alt="" width="64" height="61">`;
@@ -5341,7 +5346,9 @@ function signInBox(next) {
       <button class="so-btn" type="submit">${A.busy ? 'Opening…' : 'Open the door'}</button>
       <p class="so-links"><span class="muted-l">Nothing yet?</span> <button class="so-link" type="button" data-act="acct-resend" id="so-resend" ${A.resendAt && A.resendAt > Date.now() ? 'disabled' : ''}>Send a new code</button> <span class="muted-l" id="so-wait"></span></p>
       <p class="so-links"><button class="so-link" type="button" data-act="acct-change">Use a different email</button></p></form></div>`;
-  return `<div class="so">${leaf}<span class="so-eye">${T('acct.eyebrow')}</span><h2 class="so-h">${T('acct.title')}</h2><p class="so-p">${T('acct.sub')}</p>
+  const google = UI.googleOn ? (INAPP ? `<p class="so-hint">To sign in with Google, open this page in your phone's browser (Chrome or Safari). Or use an emailed code below.</p>`
+    : `<button class="so-google" type="button" data-act="google-start" data-next="${esc(next || '')}"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button><p class="so-hint" style="margin:6px 0 0">By continuing with Google you agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</p><p class="so-or"><span>or use an emailed code</span></p>`) : '';
+  return `<div class="so">${leaf}<span class="so-eye">${T('acct.eyebrow')}</span><h2 class="so-h">${T('acct.title')}</h2><p class="so-p">${T('acct.sub')}</p>${google}
     <form data-form="acct-email" data-next="${esc(next || '')}" novalidate><label class="so-l" for="acct-email">Email</label><input id="acct-email" class="so-in" type="email" autocomplete="email" value="${esc(A.email || '')}" ${A.err ? 'aria-invalid="true" aria-describedby="acct-err"' : ''}>${A.err ? `<p class="so-err" id="acct-err" role="alert">${esc(A.err)}</p>` : ''}
       <label class="so-check"><input type="checkbox" id="acct-agree" ${A.agree ? 'checked' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</span></label>
       <button class="so-btn" type="submit">${A.busy ? 'Sending…' : T('acct.send')}</button></form></div>`;
@@ -5959,8 +5966,8 @@ function acctSend(email, next) {
   if (!BTDB.on) { done(String(Math.floor(100000 + Math.random() * 900000))); return; }
   BTDB.sendCode(email).then(() => done(null), (err) => { A.busy = false; A.err = /rate|seconds/i.test(err.message) ? 'Please wait a minute before asking for another code.' : 'We couldn’t send the code (' + err.message + '). Check the email and try again.'; render(); $('#acct-email')?.focus(); });
 }
-function acctIn(email, next) {
-  const prev = S.orders.find((o) => o.contact.email === email); S.account = { email, name: (prev && prev.contact.name) || (UI.co.contact && UI.co.contact.name) || '', since: new Date().toISOString() };
+function acctIn(email, next, gname) {
+  const prev = S.orders.find((o) => o.contact.email === email); S.account = { email, name: (prev && prev.contact.name) || (UI.co.contact && UI.co.contact.name) || gname || '', since: new Date().toISOString() };
   save(); UI.acct = {}; UI.mine = null; track('signin', {}); say('Signed in as ' + email + '.'); if (next && location.hash.slice(1) !== next) location.hash = next; else render();
 }
 async function placeOrder(via) {
@@ -6176,6 +6183,7 @@ document.addEventListener('click', (e) => {
     case 'welcome-close': document.getElementById('welcome-pop')?.remove(); break;
     case 'copy-code': try { navigator.clipboard.writeText(d.v).then(() => say('Code ' + d.v + ' copied. Use it at checkout.'), () => say('Your code is ' + d.v + '.')); } catch (err) { say('Your code is ' + d.v + '.'); } track('code_copy', {}); break;
     case 'combo-add': { let n = 0; d.skus.split(',').forEach((sku) => { if (skuMap[sku] && addToCart(sku, 1, { quiet: true, source: 'combo' })) n++; }); if (n) { showAdded({ text: `The set (${n} piece${n > 1 ? 's' : ''})` }); renderChrome(); renderOverlay(); track('combo_add', { items: n }); } break; }
+    case 'google-start': track('signin_google', {}); BTDB.googleStart(d.next || '', siteUrl()).catch(() => { UI.acct = Object.assign(UI.acct || {}, { err: 'We couldn’t start Google sign-in. Please use an emailed code instead.' }); render(); }); break;
     case 'acct-change': UI.acct = { email: UI.acct.email, next: UI.acct.next }; render(); $('#acct-email')?.focus(); break;
     case 'em-open': UI.chg = { step: 'new', email: '' }; render(); $('#em-new')?.focus(); $('#em-new')?.scrollIntoView({ block: 'center' }); break;
     case 'em-cancel': UI.chg = null; render(); break;
@@ -6802,6 +6810,11 @@ render = function (nav) { if (route() === 'checkout' && nav && UI.co.step === 'c
 welcomeArm();
 loadData();
 if (PAID_BACK && BTDB.on) payCheck(PAID_BACK);
+// Google sign-in: offered only while Supabase's Google provider is on; and finish it when the buyer comes back from Google (?code= on the address)
+if (BTDB.on && BTDB.googleOn) {
+  BTDB.googleOn().then((v) => { UI.googleOn = v; if (v && /^(account|checkout)/.test(route())) render(); });
+  BTDB.googleFinish().then((r) => { if (!r) return; if (r.error) { UI.acct = { err: 'Google sign-in did not finish. Please try again, or use an emailed code.' }; location.hash = '#account'; render(); } else if (r.email) acctIn(String(r.email).toLowerCase(), r.next, r.name); });
+}
 // the skip link must not change the page address, because the address is the route
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
 render(false);
