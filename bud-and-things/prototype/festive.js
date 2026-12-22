@@ -130,7 +130,7 @@ const imgOrn=(x,h,f,w,i)=>`<div class="ft-orn${i%2?' ft-wide':''}" style="left:$
 const pick=()=>{const PP=(cfg.products()||[]).filter(p=>p&&p.name);return PP[0]||null};
 const S_=id=>SCENES.find(s=>s.id===id);
 const XM=S_('xmas');
-XM.photo='intro-xmas.jpg';XM.band=[132,112];S_('ny').band=[120,108];S_('val').band=[88,88];S_('diw').band=[112,104];S_('holi').band=[92,88];S_('eid').band=[122,110];S_('bday').band=[100,96];const BG={xmas:'linear-gradient(180deg,#0d1d13,#1b2b1e 55%,#3a1018)',ny:'linear-gradient(180deg,#07071a,#1a0f2e)',val:'linear-gradient(180deg,#3a0a1c,#6a1a34)',diw:'linear-gradient(180deg,#240e05,#5a2208)',holi:'linear-gradient(90deg,#2b1346,#143a46)',eid:'linear-gradient(180deg,#0c1430,#2b2540)',bday:'linear-gradient(180deg,#3a1a10,#6a2a2a)'};SCENES.forEach(s=>s.bandBg=BG[s.id]||'');S_('diw').kind='spark';S_('diw').n=36;
+XM.photo='intro-xmas.webp';XM.band=[132,112];S_('ny').band=[120,108];S_('val').band=[88,88];S_('diw').band=[112,104];S_('holi').band=[92,88];S_('eid').band=[122,110];S_('bday').band=[100,96];const BG={xmas:'linear-gradient(180deg,#0d1d13,#1b2b1e 55%,#3a1018)',ny:'linear-gradient(180deg,#07071a,#1a0f2e)',val:'linear-gradient(180deg,#3a0a1c,#6a1a34)',diw:'linear-gradient(180deg,#240e05,#5a2208)',holi:'linear-gradient(90deg,#2b1346,#143a46)',eid:'linear-gradient(180deg,#0c1430,#2b2540)',bday:'linear-gradient(180deg,#3a1a10,#6a2a2a)'};SCENES.forEach(s=>s.bandBg=BG[s.id]||'');S_('diw').kind='spark';S_('diw').n=36;
 XM.decor=function(){const a=[bokeh(['rgba(255,190,100,.7)','rgba(255,90,90,.45)','rgba(255,230,170,.6)'],12,1)];
  [[5,14,'bauble-maroon.webp',40],[17,40,'bauble-gold.webp',44],[31,8,'bauble-silver.webp',36],[47,34,'bauble-maroon.webp',38],[62,12,'bauble-silver-2.webp',42],[74,44,'bauble-gold.webp',38]].forEach((o,i)=>a.push(imgOrn(...o,i)));
  a.push(`<svg class="ft-drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q150 6 300 34T600 30T900 34T1200 26V70H0Z" fill="#f7f1e6"/><path d="M0 52Q200 24 400 48T800 44T1200 46V70H0Z" fill="#fff" opacity=".9"/></svg>`);
@@ -140,12 +140,12 @@ XM.decor=function(){const a=[bokeh(['rgba(255,190,100,.7)','rgba(255,90,90,.45)'
 const xInit=XM.init;XM.init=function(){xInit&&xInit();const s=scene.querySelector('.ft-santa');if(!s)return;
  s.onclick=e=>{if(e.target.closest('a'))return;s.classList.toggle('talk')};
  const t1=setTimeout(()=>{s.classList.add('talk');const r=s.getBoundingClientRect();burst(r.left+r.width*.3,r.top+r.height*.35,['#ffd36a','#fff3dc'],22,1.6,.02,1.4)},reduce?0:3000),t2=setTimeout(()=>s.classList.remove('talk'),reduce?8000:10000);scDispose.push(()=>{clearTimeout(t1);clearTimeout(t2)})};
-S_('ny').photo='intro-ny.jpg';
+S_('ny').photo='intro-ny.webp';
 S_('ny').decor=function(){return bokeh(['rgba(255,214,120,.7)','rgba(255,160,200,.5)','rgba(150,200,255,.5)'],14,5)+`<div class="ft-sky" style="background-image:url('${AS('fireworks.webp')}')"></div>`};
 const VA=S_('val');VA.decor=function(){return bokeh(['rgba(255,150,180,.6)','rgba(255,200,215,.5)','rgba(255,110,140,.5)'],16,9)};
-const EI=S_('eid');EI.photo='intro-eid.jpg';
+const EI=S_('eid');EI.photo='intro-eid.webp';
 EI.decor=function(){return bokeh(['rgba(255,214,130,.55)','rgba(140,170,255,.4)'],12,7)+[[4,8,'lantern-a.webp',50],[20,26,'lantern-b.webp',42],[38,4,'lantern-a.webp',46],[58,22,'lantern-b.webp',44],[76,10,'lantern-a.webp',48],[92,28,'lantern-b.webp',42]].map((o,i)=>imgOrn(...o,i).replace('ft-orn','ft-orn ft-lamp')).join('')};
-const DI=S_('diw');DI.photo='intro-diwali.jpg';
+const DI=S_('diw');DI.photo='intro-diwali.webp';
 DI.decor=function(){let z='';for(let i=0;i<7;i++)z+=`<button class="ft-zone ft-pe" style="left:${i*100/7}%;width:${100/7}%" aria-label="Light a lamp" aria-pressed="false"></button>`;
  return bokeh(['rgba(255,170,60,.7)','rgba(255,120,30,.55)','rgba(255,220,120,.6)'],14,3)+`<div class="ft-lamps" style="background-image:url('${AS('lamps-diwali.webp')}');--lit:0">${z}</div><div class="ft-hintbar" id="ft-dh">Tap the lamps to light them</div>`};
 DI.init=function(){scene.classList.toggle('ft-warm',false);const band=scene.querySelector('.ft-lamps'),zs=$$('.ft-zone',scene);zs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));const n=zs.filter(x=>x.classList.contains('on')).length;band.style.setProperty('--lit',n/7);const r=b.getBoundingClientRect();if(b.classList.contains('on'))burst(r.left+r.width/2,r.top+r.height*.4,['#ffd36a','#fff3b0'],12,1.4,.02,1.2);
