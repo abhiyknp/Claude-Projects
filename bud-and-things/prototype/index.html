@@ -2635,12 +2635,14 @@ const REAL = !!window.BT_REAL; const ROOT = REAL ? new URL(document.querySelecto
 const pagePath = (r) => String(Tx('seo.u.' + r)).replace(/^\/+|\/+$/g, '') || r;
 function pathOf(r) { // route -> address without the slashes, '' for home, null when the page has no real address (cart, account, checkout…)
   if (r === 'home') return ''; if (r.startsWith('p-')) { const p = byId[r.slice(2)]; return p ? seoPath(p) : null; }
+  if (r.startsWith('journal-')) return journal().some((j) => j.id === r.slice(8)) && /^[a-z0-9-]+$/.test(r.slice(8)) ? pagePath('journal') + '/' + r.slice(8) : null;
   if (r.startsWith('occ-')) return occList().some((o) => o.id === r.slice(4) && occShown(o)) && /^[a-z0-9-]+$/.test(r.slice(4)) ? pagePath('gifting') + '/' + r.slice(4) : null;
   return SEO_PAGES.some((x) => x[0] === r) ? pagePath(r) : null;
 }
 function routeOfPath(path) { // address -> route, '' when it is none we know
   const a = String(path || '').replace(/^\/+|\/+$/g, ''); if (!a) return '';
   const p = P.find((x) => seoPath(x) === a || ((x.seo && x.seo.old) || []).includes(a)); if (p) return 'p-' + p.id;
+  const jun = pagePath('journal') + '/'; if (a.startsWith(jun) && journal().some((j) => j.id === a.slice(jun.length))) return 'journal-' + a.slice(jun.length);
   const under = pagePath('gifting') + '/'; if (a.startsWith(under) && occList().some((o) => o.id === a.slice(under.length))) return 'occ-' + a.slice(under.length);
   const pg = SEO_PAGES.find((x) => pagePath(x[0]) === a || ((SET.seoOld || {})[x[0]] || []).includes(a)); return pg ? pg[0] : '';
 }

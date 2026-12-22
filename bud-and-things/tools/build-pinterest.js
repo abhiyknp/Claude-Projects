@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 
+const { rules } = require('./seo-rules.js');
 const SITE = 'https://budandthings.com';
 const BRAND = 'BUD & THINGS';
 const out = path.resolve(process.argv[2] || '_site');
@@ -42,7 +43,9 @@ async function load({ url, key }) {
   return { products, stock, media, settings, text };
 }
 
+let R = null; // address rules, read once from the app's own source
 function prepare(d, fileUrl) {
+  if (!R) R = rules();
   const qty = Object.fromEntries(d.stock.map((r) => [r.sku, r.qty]));
   const set = Object.fromEntries(d.settings.map((r) => [r.key, r.value]));
   const products = d.products.filter((r) => !(r.data && r.data.upcoming)).map((r) => {
@@ -51,7 +54,7 @@ function prepare(d, fileUrl) {
     p.photos = d.media.filter((m) => m.product_id === p.id && m.kind === 'photo' && ROLE_ORDER.includes(m.role))
       .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || (a.sort || 0) - (b.sort || 0))
       .map((m) => ({ url: fileUrl(m.path), alt: m.alt || '', variant: m.variant || '' }));
-    p.link = `${SITE}/p/${encodeURIComponent(p.id)}/`;
+    p.link = `${SITE}/${String(R.seoPath(p)).replace(/^\/+|\/+$/g, '')}/`; // the real address (the old /p/<id>/ page now sends people and Google here)
     p.text = [p.line, p.notes && p.notes.length ? 'Notes: ' + p.notes.join(', ') + '.' : '', p.material].filter(Boolean).join(' ');
     p.type = p.type || (p.cat === 'candles' ? 'Scented candle' : 'Jesmonite object');
     p.updated = r.updated_at;
@@ -93,7 +96,7 @@ function productPage(p, qty) {
     offers: p.variants.map((v) => ({ '@type': 'Offer', sku: v.sku, name: `${p.name}, ${v.label}`, price: v.price, priceCurrency: 'INR', url: p.link,
       availability: 'https://schema.org/' + ((qty[v.sku] || 0) > 0 ? 'InStock' : 'OutOfStock') }))
   };
-  const go = '/#p-' + encodeURIComponent(p.id);
+  const go = new URL(p.link).pathname;
   return `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -114,7 +117,8 @@ ${seo.keywords ? `<meta name="keywords" content="${esc(seo.keywords)}">\n` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<script>location.replace('/' + location.search + ${JSON.stringify('#p-' + encodeURIComponent(p.id))});</script>
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0;url=${esc(p.link)}"><script>location.replace(${JSON.stringify(new URL(p.link).pathname)} + location.search);</script>
 </head>
 <body>
 <p><a href="${esc(go)}">${esc(p.name)} at ${esc(BRAND)}</a></p>
