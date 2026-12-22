@@ -49,7 +49,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     await pg.click('[data-act="adm-tab"][data-v="orders"]');
     await pg.click('[data-act="advance"]');
     console.log(w, 'admin status:', await pg.$$eval('td .pill', (e) => e.map((x) => x.textContent).slice(0, 1)));
-    await pg.click('[data-act="advance"]'); await pg.click('[data-act="advance"]');
+    // each step saves before the next is clicked: on a slow machine two quick clicks left the order at Shipped, so no points were earned
+    const pill = (t) => pg.waitForFunction((x) => (document.querySelector('td .pill') || {}).textContent === x, t);
+    await pg.click('[data-act="advance"]'); await pill('Shipped'); await pg.click('[data-act="advance"]'); await pill('Delivered');
     console.log(w, 'admin status now:', await pg.$$eval('td .pill', (e) => e.map((x) => x.textContent).slice(0, 1)));
     // Bud Points: earned once delivered, then spent at the next checkout
     await pg.goto(url + '#account'); await pg.waitForTimeout(100);
