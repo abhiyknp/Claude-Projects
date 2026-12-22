@@ -286,6 +286,24 @@ body.app .site-foot { display: none; }
 .badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; background: var(--ivory); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
 .badge.out { background: var(--choc); color: var(--ivory); }
 .search-panel .chip.on { background: #8F1834; color: #fff; border-color: #8F1834; }
+.card-meta { display: block; font-size: 14px; color: var(--muted, #6b5a5a); line-height: 1.35; margin-top: 2px; }
+.cart-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); margin-top: 8px; }
+.cart-extra .code-form > span { display: flex; gap: 8px; }
+.cart-extra .code-form input { flex: 1; min-height: 44px; }
+.pdp-mini, .buybar { display: none; }
+@media (max-width: 700px) {
+  .pdp-mini { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 12px; }
+  .pdp-mini b { font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.2; }
+  .pdp-mini span { font-size: 15px; color: var(--muted, #6b5a5a); }
+  .buybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 24; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--ivory); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(21, 2, 6, .12); transform: translateY(110%); transition: transform .25s ease; }
+  .buybar.show { transform: none; }
+  .buybar .bb-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+  .buybar .bb-t b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buybar .bb-t span { font-size: 14px; color: var(--muted, #6b5a5a); }
+  .buybar .btn { min-height: 48px; white-space: nowrap; }
+  body.has-buybar .pdp { padding-bottom: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .buybar { transition: none; } }
 .seo-prev { border: 1px solid #e2e2e2; border-radius: 8px; padding: 10px 14px; background: #fff; }
 .seo-prev .seo-u { font-size: 13px; color: #1a6b3a; margin-top: 4px; }
 .seo-prev .seo-t { font-size: 18px; color: #1a0dab; margin: 2px 0; }
@@ -309,6 +327,7 @@ body.app .site-foot { display: none; }
 .crumbs { font-size: 14px; color: var(--choc2); }
 .toolbar { border-block: 1px solid var(--line); padding-block: 12px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 30px; }
 .toolbar .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.type-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 select, input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input:not([type]) { min-height: 48px; border: 1px solid var(--line2); background: var(--card); padding: 0 12px; font-size: 16px; border-radius: 0; }
 /* one drop-down look everywhere: our own arrow, set in from the edge, so it never touches the border */
 select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px;
@@ -1815,7 +1834,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 // the checkout draft: what the shopper has typed is kept on their own device until the order is placed (3 days at most), so opening a link, reloading or a phone closing the tab does not wipe it. Card numbers are never kept.
 const CO_KEY = 'bt-co-draft';
 function coSave() { try { const c = UI.co; if (!c || c.step === 'done') return; const has = Object.values(c.contact || {}).some(Boolean) || Object.values(c.address || {}).some(Boolean) || (c.gift && c.gift.on); if (!has) { localStorage.removeItem(CO_KEY); return; } localStorage.setItem(CO_KEY, JSON.stringify({ t: Date.now(), step: c.step, contact: c.contact, address: c.address, gift: c.gift, optin: !!c.optin, agree: !!c.agree, method: c.method })); } catch (e) { /* private window */ } }
-function coClear() { try { localStorage.removeItem(CO_KEY); } catch (e) { /* private window */ } }
+function coClear() { if (typeof S !== "undefined" && S && S.giftNote) { S.giftNote = ""; } try { localStorage.removeItem(CO_KEY); } catch (e) { /* private window */ } }
 function coLoad() { try { const d = JSON.parse(localStorage.getItem(CO_KEY) || 'null'); if (!d || !(Date.now() - d.t < 3 * 864e5)) { if (d) localStorage.removeItem(CO_KEY); return null; } return d; } catch (e) { return null; } }
 const coFresh = (contact, address) => ({ step: 'contact', contact: contact || {}, address: address || {}, errors: {}, method: 'qr', upi: '', card: {}, upiSent: false, appSheet: false, gift: { on: false, wrap: false, name: '', phone: '', note: '', date: '' }, code: '', codeErr: null, optin: false });
 const UI = { drawer: false, search: false, searchQ: '', menu: false, shop: { cat: 'all', type: 'all', occ: 'all', sort: 'featured' }, pdp: {}, finder: { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }, ritual: { preset: 'four-oclock', pick: {}, custom: { candle: 'chai-at-four', object: 'ghat-tray' } }, co: coFresh(), toast: null, review: {}, restock: null, orderSync: {}, invOf: {}, track: null, adm: { tab: 'start', rows: {}, edit: null, q: '' }, gh: { cat: 'all', open: false }, na: 'all', acct: {} };
@@ -1891,12 +1910,12 @@ const TEXT = {
   'track.sub': ['Enter the order number from your confirmation email and the mobile number you ordered with.', 'Track order: text'],
   'foot.copy': ['© {year} BUD & THINGS by Ashi. All rights reserved.', 'Footer: copyright line'],
   'foot.made': ['Thought. Object. Feeling. Memory.', 'Footer: made in line'],
-  'legal.note': ['This page is a template written for BUD & THINGS. Have it checked by a legal adviser, and fill in the business details in Owner view → Settings, before launch. Clear this note once that is done.', 'Policies: review note (empty to hide)'],
+  'legal.note': ['', 'Policies: review note (empty to hide)'],
   'legal.biz': ['{bizName}, {siteAddress}, India. {gstinText}Email: {email}.', 'Policies: business details'],
   'legal.grievance': ['Grievance officer: {grievanceName}, {email}, {grievancePhone}. We acknowledge complaints within 48 hours and resolve them within 30 days.', 'Policies: grievance officer'],
   'legal.privacy': ['## Who we are\nBUD & THINGS (“we”, “us”) sells hand-made candles and handcast objects through budandthings.com. This policy explains what personal data we collect, why, and the choices you have, in line with the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.\n\n## What we collect\nWhen you sign in or order: your name, email, mobile number and delivery address. If you send a gift: the name, mobile number and address of the person receiving it. When you pay: you pay from your own UPI app, or through Razorpay’s secure checkout (UPI, cards, net banking, wallets). Card and bank details go straight to Razorpay and never reach us or our database. We see only the payment reference and whether it succeeded. When you browse: the pages you visit and items you add to your cart, kept to improve the shop.\n\n## Why we use it\nTo deliver your order and keep you updated about it, to answer your questions, to run Bud Points, to prevent fraud, and to keep accounts and tax records. We send offers and newsletters only if you sign up for them, and every email has a way to leave.\n\n## Who we share it with\nOnly with the services needed to run the shop: our courier partners, our database and email provider, and Razorpay for online payments. Each is bound to use your data only for the work they do for us. We never sell your data. Some of these providers may keep data on servers outside India.\n\n## Children\nShop accounts are for people aged 18 or over. We do not knowingly collect personal data of a child without a parent or guardian’s consent, and we never track children or show them targeted ads.\n\n## How long we keep it\nOrder records are kept for 8 years, as Indian tax law requires. Newsletter sign-ups are kept until you leave the list. You can ask us to delete your account at any time.\n\n## Your rights\nYou can download a copy of your data from your account page (Your details, then Download my data), and clear your saved details there too. You can also ask us to correct or delete your data, withdraw consent for marketing, or name someone to act for you. Write to {email} and we will reply within 30 days. If you are not satisfied, write to our grievance officer (details at the bottom of this page). You can also complain to the Data Protection Board of India.\n\n## If something goes wrong\nIf a breach of your personal data affects you, we will tell you and the authorities as the law requires.\n\n## Cookies and storage\nWe keep your cart, saved items and sign-in in your browser’s storage so the shop works. We do not use advertising or analytics cookies unless you press Accept on the cookie banner. The banner only appears if the shop has switched on Meta Pixel or Google Analytics, and those tags load only after you accept. You can change your choice any time with the “Cookie choices” button.\n\n## Changes\nIf we change this policy we will update the date below and, for important changes, tell you by email. Last updated: {policyDate}.', 'Policies: privacy policy (## starts a heading)'],
   'legal.terms': ['## About these terms\nThese terms apply when you browse budandthings.com or buy from us. By placing an order you agree to them. The shop is run by the business named below.\n\n## Your account\nYou sign in with a one-time code sent to your email. Keep access to that email secure; orders placed from your account are treated as yours. You must be 18 or older. If you are younger, a parent or guardian must place the order and accept these terms for you.\n\n## Products\nOur pieces are hand-made, so colour, swirl, speckle and size vary slightly from piece to piece and from the photos. These variations are part of each piece and are not defects. Scent strength depends on the room and how the candle is burned.\n\n## Prices and payment\nPrices are in Indian rupees. The price shown is the price you pay, plus any shipping shown before you pay. Payment is taken in advance: by UPI (scan the QR code at checkout and pay from any UPI app), or online through Razorpay (UPI, cards, net banking and wallets) when it is offered at checkout. An order is confirmed only once payment is received.\n\n## Offers, codes and Bud Points\nCodes and offers cannot be exchanged for cash and may be withdrawn at any time. Bud Points are earned on paid orders, have no cash value, and expire 12 months after they are earned.\n\n## Delivery\nDelivery times are estimates. See our Shipping and delivery policy for details.\n\n## Cancellations and replacements\nYou can cancel an order before it is packed for a full refund. Once packed, we do not offer refunds for change of mind. Damaged or wrong items are replaced free. See our Cancellations and replacements policy.\n\n## Candle safety\nNever leave a burning candle unattended, keep it away from children, pets, curtains and anything that can catch fire, and follow the care card in the box. We are not responsible for damage caused by unsafe use.\n\n## Intellectual property\nThe BUD & THINGS name, logo, photos, designs and text on this site belong to us and may not be copied without permission.\n\n## Liability\nTo the extent the law allows, our liability for any order is limited to the amount you paid for it.\n\n## Law and disputes\nThese terms are governed by the laws of India. Courts in {courtCity} have jurisdiction. For any complaint, please contact our grievance officer first.', 'Policies: terms and conditions (## starts a heading)'],
-  'legal.shipping': ['## Where we deliver\nWe deliver across India through trusted courier partners. Check your PIN code on any product page to see if we reach you and when.\n\n## Shipping charges\nShipping is {shipFee} per order, and free on orders over {freeOver}.\n\n## When it is sent\nEvery piece is made in small batches, so orders are packed and handed to the courier within 1 to 3 working days of payment. Prepaid orders are packed first.\n\n## How long it takes\nMost orders arrive in {deliveryDays} from the day they are sent. Metro cities are usually faster; remote areas, the North-East and islands can take longer.\n\n## Tracking\nOnce your order is sent we email you the courier name and tracking link. You can also follow it under Track your order with your order number and mobile number.\n\n## Gifts\nGift orders can go straight to the person, with your note hand-written on our card and no prices in the parcel. Pick an arrive-by date at checkout and we plan around it.\n\n## Festive deadlines\nAround Diwali and other festivals couriers get busy. Order early; we show the last order date for festive delivery on the site.\n\n## Address problems\nPlease check the address and mobile number carefully. If a parcel comes back because of a wrong address or no one to receive it, we can send it again for the shipping charge.', 'Policies: shipping and delivery (## starts a heading)'],
+  'legal.shipping': ['## Where we deliver\nWe deliver across India through trusted courier partners. Check your PIN code on any product page to see if we reach you and when.\n\n## Shipping charges\nShipping is {shipFee} per order, and free on orders over {freeOver}.\n\n## When it is sent\nEvery piece is made in small batches, so orders are packed and handed to the courier the same day. Prepaid orders are packed first.\n\n## How long it takes\nMost orders arrive in {deliveryDays} from the day they are sent. Metro cities are usually faster; remote areas, the North-East and islands can take longer.\n\n## Tracking\nOnce your order is sent we email you the courier name and tracking link. You can also follow it under Track your order with your order number and mobile number.\n\n## Gifts\nGift orders can go straight to the person, with your note hand-written on our card and no prices in the parcel. Pick an arrive-by date at checkout and we plan around it.\n\n## Festive deadlines\nOrders are open any time and packed the same day. Around big festivals couriers get busy, so a parcel can take a day or two longer than usual; ordering a little early gives the best chance of arriving for the day. If a celebration date is close, tell us in your gift note or write to us and we will do what we can.\n\n## Address problems\nPlease check the address and mobile number carefully. If a parcel comes back because of a wrong address or no one to receive it, we can send it again for the shipping charge.', 'Policies: shipping and delivery (## starts a heading)'],
   'legal.refunds': ['## In short\nWe do not offer refunds for change of mind or returns. If something arrives damaged or is not what you ordered, we replace it free. The only refunds are the cases listed below.\n\n## Cancelling an order\nYou can cancel any time before your order is packed: write to {email} with your order number and we refund the full amount. Once packed, it can no longer be cancelled.\n\n## Damaged or wrong items\nCandles and handcast objects are fragile. If anything arrives broken, damaged or is not what you ordered, send us your order number and a photo or your unboxing video within {exchangeDays} days of delivery. We check each claim before we send a free replacement, and may ask you to send the damaged piece back. We replace once per order. Only if we cannot replace it (for example, it has sold out) do we refund it.\n\n## Payments taken in error\nIf money was taken from your account but your order was not confirmed, or your payment reaches us after your order was released, we refund the full amount to the same payment method within 5 to 7 working days. Write to {email} with your order number if you do not see it.\n\n## Returns\nBecause candles are a personal-care item and each piece is made by hand, we do not accept returns of undamaged pieces, and we do not offer exchanges or refunds for change of mind.\n\n## How refunds are paid\nRefunds go back to the payment method you used, through our payment gateway, within 5 to 7 working days of approval. Your bank may take a few more days to show it.\n\n## Codes and Bud Points\nIf an order with a code or Bud Points is refunded, the code or points are returned to your account where possible.', 'Policies: cancellations and replacements (## starts a heading)'],
   'pdp.room': ['See it in your room', 'Product: see it in your room button'],
   'room.pick': ['Take a photo of the shelf, table or wall where it would go, and we’ll put it there for you.', 'See it in your room: first screen text'],
@@ -1955,7 +1974,7 @@ const TEXT = {
   'pdp.reviewsEmpty': ['No reviews yet. If you have this piece, tell others what you think.', 'Product: no reviews yet'],
   'pdp.reviewThanks': ['Thank you. Your review will show here once we have read it.', 'Product: after a review is sent'],
   'pdp.soldout': ['A new batch is being prepared.', 'Product: sold-out note'],
-  'pdp.restock': ['Leave your email or WhatsApp number and we’ll tell you when the next batch is poured.', 'Product: restock alert text'],
+  'pdp.restock': ['Leave your email and we’ll tell you when the next batch is poured.', 'Product: restock alert text'],
   'cart.freeShip': ['Add {gap} more for free shipping', 'Cart: free shipping nudge'],
   'cart.freeShipDone': ['You’ve unlocked free shipping', 'Cart: free shipping reached'],
   'pdp.pairTitle': ['Complete the pair and save {ritualOff}%', 'Product page: pair card heading'],
@@ -2002,7 +2021,7 @@ const TEXT = {
   'faq.q2': ['How long does delivery take?', 'FAQ: question 2 (empty to hide)'],
   'faq.a2': ['Orders arrive in {deliveryDays} across India. Shipping is {shipFee}, and free over {freeOver}.', 'FAQ: answer 2'],
   'faq.q3': ['Will it arrive in time for my occasion?', 'FAQ: question 3 (empty to hide)'],
-  'faq.a3': ['Most orders arrive in {deliveryDays}. Before big festivals we show on each product whether it will reach you in time, so you know before you pay.', 'FAQ: answer 3'],
+  'faq.a3': ['Most orders arrive in {deliveryDays}, and we pack the same day. Before big festivals couriers get busy, so a parcel can take a day or two longer; order early if there is a date to meet.', 'FAQ: answer 3'],
   'faq.q4': ['What if something arrives damaged?', 'FAQ: question 4 (empty to hide)'],
   'faq.a4': ['Message us within {exchangeDays} days of delivery with your order number and a photo or your unboxing video. We check each claim and send a replacement free, once per order. We replace instead of refunding, except for an order cancelled before packing or a replacement we can’t make.', 'FAQ: answer 4'],
   'faq.q5': ['Can I send it as a gift?', 'FAQ: question 5 (empty to hide)'],
@@ -2088,7 +2107,7 @@ const THEME_KEYS = ['theme', 'homeStyle'];
 const HOME_STYLES = { gift: 'Gift shop: products and gifts first' };
 // what this browser shows: a Preview bar pick, else the owner's setting
 const homeStyle = () => { const v = S.homePick || SET.homeStyle; return HOME_STYLES[v] ? v : 'gift'; };
-const SET_DEFAULTS = { qrFirst: true, hideNoPhoto: false, pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '4 to 7 days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 10, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
+const SET_DEFAULTS = { qrFirst: true, hideNoPhoto: false, pickupPin: '', shiprocketPickup: 'Primary', parcelKg: 0.5, parcelL: 17, parcelB: 14, parcelH: 10, giftCards: '500, 1000, 2000', refReward: 100, shipFee: 79, freeOver: 699, shipAuto: false, autoBook: false, shipRound: 10, shipBuffer: 0, shipMin: 0, shipMax: 0, pieceG: 300, packG: 100, deliveryDays: '3 to 4 working days', exchangeDays: 7, codOn: false, onlineOn: false, upiQrOn: false, upiId: '', upiName: 'Bud & Things', codFee: 49, wrapFee: 99, ritualOff: 10, welcomeCode: 'HELLO10', welcomeOff: 10, repourPrice: 199, rewardPct: 5,
   otpLength: 6, bulkMin: 50, bulkDays: 30, heroSlides: '', featured: 'bnt-prd-cg-001, bnt-prd-cg-002, bnt-prd-jt-001, bnt-prd-jt-004', giftPicks: 'bnt-prd-jt-001, bnt-prd-jt-002, bnt-prd-jt-004, bnt-prd-cg-001', homeRitual: '', newIn: 'bnt-prd-jt-005, bnt-prd-jt-003, bnt-prd-tl-001, bnt-prd-tl-002, bnt-prd-mc-002, bnt-prd-mc-001', spotlight: '', whatsapp: '', orderAlerts: '', reminderDays: 7, whatsappOn: false, ownerWhatsappOn: false, smsOn: false, pushOn: false, email: 'hello@budandthings.com', instagram: '@budandthings_official', pinterest: 'budandthings_official',
   bizName: 'BUD & THINGS by Ashi', bizAddress: '', siteAddress: 'Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318', gstin: '', gstOn: false, gstState: '', invoicePrefix: 'BT', invoiceAuto: true, invTerms: '', invSignName: 'Ashi', hsnCandles: '', gstCandles: 18, hsnObjects: '', gstObjects: 18, hsnGifts: '', gstGifts: 18, grievanceName: 'Abhishek Yadav', grievancePhone: '9839176160', courtCity: 'Greater Noida', policyDate: '3 November 2026',
   reviewAskDays: 7, reviewPoints: 0, monthlyGoal: 0, weeklySummary: true, festiveOn: true,
@@ -2736,7 +2755,7 @@ function renderOverlay() {
     h += `<div class="scrim" data-act="close-cart"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h">
       <div class="drawer-head"><h2 id="drawer-h" style="font-size:24px">Your cart <span class="num">(${cartCount()})</span></h2><button class="icon-btn" type="button" data-act="close-cart" aria-label="Close cart" id="drawer-close">${CLOSE}</button></div>
       <div class="drawer-body">${UI.drawerMsg ? `<div class="status ok" role="status" style="margin-top:12px">${esc(UI.drawerMsg)}</div>` : ''}${shipBar(t)}
-      ${lines.length ? lines.map(lineItem).join('') + cartSuggest() : `<div class="empty" style="margin-top:16px">${EMPTY_IMG.cart}<strong>Your cart is empty.</strong><span class="muted">Start with a candle or a handcast piece.</span><a class="btn small" href="#shop" data-act="close-cart">Browse the shop</a></div>`}
+      ${lines.length ? lines.map(lineItem).join('') + cartExtras() + cartSuggest() : `<div class="empty" style="margin-top:16px">${EMPTY_IMG.cart}<strong>Your cart is empty.</strong><span class="muted">Start with a candle or a handcast piece.</span><a class="btn small" href="#shop" data-act="close-cart">Browse the shop</a></div>`}
       </div>
       ${lines.length ? `<div class="drawer-foot">${totalsHTML(t)}<a class="btn" href="#checkout" data-act="close-cart">${S.account ? 'Checkout' : 'Sign in to checkout'}</a><button class="btn ghost small" type="button" data-act="close-cart">Keep browsing</button></div>` : ''}
     </aside>`;
@@ -2759,6 +2778,19 @@ function renderOverlay() {
   h += ovSheet();
   $('#overlay').innerHTML = h; lockPage(); if (route() !== 'admin') applyText($('#overlay'), 'overlay');
   if (UI.ov && !UI.ovFocused) { UI.ovFocused = true; const t = $('#ov-text'); if (t) { t.focus(); t.select(); } } if (!UI.ov) UI.ovFocused = false;
+}
+// the cart's own discount code and gift note, so both work before signing in; what the visitor already entered is filled in again (and stays editable)
+function cartExtras() {
+  const co = UI.co, g = co.gift; const seen = (() => { try { return !!localStorage.getItem('bt-welcome-seen'); } catch (e) { return false; } })();
+  const pre = co.code || (seen && SET.welcomeCode ? String(SET.welcomeCode).trim().toUpperCase() : ''); const on = codeOk(co.code);
+  const note = g.note || S.giftNote || '';
+  return `<div class="cart-extra">
+    ${on ? `<div class="code-on"><span>Code <strong>${esc(String(co.code).toUpperCase())}</strong> applied</span><button class="linkbtn" type="button" data-act="code-remove">Remove</button></div>`
+      : `<form data-form="code" class="code-form" novalidate><label for="cart-code">Discount code</label><span><input id="cart-code" autocomplete="off" value="${esc(pre)}" ${co.codeErr ? 'aria-invalid="true" aria-describedby="cart-code-err"' : ''}><button class="btn small ghost" type="submit">Apply</button></span>${co.codeErr ? `<span class="err" id="cart-code-err">${esc(co.codeErr)}</span>` : ''}</form>`}
+    <label class="check"><input type="checkbox" data-act="cart-gift" ${g.on ? 'checked' : ''}> This is a gift</label>
+    ${g.on ? `<span class="field"><label for="cart-gift-note">Note for the card <span class="hint">up to 200 characters</span></label><textarea id="cart-gift-note" data-act="cart-gift-note" rows="2" maxlength="200">${esc(note)}</textarea></span>
+      <label class="check"><input type="checkbox" data-act="cart-gift-wrap" ${g.wrap ? 'checked' : ''}> Gift wrap it${+SET.wrapFee ? ' · <span class="num">' + inr(SET.wrapFee) + '</span>' : ''}</label>` : ''}
+  </div>`;
 }
 function lockPage() { document.documentElement.classList.toggle('lock', !!(UI.menu || UI.search || UI.drawer)); }
 // ---------- creative search ----------
@@ -2876,7 +2908,7 @@ function totals() {
   const pre = sub - ritual - code - points + ship + wrap + cod; const card = UI.co.gcard ? Math.min(UI.co.gcard.bal, pre) : 0;
   return { sub, ritual, code, points, ship, wrap, cod, card, total: pre - card, shipWait, shipLive: !!q, shipQuote: q ? q.id : '', shipDays: q ? q.days : null };
 }
-const shipLabel = (t) => `Shipping${t.shipLive ? ` <span class="hint">(quickest courier${t.shipDays ? ', about ' + t.shipDays + ' day' + (t.shipDays > 1 ? 's' : '') : ''})</span>` : +SET.freeOver ? ` <span class="hint">(free over ${inr(SET.freeOver)})</span>` : ''}`;
+const shipLabel = (t) => `Shipping${t.shipLive ? ` <span class="hint">(quickest courier${t.shipDays ? ', about ' + t.shipDays + ' day' + (t.shipDays > 1 ? 's' : '') : ''})</span>` : liveShip() ? ` <span class="hint">(${inr(SET.shipFee)} to start, exact for your PIN at checkout${+SET.freeOver ? '; free over ' + inr(SET.freeOver) : ''})</span>` : +SET.freeOver ? ` <span class="hint">(free over ${inr(SET.freeOver)})</span>` : ''}`;
 // while the courier price is still on its way the total is not final, so it says so instead of showing an estimate
 const totalText = (t) => (t.shipWait ? 'Working it out…' : inr(t.total));
 const shipValue = (t) => (t.shipWait ? 'Working it out…' : t.ship ? inr(t.ship) : 'Free');
@@ -2927,12 +2959,14 @@ function stars(id, big) {
   return `<span class="stars${big ? ' big' : ''}" role="img" aria-label="Rated ${avg.toFixed(1)} out of 5 from ${rv.length} review${rv.length === 1 ? '' : 's'}"><span aria-hidden="true">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> <span class="num">${avg.toFixed(1)} (${rv.length})</span></span>`;
 }
 function tileArt(p, vi, sc) { const m = coverOf(p, vi); return m ? `<img class="fill" src="${esc(mUrl(m))}" alt="" loading="lazy">` : art(p, vi, sc); }
+// scent and size on the card, from what the owner entered for the piece (nothing is added)
+const cardMeta = (p) => { const sc = (p.notes || []).slice(0, 2).join(' + '); let sz = String(p.size || '').trim().replace(/\.$/, ''); if (!sz && +p.weight) sz = Math.round(+p.weight) + ' g'; if (sz.length > 26) sz = ''; return [sc, sz].filter(Boolean).join(' · '); };
 function card(p, i) {
   const saved = S.saved.includes(p.id); const out = !inStock(p); const ph = mediaFor(p.id, { kind: 'photo' });
   const sw = p.art === 'jar' || p.variants.length < 2 ? '' : `<span class="swatches" role="img" aria-label="${p.variants.length} options">${p.variants.map((v, vi) => `<span style="background:${colorFor(p, vi)}"></span>`).join('')}</span>`;
   return `<div class="card"><a class="tile${i % 2 ? ' alt' : ''}${ph.length ? ' has-ph' : ''}${out ? ' is-out' : ''}" href="#p-${p.id}" aria-label="${esc(p.name)}">${tileArt(p, 0, 1)}${ph[1] ? `<img class="fill hover-ph" src="${esc(mUrl(ph[1]))}" alt="" loading="lazy">` : ''}${out ? '<span class="badge out">Sold out</span>' : lowLeft(p) ? '<span class="badge hot">Limited stock</span>' : tagOf(p) ? `<span class="badge hot">${esc(tagOf(p))}</span>` : isNew(p) ? '<span class="badge new">New</span>' : popOf(p) ? '<span class="badge hot">Popular</span>' : ''}</a>
     <span class="eyebrow">${esc(p.type)}</span>
-    <a class="name" href="#p-${p.id}">${esc(p.name)}</a>${stars(p.id)}${sw}
+    <a class="name" href="#p-${p.id}">${esc(p.name)}</a>${cardMeta(p) ? `<span class="card-meta">${esc(cardMeta(p))}</span>` : ''}${stars(p.id)}${sw}
     <span class="row"><span class="num" style="font-weight:600">${priceFrom(p)}</span><span style="display:flex;gap:4px"><button class="icon-btn" type="button" data-act="save" data-id="${p.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove ' + esc(p.name) + ' from saved' : 'Save ' + esc(p.name)}">${HEART(saved)}</button>${out ? '' : `<button class="btn ghost small" type="button" data-act="quick-add" data-id="${p.id}">Add</button>`}</span></span></div>`;
 }
 
@@ -2994,9 +3028,10 @@ function viewShop(cat) {
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><h1 tabindex="-1">${title}</h1><p class="muted" style="max-width:520px">${blurb}</p></div></div>
     <div class="toolbar"><div class="group" role="group" aria-label="Category">
       ${[['all', 'All', 'shop']].concat(Object.keys(SUBS).map((k) => [k, SUBS[k].label, k])).filter((c) => c[0] === 'all' || P.some((p) => inSub(p, c[0]))).map(([k, l, h]) => `<a class="chip" href="#${h}"${sh.cat === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</div>
-      <div class="group filters"><span class="tf"><label for="f-type">Type</label><select id="f-type" data-act="shop-filter" data-k="type"><option value="all">All types</option>${types.map((t) => `<option ${sh.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></span>
+      <div class="group filters">
       <span class="tf"><label for="f-occ">Occasion</label><select id="f-occ" data-act="shop-filter" data-k="occ"><option value="all">Any</option>${occLive().map(([k, l]) => `<option value="${k}" ${sh.occ === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
       <span class="tf"><label for="f-sort">Sort</label><select id="f-sort" data-act="shop-filter" data-k="sort"><option value="featured" ${sh.sort === 'featured' ? 'selected' : ''}>Featured</option><option value="low" ${sh.sort === 'low' ? 'selected' : ''}>Price: low to high</option><option value="high" ${sh.sort === 'high' ? 'selected' : ''}>Price: high to low</option></select></span></div></div>
+    ${sh.cat !== 'all' && types.length > 1 ? `<div class="group type-chips" role="group" aria-label="Kind of piece" style="margin-bottom:14px">${['all'].concat(types).map((t) => `<button type="button" class="chip" id="f-type-${esc(String(t).replace(/\W+/g, '-'))}" value="${esc(t)}" data-act="shop-filter" data-k="type" aria-pressed="${sh.type === t}">${t === 'all' ? 'All' : esc(t)}</button>`).join('')}</div>` : ''}
     ${promoBanners().replace('wrap promos', 'promos slim')}
     <p class="muted num" style="margin-bottom:18px" role="status">${list.length} ${list.length === 1 ? 'piece' : 'pieces'}${+SET.ritualOff ? ` · <span class="save-note">Pair any candle with an object and save ${SET.ritualOff}%</span>` : ''}</p>
     ${list.length ? `<div class="grid" style="padding-bottom:var(--s7)">${cards.join('')}</div>` : `<div class="empty" style="margin-bottom:40px"><strong>Nothing matches these filters yet.</strong><span class="muted">Clear a filter, or try Find Your Feeling for suggestions.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" type="button" data-act="clear-filters">Clear filters</button><a class="btn small ghost" href="#feeling">Find Your Feeling</a></span></div>`}
@@ -3043,6 +3078,7 @@ function viewProduct(id) {
   const acc = (key, icon, title, body, open) => `<details class="acc"${open ? ' open' : ''} data-acc="${key}"><summary>${hl(icon, 20)}<span>${title}</span><span class="acc-ic" aria-hidden="true"></span></summary><div class="acc-body">${body}</div></details>`;
   const care = p.care.map((c) => `<li>${esc(c)}</li>`).join('') + (p.burnTime && (p.cat === 'candles' || p.cat === 'gifts' && /candle/i.test(p.material)) ? `<li>${esc('Burn time: ' + p.burnTime + '.')}</li>` : '');
   return `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" style="padding-block:24px"><a href="#shop">Shop</a> / <a href="#${subOf(p)}">${SUBS[subOf(p)].label}</a> / ${esc(p.name)}</nav>
+  <div class="pdp-mini" aria-hidden="true"><b>${esc(p.name)}</b><span>${priceFrom(p)}${(p.notes || []).length ? ' · ' + esc((p.notes || []).slice(0, 2).join(' + ')) : ''}${String(p.size || '').trim() && String(p.size).length < 26 ? ' · ' + esc(String(p.size).trim().replace(/\.$/, '')) : ''}</span></div>
   <div class="pdp"><div class="pdp-gallery"><div class="gal-main">${main}
       ${isDiy(p) || !ROOM_VIEW_ON ? '' : `<button class="room-try" type="button" data-act="room-open" data-id="${id}">${hl('home', 18)}${T('pdp.room')}</button>`}</div>
     <div class="thumbs" role="group" aria-label="Images">${gal.map((x, i) => `<button type="button" data-act="pdp-img" data-id="${id}" data-i="${i}" aria-pressed="${i === gi}" aria-label="${esc(x.label)}">${thumb(x)}</button>`).join('')}</div>
@@ -3062,7 +3098,7 @@ function viewProduct(id) {
     ${pairCard(p, v)}
     ${deliveryCard(id, st)}
     <div class="accs">
-      ${acc('size', 'ruler', p.cat === 'gifts' ? 'What’s inside' : 'Size &amp; material', `<dl class="spec">${p.notes && p.notes.length && !pz ? `<dt>Scent</dt><dd>${esc(p.notes.join(' · '))}</dd>` : ''}${p.size ? `<dt>Size</dt><dd>${esc(p.size)}</dd>` : ''}${p.material ? `<dt>${p.cat === 'gifts' ? 'Inside' : 'Material'}</dt><dd>${esc(p.material)}</dd>` : ''}${p.colour ? `<dt>Colour</dt><dd>${esc(p.colour)}</dd>` : ''}${p.weight > 0 ? `<dt>Weight</dt><dd>${Math.round(+p.weight)} g</dd>` : ''}${p.packaging ? `<dt>Packaging</dt><dd>${esc(p.packaging)}</dd>` : ''}${one ? '' : `<dt>${optName === 'Finish' ? 'Finishes' : optName + 's'}</dt><dd>${p.variants.map((x) => esc(x.label)).join(', ')}</dd>`}</dl>`, true)}
+      ${acc('size', 'ruler', p.cat === 'gifts' ? 'What’s inside' : 'Size &amp; material', `<dl class="spec">${p.notes && p.notes.length && !pz ? `<dt>Scent</dt><dd>${esc(p.notes.join(' · '))}</dd>` : ''}${p.size && !(p.weight > 0 && /^\s*[\d.]+\s*(g|gm|gram|grams)\s*$/i.test(String(p.size)) && Math.round(parseFloat(p.size)) === Math.round(+p.weight)) ? `<dt>Size</dt><dd>${esc(p.size)}</dd>` : ''}${p.material ? `<dt>${p.cat === 'gifts' ? 'Inside' : 'Material'}</dt><dd>${esc(p.material)}</dd>` : ''}${p.colour ? `<dt>Colour</dt><dd>${esc(p.colour)}</dd>` : ''}${p.weight > 0 ? `<dt>Weight</dt><dd>${Math.round(+p.weight)} g</dd>` : ''}${p.packaging ? `<dt>Packaging</dt><dd>${esc(p.packaging)}</dd>` : ''}${one ? '' : `<dt>${optName === 'Finish' ? 'Finishes' : optName + 's'}</dt><dd>${p.variants.map((x) => esc(x.label)).join(', ')}</dd>`}</dl>`, true)}
       ${acc('care', 'leaf', p.cat === 'jesmonite' ? 'Care' : 'Burn &amp; care', `<ul class="care">${care}</ul>${isJar(p) && +SET.repourPrice ? `<p class="repour">${T('pdp.repour')}</p>` : ''}`)}
       ${acc('pack', 'ruler', 'Pack details', packDetails(p, v))}
       ${acc('ship', 'truck', 'Delivery &amp; replacements', `<p>${T('help.shipping')}</p><p>${T('pdp.damage')}</p><p><a href="#shipping">Shipping &amp; delivery</a> · <a href="#refunds">Cancellations &amp; replacements</a></p>`)}
@@ -3070,6 +3106,7 @@ function viewProduct(id) {
     </div></div></div>
   ${comboHTML(p)}
   ${bestWith(p)}
+  <div class="buybar" id="buybar" role="region" aria-label="Quick buy"><span class="bb-t"><b>${esc(p.name)}</b><span class="num">${inr(v.price * st.qty)}${p.variants.length > 1 ? ' · ' + esc(v.label) : ''}</span></span>${left > 0 ? `<button class="btn add" type="button" data-act="add" data-id="${id}">Add to cart</button>` : `<button class="btn add ${S.notify[v.sku] ? 'ghost' : ''}" type="button" data-act="notify" data-sku="${v.sku}">${S.notify[v.sku] ? 'We’ll tell you' : 'Notify me'}</button>`}</div>
   <section class="section" aria-labelledby="rev-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="rev-h">Reviews</h2>${rv.some((r) => r.sample) ? '<span class="muted" style="font-size:14px">Sample reviews in this preview</span>' : ''}</div>
     ${rv.length ? `${reviewSummary(rv)}${rv.length > 2 ? `<span class="field" style="max-width:220px"><label for="rv-sort">Sort reviews</label><select id="rv-sort" data-act="rv-sort">${[['new', 'Newest'], ['high', 'Highest rated'], ['low', 'Lowest rated']].map(([k, l]) => `<option value="${k}" ${rvSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>` : ''}<div class="reviews">${rv.slice(0, 12).map((r) => reviewCard(r)).join('')}</div>` : `<p class="muted">${T('pdp.reviewsEmpty')}</p>`}
     ${productLD(p, rv)}
@@ -3162,7 +3199,7 @@ function field(id, label, val, opts) {
   return `<span class="field${opts.full ? ' full' : ''}"><label for="co-${id}">${label}${opts.hint ? ` <span class="hint">${opts.hint}</span>` : ''}</label>${tel ? pfx('co-'+id, `data-co="${id}" ${opts.ac ? `autocomplete="${opts.ac}"` : ''} ${err ? `aria-invalid="true" aria-describedby="co-${id}-err"` : ''}`, val) : `<input id="co-${id}" data-co="${id}" ${opts.type ? `type="${opts.type}"` : ''} ${opts.mode ? `inputmode="${opts.mode}"` : ''} ${opts.ac ? `autocomplete="${opts.ac}"` : ''} ${opts.max ? `maxlength="${opts.max}"` : ''} ${opts.min ? `min="${opts.min}"` : ''} value="${esc(val || '')}" ${err ? `aria-invalid="true" aria-describedby="co-${id}-err"` : ''}>`}${err ? `<span class="err" id="co-${id}-err">${esc(err)}</span>` : ''}</span>`;
 }
 const dayISO = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const earliestDay = () => { const d = new Date(); d.setDate(d.getDate() + (parseInt(SET.deliveryDays, 10) || 4)); return dayISO(d); };
+const earliestDay = () => { const n = String(SET.deliveryDays).match(/\d+/g) || ['4']; return dayISO(addWork(+n[n.length - 1] || 4)); };
 const niceDay = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 function giftSummary(g) {
   if (!g || !g.on) return '';
@@ -3187,7 +3224,7 @@ function viewCheckout() {
   if (co.step === 'contact') {
     main = `<h1 tabindex="-1" style="font-size:30px">Contact</h1><p class="muted">Signed in as <strong>${esc(S.account.email)}</strong>. We use these only for your delivery and order updates.</p>
       <form data-form="contact" class="form" novalidate>${field('name', 'Full name', co.contact.name || (S.account && S.account.name) || '', { ac: 'name', full: true })}${field('phone', 'Mobile number', co.contact.phone, { type: 'tel', mode: 'tel', ac: 'tel-national', max: 20, hint: '10 digits, for delivery and WhatsApp updates' })}
-      <label class="check full"><input type="checkbox" data-co="optin" ${co.optin ? 'checked' : ''}> ${T('co.optin')}</label>
+      ${+SET.whatsappOn ? `<label class="check full"><input type="checkbox" data-co="optin" ${co.optin ? 'checked' : ''}> ${T('co.optin')}</label>` : ''}
       <label class="check full" style="font-size:14px"><input type="checkbox" id="co-agree" ${co.agree ? 'checked' : ''} ${co.errors.agree ? 'aria-invalid="true" aria-describedby="co-agree-err"' : ''}> <span>I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>. We use my details only to deliver my order.</span></label>${co.errors.agree ? `<span class="err full" id="co-agree-err">${esc(co.errors.agree)}</span>` : ''}
       <span class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Continue to delivery</button><a class="btn ghost" href="#cart">Back to cart</a></span></form>`;
   } else if (co.step === 'address') {
@@ -3213,7 +3250,7 @@ function viewCheckout() {
     else if (t.shipWait) panel = '<div class="pay-panel"><span class="waiting" role="status">Working out your shipping. Your total and the pay button appear in a moment.</span></div>';
     else if (BTDB.on && !t.total) panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Nothing more to pay</strong><span class="muted">Your ${t.card ? 'gift card' : 'Bud Points'} cover${t.card ? 's' : ''} the whole order.</span><button class="btn" type="button" data-act="pay-success" data-via="Gift card or points">Place order</button></div></div>`;
     else if (BTDB.on && m === 'upiqr' && upiQrOk()) panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay by UPI QR</strong><span class="muted">We save your order first and start preparing it while you pay. Next you’ll see a UPI QR with <strong class="num">${inr(t.total)}</strong> and your order number filled in: scan it with any UPI app. We confirm your order as soon as the payment shows in our bank account, and it ships right after.</span><button class="btn" type="button" data-act="pay-success" data-via="UPI QR">Place order and show QR</button><span class="hint">Your pieces are held while we wait for the payment.</span></div></div>`;
-    else if (BTDB.on && !SET.onlineOn && m !== 'cod') panel = '<div class="pay-panel"><div class="info"><strong style="font-size:20px">Payment isn’t open just yet</strong><span class="muted">Please message us on WhatsApp and we’ll help you place and pay for this order.</span></div></div>';
+    else if (BTDB.on && !SET.onlineOn && m !== 'cod') panel = '<div class="pay-panel"><div class="info"><strong style="font-size:20px">Payment isn’t open just yet</strong><span class="muted">Please message us on Instagram or by email and we’ll help you place and pay for this order.</span></div></div>';
     else if (BTDB.on && m !== 'cod') panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay securely with Razorpay</strong><span class="muted">${T('co.payOnline')}</span><button class="btn" type="button" data-act="pay-success" data-via="Online">Pay <span class="num">${inr(t.total)}</span></button><span class="hint">Your order is saved first, so if the payment doesn’t go through you can try again from the order page.</span></div></div>`;
     else if (m === 'qr') panel = `<div class="pay-panel"><canvas id="qr" width="29" height="29" aria-label="Demo UPI QR code for ${inr(t.total)}"></canvas><div class="info"><strong style="font-size:20px">Scan with any UPI app</strong><span class="muted">Open your UPI app, scan the code and approve <strong class="num">${inr(t.total)}</strong>. The amount is fixed in the code, and this page updates on its own once the payment arrives.</span><span class="waiting" role="status">Waiting for your payment</span><span class="hint">Demo QR made for this order. It is not a real payment code.</span><button class="btn small demo" type="button" data-act="pay-success" data-via="UPI QR">Demo: simulate payment received</button></div></div>`;
     else if (m === 'app') panel = `<div class="pay-panel"><div class="info"><strong style="font-size:20px">Pay with a UPI app on this phone</strong><span class="muted">Opens the UPI apps installed on this phone. You approve <strong class="num">${inr(t.total)}</strong> and come straight back here.</span>${co.appSheet ? `<div class="status" role="status">Demo: your UPI app would now ask you to approve ${inr(t.total)} to BUD &amp; THINGS.</div><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small demo" type="button" data-act="pay-success" data-via="UPI app">Simulate: approved</button><button class="btn small ghost" type="button" data-act="pay-fail">Simulate: declined</button></span>` : '<button class="btn" type="button" data-act="pay-app">Open UPI app</button>'}<span class="hint">If you are shopping on a computer, use the QR code instead.</span></div></div>`;
@@ -3254,7 +3291,7 @@ function socialLinks(waText) {
 function payBox(o) {
   const P = UI.pay && UI.pay.id === o.id ? UI.pay : {};
   if (o.method === 'UPI QR') {
-    if (!upiQrOk()) return '<div class="pay-panel"><div class="info"><span class="muted">Please message us on WhatsApp and we’ll help you pay this order.</span></div></div>';
+    if (!upiQrOk()) return '<div class="pay-panel"><div class="info"><span class="muted">Please message us on Instagram or by email and we’ll help you pay this order.</span></div></div>';
     return `<div class="pay-panel"><canvas id="upi-qr" data-id="${esc(o.id)}" width="200" height="200" role="img" aria-label="UPI QR code for ${inr(o.total)}" style="width:200px;height:200px;max-width:100%"></canvas><div class="info"><strong style="font-size:20px">Scan and pay <span class="num">${inr(o.total)}</span></strong>
       <span class="muted">Open any UPI app, scan the code and approve <strong class="num">${inr(o.total)}</strong>. Don’t change the amount or the note. Paying from a phone? <a href="${esc(upiUri(o))}">Open your UPI app</a>.</span>
       <span class="hint">Or pay to UPI ID <strong>${esc(SET.upiId)}</strong> with the note <strong>Order ${esc(o.id)}</strong>.</span>
@@ -3298,11 +3335,11 @@ function viewOrder(id) {
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head">${fresh ? `<span class="eyebrow">${cod ? 'Order placed' : unpaid ? 'Order received' : 'Payment received'}</span>` : '<span class="eyebrow">Order</span>'}<h1 tabindex="-1">${fresh ? 'Thank you, ' + esc(o.contact.name.split(' ')[0]) + '.' : 'Order ' + esc(o.id)}</h1><p class="muted">${fresh ? `Order <strong>${esc(o.id)}</strong> is ${unpaid ? 'saved' : 'confirmed'}. ${BTDB.on ? 'Keep this page or the order number to check on it.' : `We’ve sent the details to ${esc(o.contact.email || o.contact.phone)} (simulated).`}` : 'Placed ' + new Date(o.placedAt).toLocaleString('en-IN')}</p></div>
     <div class="checkout" style="padding-top:0"><div class="checkout-main"><h2 style="font-size:30px">Where it is</h2>${unpaid ? `<div class="status">We’re waiting for your payment to reach us. Your pieces are held for you, and the order goes ahead as soon as it’s confirmed.</div>${BTDB.on ? payBox(o) : ''}` : ''}${gone ? `<div class="status err">${o.refundDue ? 'Your payment reached us after this order’s pieces were released, so it was cancelled. We’re refunding the full amount to you.' : 'This order was cancelled and nothing will be sent. If you paid, the money comes back to you.'}</div>` : ''}${o.delay && canDelay(o) ? `<div class="status delayed" role="status"><strong>Running a little late.</strong> ${delayText(o.delay)}. Thank you for waiting; we’ll update this page as soon as it moves.</div>` : ''}${o.parcel && o.parcel.awb && !gone ? `<div class="status ok">${o.status === 'Packed' ? 'Packed and booked with' : 'On its way with'} ${esc(o.parcel.courier || 'our courier')} · tracking number <span class="num">${esc(o.parcel.awb)}</span>${o.parcel.status ? ' · ' + esc(o.parcel.status.toLowerCase()) : ''}. <a href="${esc(o.parcel.track || 'https://shiprocket.co/tracking/' + o.parcel.awb)}" target="_blank" rel="noopener">Track the parcel</a></div>` : ''}${gone ? '' : orderJourney(o, { idx, unpaid, cod })}
       ${inv ? `<div class="status ok inv-card"><strong>Invoice ${esc(inv.id)}</strong><span>${esc(inv.data.gst ? 'Tax invoice' : 'Bill of supply')} for this order, ${inr(Math.round(inv.data.totals.total / 100))}.</span><button class="btn small ghost" type="button" data-act="inv-print" data-id="${esc(o.id)}">View or print invoice</button></div>` : ''}
-      ${o.optin ? `<div class="status ok">We’ll send updates and candle care tips on WhatsApp to ${esc(o.contact.phone)}.</div>` : ''}
+      ${o.optin && +SET.whatsappOn ? `<div class="status ok">We’ll send updates and candle care tips on WhatsApp to ${esc(o.contact.phone)}.</div>` : ''}
       ${candles && +SET.repourPrice ? `<p class="repour">${T('pdp.repour')}</p>` : ''}
       ${o.status === 'Delivered' ? (() => { const ps = [...new Set(o.items.map((l) => skuMap[l.sku] && skuMap[l.sku].p).filter(Boolean))]; return ps.length ? `<div class="status ok rv-ask"><strong>How are you finding it?</strong><span>A few honest words help other people choose. You decide what to write, and we publish it only after we have read it.</span><span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${ps.map((p) => `<button class="btn small ghost" type="button" data-act="review-from-order" data-id="${esc(p.id)}">Write a review for ${esc(p.name)}</button>`).join('')}</span></div>` : ''; })() : ''}
       ${BTDB.on ? '' : '<p class="muted" style="font-size:14px">Preview: move this order along from the <a href="#admin">Owner view</a> to see the customer side update.</p>'}
-      <div class="status">Questions about this order? ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener">Message us on WhatsApp</a>` : 'Message us on WhatsApp'} or write to ${esc(SET.email)}.</div>
+      <div class="status">Questions about this order? ${/^[\w.]{1,30}$/.test(String(SET.instagram || '').replace(/^@/, '')) ? `<a href="https://instagram.com/${esc(String(SET.instagram).replace(/^@/, ''))}" target="_blank" rel="noopener">Message us on Instagram</a>` : 'Message us on Instagram'} or write to ${esc(SET.email)}.</div>
       <span style="display:flex;gap:10px;flex-wrap:wrap">${o.status === 'Delivered' ? `<button class="btn" type="button" data-act="reorder" data-id="${o.id}">Order these again</button>` : !unpaid && !gone && o.parcel && o.parcel.track ? `<a class="btn" href="${esc(o.parcel.track)}" target="_blank" rel="noopener">Track with the courier</a>` : ''}<a class="btn ghost" href="#shop">Explore the shop</a></span></div>
     <aside class="checkout-side"><strong>${o.id}</strong>${o.items.map((l) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>${esc(nameLabel(l.name, l.label))} × ${l.qty}</span><span class="num">${inr(l.price * l.qty)}</span></div>`).join('')}
       <div class="totals num">${row('Subtotal', inr(o.sub))}${o.ritual ? row('Ritual saving', '−' + inr(o.ritual), 'save') : ''}${o.codeOff ? row('Code ' + esc(o.code), '−' + inr(o.codeOff), 'save') : ''}${o.pointsUsed ? row('Bud Points', '−' + inr(o.pointsUsed), 'save') : ''}${row('Shipping', o.ship ? inr(o.ship) : 'Free')}${o.wrap ? row('Gift wrap', inr(o.wrap)) : ''}${o.cod ? row('Cash on delivery fee', inr(o.cod)) : ''}${o.cardOff ? row('Gift card ' + esc(o.card || ''), '−' + inr(o.cardOff), 'save') : ''}${row(cod ? 'To pay on delivery' : unpaid || gone ? 'Total' : 'Paid', inr(o.total), 'grand')}</div>
@@ -3361,7 +3398,7 @@ function reminderForm() {
       <span class="field"><label for="rem-occ">Occasion</label><select id="rem-occ">${occ.map(([k, l]) => `<option value="${k}" ${r.occ === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
       <span class="field"><label for="rem-name">Whose? <span class="hint">optional</span></label><input id="rem-name" autocomplete="off" maxlength="60" value="${esc(r.name || '')}"></span>
       <span class="field"><label for="rem-day">Date</label><input id="rem-day" type="date" value="${esc(r.day || '')}"></span>
-      <span class="field"><label for="rem-contact">Your email, or WhatsApp number (10 digits, +91 added)</label><input id="rem-contact" autocomplete="tel" value="${esc(r.contact || '')}"></span>
+      <span class="field"><label for="rem-contact">Your email</label><input id="rem-contact" autocomplete="tel" value="${esc(r.contact || '')}"></span>
       ${r.err ? `<span class="err full" role="alert">${esc(r.err)}</span>` : ''}<span class="full"><button class="btn ghost" type="submit">Remind me</button></span></form>`}</section>`;
 }
 function viewShare() {
@@ -3405,16 +3442,20 @@ function viewBulk() {
     <section class="wrap bk-sec" style="padding-bottom:var(--section)"><div class="section-head"><h2>${T('bulk.formTitle')}</h2></div>${form}${contact}</section>`;
 }
 function viewGifting() {
-  const picks = idList('giftPicks').map((id) => byId[id]);
+  const band = +UI.giftBand || 0;
+  const hasPh = (p) => !!(p && (p.img || mediaFor(p.id, { kind: 'photo' }).length)); // a piece with no photo yet is not shown on this page (no "Photo coming soon" tiles)
+  const picks = idList('giftPicks').map((id) => byId[id]).filter(hasPh);
   const gimg = brandImgs('gift', []); const gph = !gimg.length;
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><span class="eyebrow">Gifting</span><h1 tabindex="-1">${T('gift.title')}</h1><p class="muted" style="max-width:620px">${T('gift.sub')}</p></div>
     ${occUpcoming().length ? `<div class="section-head"><h2>Coming up</h2></div>${occCards(occUpcoming().slice(0, 3))}` : ''}
     ${occList().some(occShown) ? `<div class="gh-chips" style="flex-wrap:wrap;margin:6px 0 28px" role="group" aria-label="Gifting by occasion">${occList().filter(occShown).map(occChip).join('')}</div>` : ''}
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px">${occLive().map(([k, l]) => `<a class="chip" href="#shop" data-act="occasion" data-v="${k}">${l}</a>`).join('')}</div>
-    <div class="split" style="margin-bottom:48px"><figure class="photo" style="margin:0">${gph ? phHTML('giftbox') : `<img src="${esc(gimg[0][0])}" alt="${esc(gimg[0][1] || '')}" loading="lazy"><figcaption>${esc(gimg[0][2] || '')}</figcaption>`}</figure>
+    <div class="${gph ? '' : 'split'}" style="margin-bottom:48px">${gph ? '' : `<figure class="photo" style="margin:0"><img src="${esc(gimg[0][0])}" alt="${esc(gimg[0][1] || '')}" loading="lazy"><figcaption>${esc(gimg[0][2] || '')}</figcaption></figure>`}
       <div style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:clamp(30px,3.4vw,44px)">${T('gift.h2')}</h2><p class="muted">${T('gift.text')}</p>
-      <ul class="trust">${[`Hand-written note on our card`, `Gift wrap${+SET.wrapFee ? ' for ' + inr(SET.wrapFee) : ''}`, 'Send it straight to them, with no prices in the parcel', 'Choose the day it should arrive by'].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-    <div class="section-head"><h2>${T('gift.popular')}</h2></div><div class="grid">${picks.map((p, i) => card(p, i)).join('')}</div>
+      <ul class="trust">${[`Hand-written note on our card`, `Gift wrap${+SET.wrapFee ? ' for ' + inr(SET.wrapFee) : ''}`, 'Send it straight to them, with no prices in the parcel', 'Pick an arrive-by date and we plan around it'].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${festivalPivot() ? `<p class="status" role="note">${festivalPivot()} <a href="#giftcard">See gift cards</a></p>` : ''}</div></div>
+    <div class="section-head"><h2>${band ? 'Gifts under ' + inr(band) : T('gift.popular')}</h2></div>
+    <div class="gh-chips" style="flex-wrap:wrap;margin:0 0 18px" role="group" aria-label="Gifts by budget">${[[499, 'Under ' + inr(499)], [999, 'Under ' + inr(999)], [1499, 'Under ' + inr(1499)], [0, 'All gifts']].map(([v, l]) => `<button class="chip${band === v ? ' on' : ''}" type="button" data-act="gift-band" data-v="${v}" aria-pressed="${band === v}">${l}</button>`).join('')}</div>
+    <div class="grid">${(band ? P.filter((p) => p.gift !== false && hasPh(p) && inStock(p) && minPrice(p) <= band).sort((a, b) => minPrice(a) - minPrice(b)).slice(0, 24) : picks).map((p, i) => card(p, i)).join('') || '<p class="muted">Nothing in this budget just now. Try the next one up, or see all gifts.</p>'}</div>
     <p class="muted" style="margin-top:36px">Gifting 10 or more? <a href="#bulk">See corporate &amp; bulk gifts</a>.${csvList(SET.giftCards).length ? ' Can’t choose? <a href="#giftcard">Give a gift card</a>.' : ''}</p>${reminderForm()}</div>`;
 }
 
@@ -4824,7 +4865,7 @@ function offersBar() {
 function whyItems() { return [['hand', 'why.1'], ['shield', 'why.2'], ['card', 'why.3'], ['truck', 'why.4'], ['gift', 'why.5'], ['star', 'why.6']].filter(([, k]) => k !== 'why.6' || +SET.rewardPct).map(([i, k]) => { const [h, t] = Tx(k).split('|'); return [i, h || '', t || '']; }); }
 function whyBand() {
   return `<section class="why-band" aria-labelledby="why-band-h"><div class="wrap"><div class="section-head"><h2 id="why-band-h">${T('why.title')}</h2><a href="#why" style="font-weight:600">More about us →</a></div>
-    <ul class="why-grid">${whyItems().map(([i, h, t]) => `<li><span class="why-ic">${hl(i, 26)}</span><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div></section>`;
+    <ul class="why-grid" tabindex="0" aria-label="Reasons to choose us">${whyItems().map(([i, h, t]) => `<li><span class="why-ic">${hl(i, 26)}</span><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div></section>`;
 }
 
 function catTiles(id) {
@@ -5094,7 +5135,7 @@ function viewWhy() {
       <div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${hl('hand', 20)} ${esc((w.hand || ['Made by hand'])[0])}</span><h2 style="font-size:clamp(30px,3.4vw,44px)">Small batches, real care</h2><p class="muted">${esc((w.hand || ['', ''])[1])} Each piece is then checked, wrapped and packed by hand. If something is not right when it reaches you, we put it right.</p>
       <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#story">Read our story</a><a class="btn ghost" href="#shipping">Shipping &amp; delivery</a></span></div></div>
     <h2 class="acct-h" style="margin-top:var(--section-sm)">What we promise</h2>
-    <ul class="why-grid big">${promises.map(([ic, extra]) => `<li><span class="why-ic">${hl(ic, 30)}</span><strong>${esc(w[ic][0])}</strong><span>${esc(w[ic][1])}</span>${extra ? `<span class="why-extra">${esc(extra)}</span>` : ''}</li>`).join('')}</ul>
+    <ul class="why-grid big" tabindex="0" aria-label="Our promises">${promises.map(([ic, extra]) => `<li><span class="why-ic">${hl(ic, 30)}</span><strong>${esc(w[ic][0])}</strong><span>${esc(w[ic][1])}</span>${extra ? `<span class="why-extra">${esc(extra)}</span>` : ''}</li>`).join('')}</ul>
     ${w.star ? `<section class="why-pts"><span class="why-ic">${hl('star', 30)}</span><div><strong>${esc(w.star[0])}</strong><span>${esc(w.star[1])} 1 point is ₹1 off.</span></div><a class="btn small ghost" href="#account">${S.account ? 'See your points' : 'Sign in to start'}</a></section>` : ''}
     <section class="why-ask"><div><strong>Questions before you order?</strong><span class="muted">Message us and we will write back.</span></div><span style="display:flex;gap:10px;flex-wrap:wrap">${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Message us on WhatsApp</a>` : ''}<a class="btn ghost" href="#help">Contact us</a><a class="btn ghost" href="#faq">FAQ</a></span></section></div>`;
 }
@@ -5218,7 +5259,7 @@ function viewTrack() {
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><span class="eyebrow">Orders</span><h1 tabindex="-1">${T('track.title')}</h1><p class="muted" style="max-width:620px">${T('track.sub')}</p></div>
     <form data-form="track" class="track-form" novalidate><span class="field"><label for="tr-id">Order number</label><input id="tr-id" placeholder="BT-1001" value="${esc(tr.id || '')}" autocomplete="off"></span><span class="field"><label for="tr-phone">Mobile number</label>${pfx('tr-phone', '', tr.phone)}</span><button class="btn" type="submit">Track order</button>${tr.msg ? `<span class="err" role="alert">${esc(tr.msg)}</span>` : ''}</form>
     ${S.account ? `<h2 style="font-size:30px;margin-bottom:14px">Your orders</h2>${orderRows(myOrders())}` : `<p class="muted"><a href="#account">Sign in</a> to see all your orders here.</p>`}
-    <ol class="track-steps">${[['box', 'Placed', 'We have your order and payment.'], ['gift', 'Packed', 'Wrapped by hand, usually within 1 to 3 working days.'], ['truck', 'Shipped', 'We email the courier tracking link.'], ['home', 'Delivered', 'Usually ' + SET.deliveryDays + ' after it ships.']].map(([i, h, t]) => `<li>${hl(i, 26)}<strong>${h}</strong><span class="muted">${esc(t)}</span></li>`).join('')}</ol></div>`;
+    <ol class="track-steps">${[['box', 'Placed', 'We have your order and payment.'], ['gift', 'Packed', 'Wrapped by hand and packed the same day.'], ['truck', 'Shipped', 'We email the courier tracking link.'], ['home', 'Delivered', 'Usually ' + SET.deliveryDays + ' after it ships.']].map(([i, h, t]) => `<li>${hl(i, 26)}<strong>${h}</strong><span class="muted">${esc(t)}</span></li>`).join('')}</ol></div>`;
 }
 // ---------- the customer's profile ----------
 // Name, mobile, up to 5 saved addresses and which extra channels to use for order updates. From the database
@@ -5355,7 +5396,10 @@ function viewAccount() {
 }
 
 // ---------- product page parts ----------
-function arriveRange() { const n = String(SET.deliveryDays).match(/\d+/g) || ['4', '7']; const d = (k) => { const x = new Date(); x.setDate(x.getDate() + +k + 1); return x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }; return n.length > 1 ? d(n[0]) + ' and ' + d(n[1]) : d(n[0]); }
+const addWork = (n) => { const x = new Date(); let k = +n; while (k > 0) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0) k--; } return x; }; // packed the same day; Sundays do not count
+function arriveRange() { const n = String(SET.deliveryDays).match(/\d+/g) || ['3', '4']; const d = (k) => addWork(k).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); return n.length > 1 ? d(n[0]) + ' and ' + d(n[1]) : d(n[0]); }
+// when the owner has set a last-order date for a festival and it has passed, say so kindly and point to what still works
+const festivalPivot = () => { const ob = String(SET.festiveOrderBy || ''); return /^\d{4}-\d{2}-\d{2}$/.test(ob) && todayISO() > ob ? 'The festival order-by date has passed. You can still order any time: we pack the same day, and the next celebration is waiting. Or send a gift card.' : ''; };
 // "Complete the pair": up to two pieces of the other kind (candle with object, object with candle), in stock, with the saving worked out
 // by the same function the cart and the database use, so what is shown is what is charged. It hides itself when the saving is 0.
 function pairPicks(p, v) {
@@ -5378,7 +5422,7 @@ function offersCard(p, v, noPair) {
 }
 function deliveryCard(id, st) {
   return `<div class="deliv"><div class="deliv-head">${hl('pin', 20)}<form data-form="pin" class="deliv-form" novalidate><label for="pin-${id}">Deliver to</label><input id="pin-${id}" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="PIN code" value="${esc(st.pin)}"><button class="linkbtn" type="submit">Check</button></form></div>
-    ${st.pinMsg ? `<p class="${st.pinMsg.ok ? 'ok-text' : 'err'}" role="status">${esc(st.pinMsg.text)}</p>` : `<p class="muted">Order today, usually arrives between ${arriveRange()}.</p>`}
+    ${st.pinMsg ? `<p class="${st.pinMsg.ok ? 'ok-text' : 'err'}" role="status">${esc(st.pinMsg.text)}</p>` : `<p class="muted">Packed the same day. Usually at your door in ${esc(SET.deliveryDays)} (between ${arriveRange()}), depending on where you are.</p>${festivalPivot() ? `<p class="muted" style="font-size:14px">${festivalPivot()} <a href="#giftcard">See gift cards</a></p>` : ''}`}
     ${SET.orderBy ? `<p class="order-by">${hl('truck', 18)}<span>${esc(SET.orderBy)}</span></p>` : ''}<p class="muted">${T('pdp.ship')}</p></div>`;
 }
 // combos: this piece with its ritual partner, and a set of three with a plate, coasters or a candle
@@ -5611,7 +5655,7 @@ function viewGiftHome() {
     </div>`;
       if (slides.length && slides[0].poster) return `  <section class="wrap gh-hero gh-bn-wrap gh-poster" aria-labelledby="gh-h">
     <div class="gh-bn is-poster" role="region" aria-roledescription="carousel" aria-label="Offers and ideas">
-      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><picture><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture></a></li>`).join('')}</ul></div>
+      <div class="bn-photos"><div class="bn-list">${slides.map((x, i) => `<div class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><picture><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture></a></div>`).join('')}</div></div>
       ${slides.length > 1 ? `<button type="button" class="bn-arr l" data-act="bn-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="bn-arr r" data-act="bn-next" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
     <div class="poster-strip"><div class="poster-card">${words.replace('<div class="gh-cta', '<span class="poster-orn" aria-hidden="true"></span><div class="gh-cta')}</div></div>
@@ -5619,7 +5663,7 @@ function viewGiftHome() {
       if (!slides.length) return `  <section class="wrap gh-hero" aria-labelledby="gh-h">${fallback}<div style="display:flex;flex-direction:column;gap:16px">${words}</div></section>`;
       return `  <section class="wrap gh-hero gh-bn-wrap" aria-labelledby="gh-h">
     <div class="gh-bn" role="region" aria-roledescription="carousel" aria-label="Our pieces">
-      <div class="bn-photos"><ul class="bn-list">${slides.map((x, i) => `<li class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>${x.cap ? `<span class="bn-tag">${esc(x.cap)}</span>` : ''}</a></li>`).join('')}</ul></div>
+      <div class="bn-photos"><div class="bn-list">${slides.map((x, i) => `<div class="bn-sl${i ? '' : ' is-on bn-init'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"><a class="bn-a" href="${esc(x.href)}" aria-label="${esc(x.alt)}" tabindex="${i ? -1 : 0}"><span class="bn-bg" aria-hidden="true" style="background-image:url('${esc(x.src)}')"></span><img src="${esc(x.src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>${x.cap ? `<span class="bn-tag">${esc(x.cap)}</span>` : ''}</a></div>`).join('')}</div></div>
       ${words}
       ${slides.length > 1 ? `<div class="bn-dots" role="group" aria-label="Choose a picture">${slides.map((x, i) => `<button type="button" data-act="bn-go" data-i="${i}" aria-label="Show picture ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
@@ -5699,6 +5743,12 @@ function viewFor(r, cs) {
 }
 const PROTO_HTML = '<div class="proto" role="region" aria-label="Preview controls"><div class="wrap"><span><strong>Preview</strong> · draft products, demo payments, nothing is charged or shipped</span><span class="links"><span class="seg" role="group" aria-label="View as"><button type="button" data-act="mode" data-v="web" id="mode-web">Website</button><button type="button" data-act="mode" data-v="app" id="mode-app">Installed app</button></span><button type="button" data-act="edit-mode" id="edit-btn" aria-pressed="false">Edit text and photos</button><a href="#admin">Owner view</a><button type="button" data-act="reset">Reset demo</button></span></div></div>'; // the owner/demo preview bar: added to the page only outside public mode, so visitors and search tools never get its words
 function protoSync(pub) { const has = document.querySelector('.proto'); if (pub) { if (has) has.remove(); } else if (!has) document.body.insertAdjacentHTML('afterbegin', PROTO_HTML); }
+// phone product page: the quick-buy bar shows whenever the main Add to cart button is out of sight (so name, price and Add are always one tap away)
+let bbIO = null;
+function buyBarWatch() {
+  if (bbIO) { bbIO.disconnect(); bbIO = null; } const bar = document.getElementById('buybar'), main = document.querySelector('.pdp-info .buy .add'); if (!bar || !main || !('IntersectionObserver' in window)) return;
+  bbIO = new IntersectionObserver((en) => { const vis = en[0].isIntersecting; bar.classList.toggle('show', !vis); document.body.classList.toggle('has-buybar', !vis); }); bbIO.observe(main);
+}
 function render(nav) {
   const r = route(); let html; const cs = gated(); document.body.classList.toggle('cs', cs); document.body.classList.toggle('bare', /^(pay|bill|i|b)-/.test(r)); document.body.classList.toggle('framed', /[?&]frame=1/.test(location.search));
   const pub = BTDB.on && !BTDB.owner(); document.body.classList.toggle('public', pub); protoSync(pub); // the preview bar is for the owner and the demo only
@@ -5720,6 +5770,7 @@ function render(nav) {
   drawMfaQR(); drawUpiQR();
   if (nav) { window.scrollTo(0, 0); const h = app.querySelector('h1[tabindex]'); if (h && r !== 'home') h.focus({ preventScroll: true }); }
   lastRoute = r; if (REAL) { realLinks(document); syncUrl(r); }
+  buyBarWatch();
 }
 
 if (window.BTFest) BTFest.config({ offer: (id) => festOfferInfo(id), toast: (m) => say(m), photo: 'assets/pack-jar.webp', photos: ['assets/pack-box.webp', 'assets/pack-pouch.webp', 'assets/pack-seal.webp', 'assets/pack-tag.webp'], products: () => P.filter((p) => p.variants.some((v) => stockOf(v.sku) > 0)).slice(0, 2).map((p) => ({ name: p.name, price: minPrice(p), stock: true, href: '#p-' + String(p.id).toLowerCase() })) });
@@ -5881,7 +5932,7 @@ async function sendUtr(id) {
   const P = UI.pay = { id, busy: false, err: null };
   if (!/^[A-Z0-9]{8,22}$/.test(ref)) { P.err = 'Please enter the transaction reference from your UPI app (usually 12 digits).'; render(); return; }
   try { await BTDB.rpc('note_payment', { order_id: id, phone_no: o.contact.phone, utr: ref }); o.utr = ref; P.sent = true; save(); }
-  catch (e) { P.err = /not_found/.test(e.message) ? 'This order is no longer waiting for payment. Please message us on WhatsApp.' : /bad_utr/.test(e.message) ? 'That reference doesn’t look right. Please check it in your UPI app.' : 'We couldn’t save that just now. Please try again, or message us on WhatsApp.'; }
+  catch (e) { P.err = /not_found/.test(e.message) ? 'This order is no longer waiting for payment. Please message us on Instagram or by email.' : /bad_utr/.test(e.message) ? 'That reference doesn’t look right. Please check it in your UPI app.' : 'We couldn’t save that just now. Please try again, or message us on WhatsApp.'; }
   render();
 }
 
@@ -5911,7 +5962,7 @@ async function placeOrder(via) {
   for (const l of lines) if (stockOf(l.sku) < l.qty) { UI.co.payErr = `${nameLabel(l.p.name, l.v.label)} sold out while you were checking out. Please update your cart.`; render(); return; }
   const t = totals(); if (t.shipWait) { co.payErr = 'We are still working out your shipping. Please try again in a moment.'; render(); return; }
   const o = { placedAt: new Date().toISOString(), contact: { ...co.contact }, address: { ...co.address }, method: via, status: 'Placed', items: lines.map((l) => ({ sku: l.sku, name: l.p.name, label: l.v.label, price: l.v.price, qty: l.qty })),
-    sub: t.sub, ritual: t.ritual, code: t.code ? String(co.code).toUpperCase() : '', codeOff: t.code, ship: t.ship, quote: t.shipQuote || undefined, wrap: t.wrap, cod: t.cod, total: t.total, card: co.gcard ? co.gcard.code : '', cardOff: t.card, ref: REF, src: VISIT.first, gift: co.gift.on ? { ...co.gift } : null, optin: !!co.optin, usePoints: t.points, pointsUsed: t.points, points: pts(t.total + t.card - t.ship - t.wrap - t.cod), email: S.account.email };
+    sub: t.sub, ritual: t.ritual, code: t.code ? String(co.code).toUpperCase() : '', codeOff: t.code, ship: t.ship, quote: t.shipQuote || undefined, wrap: t.wrap, cod: t.cod, total: t.total, card: co.gcard ? co.gcard.code : '', cardOff: t.card, ref: REF, src: VISIT.first, gift: co.gift.on ? { ...co.gift } : null, optin: !!co.optin && !!+SET.whatsappOn, usePoints: t.points, pointsUsed: t.points, points: pts(t.total + t.card - t.ship - t.wrap - t.cod), email: S.account.email };
   let id;
   if (BTDB.on) { // the database checks prices and takes the stock off in one step
     co.placing = true; co.payErr = null; render();
@@ -5923,8 +5974,8 @@ async function placeOrder(via) {
       if (/ship_quote/.test(m)) { co.quote = null; co.quoteAsked = ''; co.payErr = 'Your shipping price was updated while you were paying. Please check the total and pay again.'; render(); return; }
       if (/bad_card/.test(m)) co.gcard = null;
       co.payErr = /bad_card/.test(m) ? 'That gift card has no balance left, so we took it off. Please check the total and pay again.' : /sold_out/.test(m) ? 'One of your pieces sold out while you were checking out. Please check your cart.' : /price_changed|unknown_item/.test(m) ? 'A price or a piece changed while you were checking out. Please check your cart and try again.'
-        : /too_many/.test(m) ? 'We’ve had a lot of orders from this connection or number. Please message us on WhatsApp and we’ll place it for you.' : /bad_quantity/.test(m) ? 'That’s more than we can send in one order. Please lower the quantities, or message us for a bulk order.'
-        : /bad_order:(upi_off|online_off|method)/.test(m) ? 'That payment method isn’t available right now. Please message us on WhatsApp and we’ll help you pay.' : /bad_order/.test(m) ? 'Something in your details doesn’t look right. Please check your name, mobile, address and PIN code.' : 'We couldn’t place the order (' + m + '). Nothing was charged; please try again.';
+        : /too_many/.test(m) ? 'We’ve had a lot of orders from this connection or number. Please message us on Instagram or by email and we’ll place it for you.' : /bad_quantity/.test(m) ? 'That’s more than we can send in one order. Please lower the quantities, or message us for a bulk order.'
+        : /bad_order:(upi_off|online_off|method)/.test(m) ? 'That payment method isn’t available right now. Please message us on Instagram or by email and we’ll help you pay.' : /bad_order/.test(m) ? 'Something in your details doesn’t look right. Please check your name, mobile, address and PIN code.' : 'We couldn’t place the order (' + m + '). Nothing was charged; please try again.';
       if (/sold_out|price_changed|unknown_item/.test(m)) loadData(); render(); return;
     }
     co.placing = false; if (via === 'Online' || via === 'UPI QR') o.status = 'Awaiting payment'; // until Razorpay confirms it, or the owner sees the UPI payment
@@ -5961,7 +6012,7 @@ async function payOnline(id) {
     await payCheck(id);
   } catch (e) {
     P.busy = false;
-    P.err = /not_awaiting|not_payable/.test(e.message) ? 'This order can’t be paid any more. If its pieces were released, please place it again.' : /not_set_up/.test(e.message) ? 'Online payment isn’t switched on yet. Please message us on WhatsApp to pay.' : 'We couldn’t open the payment just now. Please try again.';
+    P.err = /not_awaiting|not_payable/.test(e.message) ? 'This order can’t be paid any more. If its pieces were released, please place it again.' : /not_set_up/.test(e.message) ? 'Online payment isn’t switched on yet. Please message us on Instagram or by email to pay.' : 'We couldn’t open the payment just now. Please try again.';
     render();
   }
 }
@@ -6053,6 +6104,7 @@ document.addEventListener('mousemove', (e) => {
 document.addEventListener('click', (e) => {
   const wl = e.target.closest('a[href^="https://wa.me/"]'); if (wl && !/wa\.me\/\?/.test(wl.href) && route() !== 'admin') track('wa_click', { where: pageName(route()) });
   const t = e.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act; const d = t.dataset;
+  if (a === 'shop-filter' && t.tagName === 'BUTTON') { UI.shop[d.k] = t.value; render(); $('#' + t.id)?.focus(); return; } // the kind-of-piece chips
   const held = UI.adm && UI.adm.pending && UI.adm.pending.size;
   if (held) {
     if (['adm-tab', 'adm-goto', 'adm-find-go', 'adm-edit', 'adm-media-for'].includes(a) && !confirm('You have unsaved changes. Leave without saving them?')) return;
@@ -6161,6 +6213,7 @@ document.addEventListener('click', (e) => {
     case 'close-search': UI.search = false; renderOverlay(); break;
     case 'added-close': hideAdded(); break;
     case 'open-cart': clearTimeout(addedTimer); UI.added = null; UI.drawer = true; UI.drawerMsg = null; renderOverlay(); setTimeout(() => $('#drawer-close')?.focus(), 0); break;
+    case 'gift-band': UI.giftBand = +d.v || 0; render(); break;
     case 'close-cart': UI.drawer = false; UI.drawerMsg = null; renderOverlay(); break;
     case 'save': e.preventDefault(); toggleSave(d.id); break;
     case 'quick-add': { const p = byId[d.id]; const vi = p.variants.findIndex((v) => stockOf(v.sku) > 0); if (vi >= 0) { addToCart(p.variants[vi].sku, 1, { source: 'card' }); setTimeout(() => $('#drawer-close')?.focus(), 0); } break; }
@@ -6183,6 +6236,8 @@ document.addEventListener('click', (e) => {
     case 'gc-amt': UI.gc.amt = +d.v; render(); break;
     case 'co-sum': { UI.co.sumOpen = !UI.co.sumOpen; const sd = document.querySelector('.checkout-side'); if (sd) { sd.classList.toggle('open', UI.co.sumOpen); const sbtn = sd.querySelector('.sum-toggle'); if (sbtn) sbtn.setAttribute('aria-expanded', UI.co.sumOpen ? 'true' : 'false'); } break; }
     case 'card-remove': UI.co.gcard = null; render(); break;
+    case 'cart-gift': UI.co.gift.on = t.checked; if (t.checked && !UI.co.gift.note && S.giftNote) UI.co.gift.note = S.giftNote; renderOverlay(); setTimeout(() => $('#cart-gift-note')?.focus(), 0); break;
+    case 'cart-gift-wrap': UI.co.gift.wrap = t.checked; renderOverlay(); break;
     case 'code-remove': UI.co.code = ''; UI.co.coupon = null; UI.co.codeErr = null; render(); break;
     case 'ft-note': { { const sp = $('.ft-spark'); if (sp) { sp.classList.add('spin'); setTimeout(() => sp.classList.remove('spin'), 500); } } const q = BTFest.nextQuote(); const b = $('#ft-nq'); if (b) { b.innerHTML = q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join(''); } const k = $('#ft-nk'); if (k) k.textContent = q.k; break; }
     case 'ft-prev': UI.festPrev = d.v; if (route() === 'home') render(); else location.hash = '#home'; break;
@@ -6373,6 +6428,7 @@ document.addEventListener('change', (e) => {
   if (d.act === 'adm-rf') { UI.adm.rf[d.k] = d.k === 'star' ? +t.value : t.value; UI.adm.rsel = {}; render(); $('#' + t.id)?.focus(); }
   if (d.act === 'adm-up-prod') { UI.adm.upProd = t.value; UI.adm.upMsg = null; render(); $('#up-prod')?.focus(); }
   if (d.act === 'gift-toggle') { readCo(t.form); render(); $('#co-g-on')?.focus(); }
+  if (d.act === 'cart-gift-note') { UI.co.gift.note = t.value.slice(0, 200); S.giftNote = UI.co.gift.note; save(); renderOverlay(); }
 });
 document.addEventListener('input', (e) => {
   const ti = e.target;
@@ -6455,7 +6511,7 @@ document.addEventListener('submit', (e) => {
     if (R.err) { render(); return; }
     visitorSend('reviews', { product_id: id, name: R.name.slice(0, 60), rating: R.rating, body: R.body.slice(0, 1500), published: false }).then(() => { R.sent = true; R.open = false; track('review_sent', { id, rating: R.rating }); render(); }, (err) => { R.err = 'That didn’t go through (' + err.message + '). Please try again.'; render(); });
     return; }
-  if (kind === 'code') { const v = $('#co-code').value.trim(); const bad = 'That code isn’t valid. Check the spelling, or leave it empty.'; const done = () => { render(); if (co.codeErr) $('#co-code')?.focus(); };
+  if (kind === 'code') { const v = ((f.querySelector('input') || $('#co-code')) || { value: '' }).value.trim(); const bad = 'That code isn’t valid. Check the spelling, or leave it empty.'; const done = () => { render(); if (co.codeErr) ($('#cart-code') || $('#co-code'))?.focus(); };
     if (!v) { co.codeErr = 'Enter a code.'; done(); return; }
     const cl = cartLines(); const base = cl.reduce((a, l) => a + l.v.price * l.qty, 0) - ritualSaving(cl);
     checkCoupon(v, base).then((c) => { co.coupon = c; co.code = c.code; co.codeErr = null; track('code_applied', { code: c.code }); say('Code applied.'); celebrate($('#co-code')); done(); }, (err) => {
@@ -6605,11 +6661,11 @@ document.addEventListener('submit', (e) => {
     A.busy = true; render(); BTDB.verifyEmailCode(A.email, code).then(opened, () => { A.busy = false; A.err = 'That code didn’t work or has expired. Check it, or send a new one.'; render(); const i = $('#acct-code'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } });
     return; }
   if (kind === 'pin') { const id = route().slice(2); const st = UI.pdp[id]; st.pin = f.querySelector('input').value.trim();
-    const yes = (extra) => ({ ok: true, text: `Yes, we deliver to ${st.pin}. Order today and it usually arrives between ${arriveRange()}${extra || ''}${SET.codOn ? '. Cash on delivery is available' : ''}.` });
+    const yes = (extra) => ({ ok: true, text: `Yes, we deliver to ${st.pin}. Packed the same day; it usually arrives between ${arriveRange()}${extra || ''}${SET.codOn ? '. Cash on delivery is available' : ''}.` });
     if (!/^[1-9]\d{5}$/.test(st.pin)) { st.pinMsg = { ok: false, text: 'Enter a 6-digit PIN code, for example 560001.' }; render(); return; }
     if (!BTDB.on || !/^[1-9]\d{5}$/.test(String(SET.pickupPin || ''))) { st.pinMsg = yes(); render(); return; }
     st.pinMsg = { ok: true, text: 'Checking couriers for ' + st.pin + '…' }; render(); const pin = st.pin;
-    BTDB.fn('delivery', { action: 'pin', pin }).then((r) => { if (st.pin !== pin) return; st.pinMsg = r.ok ? yes(r.days ? ` (couriers take about ${r.days} day${r.days > 1 ? 's' : ''} from dispatch)` : '') : { ok: false, text: `Couriers don’t reach ${pin} yet. Message us on WhatsApp and we’ll find a way.` }; track('pin_check', { ok: !!r.ok }); render(); },
+    BTDB.fn('delivery', { action: 'pin', pin }).then((r) => { if (st.pin !== pin) return; st.pinMsg = r.ok ? yes(r.days ? ` (couriers take about ${r.days} day${r.days > 1 ? 's' : ''} from dispatch)` : '') : { ok: false, text: `Couriers don’t reach ${pin} yet. Message us on Instagram or by email and we’ll find a way.` }; track('pin_check', { ok: !!r.ok }); render(); },
       () => { if (st.pin !== pin) return; st.pinMsg = yes(); render(); });
     return; }
   readCo(f); co.errors = {};
