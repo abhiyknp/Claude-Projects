@@ -290,6 +290,11 @@ body.app .site-foot { display: none; }
 .so-google:hover { background: #faf6ee; }
 .so-or { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; font-size: 13px; color: var(--muted, #6b5a5a); }
 .so-or::before, .so-or::after { content: ''; flex: 1; border-top: 1px solid currentColor; opacity: .3; }
+.fb-form textarea, .fb-form input { font: inherit; }
+.fb-stars { display: inline-flex; gap: 2px; }
+.fb-star { min-width: 44px; min-height: 44px; font-size: 30px; line-height: 1; background: none; border: 0; color: #D6A34A; cursor: pointer; }
+.fb-star:hover, .fb-star:focus-visible { transform: scale(1.12); }
+.fb-quick { display: flex; flex-direction: column; gap: 4px; }
 .card-meta { display: block; font-size: 14px; color: var(--muted, #6b5a5a); line-height: 1.35; margin-top: 2px; }
 .cart-extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); margin-top: 8px; }
 .cart-extra .code-form > span { display: flex; gap: 8px; }
@@ -2078,7 +2083,7 @@ const TEXT = {
 TEXT['seo.title'] = ['BUD & THINGS by Ashi | Handmade Candles & Handcast Trays in India', 'Search & sharing: site title (home page, browser tab)'];
 TEXT['seo.suffix'] = [' · BUD & THINGS by Ashi', 'Search & sharing: added after every other page title'];
 TEXT['seo.desc'] = ['BUD & THINGS by Ashi: handmade glass candles, tealight candles, moulded candles and handcast trays, made in small batches in India.', 'Search & sharing: site description'];
-const SEO_PAGES = [['shop', 'All products', 'Shop all candles and objects', 'Hand-made glass candles, tealights, moulded candles and handcast trays.'], ['candles', 'Candles', 'Hand-poured candles', 'Hand-poured glass, moulded, tealight and urli candles, made in small batches.'], ['glass', 'Glass Candles', 'Glass candles', 'Hand-poured scented candles in glass.'], ['tealight', 'Tealight Candles', 'Tealight candles', 'Small hand-poured tealights.'], ['moulded', 'Moulded Candles', 'Moulded candles', 'Hand-moulded candles in playful shapes.'], ['urli', 'Urli Candles', 'Urli candles', 'Hand-poured candles in the urli style.'], ['jesmonite', 'Handcast Trays', 'Handcast trays', 'Hand-cast trays, dishes and a paint-your-own kit.'], ['under-999', 'Gifts under ₹999', 'Gifts under ₹999', 'Small, thoughtful gifts under ₹999.'], ['feeling', 'Find your feeling', 'Find your feeling', 'Tell us the mood and we will find the scent.'], ['ritual', 'Build your ritual', 'Build your ritual', 'Pair a candle with an object for a small daily ritual.'], ['gifting', 'Gifting', 'Gifting', 'Gifts for every occasion, wrapped and ready to give.'], ['story', 'Our story', 'Our story', 'How a home studio became BUD & THINGS.'], ['why', 'Why from us', 'Why people buy from us', 'Hand-made pieces, free replacement if something arrives damaged, secure payments and gift-ready parcels.'], ['journal', 'Journal', 'Journal', 'Candle care, gifting guides and notes from the studio.'], ['faq', 'FAQ', 'Questions and answers', 'Answers about orders, shipping, candles and gifts.'], ['help', 'Help', 'Help and contact', 'Contact us, track an order, or ask about anything.'], ['bulk', 'Corporate and bulk gifts', 'Corporate and bulk gifts', 'Gifts in bulk for weddings, festivals and teams.'], ['share', 'Share with a friend', 'Share with a friend', 'Share BUD & THINGS and earn Bud Points.'], ['giftcard', 'Gift cards', 'Gift cards', 'Send a BUD & THINGS gift card.'], ['track', 'Track your order', 'Track your order', 'Follow your order with your order number and mobile number.'], ['privacy', 'Privacy policy', 'Privacy policy', ''], ['terms', 'Terms and conditions', 'Terms and conditions', ''], ['shipping', 'Shipping policy', 'Shipping and delivery', ''], ['refunds', 'Replacement policy', 'Cancellations and replacements', '']];
+const SEO_PAGES = [['shop', 'All products', 'Shop all candles and objects', 'Hand-made glass candles, tealights, moulded candles and handcast trays.'], ['candles', 'Candles', 'Hand-poured candles', 'Hand-poured glass, moulded, tealight and urli candles, made in small batches.'], ['glass', 'Glass Candles', 'Glass candles', 'Hand-poured scented candles in glass.'], ['tealight', 'Tealight Candles', 'Tealight candles', 'Small hand-poured tealights.'], ['moulded', 'Moulded Candles', 'Moulded candles', 'Hand-moulded candles in playful shapes.'], ['urli', 'Urli Candles', 'Urli candles', 'Hand-poured candles in the urli style.'], ['jesmonite', 'Handcast Trays', 'Handcast trays', 'Hand-cast trays, dishes and a paint-your-own kit.'], ['under-999', 'Gifts under ₹999', 'Gifts under ₹999', 'Small, thoughtful gifts under ₹999.'], ['feeling', 'Find your feeling', 'Find your feeling', 'Tell us the mood and we will find the scent.'], ['ritual', 'Build your ritual', 'Build your ritual', 'Pair a candle with an object for a small daily ritual.'], ['gifting', 'Gifting', 'Gifting', 'Gifts for every occasion, wrapped and ready to give.'], ['story', 'Our story', 'Our story', 'How a home studio became BUD & THINGS.'], ['why', 'Why from us', 'Why people buy from us', 'Hand-made pieces, free replacement if something arrives damaged, secure payments and gift-ready parcels.'], ['journal', 'Journal', 'Journal', 'Candle care, gifting guides and notes from the studio.'], ['faq', 'FAQ', 'Questions and answers', 'Answers about orders, shipping, candles and gifts.'], ['help', 'Help', 'Help and contact', 'Contact us, track an order, or ask about anything.'], ['feedback', 'Feedback', 'Tell us how we did', 'Share what went well and what could be better at BUD & THINGS by Ashi.'], ['bulk', 'Corporate and bulk gifts', 'Corporate and bulk gifts', 'Gifts in bulk for weddings, festivals and teams.'], ['share', 'Share with a friend', 'Share with a friend', 'Share BUD & THINGS and earn Bud Points.'], ['giftcard', 'Gift cards', 'Gift cards', 'Send a BUD & THINGS gift card.'], ['track', 'Track your order', 'Track your order', 'Follow your order with your order number and mobile number.'], ['privacy', 'Privacy policy', 'Privacy policy', ''], ['terms', 'Terms and conditions', 'Terms and conditions', ''], ['shipping', 'Shipping policy', 'Shipping and delivery', ''], ['refunds', 'Replacement policy', 'Cancellations and replacements', '']];
 const SEO_PATH = { shop: 'shop', candles: 'candles', glass: 'candles/glass', tealight: 'candles/tealight', moulded: 'candles/moulded', urli: 'candles/urli', jesmonite: 'handcast-trays', 'under-999': 'gifts-under-999' };
 TEXT['seo.keywords'] = ['', 'Search & sharing: home page keywords (optional; Google ignores keywords, the title and description matter more)'];
 SEO_PAGES.forEach(([r, label, t, d]) => { TEXT['seo.t.' + r] = [t, 'Search & sharing: ' + label + ' page title']; TEXT['seo.d.' + r] = [d, 'Search & sharing: ' + label + ' page description (empty: the site description)']; TEXT['seo.k.' + r] = ['', 'Search & sharing: ' + label + ' page keywords (optional)']; TEXT['seo.u.' + r] = [SEO_PATH[r] || r, 'Search & sharing: ' + label + ' page address (link)']; });
@@ -2313,7 +2318,7 @@ async function dbDel(table, col, val) {
 async function visitorSend(table, row) {
   if (BTDB.on) return (table === 'reviews' ? BTDB.custInsert : BTDB.insert)(table, row).catch((err) => { const m = String(err.message || '');
     throw new Error(/already_reviewed/.test(m) ? 'you’ve already reviewed this piece. Thank you' : /too_many/.test(m) ? 'we’ve had a lot from this connection, so please try again in an hour' : /bad_contact/.test(m) ? 'check the email or mobile number' : /unknown_item/.test(m) ? 'that piece isn’t on the shop any more' : /bad_reminder/.test(m) ? 'choose a date within the next year' : m); });
-  S.db = S.db || {}; const k = table === 'reviews' ? 'reviews' : table === 'gift_cards' ? 'cards' : table === 'enquiries' ? 'enquiries' : 'people'; S.db[k] = S.db[k] || [];
+  S.db = S.db || {}; const k = table === 'reviews' ? 'reviews' : table === 'gift_cards' ? 'cards' : table === 'enquiries' ? 'enquiries' : table === 'feedback' ? 'feedback' : 'people'; S.db[k] = S.db[k] || [];
   S.db[k].unshift(Object.assign({ id: 'L' + Date.now(), created_at: new Date().toISOString(), table }, row)); save();
 }
 
@@ -2418,7 +2423,7 @@ async function ovSave(value) {
   await admDo(async () => { if (value === o.def) { if (o.k in TXT) await dbDel('site_text', 'key', o.k); } else await dbPut('site_text', { key: o.k, value }); UI.ov = null; render(); }, 'Saved. It shows on the site now.');
 }
 // every page's words, found by drawing each page once out of sight, so the Owner view list is complete
-const OV_ROUTES = ['home', 'shop', 'candles', 'glass', 'moulded', 'tealight', 'urli', 'jesmonite', 'under-999', 'feeling', 'ritual', 'saved', 'cart', 'gifting', 'story', 'why', 'faq', 'help', 'bulk', 'share', 'giftcard', 'journal', 'track', 'privacy', 'terms', 'shipping', 'refunds'];
+const OV_ROUTES = ['feedback', 'home', 'shop', 'candles', 'glass', 'moulded', 'tealight', 'urli', 'jesmonite', 'under-999', 'feeling', 'ritual', 'saved', 'cart', 'gifting', 'story', 'why', 'faq', 'help', 'bulk', 'share', 'giftcard', 'journal', 'track', 'privacy', 'terms', 'shipping', 'refunds'];
 function ovScanAll() {
   const box = document.createElement('div');
   OV_ROUTES.concat(P[0] ? ['p-' + P[0].id] : []).forEach((r) => { try { box.innerHTML = viewFor(r, false); applyText(box, r); } catch (e) { /* a page that needs the browser state is skipped */ } });
@@ -2662,7 +2667,7 @@ const LIST_DEFAULTS = {
   navList: [['shop', 'Shop'], ['gifting', 'Gifting'], ['story', 'Our Story'], ['help', 'Help']],
   menuList: [['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles'], ['jesmonite', 'Handcast Trays'], ['shop', 'All products'], ['gifting', 'Gifting'], ['story', 'Our Story'], ['journal', 'Journal'], ['track', 'Track your order'], ['help', 'Help & contact']],
   footList: [['Shop', [['glass', 'Glass Candles'], ['moulded', 'Moulded Candles'], ['tealight', 'Tealight Candles'], ['urli', 'Urli Candles'], ['jesmonite', 'Handcast Trays'], ['shop', 'All products'], ['bulk', 'Corporate & bulk gifts'], ['giftcard', 'Gift cards'], ['share', 'Share with a friend']]],
-    ['Help', [['help', 'Contact us'], ['track', 'Track your order'], ['shipping', 'Shipping & delivery'], ['refunds', 'Cancellations & replacements'], ['faq', 'FAQ'], ['journal-first-burn', 'Product care']]],
+    ['Help', [['help', 'Contact us'], ['track', 'Track your order'], ['shipping', 'Shipping & delivery'], ['refunds', 'Cancellations & replacements'], ['faq', 'FAQ'], ['feedback', 'Tell us how we did'], ['journal-first-burn', 'Product care']]],
     ['About', [['story', 'Our Story'], ['why', 'Why buy from us'], ['journal', 'Journal'], ['account', 'Your account']]],
     ['Policies', [['privacy', 'Privacy policy'], ['terms', 'Terms & conditions']]]]
 };
@@ -3347,6 +3352,7 @@ function viewOrder(id) {
       ${o.optin && +SET.whatsappOn ? `<div class="status ok">We’ll send updates and candle care tips on WhatsApp to ${esc(o.contact.phone)}.</div>` : ''}
       ${candles && +SET.repourPrice ? `<p class="repour">${T('pdp.repour')}</p>` : ''}
       ${o.status === 'Delivered' ? (() => { const ps = [...new Set(o.items.map((l) => skuMap[l.sku] && skuMap[l.sku].p).filter(Boolean))]; return ps.length ? `<div class="status ok rv-ask"><strong>How are you finding it?</strong><span>A few honest words help other people choose. You decide what to write, and we publish it only after we have read it.</span><span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${ps.map((p) => `<button class="btn small ghost" type="button" data-act="review-from-order" data-id="${esc(p.id)}">Write a review for ${esc(p.name)}</button>`).join('')}</span></div>` : ''; })() : ''}
+      ${fresh && !gone ? (() => { const q = UI.fbQuick && UI.fbQuick.id === id ? UI.fbQuick : null; return q && q.sent ? `<div class="status ok fb-quick" role="status"><strong>Thank you.</strong> <a href="#feedback">Add a few words</a> if you like.</div>` : `<div class="status fb-quick"><strong>How was ordering today?</strong><span class="fb-stars" role="group" aria-label="Rate ordering out of 5">${[1, 2, 3, 4, 5].map((n) => `<button class="fb-star" type="button" data-act="fb-quick" data-id="${esc(id)}" data-v="${n}" aria-label="${n} out of 5">☆</button>`).join('')}</span></div>`; })() : ''}
       ${BTDB.on ? '' : '<p class="muted" style="font-size:14px">Preview: move this order along from the <a href="#admin">Owner view</a> to see the customer side update.</p>'}
       <div class="status">Questions about this order? ${/^[\w.]{1,30}$/.test(String(SET.instagram || '').replace(/^@/, '')) ? `<a href="https://instagram.com/${esc(String(SET.instagram).replace(/^@/, ''))}" target="_blank" rel="noopener">Message us on Instagram</a>` : 'Message us on Instagram'} or write to ${esc(SET.email)}.</div>
       <span style="display:flex;gap:10px;flex-wrap:wrap">${o.status === 'Delivered' ? `<button class="btn" type="button" data-act="reorder" data-id="${o.id}">Order these again</button>` : !unpaid && !gone && o.parcel && o.parcel.track ? `<a class="btn" href="${esc(o.parcel.track)}" target="_blank" rel="noopener">Track with the courier</a>` : ''}<a class="btn ghost" href="#shop">Explore the shop</a></span></div>
@@ -3378,7 +3384,7 @@ function viewStory() {
 }
 function viewHelp() {
   return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><span class="eyebrow">Help</span><h1 tabindex="-1">Help &amp; contact</h1><p class="muted">We usually reply within a working day.</p></div>
-    <div class="help-cards"><a href="#track">${hl('box', 26)}<strong>Track your order</strong><span>Order number and mobile number</span></a><a href="#shipping">${hl('truck', 26)}<strong>Shipping &amp; delivery</strong><span>Charges, times and gifts</span></a><a href="#refunds">${hl('shield', 26)}<strong>Cancellations &amp; replacements</strong><span>Damaged items replaced free</span></a><a href="#faq">${hl('note', 26)}<strong>FAQs</strong><span>Quick answers</span></a></div>
+    <div class="help-cards"><a href="#track">${hl('box', 26)}<strong>Track your order</strong><span>Order number and mobile number</span></a><a href="#shipping">${hl('truck', 26)}<strong>Shipping &amp; delivery</strong><span>Charges, times and gifts</span></a><a href="#feedback">${hl('spark', 26)}<strong>Tell us how we did</strong><span>Share what went well, and what could be better</span></a><a href="#refunds">${hl('shield', 26)}<strong>Cancellations &amp; replacements</strong><span>Damaged items replaced free</span></a><a href="#faq">${hl('note', 26)}<strong>FAQs</strong><span>Quick answers</span></a></div>
     <div class="facts" style="border-top:0;margin-top:32px"><div><strong>Contact us</strong>${SET.email ? `<span class="muted sel">${esc(SET.email)}</span>` : ''}${SET.bizName ? `<span class="muted sel">${esc(SET.bizName)}${SET.siteAddress ? ', ' + esc(SET.siteAddress) + ', India' : ''}</span>` : ''}${socialLinks()}</div>
     <div><strong>Shipping &amp; delivery</strong><span class="muted">${T('help.shipping')}</span></div>
     ${SET.codOn ? `<div><strong>Cash on delivery</strong><span class="muted">${T('co.cod')}</span></div>` : ''}
@@ -3386,6 +3392,24 @@ function viewHelp() {
     <div><strong>Candle care</strong><span class="muted">${CANDLE_CARE.join(' ')} Keep away from children, pets and anything that can catch fire.</span></div>
     ${+SET.repourPrice ? `<div><strong>Refills</strong><span class="muted">${T('pdp.repour')}</span></div>` : ''}
     <div><strong>Privacy</strong><span class="muted">${T('help.privacy')} <a href="#privacy">Read the privacy policy</a>.</span></div></div></div>`;
+}
+// "Tell us how we did": a short form anyone can send without signing in (feedback table). Also one-tap stars after an order.
+const FB_TOPICS = ['Product', 'Website', 'Delivery', 'Other'];
+function fbKeep() { const F = UI.fb = UI.fb || {}; const m = document.getElementById('fb-msg'), e = document.getElementById('fb-email'); if (m) F.message = m.value; if (e) F.email = e.value; }
+function feedbackForm() {
+  const F = UI.fb = UI.fb || { topic: 'Product', rating: 0, message: '', email: '' };
+  if (F.sent) return `<div class="status ok" role="status"><strong>Thank you.</strong> Ashi reads every message${F.email ? ', and will write to ' + esc(F.email) + ' if you asked for a reply' : ''}.</div><p><button class="btn ghost small" type="button" data-act="fb-again">Send another</button></p>`;
+  return `<form data-form="feedback" class="form fb-form" novalidate>
+    <fieldset class="field full" style="border:0;padding:0;margin:0"><legend class="sr">What is it about?</legend><span class="gh-chips" style="flex-wrap:wrap" role="group" aria-label="What is it about?">${FB_TOPICS.map((t) => `<button class="chip" type="button" data-act="fb-topic" data-v="${t}" aria-pressed="${F.topic === t}">${t === 'Other' ? 'Something else' : t}</button>`).join('')}</span></fieldset>
+    <fieldset class="field full fb-stars" style="border:0;padding:0;margin:0"><legend>How are we doing? <span class="hint">optional</span></legend><span role="group" aria-label="Rating out of 5">${[1, 2, 3, 4, 5].map((n) => `<button class="fb-star${F.rating >= n ? ' on' : ''}" type="button" data-act="fb-star" data-v="${n}" aria-pressed="${F.rating === n}" aria-label="${n} out of 5">${F.rating >= n ? '★' : '☆'}</button>`).join('')}</span></fieldset>
+    <span class="field full"><label for="fb-msg">Your message</label><textarea id="fb-msg" rows="4" maxlength="2000" placeholder="What went well? What could be better?" ${F.err ? 'aria-invalid="true" aria-describedby="fb-err"' : ''}>${esc(F.message || '')}</textarea></span>
+    <span class="field full"><label for="fb-email">Your email <span class="hint">optional, only if you would like a reply</span></label><input id="fb-email" type="email" autocomplete="email" maxlength="120" value="${esc(F.email || '')}"></span>
+    ${F.err ? `<span class="err full" id="fb-err" role="alert">${esc(F.err)}</span>` : ''}
+    <span class="full"><button class="btn" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'Sending…' : 'Send feedback'}</button></span></form>`;
+}
+function viewFeedback() {
+  return `<div class="wrap" style="padding-bottom:var(--section)"><div class="page-head"><span class="eyebrow">Feedback</span><h1 tabindex="-1">Tell us how we did</h1><p class="muted" style="max-width:560px">A few honest words help us make things better. You do not need to sign in, and nobody else sees what you write.</p></div>
+    <div style="max-width:620px">${feedbackForm()}</div></div>`;
 }
 function viewGiftCard() {
   const amounts = csvList(SET.giftCards).map((x) => parseInt(x, 10)).filter((x) => x > 0); if (!amounts.length) return viewNotFound();
@@ -3469,7 +3493,7 @@ function viewGifting() {
 }
 
 // ---------- owner view: the control panel for everything kept in the database ----------
-const ADM_TABS = [['start', 'Launch checklist'], ['orders', 'Orders'], ['invoices', 'Invoices'], ['products', 'Products'], ['seo', 'Search & links'], ['import', 'Import from sheet'], ['pairings', 'Rituals'], ['media', 'Photos & videos'], ['text', 'Site text'], ['lists', 'Menus & FAQ'], ['policies', 'Policy pages'], ['journal', 'Journal'], ['occasions', 'Occasion pages'], ['filters', 'Filters & quiz'], ['homepage', 'Home page'], ['festive', 'Festive looks'], ['history', 'History'], ['guide', 'Owner guide'], ['stock', 'Stock'], ['settings', 'Settings'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['people', 'Sign-ups'], ['coupons', 'Coupons'], ['rewards', 'Rewards'], ['cards', 'Gift cards'], ['events', 'Analytics'], ['setup', 'Setup']];
+const ADM_TABS = [['start', 'Launch checklist'], ['orders', 'Orders'], ['invoices', 'Invoices'], ['products', 'Products'], ['seo', 'Search & links'], ['import', 'Import from sheet'], ['pairings', 'Rituals'], ['media', 'Photos & videos'], ['text', 'Site text'], ['lists', 'Menus & FAQ'], ['policies', 'Policy pages'], ['journal', 'Journal'], ['occasions', 'Occasion pages'], ['filters', 'Filters & quiz'], ['homepage', 'Home page'], ['festive', 'Festive looks'], ['history', 'History'], ['guide', 'Owner guide'], ['stock', 'Stock'], ['settings', 'Settings'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['feedback', 'Feedback'], ['people', 'Sign-ups'], ['coupons', 'Coupons'], ['rewards', 'Rewards'], ['cards', 'Gift cards'], ['events', 'Analytics'], ['setup', 'Setup']];
 const ARTS = [['jar', 'Candle jar'], ['pillar', 'Pillar candle'], ['tray', 'Tray'], ['dish', 'Ring dish'], ['archtray', 'Arched catch-all'], ['pebbles', 'Coasters'], ['arch', 'Sculptural arch'], ['plate', 'Candle plate']];
 // what each product needs before it can go live with real photography (see the photo checklist doc)
 const NEED = { candles: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['lit', 'photo', 'Lit, close'], ['detail', 'photo', 'Label and lid'], ['loop', 'video', 'Flame loop']], other: [['packshot', 'photo', 'Pack shot'], ['lifestyle', 'photo', 'In a room'], ['hand', 'photo', 'In the hand'], ['detail', 'photo', 'Texture'], ['loop', 'video', 'Turntable loop']], brand: [['packaging', 'photo', 'Packaging'], ['gift', 'photo', 'Gift card and wrap'], ['unboxing', 'video', 'Unboxing'], ['founder', 'photo', 'Ashi'], ['process', 'photo', 'Pouring and casting'], ['story', 'photo', 'Home page story band'], ['logo-wide', 'photo', 'Logo, wide (header)'], ['logo-stack', 'photo', 'Logo, stacked (footer)'], ['logo-leaf', 'photo', 'Logo, leaf only (phone header)'], ['favicon', 'photo', 'Browser tab icon'], ['share', 'photo', 'Link preview picture'], ['signature', 'photo', 'Signature and seal (invoices)']] };
@@ -3485,7 +3509,7 @@ const csvList = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Bo
 const lineList = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boolean);
 function admData(k) {
   if (k === 'history' && !BTDB.on) return (S.db && S.db.log) || [];
-  if (!BTDB.on) return k === 'enquiries' ? ((S.db && S.db.enquiries) || []) : k === 'orders' ? S.orders : k === 'cards' ? { cards: (S.db && S.db.cards) || [], refs: [] } : k === 'invoices' ? ((S.db && S.db.invoices) || []) : k === 'coupons' ? localCoupons() : k === 'rewards' ? { log: (S.db && S.db.pointsLog) || [] } : k === 'reviews' ? ((S.db && S.db.reviews) || []) : ((S.db && S.db.people) || []);
+  if (!BTDB.on) return k === 'enquiries' ? ((S.db && S.db.enquiries) || []) : k === 'feedback' ? ((S.db && S.db.feedback) || []) : k === 'orders' ? S.orders : k === 'cards' ? { cards: (S.db && S.db.cards) || [], refs: [] } : k === 'invoices' ? ((S.db && S.db.invoices) || []) : k === 'coupons' ? localCoupons() : k === 'rewards' ? { log: (S.db && S.db.pointsLog) || [] } : k === 'reviews' ? ((S.db && S.db.reviews) || []) : ((S.db && S.db.people) || []);
   if (!UI.adm.rows[k]) { const f = UI.adm.inflight = UI.adm.inflight || {}; if (!f[k]) { f[k] = true; setTimeout(() => admLoad(k)); } return null; }
   return UI.adm.rows[k];
 }
@@ -3494,6 +3518,7 @@ async function admLoad(k) {
   try {
     if (k === 'orders') A.rows.orders = (await BTDB.list('orders', 'order=created_at.desc&limit=300')).map((r) => Object.assign({ placedAt: r.created_at, contact: {}, address: {}, items: [] }, r.data, { id: r.id, status: r.status }));
     if (k === 'enquiries') A.rows.enquiries = await BTDB.list('enquiries', 'order=created_at.desc&limit=500').catch(() => []);
+    if (k === 'feedback') A.rows.feedback = await BTDB.list('feedback', 'order=created_at.desc&limit=500').catch(() => []);
     if (k === 'history') A.rows.history = await BTDB.list('change_log', 'order=at.desc&limit=200').catch(() => null) || [];
     if (k === 'orders' || k === 'invoices') { try { A.rows.invoices = await BTDB.list('invoices', 'order=created_at.desc&limit=500'); } catch (e) { A.rows.invoices = []; } }
     if (k === 'reviews') { const [a, b] = await Promise.all([BTDB.list('reviews', 'order=created_at.desc&limit=1000'), BTDB.list('review_authors', 'limit=1000').catch(() => [])]); A.rows.reviews = a; A.rows.revAuthors = b; }
@@ -3538,7 +3563,7 @@ function viewAdmin() {
       ${A.err ? `<span class="err full" role="alert">${esc(A.err)}</span>` : ''}<span class="full"><button class="btn" type="submit">Sign in</button></span></form></div>`;
   }
   const tabs = admTabsHTML(A);
-  const body = { start: admStart, orders: admOrders, products: admProducts, seo: admSeo, import: admImport, pairings: admPairings, media: admMedia, text: admText, lists: admLists, policies: admPolicies, journal: admJournal, occasions: admOccasions, filters: admFilters, homepage: admHome, festive: admFestive, history: admHistory, guide: admGuide, stock: admStock, settings: admSettings, reviews: admReviews, enquiries: admEnquiries, people: admPeople, invoices: admInvoices, coupons: admCoupons, rewards: admRewards, cards: admCards, events: admEvents, setup: admSetup }[A.tab] || admOrders;
+  const body = { start: admStart, orders: admOrders, products: admProducts, seo: admSeo, feedback: admFeedback, import: admImport, pairings: admPairings, media: admMedia, text: admText, lists: admLists, policies: admPolicies, journal: admJournal, occasions: admOccasions, filters: admFilters, homepage: admHome, festive: admFestive, history: admHistory, guide: admGuide, stock: admStock, settings: admSettings, reviews: admReviews, enquiries: admEnquiries, people: admPeople, invoices: admInvoices, coupons: admCoupons, rewards: admRewards, cards: admCards, events: admEvents, setup: admSetup }[A.tab] || admOrders;
   const gaps = LEGAL_KEYS.concat(['email']).filter((k) => k !== 'gstin' && !String(SET[k] || '').trim()).map((k) => (SET_META.find((m) => m[0] === k) || [k, k])[1]);
   const gapNote = gaps.length ? `<div class="status adm-banner" role="status"><strong>Empty, so hidden from customers:</strong> ${gaps.map(esc).join('; ')}. Fill them in Settings. You see “[to add]” on the policy and product pages until you do.</div>` : '';
   const loadErr = BTDB.on && A.err ? `<div class="status err adm-banner" role="alert">Some of this couldn’t load: ${esc(A.err)}. If you just updated the site, run schema.sql again in Supabase.</div>` : '';
@@ -4022,8 +4047,8 @@ function admToday() {
   return `<div class="adm-today"><div class="adm-card"><span class="eyebrow">${g}</span><h2 style="font-size:24px;margin:4px 0 6px">What would you like to do?</h2><p class="muted" style="margin:0 0 12px;font-style:italic">${esc(B ? B.ownerNote() : '')}</p>${occ}
     <div class="adm-tiles">${tiles.map(([k, a, b, n]) => `<button type="button" data-act="adm-tab" data-v="${k}"><strong>${a}${n ? ` <span class="nb">${n}</span>` : ''}</strong><span>${b}</span></button>`).join('')}</div></div></div>`;
 }
-const ADM_SIMPLE = ['start', 'orders', 'enquiries', 'products', 'seo', 'stock', 'media', 'festive', 'occasions', 'settings', 'guide'];
-const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews', 'enquiries']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'seo', 'lists', 'policies', 'journal', 'occasions', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
+const ADM_SIMPLE = ['start', 'orders', 'enquiries', 'feedback', 'products', 'seo', 'stock', 'media', 'festive', 'occasions', 'settings', 'guide'];
+const ADM_GROUPS = [['Every day', ['start', 'orders', 'invoices', 'products', 'stock', 'reviews', 'enquiries', 'feedback']], ['Look and words', ['homepage', 'festive', 'media', 'text', 'seo', 'lists', 'policies', 'journal', 'occasions', 'filters', 'pairings']], ['Customers and offers', ['people', 'coupons', 'rewards', 'cards']], ['Behind the scenes', ['settings', 'import', 'events', 'history', 'setup', 'guide']]];
 const TAB_HELP = { occasions: 'One page for each festival or life moment. Pages stay hidden until you switch on Show on the website.', start: 'Your starting point: quick jumps, what is coming up, and the launch checklist.', orders: 'New orders, packing, shipping and delays. Move an order along one step at a time.', invoices: 'Bills and tax invoices for paid orders.', products: 'Add or change products, prices, scents and sizes.', import: 'Bring many products in at once from a spreadsheet.', pairings: 'Ready-made sets of products shown together.', media: 'Photos and videos for products and the whole site.', text: 'Every line of words on the site. Click, type, done.', lists: 'Menus, footer links and the questions people ask.', policies: 'Privacy, terms, shipping and refund pages.', journal: 'Stories and articles.', filters: 'The filters and the Find Your Feeling quiz.', homepage: 'Choose which sections show on the Home page and in what order.', festive: 'Seasonal looks for the Home page. Preview first, then apply when you are ready.', history: 'Every change that was saved, with a way to put it back.', guide: 'Plain-English steps for common jobs.', stock: 'How many of each piece are left. Change a number and leave the box to save.', settings: 'Shop details: contact, shipping, payment, tax and switches.', reviews: 'Read, publish or hide customer reviews.', people: 'Newsletter and restock sign-ups.', coupons: 'Discount codes.', rewards: 'Bud Points and referrals.', cards: 'Gift cards sold and used.', events: 'What visitors do on the site.', setup: 'Technical set-up: database, payments, courier, email.' };
 function admTabsHTML(A) {
   let mode = A.mode; if (!mode) { try { mode = localStorage.getItem('bt-adm-mode'); } catch (e) { /* private window */ } mode = mode === 'full' ? 'full' : 'simple'; A.mode = mode; }
@@ -4127,7 +4152,7 @@ function launchItems() {
   ];
 }
 // ---------- backup: one click in the Owner view, no need to open Supabase ----------
-const BACKUP_TABLES = ['orders', 'enquiries', 'products', 'pairings', 'site_text', 'settings', 'stock', 'media', 'reviews', 'subscribers', 'restock_requests', 'gift_cards', 'coupons', 'points_log', 'invoices', 'invoice_counters', 'profiles', 'referrers', 'customer_meta', 'change_log'];
+const BACKUP_TABLES = ['orders', 'enquiries', 'feedback', 'products', 'pairings', 'site_text', 'settings', 'stock', 'media', 'reviews', 'subscribers', 'restock_requests', 'gift_cards', 'coupons', 'points_log', 'invoices', 'invoice_counters', 'profiles', 'referrers', 'customer_meta', 'change_log'];
 const daysSinceBackup = () => { try { const d = localStorage.getItem('bt-last-backup'); return d ? Math.floor((Date.now() - new Date(d).getTime()) / 864e5) : null; } catch (e) { return null; } };
 function saveFile(name, mime, text) { const url = URL.createObjectURL(new Blob([text], { type: mime })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); }
 async function backupData() {
@@ -4252,6 +4277,26 @@ function admEnquiries() {
   return `<div class="adm-card"><h2 style="font-size:24px">Bulk and custom enquiries</h2><p class="muted">From the Bulk page. Each one is also emailed to your shop inbox. Move it to Quoted when you have replied, then Won or Lost.</p>
     <div class="gh-chips" role="group" aria-label="Show">${['New', 'Quoted', 'Won', 'Lost', 'All'].map((st) => `<button type="button" class="chip" data-act="enq-filter" data-v="${st}" aria-pressed="${f === st}">${st}${st === 'All' ? ` (${list.length})` : ` (${count(st)})`}</button>`).join('')}</div></div>
     ${rows.length ? rows.map(card).join('') : `<p class="muted">${list.length ? 'Nothing in ' + f + '.' : 'No enquiries yet. They appear here when someone fills in the Bulk page.'}</p>`}`;
+}
+// feedback from the Help page and the stars after an order: New or Done, and your own note
+async function fbSet(id, patch) {
+  patch = Object.assign({ updated_at: new Date().toISOString() }, patch);
+  if (BTDB.on) await BTDB.update('feedback', 'id=eq.' + encodeURIComponent(id), patch);
+  const list = admData('feedback') || []; const i = list.findIndex((x) => String(x.id) === String(id)); if (i >= 0) Object.assign(list[i], patch); if (!BTDB.on) save();
+}
+function admFeedback() {
+  const list = admData('feedback'); if (!list) return loadingRow; const A = UI.adm; const f = A.ff = A.ff || 'New';
+  const count = (st) => list.filter((x) => x.status === st).length; const rows = list.filter((x) => f === 'All' || x.status === f);
+  const avg = list.filter((x) => x.rating).length ? (list.filter((x) => x.rating).reduce((a, x) => a + x.rating, 0) / list.filter((x) => x.rating).length).toFixed(1) : '';
+  const card = (x) => `<div class="adm-card adm-review"><div class="adm-bar"><strong style="font-size:18px">${esc(x.topic)}${x.rating ? ` · <span class="stars" aria-label="${x.rating} out of 5">${'★'.repeat(x.rating)}${'☆'.repeat(5 - x.rating)}</span>` : ''}</strong><span class="muted">${new Date(x.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}${x.page ? ' · from ' + esc(x.page) : ''}</span></div>
+    ${x.message ? `<p style="margin:0 0 10px">“${esc(x.message)}”</p>` : '<p class="muted" style="margin:0 0 10px">A rating with no words.</p>'}
+    ${x.email ? `<p style="margin:0 0 10px"><a href="mailto:${esc(x.email)}?subject=${encodeURIComponent('Thank you for your feedback')}">${esc(x.email)}</a></p>` : '<p class="muted" style="margin:0 0 10px">They left no email.</p>'}
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end"><span class="field"><label for="fb-st-${esc(x.id)}">Status</label><select id="fb-st-${esc(x.id)}" data-act="fb-status" data-id="${esc(x.id)}">${['New', 'Done'].map((st) => `<option${x.status === st ? ' selected' : ''}>${st}</option>`).join('')}</select></span>
+      <span class="field" style="flex:1 1 260px"><label for="fb-nt-${esc(x.id)}">Your note</label><textarea id="fb-nt-${esc(x.id)}" rows="2" maxlength="1000" data-act="fb-note" data-id="${esc(x.id)}">${esc(x.note || '')}</textarea></span>
+      <button class="btn small ghost" type="button" data-act="fb-del" data-id="${esc(x.id)}">Delete</button></div></div>`;
+  return `<div class="adm-card"><h2 style="font-size:24px">Feedback</h2><p class="muted">From the “Tell us how we did” page and the stars after an order. Messages (and low ratings) are also emailed to your shop inbox. Mark one Done when you have read it${avg ? '. Average rating so far: <strong>' + avg + ' / 5</strong>' : ''}.</p>
+    <div class="gh-chips" role="group" aria-label="Show">${['New', 'Done', 'All'].map((st) => `<button type="button" class="chip" data-act="fb-filter" data-v="${st}" aria-pressed="${f === st}">${st}${st === 'All' ? ` (${list.length})` : ` (${count(st)})`}</button>`).join('')}</div></div>
+    ${rows.length ? rows.map(card).join('') : `<p class="muted">${list.length ? 'Nothing in ' + f + '.' : 'No feedback yet. It appears here when someone uses the Tell us how we did page.'}</p>`}`;
 }
 function admReviews() {
   const list = admData('reviews'); if (!list) return loadingRow; const A = UI.adm; const f = A.rf = A.rf || { view: 'waiting', star: 0, prod: '', q: '' }; A.rsel = A.rsel || {};
@@ -5739,6 +5784,7 @@ function viewFor(r, cs) {
   else if (r === 'admin') html = viewAdmin();
   else if (r === 'story') html = viewStory();
   else if (r === 'help') html = viewHelp();
+  else if (r === 'feedback') html = viewFeedback();
   else if (r === 'gifting') html = viewGifting();
   else if (r === 'faq') html = viewFaq();
   else if (r === 'bulk') html = viewBulk();
@@ -6253,6 +6299,12 @@ document.addEventListener('click', (e) => {
     case 'card-remove': UI.co.gcard = null; render(); break;
     case 'cart-gift': UI.co.gift.on = t.checked; if (t.checked && !UI.co.gift.note && S.giftNote) UI.co.gift.note = S.giftNote; renderOverlay(); setTimeout(() => $('#cart-gift-note')?.focus(), 0); break;
     case 'cart-gift-wrap': UI.co.gift.wrap = t.checked; renderOverlay(); break;
+    case 'fb-topic': (UI.fb = UI.fb || {}).topic = d.v; fbKeep(); render(); break;
+    case 'fb-star': { const F = UI.fb = UI.fb || {}; fbKeep(); F.rating = F.rating === +d.v ? 0 : +d.v; render(); break; }
+    case 'fb-again': UI.fb = { topic: 'Product', rating: 0, message: '', email: '' }; render(); break;
+    case 'fb-quick': { UI.fbQuick = { id: d.id, rating: +d.v, sent: true }; visitorSend('feedback', { topic: 'Website', rating: +d.v, message: '', email: '', page: 'order' }).catch(() => {}); track('feedback_quick', { rating: +d.v }); render(); break; }
+    case 'fb-filter': UI.adm.ff = d.v; render(); break;
+    case 'fb-del': if (confirm('Delete this feedback? It cannot be undone.')) admDo(async () => { if (BTDB.on) await BTDB.remove('feedback', 'id=eq.' + encodeURIComponent(d.id)); const l = admData('feedback') || []; const i = l.findIndex((x) => String(x.id) === String(d.id)); if (i >= 0) l.splice(i, 1); if (!BTDB.on) save(); render(); }, 'Deleted.'); break;
     case 'code-remove': UI.co.code = ''; UI.co.coupon = null; UI.co.codeErr = null; render(); break;
     case 'ft-note': { { const sp = $('.ft-spark'); if (sp) { sp.classList.add('spin'); setTimeout(() => sp.classList.remove('spin'), 500); } } const q = BTFest.nextQuote(); const b = $('#ft-nq'); if (b) { b.innerHTML = q.t.split(' ').map((w, i) => `<span style="animation-delay:${i * .07}s">${esc(w)}&nbsp;</span>`).join(''); } const k = $('#ft-nk'); if (k) k.textContent = q.k; break; }
     case 'ft-prev': UI.festPrev = d.v; if (route() === 'home') render(); else location.hash = '#home'; break;
@@ -6417,6 +6469,8 @@ document.addEventListener('change', (e) => {
   if (d.act === 'adm-soon') { const v = [...document.querySelectorAll('[data-act=adm-soon]')].filter((x) => x.checked).map((x) => x.dataset.k); admDo(async () => { SET.soonPages = v; await dbPut('settings', { key: 'soonPages', value: v }); render(); }, v.length ? 'Saved. These sections show Coming soon.' : 'Saved. No section shows Coming soon.'); }
   if (d.act === 'ft-offer') { const v = d.k === 'festiveCode' ? t.value.trim().toUpperCase() : t.value.trim(); t.value = v; admDo(async () => { await dbPut('settings', { key: d.k, value: v }); if (window.BTFest) BTFest.refresh(); const ae = document.activeElement; if (!ae || !/^ft-(offer|code)$/.test(ae.id)) render(); }, 'Saved.'); }
   if (d.act === 'enq-status') { const v = ENQ_STATUS.includes(t.value) ? t.value : 'New'; admDo(async () => { await enqSet(d.id, { status: v }); render(); }, 'Saved.'); return; }
+  if (d.act === 'fb-status') { const v = t.value === 'Done' ? 'Done' : 'New'; admDo(async () => { await fbSet(d.id, { status: v }); render(); }, 'Saved.'); return; }
+  if (d.act === 'fb-note') { const v = t.value.trim().slice(0, 1000); admDo(async () => { await fbSet(d.id, { note: v }); }, 'Note saved.'); return; }
   if (d.act === 'enq-note') { const v = t.value.trim().slice(0, 1000); admDo(async () => { await enqSet(d.id, { note: v }); }, 'Note saved.'); return; }
   if (d.act === 'adm-set') { const meta = SET_META.find((m) => m[0] === d.k); const value = meta[2] === 'bool' ? t.checked : meta[2] === 'num' ? Math.max(0, parseInt(t.value, 10) || 0) : t.value.trim(); const launching = d.k === 'comingSoon' && value === false && !!(SET.previewHash || SET.previewCode);
     admDo(async () => { await dbPut('settings', { key: d.k, value });
@@ -6519,6 +6573,12 @@ document.addEventListener('submit', (e) => {
   if (kind === 'restock') { const c = contactOf(f.querySelector('input').value.trim()); const sku = f.dataset.sku;
     if (!c) { say('Enter an email or a 10-digit mobile number.'); f.querySelector('input').setAttribute('aria-invalid', 'true'); f.querySelector('input').focus(); return; }
     visitorSend('restock_requests', { sku, contact: c }).then(() => { S.notify[sku] = true; save(); UI.restock = null; track('notify_me', { sku }); render(); say('We’ll tell you when the next batch is ready.'); }, (err) => say('That didn’t go through: ' + err.message));
+    return; }
+  if (kind === 'feedback') { fbKeep(); const F = UI.fb; const msg = String(F.message || '').trim(), em = String(F.email || '').trim().toLowerCase();
+    F.err = !F.rating && msg.length < 5 ? 'Tap a star or write a few words first.' : em && !isEmail(em) ? 'That email doesn’t look right. Leave it empty, or check it.' : null;
+    if (F.err) { render(); return; } F.busy = true; render();
+    visitorSend('feedback', { topic: F.topic || 'Other', rating: F.rating || null, message: msg.slice(0, 2000), email: em, page: 'feedback' }).then(() => { F.busy = false; F.sent = true; track('feedback_sent', { topic: F.topic, rating: F.rating || 0 }); render(); },
+      (e) => { F.busy = false; F.err = /too_many|lot from/.test(String(e.message)) ? 'We’ve had a lot from this connection. Please try again in an hour.' : 'We couldn’t send that just now. Please try again, or write to us.'; render(); });
     return; }
   if (kind === 'review') { const id = f.dataset.id; const R = UI.review[id] = UI.review[id] || {};
     R.name = $('#rv-name').value.trim(); R.body = $('#rv-body').value.trim(); R.rating = +(f.querySelector('[name="rv-rating"]:checked') || {}).value || 0;

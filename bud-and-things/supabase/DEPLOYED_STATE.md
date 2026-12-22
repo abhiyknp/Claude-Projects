@@ -38,3 +38,4 @@ Never write a secret's value in this file. Names only.
 - `pay` and `delivery` redeploy: **merged in the repository, not deployed.** The owner chose to skip it because the live payment test passed on the deployed version. The only difference is how a request with no visitor address is rate limited. If you deploy it later, do it before launch day and place one more test order afterwards.
 
 | 2026-12-22 | Google sign-in code is in the shop (button hidden until Supabase's Google provider is on) | Owner: Google Cloud OAuth client + Supabase Google provider and redirect URLs; steps in `supabase/README.md` (Google sign-in) | Not done yet |
+| 2026-12-22 | Feedback form: `feedback` table + guard/email triggers (`schema.sql`, `feedback-2026-12-22.sql`); `notify` has a new `feedback` email | Owner: run `feedback-2026-12-22.sql` in the SQL Editor, then deploy `notify` again (Actions → Deploy shop functions → notify) | Not done yet |
