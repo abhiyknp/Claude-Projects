@@ -1847,7 +1847,7 @@ function coSave() { try { const c = UI.co; if (!c || c.step === 'done') return; 
 function coClear() { if (typeof S !== "undefined" && S && S.giftNote) { S.giftNote = ""; } try { localStorage.removeItem(CO_KEY); } catch (e) { /* private window */ } }
 function coLoad() { try { const d = JSON.parse(localStorage.getItem(CO_KEY) || 'null'); if (!d || !(Date.now() - d.t < 3 * 864e5)) { if (d) localStorage.removeItem(CO_KEY); return null; } return d; } catch (e) { return null; } }
 const coFresh = (contact, address) => ({ step: 'contact', contact: contact || {}, address: address || {}, errors: {}, method: 'qr', upi: '', card: {}, upiSent: false, appSheet: false, gift: { on: false, wrap: false, name: '', phone: '', note: '', date: '' }, code: '', codeErr: null, optin: false });
-const UI = { drawer: false, search: false, searchQ: '', menu: false, shop: { cat: 'all', type: 'all', occ: 'all', sort: 'featured' }, pdp: {}, finder: { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }, ritual: { preset: 'four-oclock', pick: {}, custom: { candle: 'chai-at-four', object: 'ghat-tray' } }, co: coFresh(), toast: null, review: {}, restock: null, orderSync: {}, invOf: {}, track: null, adm: { tab: 'start', rows: {}, edit: null, q: '' }, gh: { cat: 'all', open: false }, na: 'all', acct: {} };
+const UI = { drawer: false, search: false, searchQ: '', menu: false, shop: { cat: 'all', type: 'all', occ: 'all', sort: 'featured', scent: 'all', band: 0 }, pdp: {}, finder: { step: 0, mood: null, space: null, who: null, kind: null, budget: null, done: false }, ritual: { preset: 'four-oclock', pick: {}, custom: { candle: 'chai-at-four', object: 'ghat-tray' } }, co: coFresh(), toast: null, review: {}, restock: null, orderSync: {}, invOf: {}, track: null, adm: { tab: 'start', rows: {}, edit: null, q: '' }, gh: { cat: 'all', open: false }, na: 'all', acct: {} };
 { const d = coLoad(); if (d) { const c = UI.co; c.contact = d.contact || {}; c.address = d.address || {}; if (d.gift) c.gift = Object.assign(c.gift, d.gift); c.optin = !!d.optin; c.agree = !!d.agree; if (d.method) c.method = d.method; c.step = d.step === 'contact' ? 'contact' : 'address'; } }
 
 
@@ -2978,7 +2978,11 @@ function stars(id, big) {
 // a tile is at most about 350 px wide, so ask for 700 px (sharp on phones) and not the 1600 px original
 function tileArt(p, vi, sc) { const m = coverOf(p, vi); return m ? `<img class="fill" src="${esc(BTDB.fileUrl(m.path, 700))}" alt="" loading="lazy">` : art(p, vi, sc); }
 // scent and size on the card, from what the owner entered for the piece (nothing is added)
-const cardMeta = (p) => { const sc = (p.notes || []).slice(0, 2).join(' + '); let sz = String(p.size || '').trim().replace(/\.$/, ''); if (!sz && +p.weight) sz = Math.round(+p.weight) + ' g'; if (sz.length > 26) sz = ''; return [sc, sz].filter(Boolean).join(' · '); };
+// a piece's scents as [key, label]: split at '+', 'Lemon grass' and 'Lemongrass' count as one, and 'Any' / 'Random' are not scents (a mixed pack)
+const SC_SKIP = /^(any|random|assorted|mixed|none|na)$/;
+const scKey = (n) => String(n).toLowerCase().replace(/[^a-z]/g, '');
+const scentsOf = (p) => { const out = []; (p.notes || []).slice(0, 2).forEach((n) => String(n).split('+').forEach((x) => { const l = x.trim(); const k = scKey(l); if (k && !SC_SKIP.test(k) && !out.some((o) => o[0] === k)) out.push([k, l]); })); return out; };
+const cardMeta = (p) => { const sc = (p.notes || []).length && !scentsOf(p).length ? 'Assorted scents' : scentsOf(p).map((x) => x[1]).join(' + '); let sz = String(p.size || '').trim().replace(/\.$/, ''); if (!sz && +p.weight) sz = Math.round(+p.weight) + ' g'; if (sz.length > 26) sz = ''; return [sc, sz].filter(Boolean).join(' · '); };
 function card(p, i) {
   const saved = S.saved.includes(p.id); const out = !inStock(p); const ph = mediaFor(p.id, { kind: 'photo' });
   const sw = p.art === 'jar' || p.variants.length < 2 ? '' : `<span class="swatches" role="img" aria-label="${p.variants.length} options">${p.variants.map((v, vi) => `<span style="background:${colorFor(p, vi)}"></span>`).join('')}</span>`;
@@ -3034,13 +3038,21 @@ function viewShop(cat) {
   if (!types.includes(sh.type)) sh.type = 'all';
   if (sh.type !== 'all') list = list.filter((p) => p.type === sh.type);
   if (sh.occ !== 'all') list = list.filter((p) => p.occ.includes(sh.occ));
+  // scent: the scents the pieces in view really have (each piece's first two notes), most common first; shown only when there is a choice
+  const scCount = {}, scLabel = {}; list.forEach((p) => scentsOf(p).forEach(([k, l]) => { scCount[k] = (scCount[k] || 0) + 1; scLabel[k] = scLabel[k] || l; }));
+  const scents = Object.keys(scCount).sort((a, b) => scCount[b] - scCount[a] || scLabel[a].localeCompare(scLabel[b]));
+  if (!scents.includes(sh.scent)) sh.scent = 'all';
+  if (sh.scent !== 'all') list = list.filter((p) => scentsOf(p).some((x) => x[0] === sh.scent));
+  sh.band = +sh.band || 0;
+  const bandList = [499, 999, 1499]; const showBands = P.some((p) => minPrice(p) < 499) || P.some((p) => minPrice(p) >= 1499);
+  if (+sh.band) list = list.filter((p) => minPrice(p) < +sh.band);
   if (sh.sort === 'low') list = [...list].sort((a, b) => minPrice(a) - minPrice(b));
   if (sh.sort === 'high') list = [...list].sort((a, b) => minPrice(b) - minPrice(a));
   const title = (SUBS[sh.cat] ? SUBS[sh.cat].label : { candles: 'Candles', 'under-999': 'Under ₹999' }[sh.cat]) || 'All products';
   const blurb = SUBS[sh.cat] ? SUBS[sh.cat].blurb : sh.cat === 'candles' ? T('shop.candles') : sh.cat === 'under-999' ? 'Small, thoughtful pieces that say you thought of them.' : T('shop.all');
   const note = (k, href, link) => { const [h, t] = Tx(k).split('|'); return `<div class="note-card"><span class="eyebrow">A little discovery</span><h2>${esc(h)}</h2><p style="opacity:.86">${esc(t || '')}</p><a href="${href}">${link}</a></div>`; };
   const cards = list.map(card);
-  if (cards.length > 4 && sh.type === 'all' && sh.occ === 'all') cards.splice(4, 0, (sh.cat === 'candles' || (SUBS[sh.cat] && SUBS[sh.cat].cat === 'candles')) ? note('shop.noteCandle', '#help', 'Candle care →') : note('shop.noteJes', '#story', 'Read the material note →'));
+  if (cards.length > 4 && sh.type === 'all' && sh.occ === 'all' && sh.scent === 'all' && !+sh.band) cards.splice(4, 0, (sh.cat === 'candles' || (SUBS[sh.cat] && SUBS[sh.cat].cat === 'candles')) ? note('shop.noteCandle', '#help', 'Candle care →') : note('shop.noteJes', '#story', 'Read the material note →'));
   if (cards.length && P.some((x) => x.mood.length)) cards.push(`<a class="feel-card" href="#feeling"><span class="eyebrow" style="color:var(--terra-ink)">Not sure yet?</span><h2>Find Your Feeling</h2><span class="muted">Five short questions about your space or occasion, then pieces to match.</span><strong>Start →</strong></a>`);
   return `<div class="wrap"><div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / ${sh.cat === 'all' ? 'Shop' : `<a href="#shop">Shop</a> / ${title}`}</nav>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><h1 tabindex="-1">${title}</h1><p class="muted" style="max-width:520px">${blurb}</p></div></div>
@@ -3048,8 +3060,10 @@ function viewShop(cat) {
       ${[['all', 'All', 'shop']].concat(Object.keys(SUBS).map((k) => [k, SUBS[k].label, k])).filter((c) => c[0] === 'all' || P.some((p) => inSub(p, c[0]))).map(([k, l, h]) => `<a class="chip" href="#${h}"${sh.cat === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</div>
       <div class="group filters">
       <span class="tf"><label for="f-occ">Occasion</label><select id="f-occ" data-act="shop-filter" data-k="occ"><option value="all">Any</option>${occLive().map(([k, l]) => `<option value="${k}" ${sh.occ === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
+      ${scents.length > 1 ? `<span class="tf"><label for="f-scent">Scent</label><select id="f-scent" data-act="shop-filter" data-k="scent"><option value="all">Any</option>${scents.map((k) => `<option value="${esc(k)}" ${sh.scent === k ? 'selected' : ''}>${esc(scLabel[k])}</option>`).join('')}</select></span>` : ''}
       <span class="tf"><label for="f-sort">Sort</label><select id="f-sort" data-act="shop-filter" data-k="sort"><option value="featured" ${sh.sort === 'featured' ? 'selected' : ''}>Featured</option><option value="low" ${sh.sort === 'low' ? 'selected' : ''}>Price: low to high</option><option value="high" ${sh.sort === 'high' ? 'selected' : ''}>Price: high to low</option></select></span></div></div>
     ${sh.cat !== 'all' && types.length > 1 ? `<div class="group type-chips" role="group" aria-label="Kind of piece" style="margin-bottom:14px">${['all'].concat(types).map((t) => `<button type="button" class="chip" id="f-type-${esc(String(t).replace(/\W+/g, '-'))}" value="${esc(t)}" data-act="shop-filter" data-k="type" aria-pressed="${sh.type === t}">${t === 'all' ? 'All' : esc(t)}</button>`).join('')}</div>` : ''}
+    ${showBands ? `<div class="group band-chips" role="group" aria-label="Price" style="margin-bottom:14px">${bandList.map((v) => [v, 'Under ' + inr(v)]).concat([[0, 'Any price']]).map(([v, l]) => `<button type="button" class="chip" id="f-band-${v}" value="${v}" data-act="shop-filter" data-k="band" aria-pressed="${+sh.band === v}">${l}</button>`).join('')}</div>` : ''}
     ${promoBanners().replace('wrap promos', 'promos slim')}
     <p class="muted num" style="margin-bottom:18px" role="status">${list.length} ${list.length === 1 ? 'piece' : 'pieces'}${+SET.ritualOff ? ` · <span class="save-note">Pair any candle with an object and save ${SET.ritualOff}%</span>` : ''}</p>
     ${list.length ? `<div class="grid" style="padding-bottom:var(--s7)">${cards.join('')}</div>` : `<div class="empty" style="margin-bottom:40px"><strong>Nothing matches these filters yet.</strong><span class="muted">Clear a filter, or try Find Your Feeling for suggestions.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" type="button" data-act="clear-filters">Clear filters</button><a class="btn small ghost" href="#feeling">Find Your Feeling</a></span></div>`}
@@ -6372,7 +6386,7 @@ document.addEventListener('click', (e) => {
     case 'skip-intro': e.preventDefault(); if (!S.walkDone) { S.walkDone = true; save(); } track('walk_skip', {}); $('#after-intro')?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); break;
     case 'home-mood': UI.finder = { step: 1, mood: d.v, space: null, who: null, kind: null, budget: null, done: false, started: true }; track('finder_start', { from: 'home' }); location.hash = 'feeling'; break;
     case 'home-rit-add': { const fo = PAIRINGS.find((x) => x.id === SET.homeRitual) || PAIRINGS[0]; if (!fo) break; const sel = UI.ritual.homeSel || { a: true, b: true }; let n = 0; [['a', 0], ['b', 1]].forEach(([k, i]) => { if (sel[k]) { const [pid, vi] = fo.items[i]; if (addToCart(byId[pid].variants[vi].sku, 1, { quiet: true, source: 'ritual' })) n++; } }); if (n) { UI.drawer = true; UI.drawerMsg = `Added ${n} piece${n > 1 ? 's' : ''} from ${fo.name}.`; renderOverlay(); track('ritual_add', { pairing: fo.id, items: n }); } break; }
-    case 'occasion': UI.shop = { cat: 'all', type: 'all', occ: d.v, sort: 'featured' }; track('filter', { occasion: d.v }); if (route() === 'shop') render(); break;
+    case 'occasion': UI.shop = { cat: 'all', type: 'all', occ: d.v, sort: 'featured', scent: 'all', band: 0 }; track('filter', { occasion: d.v }); if (route() === 'shop') render(); break;
     case 'clear-filters': UI.shop.type = 'all'; UI.shop.occ = 'all'; render(); break;
     case 'finder-opt': UI.finder[d.k] = d.v; render(); break;
     case 'finder-next': case 'finder-skip': { const f = UI.finder; if (a === 'finder-skip') f[FSTEPS[f.step].k] = null; if (f.step < 4) f.step++; else { f.done = true; const r = finderScore(); track('finder_complete', { mood: f.mood || '-', results: r.list.length }); } render(true); break; }
