@@ -1,4 +1,6 @@
 # BUD & THINGS — Baseline audit (Phase 1)
+
+> **Update 2026-12-22.** This is the 20 Dec baseline. Most findings are now fixed; current status is in `13-Bug-Register/bug-register.md`.
 Date 2026-12-20 · Branch `qa-audit-phase1` · Auditor: Claude (QA) · No fixes, no merges, no deploys.
 Environments: local preview + mock database; live site read-only (GET only). Limits: no real phone, no Safari; Cloudinary, Razorpay, Supabase dashboard not reachable from my sandbox; product photos do not load in my browser (sandbox limit, not a bug).
 

@@ -1,5 +1,7 @@
 # Outside audit ("Developer Fix List", 20 Dec 2026) — verification
 
+> **Update 2026-12-22.** The verdicts below describe the site on 20 Dec. Since then: #3 delivery and #4 template notice fixed (#205); #5 cart has a discount code and gift note (#205); #6 quick-buy bar and details above the photo (#207), duplicate size fixed (#208); #7 scent and size on cards (#206), kind chips (#209); #9 price bands (#206); #12 branded 404 (#206). WhatsApp: decided, not used for now. No countdown order-by date (owner). The "no brand name on the phone header" point under #11 is withdrawn as unproven (logo cannot load in my sandbox).
+
 Date: 2026-12-20 · Environment: live https://budandthings.com (read-only: page loads, screenshots, reading text and styles) and the repo at `main` (read-only).
 Tools: Playwright/Chromium 360, 390 and 1280 px wide (emulated; no real phone, no Safari/Firefox), curl, code reading.
 Scripts: `QA-AUDIT/03-Test-Strategy/scripts-live-readonly/`. Limit: the sandbox cannot load res.cloudinary.com, so hero and most product photos are blank in my screenshots. That is a sandbox limit, not a site bug.
