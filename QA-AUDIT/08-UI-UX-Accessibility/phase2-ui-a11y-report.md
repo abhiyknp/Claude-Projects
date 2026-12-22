@@ -1,0 +1,15 @@
+# Phase 2 (safe part): responsive, accessibility, keyboard — 2026-12-21
+Environment: LOCAL preview (`preview.sh`, Chromium via Playwright). Not live, not real devices. Photos blocked by the sandbox. Axe-core 4.10.2 (WCAG 2.0/2.1/2.2 A and AA rules).
+
+## Executed
+- **Responsive matrix:** 8 pages (home, shop, gifting, story, help, shipping, privacy, journal) × 9 widths (320, 375, 390, 430, 768, 1024, 1280, 1440, 1920) = 72 checks. Result: **0 pages with sideways scroll, exactly 1 H1 on every page, 0 console/page errors** (image-load errors ignored). My "element sticks out" probe flagged list items and links at phone widths; these sit inside scrolling strips (offer strap, tiles) and the page itself never scrolls sideways, so I do not count them as defects.
+- **Axe at 390 and 1280 px (first run):** 3 rule hits — `scrollable-region-focusable` (serious; the `ul.why-grid` "Why people buy" strip, reported on all 8 pages), `list` (serious; `ul.bn-list` has non-`li` children, home), `color-contrast` (serious; "Copy code" button, journal page, 1 element). A **second run on the journal page found none of the three** — so these are intermittent or timing-dependent (animated strap, scroll strip sizing). Status: **suspected, not reproducible on repeat; needs a repeat run before logging as bugs** (BT-015, BT-016, BT-017 below, severity P3 until confirmed).
+- **Keyboard:** pressed Tab 40 times on home and shop: **every focused element showed a visible outline or shadow** (0 of 59 without). Not covered: full keyboard checkout, Escape/focus trap in dialogs, screen reader.
+- **Remaining CI tests:** 32 more (list in `05-Manual-Testing/local-test-results-round2-2026-12-21.txt`). 30 passed first time. `home-polish` and `pay-wait` failed the first time **because I had the mock database running**; both passed when rerun the way CI runs them (no mock). Lesson: run those two without `mock-supabase.js`.
+- **SEO crawl of the live site (GET only, 79 sitemap URLs):** all 79 return 200; titles unique; every page has a self-pointing canonical, JSON-LD and an og:image tag; 1 description is 216 characters (too long: `/candles/custom-name-urli/`), 8 are under 50 characters (category pages and two mini-bubble pieces). Raw: `11-SEO/crawl-79-urls-2026-12-21.tsv`. The sitemap does not contain `/returns/`, occasion pages or `404`.
+
+## Not executed (reason)
+Cross-browser beyond Chromium (not run here; `cross-browser.yml` does it in CI), real-device tests, screen reader, full keyboard checkout, Lighthouse (sandbox cannot reach Cloudinary; needs allowed host or owner's report), anything with payments/orders/sign-in/DB writes/API calls/security scans/load (needs staging), delivery rule and policy wording checks (need owner decisions).
+
+## New register entries (see bug-register.md)
+BT-015 scroll strip not keyboard-focusable (suspected) · BT-016 list markup in `ul.bn-list` (suspected) · BT-017 "Copy code" contrast (suspected, 1 hit) · BT-018 meta descriptions too short/long on 9 pages · BT-019 test-harness note: two tests fail if the mock DB runs.
