@@ -2578,7 +2578,7 @@ const PH_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stro
 const phHTML = (k, pill) => `<span class="ph" role="img" aria-label="Photo coming soon"><img class="ph-img" src="assets/placeholders/ph-${k}.webp" alt="" loading="lazy" decoding="async">${pill === false ? '' : `<span class="ph-pill">${PH_CAM}Photo coming soon</span>`}</span>`;
 // a piece with no photo yet gets a plain cream tile with the leaf mark, never a room picture that could pass for another product
 const phPlain = () => `<span class="ph ph-plain" role="img" aria-label="Photo coming soon"><span class="ph-mark" aria-hidden="true">${hl('leaf', 64)}</span><span class="ph-pill">${PH_CAM}Photo coming soon</span></span>`;
-function art(p, vi, sc) { if (p.img) return `<img class="fill" src="${esc(p.img)}" alt="" loading="lazy">`; return phPlain(); }
+function art(p, vi, sc) { if (p.img) return `<img class="fill" src="${esc(p.img)}" alt="" width="700" height="700" loading="lazy" decoding="async">`; return phPlain(); }
 const HEART = (on) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${on ? '#A3472B' : 'none'}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 const CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function cartLines() { return S.cart.filter((l) => skuMap[l.sku]).map((l) => ({ ...l, p: skuMap[l.sku].p, v: skuMap[l.sku].v, vi: skuMap[l.sku].i })).filter((l) => l.p); }
@@ -2976,7 +2976,7 @@ function stars(id, big) {
   return `<span class="stars${big ? ' big' : ''}" role="img" aria-label="Rated ${avg.toFixed(1)} out of 5 from ${rv.length} review${rv.length === 1 ? '' : 's'}"><span aria-hidden="true">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> <span class="num">${avg.toFixed(1)} (${rv.length})</span></span>`;
 }
 // a tile is at most about 350 px wide, so ask for 700 px (sharp on phones) and not the 1600 px original
-function tileArt(p, vi, sc) { const m = coverOf(p, vi); return m ? `<img class="fill" src="${esc(BTDB.fileUrl(m.path, 700))}" alt="" loading="lazy">` : art(p, vi, sc); }
+function tileArt(p, vi, sc) { const m = coverOf(p, vi); return m ? `<img class="fill" src="${esc(BTDB.fileUrl(m.path, 700))}" alt="" width="700" height="700" loading="lazy" decoding="async">` : art(p, vi, sc); }
 // scent and size on the card, from what the owner entered for the piece (nothing is added)
 // a piece's scents as [key, label]: split at '+', 'Lemon grass' and 'Lemongrass' count as one, and 'Any' / 'Random' are not scents (a mixed pack)
 const SC_SKIP = /^(any|random|assorted|mixed|none|na)$/;
@@ -2986,7 +2986,7 @@ const cardMeta = (p) => { const sc = (p.notes || []).length && !scentsOf(p).leng
 function card(p, i) {
   const saved = S.saved.includes(p.id); const out = !inStock(p); const ph = mediaFor(p.id, { kind: 'photo' });
   const sw = p.art === 'jar' || p.variants.length < 2 ? '' : `<span class="swatches" role="img" aria-label="${p.variants.length} options">${p.variants.map((v, vi) => `<span style="background:${colorFor(p, vi)}"></span>`).join('')}</span>`;
-  return `<div class="card"><a class="tile${i % 2 ? ' alt' : ''}${ph.length ? ' has-ph' : ''}${out ? ' is-out' : ''}" href="#p-${p.id}" aria-label="${esc(p.name)}">${tileArt(p, 0, 1)}${ph[1] ? `<img class="fill hover-ph" src="${esc(BTDB.fileUrl(ph[1].path, 700))}" alt="" loading="lazy">` : ''}${out ? '<span class="badge out">Sold out</span>' : lowLeft(p) ? '<span class="badge hot">Limited stock</span>' : tagOf(p) ? `<span class="badge hot">${esc(tagOf(p))}</span>` : isNew(p) ? '<span class="badge new">New</span>' : popOf(p) ? '<span class="badge hot">Popular</span>' : ''}</a>
+  return `<div class="card"><a class="tile${i % 2 ? ' alt' : ''}${ph.length ? ' has-ph' : ''}${out ? ' is-out' : ''}" href="#p-${p.id}" aria-label="${esc(p.name)}">${tileArt(p, 0, 1)}${ph[1] ? `<img class="fill hover-ph" src="${esc(BTDB.fileUrl(ph[1].path, 700))}" alt="" width="700" height="700" loading="lazy" decoding="async">` : ''}${out ? '<span class="badge out">Sold out</span>' : lowLeft(p) ? '<span class="badge hot">Limited stock</span>' : tagOf(p) ? `<span class="badge hot">${esc(tagOf(p))}</span>` : isNew(p) ? '<span class="badge new">New</span>' : popOf(p) ? '<span class="badge hot">Popular</span>' : ''}</a>
     <span class="eyebrow">${esc(p.type)}</span>
     <a class="name" href="#p-${p.id}">${esc(p.name)}</a>${cardMeta(p) ? `<span class="card-meta">${esc(cardMeta(p))}</span>` : ''}${stars(p.id)}${sw}
     <span class="row"><span class="num" style="font-weight:600">${priceFrom(p)}</span><span style="display:flex;gap:4px"><button class="icon-btn" type="button" data-act="save" data-id="${p.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove ' + esc(p.name) + ' from saved' : 'Save ' + esc(p.name)}">${HEART(saved)}</button>${out ? '' : `<button class="btn ghost small" type="button" data-act="quick-add" data-id="${p.id}">Add</button>`}</span></span></div>`;
@@ -3501,7 +3501,7 @@ function viewGifting() {
     ${occUpcoming().length ? `<div class="section-head"><h2>Coming up</h2></div>${occCards(occUpcoming().slice(0, 3))}` : ''}
     ${occList().some(occShown) ? `<div class="gh-chips" style="flex-wrap:wrap;margin:6px 0 28px" role="group" aria-label="Gifting by occasion">${occList().filter(occShown).map(occChip).join('')}</div>` : ''}
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px">${occLive().map(([k, l]) => `<a class="chip" href="#shop" data-act="occasion" data-v="${k}">${l}</a>`).join('')}</div>
-    <div class="${gph ? '' : 'split'}" style="margin-bottom:48px">${gph ? '' : `<figure class="photo" style="margin:0"><img src="${esc(gimg[0][0])}" alt="${esc(gimg[0][1] || '')}" loading="lazy"><figcaption>${esc(gimg[0][2] || '')}</figcaption></figure>`}
+    <div class="${gph ? '' : 'split'}" style="margin-bottom:48px">${gph ? '' : `<figure class="photo" style="margin:0"><img width="464" height="544" src="${esc(gimg[0][0])}" alt="${esc(gimg[0][1] || '')}" loading="lazy" decoding="async"><figcaption>${esc(gimg[0][2] || '')}</figcaption></figure>`}
       <div style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:clamp(30px,3.4vw,44px)">${T('gift.h2')}</h2><p class="muted">${T('gift.text')}</p>
       <ul class="trust">${[`Hand-written note on our card`, `Gift wrap${+SET.wrapFee ? ' for ' + inr(SET.wrapFee) : ''}`, 'Send it straight to them, with no prices in the parcel', 'Pick an arrive-by date and we plan around it'].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${festivalPivot() ? `<p class="status" role="note">${festivalPivot()} <a href="#giftcard">See gift cards</a></p>` : ''}</div></div>
     <div class="section-head"><h2>${band ? 'Gifts under ' + inr(band) : T('gift.popular')}</h2></div>
@@ -5205,7 +5205,7 @@ function viewWhy() {
   const promises = [['shield', `Tell us within ${days} days of delivery, with a photo.`], ['truck', +SET.freeOver ? `Free shipping over ${inr(SET.freeOver)}.` : ''], ['card', ''], ['gift', '']].filter(([ic]) => w[ic]);
   const wa = SET.whatsapp ? waLink('Hello, I have a question before I order') : '';
   return `<div class="wrap" style="padding-bottom:var(--s7)"><div class="page-head"><span class="eyebrow">Why from us</span><h1 tabindex="-1">${T('why.title')}</h1><p class="muted" style="max-width:620px">${T('why.lead')}</p></div>
-    <div class="split"><figure class="photo" style="margin:0"><img src="${IMG.box}" alt="Handmade BUD &amp; THINGS pieces." loading="lazy"></figure>
+    <div class="split"><figure class="photo" style="margin:0"><img width="464" height="544" src="${IMG.box}" alt="Handmade BUD &amp; THINGS pieces." loading="lazy" decoding="async"></figure>
       <div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${hl('hand', 20)} ${esc((w.hand || ['Made by hand'])[0])}</span><h2 style="font-size:clamp(30px,3.4vw,44px)">Small batches, real care</h2><p class="muted">${esc((w.hand || ['', ''])[1])} Each piece is then checked, wrapped and packed by hand. If something is not right when it reaches you, we put it right.</p>
       <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#story">Read our story</a><a class="btn ghost" href="#shipping">Shipping &amp; delivery</a></span></div></div>
     <h2 class="acct-h" style="margin-top:var(--section-sm)">What we promise</h2>
