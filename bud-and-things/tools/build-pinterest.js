@@ -70,6 +70,8 @@ function patchHome(d, fileUrl) {
   const title = String(tx['seo.title'] || '').trim(); const desc = String(tx['seo.desc'] || '').trim();
   if (title) { swap(/(<title>)[^<]*(<\/title>)/, esc(title), 'title'); swap(/(<meta property="og:title" content=")[^"]*(")/, esc(title), 'og:title'); swap(/(<meta property="og:site_name" content=")[^"]*(")/, esc(title), 'site name'); }
   if (desc) { swap(/(<meta name="description" content=")[^"]*(")/, esc(desc), 'description'); swap(/(<meta property="og:description" content=")[^"]*(")/, esc(desc), 'og:description'); }
+  const ver = String(tx['seo.verify'] || '').trim().replace(/^.*content="?([^"\s>]+).*$/i, '$1').replace(/[^A-Za-z0-9_\-]/g, ''); // the code Google gives for the HTML-tag way of verifying (pasting the whole tag also works)
+  if (ver && !/google-site-verification/.test(h)) { const n = h.replace('</head>', `<meta name="google-site-verification" content="${ver}"></head>`); if (n !== h) { h = n; done.push('Search Console code'); } }
   const kws = String(tx['seo.keywords'] || '').trim(); if (kws) { const n = h.replace(/(<meta name="description" content="[^"]*">)/, (m) => m + `<meta name="keywords" content="${esc(kws)}">`); if (n !== h) { h = n; done.push('keywords'); } }
   const share = brand('share'); if (share) swap(/(<meta property="og:image" content=")[^"]*(")/, esc(share), 'share picture');
   const icon = brand('favicon');
