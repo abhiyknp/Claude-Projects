@@ -2079,6 +2079,8 @@ const SEO_PATH = { shop: 'shop', candles: 'candles', glass: 'candles/glass', tea
 TEXT['seo.keywords'] = ['', 'Search & sharing: home page keywords (optional; Google ignores keywords, the title and description matter more)'];
 SEO_PAGES.forEach(([r, label, t, d]) => { TEXT['seo.t.' + r] = [t, 'Search & sharing: ' + label + ' page title']; TEXT['seo.d.' + r] = [d, 'Search & sharing: ' + label + ' page description (empty: the site description)']; TEXT['seo.k.' + r] = ['', 'Search & sharing: ' + label + ' page keywords (optional)']; TEXT['seo.u.' + r] = [SEO_PATH[r] || r, 'Search & sharing: ' + label + ' page address (link)']; });
 // product address, title, description and keywords: the owner's own words win, otherwise they come from the product
+// the page title when the owner has not written one: the name plus what it is (and the scent, for a candle), from the product's own data
+const seoName = (p) => { const kind = String(p.type || '').toLowerCase().replace('jesmonite', 'Jesmonite').replace('diy', 'DIY'); const n = (p.notes || [])[0]; const scent = p.cat === 'candles' && n && !/assorted/i.test(n) ? String(n).toLowerCase() + ' scented ' : ''; return p.name + (kind ? ', ' + scent + kind : ''); };
 const SEO_CAT = { candles: 'candles', jesmonite: 'handcast-trays', gifts: 'gift-boxes' };
 const seoCat = (cat) => SEO_CAT[cat] || String(cat || 'shop').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'shop';
 const seoSlug = (p) => (p.seo && p.seo.slug) || String(p.name || p.id).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 60) || p.id;
@@ -2352,7 +2354,7 @@ function setMeta(attr, name, val) {
 function applySeo(r) {
   let title = Tx('seo.title'); let desc = Tx('seo.desc'); let ogt = title;
   let kw = Tx('seo.keywords');
-  if (r.startsWith('p-') && byId[r.slice(2)]) { const p = byId[r.slice(2)]; ogt = (p.seo && p.seo.title) || p.name; title = (p.seo && p.seo.title) || p.name + Tx('seo.suffix'); desc = (p.seo && p.seo.desc) || descOf(p) || desc; kw = (p.seo && p.seo.keywords) || ''; }
+  if (r.startsWith('p-') && byId[r.slice(2)]) { const p = byId[r.slice(2)]; ogt = (p.seo && p.seo.title) || p.name; title = (p.seo && p.seo.title) || seoName(p) + Tx('seo.suffix'); desc = (p.seo && p.seo.desc) || descOf(p) || desc; kw = (p.seo && p.seo.keywords) || ''; }
   else if (r.startsWith('occ-') && occList().some((o) => o.id === r.slice(4) && occShown(o))) { const o = occList().find((x) => x.id === r.slice(4)); ogt = 'Gifts for ' + o.name; title = ogt + Tx('seo.suffix'); desc = o.lead || desc; }
   else if (r.startsWith('journal-') && journal().some((j) => j.id === r.slice(8))) { const j = journal().find((x) => x.id === r.slice(8)); ogt = j.title; title = j.title + Tx('seo.suffix'); desc = j.lead || desc; }
   else if (r !== 'home' && TEXT['seo.t.' + r] && Tx('seo.t.' + r)) { ogt = Tx('seo.t.' + r); title = ogt + Tx('seo.suffix'); desc = Tx('seo.d.' + r) || desc; kw = Tx('seo.k.' + r) || ''; }
@@ -2623,11 +2625,13 @@ const REAL = !!window.BT_REAL; const ROOT = REAL ? new URL(document.querySelecto
 const pagePath = (r) => String(Tx('seo.u.' + r)).replace(/^\/+|\/+$/g, '') || r;
 function pathOf(r) { // route -> address without the slashes, '' for home, null when the page has no real address (cart, account, checkout…)
   if (r === 'home') return ''; if (r.startsWith('p-')) { const p = byId[r.slice(2)]; return p ? seoPath(p) : null; }
+  if (r.startsWith('occ-')) return occList().some((o) => o.id === r.slice(4) && occShown(o)) && /^[a-z0-9-]+$/.test(r.slice(4)) ? pagePath('gifting') + '/' + r.slice(4) : null;
   return SEO_PAGES.some((x) => x[0] === r) ? pagePath(r) : null;
 }
 function routeOfPath(path) { // address -> route, '' when it is none we know
   const a = String(path || '').replace(/^\/+|\/+$/g, ''); if (!a) return '';
   const p = P.find((x) => seoPath(x) === a || ((x.seo && x.seo.old) || []).includes(a)); if (p) return 'p-' + p.id;
+  const under = pagePath('gifting') + '/'; if (a.startsWith(under) && occList().some((o) => o.id === a.slice(under.length))) return 'occ-' + a.slice(under.length);
   const pg = SEO_PAGES.find((x) => pagePath(x[0]) === a || ((SET.seoOld || {})[x[0]] || []).includes(a)); return pg ? pg[0] : '';
 }
 const urlPath = () => { try { return decodeURIComponent(location.pathname.slice(new URL(ROOT).pathname.length)); } catch (e) { return ''; } };
@@ -3750,7 +3754,7 @@ function admProductForm(r) {
     ${f('seo-title', 'Meta title', (d.seo || {}).title || '', { full: true, hint: 'up to 60 characters. Empty: the product name' })}
     ${f('seo-desc', 'Meta description', (d.seo || {}).desc || '', { full: true, area: true, rows: 2, hint: 'up to 160 characters. Empty: the product description' })}
     ${f('seo-keywords', 'Meta keywords (optional)', (d.seo || {}).keywords || '', { full: true, hint: 'comma separated. Google ignores keywords, so the title and description matter more' })}
-    <div class="full seo-prev" aria-label="How it looks in Google"><small class="muted">How it looks in Google</small><div class="seo-u">budandthings.com › ${esc(seoCat(d.cat))} › ${esc(seoSlug(d))}</div><div class="seo-t">${esc(((d.seo || {}).title || (d.name || 'Product name') + Tx('seo.suffix')).slice(0, 70))}</div><div class="seo-d">${esc(((d.seo || {}).desc || descOf(d) || '').slice(0, 170))}</div></div>
+    <div class="full seo-prev" aria-label="How it looks in Google"><small class="muted">How it looks in Google</small><div class="seo-u">budandthings.com › ${esc(seoCat(d.cat))} › ${esc(seoSlug(d))}</div><div class="seo-t">${esc(((d.seo || {}).title || (d.name ? seoName(d) : 'Product name') + Tx('seo.suffix')).slice(0, 70))}</div><div class="seo-d">${esc(((d.seo || {}).desc || descOf(d) || '').slice(0, 170))}</div></div>
     ${f('sort', 'Order on the site', r ? r.sort : (prodRows().length * 10), { type: 'number' })}
     <span class="field adm-flags"><label><input type="checkbox" name="gift" ${d.gift !== false ? 'checked' : ''}> Good as a gift</label><label><input type="checkbox" name="upcoming" ${d.upcoming ? 'checked' : ''}> Upcoming (catalogue only): not in the shop yet</label></span><span class="full status" role="note">${!r || r.live === false ? '<strong>Draft:</strong> customers cannot see this product yet. Fill every detail, add photos under Photos and videos, then press Publish.' : '<strong>Published:</strong> customers can see this product.'}</span>
     ${UI.adm.formErr ? `<span class="err full" role="alert">${esc(UI.adm.formErr)}</span>` : ''}
@@ -3927,6 +3931,8 @@ async function fileToPolicyText(file) {
 const storyText = (j) => j.body.map(([h, t]) => (h ? '## ' + h + '\n' : '') + t).join('\n\n');
 const parseStory = (txt) => String(txt).split(/\n\n+/).map((b) => b.trim()).filter(Boolean).map((b) => { const m = /^## (.+)\n?([\s\S]*)$/.exec(b); return m ? [m[1].trim(), m[2].replace(/\n+/g, ' ').trim()] : ['', b.replace(/\n+/g, ' ')]; });
 const STORY_IMGS = [['', 'None (use the product drawing)'], [IMG.box, 'Gift box photo'], [IMG.jar, 'Jar photo'], [IMG.tag, 'Gift tag photo'], [IMG.card, 'Care card photo'], [IMG.pouch, 'Pouch photo'], [IMG.seal, 'Seal photo'], [IMG.leather, 'Leather photo']];
+// plus the owner's own uploads (Photos & videos, For: Brand), so a story can have its own photo
+const storyImgs = () => STORY_IMGS.concat((DATA.media || []).filter((m) => m.product_id === 'brand' && m.kind === 'photo' && m.published !== false).map((m, i) => [mUrl(m), 'My photo: ' + (m.alt || 'upload ' + (i + 1))]));
 function storyBox(j, i, n) {
   const id = 'jr-' + i;
   return `<details class="adm-group" data-story="${esc(j.id)}" ${UI.adm.jrOpen === j.id ? 'open' : ''}><summary>${esc(j.title)} <span class="muted">· ${esc(j.eyebrow || '')}</span></summary><div class="form" style="padding:14px 18px">
@@ -3937,7 +3943,7 @@ function storyBox(j, i, n) {
     <span class="field full"><label for="${id}-b">Story text <span class="hint">a line starting with ## is a heading; a blank line starts a new section</span></label><textarea id="${id}-b" class="j-body" rows="10" data-act="adm-jr">${esc(storyText(j))}</textarea></span>
     <span class="field"><label for="${id}-p">Main product <span class="hint">product name in the web address, shown as its drawing</span></label><input id="${id}-p" class="j-prod" list="prod-ids" data-act="adm-jr" value="${esc(j.prod || '')}"></span>
     <span class="field"><label for="${id}-k">Products to shop under the story <span class="hint">comma separated</span></label><input id="${id}-k" class="j-links" data-act="adm-jr" value="${esc((j.links || []).join(', '))}"></span>
-    <span class="field full"><label for="${id}-i">Picture</label><select id="${id}-i" class="j-img" data-act="adm-jr">${STORY_IMGS.map(([v, l]) => `<option value="${esc(v)}" ${(j.img || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}${j.img && !STORY_IMGS.some((x) => x[0] === j.img) ? `<option value="${esc(j.img)}" selected>${esc(j.img)}</option>` : ''}</select></span>
+    <span class="field full"><label for="${id}-i">Picture</label><select id="${id}-i" class="j-img" data-act="adm-jr">${storyImgs().map(([v, l]) => `<option value="${esc(v)}" ${(j.img || '') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}${j.img && !storyImgs().some((x) => x[0] === j.img) ? `<option value="${esc(j.img)}" selected>${esc(j.img)}</option>` : ''}</select></span>
     <span class="full" style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn small ghost" for="${id}-f" style="cursor:pointer">Fill text from a Word or text file</label><input id="${id}-f" class="sr" type="file" accept=".docx,.txt,.md,text/plain" data-act="adm-jr-file"><a class="btn small ghost" href="#journal-${esc(j.id)}">View story</a>
       <button class="btn small ghost" type="button" data-act="adm-jr-move" data-i="${i}" data-v="-1" aria-label="Move ${esc(j.title)} earlier">↑</button><button class="btn small ghost" type="button" data-act="adm-jr-move" data-i="${i}" data-v="1" aria-label="Move ${esc(j.title)} later">↓</button><button class="btn small ghost danger" type="button" data-act="adm-jr-del" data-i="${i}">Remove story</button></span></div></details>`;
 }

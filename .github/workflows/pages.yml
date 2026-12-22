@@ -65,6 +65,9 @@ jobs:
           touch _site/.nojekyll
           # browsers ask for /favicon.ico at the site root whatever the page says
           cp bud-and-things/prototype/assets/favicon.ico _site/favicon.ico
+          # budandthings.com/admin opens the Owner view (which lives at /#admin); sign-in is still required there
+          mkdir -p _site/admin
+          printf '%s\n' '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Owner view</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../#admin"></head><body><a href="../#admin">Open the Owner view</a></body></html>' > _site/admin/index.html
           # Stamp the scripts and styles with this commit, so browsers and Cloudflare fetch fresh copies after every deploy
           # (a fixed ?v=1 let an old festive.js stay in caches after it changed).
           sed -i -E "s#(db|festive)\.(js|css)\?v=[A-Za-z0-9]+#\1.\2?v=${GITHUB_SHA::8}#g" _site/index.html
