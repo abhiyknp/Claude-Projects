@@ -17,7 +17,10 @@ function rules() {
   const a = src.indexOf("TEXT['seo.title']"); const b = src.indexOf('const seoPath', a); const e = src.indexOf('\n', b);
   if (a < 0 || b < 0) throw new Error('SEO rules not found in index.html');
   const ctx = { TEXT: {} }; vm.createContext(ctx);
-  vm.runInContext(src.slice(a, e) + ';this.R={SEO_PAGES,SEO_PATH,seoPath,seoCat,seoSlug,TEXT}', ctx);
+  vm.runInContext(src.slice(a, e) + ';this.R={SEO_PAGES,SEO_PATH,seoPath,seoName,seoCat,seoSlug,TEXT}', ctx);
+  const oa = src.indexOf('const OCC_DEFAULT = ['); const oe = src.indexOf('\n];', oa);
+  if (oa < 0 || oe < 0) throw new Error('Occasion list not found in index.html');
+  ctx.R.OCC = vm.runInNewContext('(' + src.slice(oa + 'const OCC_DEFAULT = '.length, oe + 2) + ')');
   return ctx.R;
 }
 // Search-result length: 70 to 160 characters. Too long is cut at a word; too short gets one plain sentence about the shop. An owner-written description (Search & links) is never changed.
@@ -64,18 +67,23 @@ async function main() {
       const desc = seo.desc || p.desc || p.text || siteDesc; const img = p.photos[0] ? p.photos[0].url : '';
       const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: desc, url, image: p.photos.length ? p.photos.map((x) => x.url) : [SITE + '/assets/share-v2.jpg'], brand: { '@type': 'Brand', name: BRAND }, category: p.type,
         offers: p.variants.map((v) => ({ '@type': 'Offer', sku: v.sku, name: `${p.name}, ${v.label}`, price: v.price, priceCurrency: 'INR', url, availability: 'https://schema.org/' + ((qty[v.sku] || 0) > 0 ? 'InStock' : 'OutOfStock') })) };
-      put(sp, pageHtml(shell, { title: seo.title || p.name + suffix, ogTitle: seo.title || p.name, desc: seo.desc ? desc : fitDesc(desc), keywords: seo.keywords || '', url, image: img, ld }), 'product'); urls.push(url);
+      put(sp, pageHtml(shell, { title: seo.title || R.seoName(p) + suffix, ogTitle: seo.title || p.name, desc: seo.desc ? desc : fitDesc(desc), keywords: seo.keywords || '', url, image: img, ld }), 'product'); urls.push(url);
     }
     for (const [r, label, t, dsc] of R.SEO_PAGES) {
       if (r === 'track') continue; const pp = clean(T('seo.u.' + r)) || clean(R.SEO_PATH[r] || r); if (!/^[a-z0-9][a-z0-9\-\/]*$/.test(pp)) { warn.push(pp); continue; } const url = `${SITE}/${pp}/`;
       const title = T('seo.t.' + r) + suffix; put(pp, pageHtml(shell, { title, ogTitle: T('seo.t.' + r), desc: fitDesc(T('seo.d.' + r) || siteDesc), keywords: T('seo.k.' + r), url }), 'page'); urls.push(url);
     }
+    // each switched-on occasion page, under the gifting page
+    const saved = (d.settings.find((x) => x.key === 'occList') || {}).value; const occ = Array.isArray(saved) && saved.every((o) => o && o.id && o.name) ? saved : R.OCC;
+    const gifting = clean(T('seo.u.gifting')) || clean(R.SEO_PATH.gifting || 'gifting');
+    for (const o of occ) { if (!o.live || !/^[a-z0-9-]+$/.test(o.id)) continue; const pp = `${gifting}/${o.id}`; const url = `${SITE}/${pp}/`; const name = 'Gifts for ' + o.name;
+      put(pp, pageHtml(shell, { title: name + suffix, ogTitle: name, desc: fitDesc(o.lead || siteDesc), url }), 'occasion'); urls.push(url); }
     // old addresses (renamed products, changed addresses) send people to the new one
     const oldPages = (d.settings.find((x) => x.key === 'seoOld') || {}).value || {};
     for (const [r, list] of Object.entries(oldPages)) { const pp = clean(T('seo.u.' + r)) || clean(R.SEO_PATH[r] || r); if (!R.SEO_PAGES.some((x) => x[0] === r)) continue; for (const old of [].concat(list)) { const o = clean(old); if (o && o !== pp && /^[a-z0-9][a-z0-9\-\/]*$/.test(o)) put(o, stub(`${SITE}/${pp}/`), 'moved'); } }
     for (const p of products) for (const old of ((p.seo && p.seo.old) || [])) { const o = clean(old); if (o && /^[a-z0-9][a-z0-9\-\/]*$/.test(o)) put(o, stub(`${SITE}/${clean(R.seoPath(p))}/`), 'moved'); }
   }
   fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n${urls.map((u) => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
-  console.log(`Real links: ${[...made.values()].filter((k) => k === 'product').length} products, ${[...made.values()].filter((k) => k === 'page').length} pages, ${[...made.values()].filter((k) => k === 'moved').length} old addresses${comingSoon ? ' (Coming soon is on: only the home page)' : ''}.` + (warn.length ? ` Skipped (clash or not allowed): ${warn.join(', ')}.` : ''));
+  console.log(`Real links: ${[...made.values()].filter((k) => k === 'product').length} products, ${[...made.values()].filter((k) => k === 'page').length} pages, ${[...made.values()].filter((k) => k === 'occasion').length} occasion pages, ${[...made.values()].filter((k) => k === 'moved').length} old addresses${comingSoon ? ' (Coming soon is on: only the home page)' : ''}.` + (warn.length ? ` Skipped (clash or not allowed): ${warn.join(', ')}.` : ''));
 }
 main().catch((e) => { console.error('::error::Real links: ' + e.message); process.exit(1); });
