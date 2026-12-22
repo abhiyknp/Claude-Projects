@@ -51,3 +51,5 @@ Feedback form built (22 Dec): 'Tell us how we did' page (#feedback, footer Help 
 22 Dec: Google sign-in is finished and tested by the owner (Google Cloud and Supabase set up, branding verified). Feedback form is live (SQL run, notify redeployed). Search Console: domain property verified, sitemap read (83 addresses now). Still waiting on the owner: Ashi's photos and journal photos, the two Paint Your Starfish product photos, the Google line in the privacy policy (CA to check), Razorpay test keys (T-008).
 
 22 Dec (T-014, image sizes): product card pictures and framed photos now carry width and height. Measured with stand-in photos: the page already barely moves while photos load (phone about 0, desktop within Google's good range); the 0.083 seen on desktop was my 4:3 stand-in logo, not the site. Still to do: a real slow-phone test with the real photos (Anuj / staging).
+
+22 Dec (stars on cards): shop cards now show stars only once a piece has 5 real reviews (Owner: Settings, Shop cards: show stars once a piece has this many real reviews; 0 = never on cards). Before this, one review was enough. The product page still shows them from the first review.
