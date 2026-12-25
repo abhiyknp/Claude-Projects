@@ -3401,6 +3401,7 @@ function viewStory() {
       <ol class="how-steps">${steps.map(([i, h, t], n) => `<li><span class="how-n num">0${n + 1}</span>${hl(i, 28)}<strong>${h}</strong><span class="muted">${esc(t)}</span></li>`).join('')}</ol></section>
     <section class="section" aria-labelledby="pill-h" style="padding-bottom:0"><div class="section-head"><h2 id="pill-h">What we hold to</h2></div>
       <div class="pillars">${pillars.map(([ic, h, t]) => `<div>${ICON[ic]}<strong>${h}</strong><span class="muted">${t}</span></div>`).join('')}</div></section>
+    ${homeJournal('story-journal').replace('section wrap', 'section')}
     <section class="section" style="padding-bottom:0">${discover('story-disc', 'story').replace('section wrap', '')}</section></div>`;
 }
 function viewHelp() {
@@ -3475,12 +3476,12 @@ function viewBulk() {
   const earliest = new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
   const g = (k) => { const [e, t, l, p1, p2] = Tx(k).split('|').map((x) => fill(x.trim())); return `<div class="bk-card"><span class="eyebrow">${esc(e || '')}</span><h3>${esc(t || '')}</h3><p>${esc(l || '')}</p><ul>${[p1, p2].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`; };
   const steps = Tx('bulk.steps').split('~').map((x) => x.split('|').map((y) => fill(y.trim()))).filter((x) => x[0]);
-  const fld = (id, label, o) => { o = o || {}; return `<span class="field${o.full ? ' full' : ''}"><label for="bk-${id}">${label}${o.opt ? ' <span class="hint">optional</span>' : ''}</label>${o.select ? `<select id="bk-${id}">${o.select.map((x) => `<option${(b[id] || o.select[0]) === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>` : o.area ? `<textarea id="bk-${id}" rows="3" maxlength="2000">${esc(b[id] || '')}</textarea>` : `<input id="bk-${id}" ${o.type ? `type="${o.type}"` : ''} ${o.mode ? `inputmode="${o.mode}"` : ''} ${o.ac ? `autocomplete="${o.ac}"` : ''} ${o.min ? `min="${o.min}"` : ''} ${o.max ? `maxlength="${o.max}"` : ''} value="${esc(b[id] || '')}">`}${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</span>`; };
+  const fld = (id, label, o) => { o = o || {}; return `<span class="field${o.full ? ' full' : ''}"><label for="bk-${id}">${label}${o.opt ? ' <span class="hint">optional</span>' : ''}</label>${o.select ? `<select id="bk-${id}">${o.select.map((x) => `<option${(b[id] || o.select[0]) === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>` : o.area ? `<textarea id="bk-${id}" rows="3" maxlength="2000">${esc(b[id] || '')}</textarea>` : `${o.tel ? pfx('bk-' + id, 'autocomplete="tel-national"', b[id]) : `<input id="bk-${id}" ${o.type ? `type="${o.type}"` : ''} ${o.mode ? `inputmode="${o.mode}"` : ''} ${o.ac ? `autocomplete="${o.ac}"` : ''} ${o.min ? `min="${o.min}"` : ''} ${o.max ? `maxlength="${o.max}"` : ''} value="${esc(b[id] || '')}">`}`}${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</span>`; };
   const ig = String(SET.instagram || '').trim().replace(/^@/, ''); const em = String(SET.email || '').trim();
   const done = b.sent ? `<div class="status ok full" role="status">${esc(fill(Tx('bulk.done')).replace('{name}', (b.sentName || '').split(' ')[0] || 'there').replace('{qty}', b.sentQty || '').replace('{reply}', b.sentEmail || 'you'))}</div><p class="full"><button type="button" class="linkbtn" data-act="bulk-again">Send another enquiry</button></p>` : '';
   const form = b.sent ? `<div class="bk-form">${done}</div>` : `<form data-form="bulk" class="bk-form" novalidate id="bulk-form">
       ${fld('name', 'Your name', { ac: 'name', max: 80 })}${fld('company', 'Company or occasion', { ac: 'organization', max: 120, opt: 1 })}
-      ${fld('email', 'Email', { type: 'email', ac: 'email', max: 120, hint: 'We reply here.' })}${fld('phone', 'Phone', { type: 'tel', mode: 'tel', ac: 'tel', opt: 1 })}
+      ${fld('email', 'Email', { type: 'email', ac: 'email', max: 120, hint: 'We reply here.' })}${fld('phone', 'Phone', { tel: 1, opt: 1 })}
       ${fld('type', 'Type of order', { select: ['Corporate gifts', 'Diwali or festive hampers', 'Wedding favours', 'Return gifts', 'Something else'] })}${fld('qty', 'How many pieces', { mode: 'numeric', hint: `Minimum ${min} pieces.` })}
       ${fld('date', 'Needed by', { type: 'date', min: earliest, hint: `Please allow ${days} days.` })}${fld('budget', 'Budget per gift (₹)', { mode: 'numeric', opt: 1 })}
       ${fld('city', 'City', { ac: 'address-level2', max: 60 })}${fld('pin', 'PIN code', { mode: 'numeric', ac: 'postal-code', max: 6 })}
@@ -4522,7 +4523,7 @@ function invoiceSnap(o) {
     t.taxable += l.taxable; t.cgst += l.cgst; t.sgst += l.sgst; t.igst += l.igst; t.total += l.net; });
   const a = o.address || {};
   return { gst, inter, placeOfSupply: a.state || '', orderId: o.id, orderDate: o.placedAt, method: o.method, lines, totals: t,
-    seller: { name: SET.bizName || 'BUD & THINGS', address: SET.bizAddress ? SET.bizAddress + ', India' : '', gstin: gst ? String(SET.gstin).trim().toUpperCase() : '', email: SET.email || '' },
+    seller: { name: SET.bizName || 'BUD & THINGS', address: gst ? (SET.bizAddress ? SET.bizAddress + ', India' : '') : String(SET.siteAddress || '').trim(), gstin: gst ? String(SET.gstin).trim().toUpperCase() : '', email: SET.email || '' },
     buyer: { name: (o.contact || {}).name || '', phone: (o.contact || {}).phone || '', email: (o.contact || {}).email || '', line1: a.line1 || '', line2: a.line2 || '', city: a.city || '', pin: a.pin || '', state: a.state || '' } };
 }
 // The invoice follows the Silk · Maroon & Gold look: a maroon band with gold lettering over cream. "Print in black and white" drops the colour bands.
@@ -4564,7 +4565,7 @@ function invoiceHTML(inv) {
     <div class="iv-band"><img src="${esc(logo)}" alt="BUD &amp; THINGS"><div class="iv-title"><h1>${esc(title)}</h1><span>${cn ? 'AGAINST ' + esc(inv.against || d.against || '') : 'ORIGINAL FOR RECIPIENT'}</span></div></div>
     <div class="iv-body">
     <div class="iv-meta"><div class="iv-no"><small>${cn ? 'Credit note no.' : 'Invoice no.'}</small><strong>${esc(inv.id)}</strong></div><div><small>Date</small><strong>${when}</strong></div><div><small>Order</small><strong>${esc(d.orderId)}</strong></div>${gst ? `<div><small>Place of supply</small><strong>${esc(d.placeOfSupply)}</strong></div>` : ''}${paid ? `<div><small>Payment</small><strong>${paid}</strong></div>` : ''}</div>
-    <div class="iv-parties"><div><h2>Sold by</h2><p><strong>${esc(sl.name)}</strong></p><p>${esc(sl.address)}</p>${sl.gstin ? `<p>GSTIN: ${esc(sl.gstin)}</p>` : ''}${sl.email ? `<p>${esc(sl.email)}</p>` : ''}${phone ? `<p>+91 ${esc(phone)}</p>` : ''}</div>
+    <div class="iv-parties"><div><h2>Sold by</h2><p><strong>${esc(sl.name)}</strong></p><p>${esc(d.gst ? sl.address : String(SET.siteAddress || '').trim())}</p>${sl.gstin ? `<p>GSTIN: ${esc(sl.gstin)}</p>` : ''}${sl.email ? `<p>${esc(sl.email)}</p>` : ''}${phone ? `<p>+91 ${esc(phone)}</p>` : ''}</div>
       <div><h2>Billed to</h2><p><strong>${esc(b.name)}</strong></p><p>${esc(b.phone)}${b.email ? ' · ' + esc(b.email) : ''}</p></div>
       <div><h2>Delivered to</h2><p>${[b.line1, b.line2, (b.city + ' ' + b.pin).trim(), b.state].filter((x) => String(x).trim()).map(esc).join(', ')}</p></div></div>
     <div class="inv-tw"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${d.lines.map(row).join('')}</tbody></table></div>
@@ -4586,7 +4587,7 @@ const invMsg = (m) => /invoice_setup:gstin/.test(m) ? 'GST is on, but the GSTIN 
   : /no_invoice|not_found/.test(m) ? 'That invoice can’t be found, or it is already void.' : /bad_invoice/.test(m) ? 'Add a reason (up to 200 characters).' : m;
 const invoiceRows = () => admData('invoices') || [];
 const invoiceOf = (orderId) => invoiceRows().find((i) => i.order_id === orderId && i.kind === 'invoice' && i.status === 'Issued');
-const invoiceBtn = (o) => { const i = invoiceOf(o.id); return i ? `<button class="btn small ghost" type="button" data-act="adm-inv-view" data-id="${esc(i.id)}">Invoice</button>` : ['Placed', 'Packed', 'Shipped', 'Delivered'].includes(o.status) ? `<button class="btn small ghost" type="button" data-act="adm-inv-make" data-id="${esc(o.id)}">Make invoice</button>` : ''; };
+const invoiceBtn = (o) => { const i = invoiceOf(o.id); return i ? `<button class="btn small ghost" type="button" data-act="adm-inv-view" data-id="${esc(i.id)}" aria-label="View invoice ${esc(i.id)}">View invoice</button>` : ['Placed', 'Packed', 'Shipped', 'Delivered'].includes(o.status) ? `<button class="btn small ghost" type="button" data-act="adm-inv-make" data-id="${esc(o.id)}">Make invoice</button>` : ''; };
 async function issueInvoice(o, kind, against, reason) {
   const A = UI.adm; const err = invoiceReady(o); if (err) throw new Error(err);
   const snap = invoiceSnap(o); if (kind === 'credit_note') { snap.reason = reason; snap.against = against; }
@@ -5596,7 +5597,7 @@ function roomDraw() {
   let stage = '', bar = '';
   if (ROOM.mode === '3d') {
     stage = `<canvas id="room3d-cv" class="room-cv" tabindex="0" aria-label="${esc(p.name)} on a console in our sample room. Drag or use the arrow keys to look around, plus and minus to zoom."></canvas><span class="room-hint" aria-hidden="true">Drag to look around · pinch to zoom</span><span class="room-load" id="room-load" role="status">Setting up the room…</span>`;
-    bar = `<div class="room-row"><div class="room-sw" role="group" aria-label="Light">${[['day', 'Daylight'], ['dusk', 'Evening']].map(([k, l]) => `<button type="button" data-act="room-look" data-v="${k}" aria-pressed="${ROOM.look === k}">${l}</button>`).join('')}${isCandle(p) ? `<button type="button" data-act="room-lit" aria-pressed="${!!lit}">${lit ? 'Blow it out' : 'Light it'}</button>` : ''}</div>${sw}</div>
+    bar = `<div class="room-row"><div class="room-sw" role="group" aria-label="Light">${isCandle(p) ? `<button type="button" data-act="room-lit" aria-pressed="${!!lit}">${lit ? 'Blow it out' : 'Light it'}</button>` : ''}</div>${sw}</div>
       <div class="room-acts"><button class="btn ghost" type="button" data-act="room-mode" data-v="photo">Use your photo</button><button class="btn ghost" type="button" data-act="room-share">${navigator.share ? 'Share' : 'Save photo'}</button>${add}</div>`;
   } else if (ROOM.mode === 'photo' && ROOM.bg) {
     stage = `<div class="room-frame" id="room-frame"><img class="room-bg" src="${ROOM.bg}" alt="Your photo"><span class="room-shadow" id="room-shadow" aria-hidden="true"></span><img class="room-obj" id="room-obj"${cut ? ' crossorigin="anonymous"' : ''} src="${esc(img)}" alt="${esc(p.name)}. Drag to move it, use the arrow keys to nudge it, plus and minus to resize." tabindex="0" draggable="false" style="${ROOM.tone ? 'filter:' + ROOM.tone.css : ''}"></div><span class="room-hint" aria-hidden="true">Drag to move · pinch to resize</span>`;
@@ -5691,7 +5692,7 @@ function giftBoxesHTML(id) {
 
 // the gift-first home page: products, gifts and reasons to buy first, and no scroll intro
 // order and visibility of the home page sections: the owner's list in Owner view → Home page, else this order
-const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives (also on product pages)'], ['story', 'Our story band'], ['journal', 'Journal stories'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
+const HOME_SECTIONS = [['hero', 'Opening banner'], ['loved', 'Most loved (4 pieces)'], ['note', 'Daily note'], ['welcome', 'Welcome gift pop-up'], ['cats', 'Categories'], ['boxes', 'Gift boxes'], ['new', 'New arrivals'], ['promos', 'Offer banners'], ['best', 'Best sellers'], ['feel', 'Find Your Feeling'], ['occasions', 'Moments (occasions)'], ['rituals', 'Rituals'], ['spotlight', 'Spotlight product'], ['reviews', 'Reviews'], ['packaging', 'How it arrives (also on product pages)'], ['discover', 'More to explore'], ['festive', 'Festive banner'], ['news', 'Newsletter sign-up']];
 function homeOrder(all) { const known = HOME_SECTIONS.map((x) => x[0]); const v = Array.isArray(SET.homeOrder) ? SET.homeOrder.filter((x) => known.includes(x)) : []; const order = v.concat(known.filter((x) => !v.includes(x))); const hide = Array.isArray(SET.homeHide) ? SET.homeHide : []; return all ? order : order.filter((x) => !hide.includes(x) || x === 'hero'); }
 // the opening banner: slides come from the photos that are uploaded, not from a fixed list. Product gallery photos (the first photo of each piece, then second photos...) with an Our Story photo
 // (Ashi, the story, making it) after every third one. If the owner lists pieces (Settings → Home), only those pieces show, in that order. At most 12 slides (6 on a phone), each with a link.
@@ -6587,7 +6588,7 @@ document.addEventListener('submit', (e) => {
     if (!BTDB.on) { sh.err = 'Share links work once the shop is connected to its database.'; render(); return; }
     BTDB.rpc('my_referral', { contact_in: c }).then((id) => { sh.ref = id; sh.err = null; track('share_link', {}); render(); say('Your link is ready.'); }, (err) => { sh.err = /too_many/.test(err.message) ? 'Too many tries. Please wait an hour.' : 'We couldn’t make your link right now. Please try again.'; render(); });
     return; }
-  if (kind === 'bulk') { const b = UI.bulk = UI.bulk || {}; ['name', 'company', 'email', 'phone', 'type', 'qty', 'date', 'budget', 'city', 'pin', 'card'].forEach((k) => { const e = $('#bk-' + k); b[k] = e ? e.value.trim() : ''; }); b.msg = $('#bk-msg').value.trim();
+  if (kind === 'bulk') { const b = UI.bulk = UI.bulk || {}; ['name', 'company', 'email', 'phone', 'type', 'qty', 'date', 'budget', 'city', 'pin', 'card'].forEach((k) => { const e = $('#bk-' + k); b[k] = e ? (k === 'phone' ? rd(e) : e.value.trim()) : ''; }); b.msg = $('#bk-msg').value.trim();
     const min = +SET.bulkMin || 50, days = +SET.bulkDays || 30, earliest = new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
     b.err = !b.name ? 'Add your name.' : !isEmail(b.email) ? 'Add the email we should reply to, like name@example.com.' : b.phone && !asPhone(b.phone) ? 'Check the phone number, or leave it empty.' : !(+b.qty >= min) ? `Please ask for ${min} pieces or more. For fewer, choose from the shop.` : !b.date ? 'Add the date you need them by.' : b.date < earliest ? `Please choose a date at least ${days} days from today (${new Date(earliest + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })} or later).` : b.pin && !/^[1-9]\d{5}$/.test(b.pin) ? 'The PIN code is 6 digits, or leave it empty.' : null;
     if (b.err) { b.sent = false; render(); document.querySelector('#bulk-form .err')?.scrollIntoView({ block: 'center' }); return; }
