@@ -21,7 +21,8 @@ type Msg = { subject: string; lines: string[]; button?: [string, string]; short:
 
 // what each happening says; `short` is the one-line version for SMS, WhatsApp and push
 function compose(n: Note, site: string, shop: string): Msg | null {
-  const o = n.order || {}, first = String(n.name || '').split(' ')[0] || 'there', id = n.order_id || '';
+  // the customer's first name: the queued name, else the name on the order (a shipping update is queued without one); 'there' only when no name exists anywhere
+  const o = n.order || {}, realFirst = String(n.name || o.contact?.name || o.address?.name || '').trim().split(/\s+/)[0] || '', first = realFirst || 'there', id = n.order_id || '';
   const link = site ? site + '/#order-' + id : '';
   const items = (o.items || []).map((l: any) => `${nameLabel(l.name, l.label)} × ${l.qty}`);
   const track = o.parcel && o.parcel.awb ? `${o.parcel.courier || 'Courier'}, tracking number ${o.parcel.awb}` : '';
@@ -29,7 +30,7 @@ function compose(n: Note, site: string, shop: string): Msg | null {
   switch (n.event) {
     case 'welcome': return { subject: 'Welcome to BUD & THINGS', lines: [`Hello ${first}, welcome.`, 'Your account keeps your orders, saved addresses and Bud Points in one place, so checking out takes a minute.', 'We make small-batch candles and Jesmonite pieces by hand. Take your time.'], button: site ? ['Have a look around', site + '/#shop'] : undefined, short: 'Welcome to BUD & THINGS. Your account is ready.' };
     case 'confirmed': return { subject: `We have your order ${id}`, lines: [`Thank you, ${first}. Order ${id} is confirmed.`, ...items, `Total: ${inr(o.total)}`, o.gift && o.gift.on ? `It is a gift for ${o.gift.name}.` : '', 'We pack by hand, usually within 1 to 3 working days, and email you when it ships.'], button: link ? ['See your order', link] : undefined, short: `BUD & THINGS: order ${id} is confirmed (${inr(o.total)}). We'll message you when it ships.` };
-    case 'shipped': return { subject: `Your order ${id} is on its way`, lines: [`Good news, ${first}: your order is on its way.`, track, 'It usually arrives within a few days of shipping.'].filter(Boolean), button: trackLink || (link ? ['See your order', link] : undefined), short: `BUD & THINGS: order ${id} has shipped${track ? ' with ' + track : ''}.${o.parcel && o.parcel.track ? ' Track: ' + o.parcel.track : ''}` };
+    case 'shipped': return { subject: `Your order ${id} is on its way`, lines: [`Good news${realFirst ? ', ' + realFirst : ''}: your order is on its way.`, track, 'It usually arrives within a few days of shipping.'].filter(Boolean), button: trackLink || (link ? ['See your order', link] : undefined), short: `BUD & THINGS: order ${id} has shipped${track ? ' with ' + track : ''}.${o.parcel && o.parcel.track ? ' Track: ' + o.parcel.track : ''}` };
     case 'delivered': return { subject: `Your order ${id} has arrived`, lines: [`${first}, your order has been delivered.`, o.points ? `${o.points} Bud Points have been added to your account.` : '', 'To get the most from a candle, trim the wick to 5 mm before each burn and let the first burn melt the whole top.', 'If anything is not right, just reply to this email.'].filter(Boolean), button: site ? ['Leave a review', site + '/#account'] : undefined, short: `BUD & THINGS: order ${id} was delivered. Enjoy!` };
     case 'delayed': { const dl = o.delay || {}; const until = dl.until ? new Date(dl.until + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }) : '';
       return { subject: `Your order ${id} is running a little late`, lines: [`${first}, we are sorry: order ${id} is running a little late.`, dl.reason ? `Why: ${dl.reason}${dl.note ? '. ' + dl.note : ''}` : '', until ? `We now expect it to reach you by ${until}.` : 'We will email you as soon as it moves.', `Questions? Reply to this email or write to ${shop}.`].filter(Boolean), button: link ? ['See your order', link] : undefined, short: `BUD & THINGS: order ${id} is running late${until ? ', now expected by ' + until : ''}.` }; }
@@ -58,7 +59,14 @@ function compose(n: Note, site: string, shop: string): Msg | null {
 const rs = (p: unknown) => '₹' + (Number(p || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 async function invoiceFor(orderId: string) {
   const r = await db('/rest/v1/invoices?select=id,kind,data&status=eq.Issued&kind=eq.invoice&order_id=eq.' + encodeURIComponent(orderId) + '&limit=1');
-  return r && r[0] ? r[0] : null;
+  const inv = r && r[0] ? r[0] : null; if (!inv) return null;
+  // Not registered for GST: the email and the attached file carry the area address only (locality, city, state), the same line the website shows, never a full street address.
+  // A GST tax invoice keeps the registered address, because the law asks for it. The stored invoice itself is not changed.
+  if (inv.data && !inv.data.gst && inv.data.seller) {
+    const s = await db('/rest/v1/settings?select=value&key=eq.siteAddress&limit=1');
+    inv.data = { ...inv.data, seller: { ...inv.data.seller, address: String(s && s[0] && typeof s[0].value === 'string' ? s[0].value : '').trim() } };
+  }
+  return inv;
 }
 // one table that reads in any inbox; the same markup is the attached file
 function invoiceTable(inv: any) {
