@@ -9,8 +9,8 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html
 (async () => {
   let fails = 0; const ok = (l, c, x) => { console.log(l, c ? 'ok' : 'FAIL' + (x ? ' (' + x + ')' : '')); if (!c) fails++; };
   const occ = eval(html.match(/const OCC_DEFAULT = (\[[\s\S]*?\n\]);/)[1]);
-  const ids = new Set(html.split('\n').filter((l) => /^\s*\{"id": "bnt-prd-/.test(l)).map((l) => JSON.parse(l.trim().replace(/,$/, '')).id));
-  ok('fourteen occasions: seven festivals plus seven life moments', occ.length === 14 && occ.filter((o) => o.kind === 'festival').length === 7, occ.length);
+  const ids = new Set(html.split('\n').filter((l) => /^\s*\{"id": "bnt-prd-/.test(l)).map((l) => JSON.parse(l.trim().replace(/,$/, '')).id).concat(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'live-product-ids.json'), 'utf8')).ids)); // the built-in draft catalogue plus the live shop's ids
+  ok('twenty-six occasions: nineteen festivals plus seven life moments', occ.length === 26 && occ.filter((o) => o.kind === 'festival').length === 19, occ.length);
   ok('every occasion has six pieces that exist', occ.every((o) => o.pieces.split(',').map((x) => x.trim()).filter((x) => ids.has(x)).length === 6), occ.filter((o) => o.pieces.split(',').filter((x) => ids.has(x.trim())).length !== 6).map((o) => o.id).join());
   ok('unique web names', new Set(occ.map((o) => o.id)).size === occ.length);
   ok('the words make no burn-time, safety or eco claims', !occ.some((o) => /burn|hours|safe|non-toxic|toxin|\beco\b|natural|sustainab|organic|vegan|clean-burn/i.test([o.headline, o.lead, o.note].join(' '))));
@@ -39,7 +39,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html
   // 2. the owner view in the demo: the list is there and an edit is kept
   { const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await quiet(ctx, 'window.BT_CONFIG={};'); const p = await ctx.newPage();
     await p.goto(url + '#admin'); await p.waitForTimeout(1200); await p.click('[data-act="adm-tab"][data-v="occasions"]'); await p.waitForTimeout(400);
-    ok('owner view: fourteen occasions listed', (await p.$$('[data-occ]')).length === 14);
+    ok('owner view: twenty-six occasions listed', (await p.$$('[data-occ]')).length === 26);
     await p.click('details[data-occ="holi"] summary'); await p.fill('details[data-occ="holi"] .o-head', 'Colour for every table.'); await p.click('details[data-occ="holi"] .o-lead'); await p.waitForTimeout(300);
     const save = await p.$('[data-act="adm-save-all"]'); if (save) { await save.click(); await p.waitForTimeout(600); }
     await p.goto(url + '#occ-holi'); await p.waitForTimeout(1200); ok('owner view: an edited headline shows on the page', /Colour for every table/.test(await p.textContent('#occ-h')));
@@ -58,6 +58,10 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html
       [p, ctx] = await open('#occ-christmas'); ok('database: once switched on, the page opens', /glow under the tree/.test(await p.textContent('#occ-h'))); await ctx.close();
       [p, ctx] = await open('#occ-holi'); ok('database: the others stay hidden', /find that page/i.test(await p.textContent('#app'))); await ctx.close();
       [p, ctx] = await open('#gifting'); ok('database: Gifting lists only the one that is on', (await p.$$('.gh-chips .chip[href^="#occ-"]')).length === 1); await ctx.close();
+      // an owner who saved the first fourteen before the later twelve were added: they join the list, switched off
+      await post('settings', [{ key: 'occList', value: occ.slice(0, 14).map((o) => ({ ...o, live: o.id === 'christmas' })) }]);
+      [p, ctx] = await open('#occ-diwali'); ok('database: a saved list of fourteen has no page for a later occasion (they join the Owner list switched off, customers see nothing)', /find that page/i.test(await p.textContent('#app'))); await ctx.close();
+      [p, ctx] = await open('#gifting'); ok('database: and Gifting still lists only the one that is on', (await p.$$('.gh-chips .chip[href^="#occ-"]')).length === 1); await ctx.close();
     } finally { mock.kill(); } }
   await b.close(); console.log(fails ? fails + ' occasion check(s) failed' : 'Occasion page checks passed.'); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
