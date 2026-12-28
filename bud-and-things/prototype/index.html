@@ -2022,7 +2022,7 @@ const TEXT = {
   'rem.title': ['Never miss a moment', 'Gifting: reminder heading'],
   'rem.sub': ['Tell us a birthday or anniversary and we’ll message you a week before, with gift ideas. Just one message, no spam.', 'Gifting: reminder text'],
   'rem.done': ['Saved. We’ll remind you a week before.', 'Gifting: after a reminder is saved'],
-  'share.own': ['Get your own link, and when a friend orders through it we’ll send you a ₹{refReward} gift card as a thank-you.', 'Share page: your own link offer'],
+  'share.own': ['Get your own link first, then share it. When a friend uses it for their first order of ₹699 or more, we’ll send you a ₹{refReward} gift card.', 'Share page: your own link offer (the reward rule)'],
   'faq.q11': ['Do you sell gift cards?', 'FAQ: question 11 (empty to hide)'],
   'faq.a11': ['Yes. Choose an amount on our gift card page. We post a printed card or send it by email, and it works on anything in the shop until it’s spent.', 'FAQ: answer 11'],
   'faq.title': ['Questions, answered', 'FAQ: heading'],
@@ -3458,12 +3458,15 @@ function reminderForm() {
 }
 function viewShare() {
   const sh = UI.share = UI.share || {}; const link = siteUrl() + (sh.ref ? '?ref=' + sh.ref : ''); const msg = Tx('share.msg') + ' ' + link;
+  // the reward needs the customer's own link, so that box comes first; the message and its share buttons follow once there is a link (or they choose to skip the reward)
+  const ask = +SET.refReward && !sh.ref && !sh.plain;
   return `<div class="wrap" style="padding-bottom:var(--section);max-width:760px"><div class="page-head"><span class="eyebrow">${T('share.eyebrow')}</span><h1 tabindex="-1">${T('share.title')}</h1><p class="muted">${T('share.sub')}</p></div>
-    <div class="adm-card" style="display:flex;flex-direction:column;gap:14px"><strong>Your message</strong><p class="muted" style="margin:0">${esc(msg)}</p>
-      <span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-act="share-wa">Share on WhatsApp</a><button class="btn ghost" type="button" data-act="share-copy">Copy message</button></span></div>
-    ${+SET.refReward && !sh.ref ? `<form data-form="myref" class="form adm-card" style="margin-top:20px" novalidate><p class="full" style="margin:0">${T('share.own')}</p>
-      <span class="field full"><label for="ref-contact">Your mobile number or email</label><input id="ref-contact" autocomplete="tel" value="${esc(sh.contact || '')}"></span>
-      ${sh.err ? `<span class="err full" role="alert">${esc(sh.err)}</span>` : ''}<span class="full"><button class="btn ghost" type="submit">Get my link</button></span></form>` : ''}</div>`;
+    ${ask ? `<form data-form="myref" class="form adm-card" novalidate><strong class="full">Get ${inr(+SET.refReward)} for sharing</strong><p class="full" style="margin:0">${T('share.own')}</p>
+      <span class="field full"><label for="ref-contact">Your mobile number or email <span class="hint">so we know where to send your gift card</span></label><input id="ref-contact" autocomplete="tel" value="${esc(sh.contact || '')}"></span>
+      ${sh.err ? `<span class="err full" role="alert">${esc(sh.err)}</span>` : ''}<span class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px"><button class="btn" type="submit">Get my link</button><button class="linkbtn" type="button" data-act="share-plain">Share without a reward</button></span></form>`
+    : `<div class="adm-card" id="share-msg" style="display:flex;flex-direction:column;gap:14px"><strong>${sh.ref ? 'Your link is ready. Now share it' : 'Your message'}</strong><p class="muted" style="margin:0;overflow-wrap:anywhere">${esc(msg)}</p>
+      <span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-act="share-wa">Share on WhatsApp</a><button class="btn ghost" type="button" data-act="share-copy">Copy message</button></span>
+      ${sh.plain && !sh.ref && +SET.refReward ? '<button class="linkbtn" type="button" data-act="share-reward">Get my own link and the reward instead</button>' : ''}</div>`}</div>`;
 }
 function viewFaq() {
   const qs = faqItems();
@@ -4717,7 +4720,7 @@ function admCards() {
       ${A.cardMsg ? `<span class="full status ok" role="status">${esc(A.cardMsg)}</span>` : ''}<span class="full"><button class="btn small" type="submit">Make the card</button></span></form>
     <div class="adm-bar" style="margin-top:28px"><h2 style="font-size:24px">Gift cards · ${d.cards.length}</h2></div>
     ${d.cards.length ? `<div class="table-wrap"><table><thead><tr><th>Code</th><th>Amount</th><th>Left</th><th>For</th><th>Made</th></tr></thead><tbody>${d.cards.map((c) => `<tr><td class="num sel">${esc(c.code)}</td><td class="num">${inr(c.amount)}</td><td class="num">${inr(c.balance)}</td><td>${esc(c.note || '')}</td><td class="num">${new Date(c.created_at).toLocaleDateString('en-IN')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet.</p>'}
-    <div class="adm-bar" style="margin-top:28px"><h2 style="font-size:24px">Friends who brought orders · ${refs.length}</h2></div><p class="muted">Orders placed through a customer’s share link. Send each a ${inr(SET.refReward)} gift card as a thank-you.</p>
+    <div class="adm-bar" style="margin-top:28px"><h2 style="font-size:24px">Friends who brought orders · ${refs.length}</h2></div><p class="muted">Orders placed through a customer’s share link. The Share page promises a ${inr(SET.refReward)} gift card for a friend’s first order of ₹699 or more, so check the order in Orders before you send one.</p>
     ${refs.length ? `<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Link</th><th>Orders</th></tr></thead><tbody>${refs.map((r) => `<tr><td>${esc(r.contact)}</td><td class="num">${esc(r.id)}</td><td class="num">${refCount[r.id]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet.</p>'}`;
 }
 // ---------- analytics ----------
@@ -6328,6 +6331,8 @@ document.addEventListener('click', (e) => {
     case 'add': { const st = UI.pdp[d.id]; addToCart(byId[d.id].variants[st.vi].sku, st.qty, { source: 'product' }); break; }
     case 'notify': if (S.notify[d.sku]) { say('You’re already on the list for this one.'); break; } UI.restock = d.sku; render(); setTimeout(() => $('.restock input')?.focus(), 0); break;
     case 'share-copy': navigator.clipboard?.writeText(Tx('share.msg') + ' ' + siteUrl() + (UI.share && UI.share.ref ? '?ref=' + UI.share.ref : '')).then(() => say('Copied.'), () => say('Couldn’t copy. Select the message and copy it.')); track('share', { via: 'copy' }); break;
+    case 'share-plain': UI.share = Object.assign(UI.share || {}, { plain: true, err: null }); render(); $('#share-msg a')?.focus(); break;
+    case 'share-reward': UI.share = Object.assign(UI.share || {}, { plain: false }); render(); $('#ref-contact')?.focus(); break;
     case 'share-wa': track('share', { via: 'whatsapp' }); break;
     case 'pair-add': { const st = UI.pdp[d.id], p = byId[d.id]; if (addToCart(p.variants[st.vi].sku, 1, { source: 'pair', quiet: true }) !== false) addToCart(d.with, 1, { source: 'pair' }); break; }
     case 'add-sku': addToCart(d.sku, 1, { source: 'suggest' }); break;
@@ -6602,7 +6607,7 @@ document.addEventListener('submit', (e) => {
   if (kind === 'myref') { const sh = UI.share; sh.contact = $('#ref-contact').value.trim(); const c = contactOf(sh.contact);
     if (!c) { sh.err = 'Enter an email like name@example.com, or a 10-digit mobile number.'; render(); return; }
     if (!BTDB.on) { sh.err = 'Share links work once the shop is connected to its database.'; render(); return; }
-    BTDB.rpc('my_referral', { contact_in: c }).then((id) => { sh.ref = id; sh.err = null; track('share_link', {}); render(); say('Your link is ready.'); }, (err) => { sh.err = /too_many/.test(err.message) ? 'Too many tries. Please wait an hour.' : 'We couldn’t make your link right now. Please try again.'; render(); });
+    BTDB.rpc('my_referral', { contact_in: c }).then((id) => { sh.ref = id; sh.err = null; track('share_link', {}); render(); $('#share-msg a')?.focus(); say('Your link is ready.'); }, (err) => { sh.err = /too_many/.test(err.message) ? 'Too many tries. Please wait an hour.' : 'We couldn’t make your link right now. Please try again.'; render(); });
     return; }
   if (kind === 'bulk') { const b = UI.bulk = UI.bulk || {}; ['name', 'company', 'email', 'phone', 'type', 'qty', 'date', 'budget', 'city', 'pin', 'card'].forEach((k) => { const e = $('#bk-' + k); b[k] = e ? (k === 'phone' ? rd(e) : e.value.trim()) : ''; }); b.msg = $('#bk-msg').value.trim();
     const min = +SET.bulkMin || 50, days = +SET.bulkDays || 30, earliest = new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
