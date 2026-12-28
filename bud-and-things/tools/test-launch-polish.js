@@ -35,7 +35,7 @@ const DB = 'http://localhost:54321';
     // 1b. a first visit on a slow connection: the Coming soon page must never show once the loader has gone (the shop is open in the database)
     c = await newCtx(); await c.route('**/rest/v1/**', async (r) => { await new Promise((x) => setTimeout(x, 1500)); r.continue(); });
     await c.addInitScript(() => { window.__seen = []; setInterval(() => { try { window.__seen.push([!(document.body && document.body.classList.contains('hold')), document.body && document.body.classList.contains('cs')]); } catch (e) { /* early */ } }, 40); });
-    p = await c.newPage(); await p.goto(url + '#shop'); await p.waitForTimeout(4500);
+    p = await c.newPage(); await p.goto(url + '#shop'); await p.waitForSelector('.card', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(4500);
     const seen = await p.evaluate(() => window.__seen);
     ok('slow first visit: the Coming soon page never shows once the page is shown', seen.length > 20 && !seen.some(([gone, cs]) => gone && cs), 'samples ' + seen.length);
     ok('slow first visit: the page was held for the settings for a while', seen.filter(([gone]) => !gone).length >= 15);
@@ -43,7 +43,7 @@ const DB = 'http://localhost:54321';
 
     // 2. checkout details survive another page and a reload
     c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');
+    await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');
     await p.goto(url + '#checkout'); await p.waitForTimeout(600);
     await p.fill('#acct-email', 'draft@example.com'); await p.check('#acct-agree'); await p.click('form[data-form="acct-email"] button[type="submit"]'); await p.waitForTimeout(500);
     await p.fill('#acct-code', '111111'); /* the code opens by itself on the last digit; the door shows for a moment */ await p.waitForTimeout(1900); await p.waitForTimeout(900);
@@ -66,7 +66,7 @@ const DB = 'http://localhost:54321';
     ok('the burst clears itself', await p.evaluate(() => ![...document.querySelectorAll('canvas')].some((x) => x.style.zIndex === '9500')));
     await c.close();
     c = await newCtx({ reducedMotion: 'reduce' }); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');
+    await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');
     await p.goto(url + '#checkout'); await p.waitForTimeout(600);
     await p.fill('#acct-email', 'calm@example.com'); await p.check('#acct-agree'); await p.click('form[data-form="acct-email"] button[type="submit"]'); await p.waitForTimeout(500);
     await p.fill('#acct-code', '111111'); /* the code opens by itself on the last digit; the door shows for a moment */ await p.waitForTimeout(1900); await p.waitForTimeout(900);

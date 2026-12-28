@@ -18,7 +18,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     await pg.mouse.wheel(0, 1500); await pg.waitForTimeout(300);
     const over = async (tag) => { const o = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); if (o > 0) errs.push(`${w} overflow ${o}px on ${tag}`); };
     await over('home');
-    await pg.goto(url + '#p-bnt-prd-cg-001'); await pg.waitForTimeout(100); await over('product');
+    await pg.goto(url + '#p-bnt-prd-cg-001'); await pg.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await pg.waitForTimeout(100); await over('product');
     await pg.click('[data-act="pdp-qty"][data-d="1"]');
     await pg.click('[data-act="add"]');
     await pg.waitForTimeout(300);

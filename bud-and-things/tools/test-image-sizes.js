@@ -6,7 +6,7 @@ const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   const b = await chromium.launch(); const errs = [];
   for (const [tag, w] of [['phone', 390], ['desktop', 1280]]) {
     const c = await b.newContext({ viewport: { width: w, height: 900 } }); await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1')); await c.route('**/res.cloudinary.com/**', (r) => r.abort());
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForTimeout(2500);
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForSelector('.card', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(2500);
     const r = await p.evaluate(() => { const im = [...document.querySelectorAll('.card .tile img.fill')]; const t = [...document.querySelectorAll('.card .tile')].slice(0, 8).map((x) => x.getBoundingClientRect()); return { n: im.length, sized: im.filter((i) => +i.getAttribute('width') > 0 && +i.getAttribute('height') > 0).length, square: t.every((x) => Math.abs(x.width - x.height) < 2), overflow: document.documentElement.scrollWidth > innerWidth + 1 }; });
     ok(tag + ': product card pictures are there', r.n > 10, r.n); ok(tag + ': every card picture has width and height', r.sized === r.n, r.sized + ' of ' + r.n);
     ok(tag + ': the cards keep their square shape', r.square); ok(tag + ': no sideways scroll', !r.overflow);

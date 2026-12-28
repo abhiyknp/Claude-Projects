@@ -16,7 +16,7 @@ const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   ok('4 working days from a Saturday is Thursday', new RealDate(d4).getDay() === 4 && new RealDate(d4).getDate() === 24);
   const b = await chromium.launch(); const errs = [];
   const c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1'));
-  const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForTimeout(2000);
+  const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(2000);
   const t = await p.evaluate(() => document.querySelector('main').innerText);
   ok('the product page says packed the same day and 3 to 4 working days', /Packed the same day/.test(t) && /3 to 4 working days/.test(t), t.slice(0, 80));
   await p.goto(url + '#shipping'); await p.waitForTimeout(1500); const sp = await p.evaluate(() => document.querySelector('main').innerText);

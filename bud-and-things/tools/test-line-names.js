@@ -9,7 +9,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     await pg.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG = {};' }));
     pg.on('pageerror', (e) => errs.push(w + ' pageerror: ' + e.message));
     await pg.goto(url + '#home'); await pg.waitForTimeout(300);
-    await pg.goto(url + '#p-bnt-prd-tl-002'); await pg.waitForTimeout(200);
+    await pg.goto(url + '#p-bnt-prd-tl-002'); await pg.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await pg.waitForTimeout(200);
     await pg.click('[data-act="add"]'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
     for (const hash of ['#cart', '#checkout']) {
       await pg.goto(url + hash); await pg.waitForTimeout(250);

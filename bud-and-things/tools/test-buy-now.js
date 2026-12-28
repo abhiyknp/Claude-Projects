@@ -7,7 +7,7 @@ const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   const b = await chromium.launch(); const errs = [];
   for (const [tag, w] of [['phone', 390], ['desktop', 1280]]) {
     const c = await b.newContext({ viewport: { width: w, height: 844 } }); await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1'));
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForTimeout(2200);
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(2200);
     ok(tag + ': the product page has Add to cart and Buy now side by side', await p.locator('.pdp-info .buy .add').count() === 1 && await p.locator('.pdp-info .buy .buynow').count() === 1);
     await p.click('.pdp-info .buy .buynow'); await p.waitForTimeout(1500);
     const cart = await p.evaluate(() => JSON.parse(localStorage.getItem('bt-proto-v2') || '{}').cart || []);

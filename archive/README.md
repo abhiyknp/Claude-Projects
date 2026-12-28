@@ -8,4 +8,6 @@ What is inside (910 files, 25 MB unpacked): icons (313), logos (196), monograms 
 
 To look at it: `unzip archive/old-brand-library-2026-11-03.zip -d /tmp/old-brand`. Nothing here is used by the shop; the site build copies only `bud-and-things/prototype` and the catalogue, never this folder.
 
-Not kept: the old 3D house files (now in `abhiyknp/pixelpatra`) and a few experimental skill files that only the `dazzling-maxwell` branch held.
+## old-3d-house-and-skills-2026-11-03.zip
+
+The 16 files that only `claude/dazzling-maxwell-ffm50y` (tip `0040d7b`) still held: early 3D house scripts and scene code, a draft catalogue, and the caveman skill files. The house pictures themselves are in `abhiyknp/pixelpatra`. Every other file on the two branches is on `main` in a newer version.

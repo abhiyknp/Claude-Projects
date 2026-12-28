@@ -19,7 +19,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     const srcs = await p.evaluate(() => [...document.querySelectorAll('.ft-sit img')].map((i) => i.getAttribute('src').split('/').pop()));
     ok(tag + ': a character on the main button and a different one on the footer ribbon', srcs.length === 2 && srcs[0] !== srcs[1]);
     ok(tag + ': the character on the button never covers its label', await p.evaluate(() => { const bt = document.querySelector('.ft-host'); const s = bt && bt.querySelector('.ft-sit'); if (!s) return false; const lb = bt.getBoundingClientRect(); return s.getBoundingClientRect().bottom <= lb.top + 24; }));
-    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForTimeout(1500);
+    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1500);
     ok(tag + ': product pages get no character on the Add to cart button', await p.evaluate(() => !document.querySelector('.buy .ft-sit')));
     ok(tag + ': characters never intercept a tap', await p.evaluate(() => [...document.querySelectorAll('.ft-sit')].every((e) => getComputedStyle(e).pointerEvents === 'none')));
     await p.evaluate(() => { BTFest.thanks({ text: 'Order test is paid.' }); }); await p.waitForTimeout(500);

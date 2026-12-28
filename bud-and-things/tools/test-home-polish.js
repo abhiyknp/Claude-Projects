@@ -131,9 +131,9 @@ const DB = 'http://localhost:54321';
         await cx.close(); }
       await post('settings', [{ key: 'promoSlides', value: [] }]); await post('media', [{ id: 'bn-test-1', product_id: 'brand', kind: 'photo', role: 'banner', path: CLU, alt: 'Banner test picture', published: false, sort: 0 }]); }
     // the shop page and a product page: photos whole there too
-    c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForTimeout(3500);
+    c = await newCtx(); p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForSelector('.card', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(3500);
     ok('#shop: no photo uses cover', await p.evaluate(() => [...document.querySelectorAll('.tile img.fill')].filter((i) => getComputedStyle(i).objectFit === 'cover').length === 0));
-    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForTimeout(3000);
+    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(3000);
     ok('a product page: the main photo is whole', await p.evaluate(() => [...document.querySelectorAll('.pdp-media img, .tile img')].filter((i) => i.getBoundingClientRect().width > 100).every((i) => getComputedStyle(i).objectFit !== 'cover')));
     ok('no page errors', errs.length === 0, errs.join(' | '));
   } finally { await b.close(); mock.kill(); }
