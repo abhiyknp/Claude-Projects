@@ -1598,6 +1598,8 @@ body:has(.is-poster) .ft-garland{height:100%!important;-webkit-mask-image:none!i
 /* the shop filter buttons sit in an even two-column grid on phones (the last one, if alone, takes the full row) */
 @media (max-width:700px){.group:has(> .chip){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.group:has(> .chip) > .chip{width:100%!important;min-width:0!important;flex:none!important;padding-inline:6px!important}.group:has(> .chip) > .chip:last-child:nth-child(odd){grid-column:1/-1}}
 /* the "complete the pair" card on the product page */
+.share-strip{background:var(--linen);border:1px solid var(--line);border-radius:18px 4px 18px 4px;padding:18px 22px;margin-top:var(--section-sm);display:flex;align-items:center;gap:16px 18px;flex-wrap:wrap}
+.share-strip>svg{flex:none;color:var(--maroon,#8F1834)}.share-strip .ss-t{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14px}.share-strip strong{font:500 22px/1.25 var(--display)}.share-strip strong em{display:inline-block}
 .pair-card{background:var(--linen);padding:14px;margin-block:12px;display:flex;flex-direction:column;gap:8px}
 .pair-card .pc-h{font-size:15px}.pair-card p{margin:0;font-size:14px}
 .pair-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -2022,6 +2024,8 @@ const TEXT = {
   'rem.title': ['Never miss a moment', 'Gifting: reminder heading'],
   'rem.sub': ['Tell us a birthday or anniversary and we’ll message you a week before, with gift ideas. Just one message, no spam.', 'Gifting: reminder text'],
   'rem.done': ['Saved. We’ll remind you a week before.', 'Gifting: after a reminder is saved'],
+  'share.stripTitle': ['Spread the glow. *Get a gift back.*', 'Share strip on product, order and account pages: heading'],
+  'share.stripText': ['Share your link with a friend and earn a ₹{refReward} gift card. Conditions apply.', 'Share strip on product, order and account pages: text'],
   'share.own': ['Get your own link first, then share it. When a friend uses it for their first order of ₹699 or more, we’ll send you a ₹{refReward} gift card.', 'Share page: your own link offer (the reward rule)'],
   'faq.q11': ['Do you sell gift cards?', 'FAQ: question 11 (empty to hide)'],
   'faq.a11': ['Yes. Choose an amount on our gift card page. We post a printed card or send it by email, and it works on anything in the shop until it’s spent.', 'FAQ: answer 11'],
@@ -3142,6 +3146,7 @@ function viewProduct(id) {
   ${comboHTML(p)}
   ${bestWith(p)}
   <div class="buybar" id="buybar" role="region" aria-label="Quick buy"><span class="bb-t"><b>${esc(p.name)}</b><span class="num">${inr(v.price * st.qty)}${p.variants.length > 1 ? ' · ' + esc(v.label) : ''}</span></span>${left > 0 ? `<button class="btn add" type="button" data-act="add" data-id="${id}">Add to cart</button>` : `<button class="btn add ${S.notify[v.sku] ? 'ghost' : ''}" type="button" data-act="notify" data-sku="${v.sku}">${S.notify[v.sku] ? 'We’ll tell you' : 'Notify me'}</button>`}</div>
+  ${shareStrip()}
   <section class="section" aria-labelledby="rev-h" style="padding-top:var(--section-sm);padding-bottom:0"><div class="section-head"><h2 id="rev-h">Reviews</h2>${rv.some((r) => r.sample) ? '<span class="muted" style="font-size:14px">Sample reviews in this preview</span>' : ''}</div>
     ${rv.length ? `${reviewSummary(rv)}${rv.length > 2 ? `<span class="field" style="max-width:220px"><label for="rv-sort">Sort reviews</label><select id="rv-sort" data-act="rv-sort">${[['new', 'Newest'], ['high', 'Highest rated'], ['low', 'Lowest rated']].map(([k, l]) => `<option value="${k}" ${rvSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></span>` : ''}<div class="reviews">${rv.slice(0, 12).map((r) => reviewCard(r)).join('')}</div>` : `<p class="muted">${T('pdp.reviewsEmpty')}</p>`}
     ${productLD(p, rv)}
@@ -3376,7 +3381,7 @@ function viewOrder(id) {
       ${fresh && !gone ? (() => { const q = UI.fbQuick && UI.fbQuick.id === id ? UI.fbQuick : null; return q && q.sent ? `<div class="status ok fb-quick" role="status"><strong>Thank you.</strong> <a href="#feedback">Add a few words</a> if you like.</div>` : `<div class="status fb-quick"><strong>How was ordering today?</strong><span class="fb-stars" role="group" aria-label="Rate ordering out of 5">${[1, 2, 3, 4, 5].map((n) => `<button class="fb-star" type="button" data-act="fb-quick" data-id="${esc(id)}" data-v="${n}" aria-label="${n} out of 5">☆</button>`).join('')}</span></div>`; })() : ''}
       ${BTDB.on ? '' : '<p class="muted" style="font-size:14px">Preview: move this order along from the <a href="#admin">Owner view</a> to see the customer side update.</p>'}
       <div class="status">Questions about this order? ${/^[\w.]{1,30}$/.test(String(SET.instagram || '').replace(/^@/, '')) ? `<a href="https://instagram.com/${esc(String(SET.instagram).replace(/^@/, ''))}" target="_blank" rel="noopener">Message us on Instagram</a>` : 'Message us on Instagram'} or write to ${esc(SET.email)}.</div>
-      <span style="display:flex;gap:10px;flex-wrap:wrap">${o.status === 'Delivered' ? `<button class="btn" type="button" data-act="reorder" data-id="${o.id}">Order these again</button>` : !unpaid && !gone && o.parcel && o.parcel.track ? `<a class="btn" href="${esc(o.parcel.track)}" target="_blank" rel="noopener">Track with the courier</a>` : ''}<a class="btn ghost" href="#shop">Explore the shop</a></span></div>
+      <span style="display:flex;gap:10px;flex-wrap:wrap">${o.status === 'Delivered' ? `<button class="btn" type="button" data-act="reorder" data-id="${o.id}">Order these again</button>` : !unpaid && !gone && o.parcel && o.parcel.track ? `<a class="btn" href="${esc(o.parcel.track)}" target="_blank" rel="noopener">Track with the courier</a>` : ''}<a class="btn ghost" href="#shop">Explore the shop</a></span>${!unpaid && !gone ? shareStrip() : ''}</div>
     <aside class="checkout-side"><strong>${o.id}</strong>${o.items.map((l) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>${esc(nameLabel(l.name, l.label))} × ${l.qty}</span><span class="num">${inr(l.price * l.qty)}</span></div>`).join('')}
       <div class="totals num">${row('Subtotal', inr(o.sub))}${o.ritual ? row('Ritual saving', '−' + inr(o.ritual), 'save') : ''}${o.codeOff ? row('Code ' + esc(o.code), '−' + inr(o.codeOff), 'save') : ''}${o.pointsUsed ? row('Bud Points', '−' + inr(o.pointsUsed), 'save') : ''}${row('Shipping', o.ship ? inr(o.ship) : 'Free')}${o.wrap ? row('Gift wrap', inr(o.wrap)) : ''}${o.cod ? row('Cash on delivery fee', inr(o.cod)) : ''}${o.cardOff ? row('Gift card ' + esc(o.card || ''), '−' + inr(o.cardOff), 'save') : ''}${row(cod ? 'To pay on delivery' : unpaid || gone ? 'Total' : 'Paid', inr(o.total), 'grand')}</div>
       ${giftSummary(o.gift)}
@@ -3455,6 +3460,11 @@ function reminderForm() {
       <span class="field"><label for="rem-day">Date</label><input id="rem-day" type="date" value="${esc(r.day || '')}"></span>
       <span class="field"><label for="rem-contact">Your email</label><input id="rem-contact" autocomplete="tel" value="${esc(r.contact || '')}"></span>
       ${r.err ? `<span class="err full" role="alert">${esc(r.err)}</span>` : ''}<span class="full"><button class="btn ghost" type="submit">Remind me</button></span></form>`}</section>`;
+}
+// a small invitation to the Share page: on product, order and account pages, never on the home page (there the banner poster does this job)
+function shareStrip() {
+  if (!+SET.refReward) return '';
+  return `<aside class="share-strip" aria-label="Share with a friend">${hl('gift', 30)}<span class="ss-t"><strong>${T('share.stripTitle')}</strong><span>${T('share.stripText')}</span></span><a class="btn small" href="#share">Get my link</a></aside>`;
 }
 function viewShare() {
   const sh = UI.share = UI.share || {}; const link = siteUrl() + (sh.ref ? '?ref=' + sh.ref : ''); const msg = Tx('share.msg') + ' ' + link;
@@ -5495,7 +5505,7 @@ function viewAccount() {
     ${active ? `<section class="acct-live" aria-label="Your order right now"><span class="eyebrow">Where it is right now</span><div class="al-top"><strong>${esc(active.id)}</strong><span class="muted">${active.items.length} piece${active.items.length === 1 ? '' : 's'} · <span class="num">${inr(active.total)}</span>${active.parcel && active.parcel.awb ? ` · ${esc(active.parcel.courier || 'Courier')} · AWB <span class="num sel">${esc(active.parcel.awb)}</span>` : ''}</span></div>${journeyHTML(active, true)}<a class="linkbtn" href="#order-${esc(active.id)}">See the whole order →</a></section>` : ''}
     ${acctShelf('Saved for later', 'Pieces you loved', saved)}${acctShelf('Order again', 'From your delivered orders', again)}
     <div class="acct-jump"><button class="btn" type="button" data-act="acct-jump" data-v="acct-orders">View my orders</button><button class="btn ghost" type="button" data-act="acct-jump" data-v="acct-details">My details and addresses</button></div>
-    <h2 class="acct-h" id="acct-orders" tabindex="-1">Your orders</h2>${orderCards(list)}${profileBox()}</div>`;
+    <h2 class="acct-h" id="acct-orders" tabindex="-1">Your orders</h2>${orderCards(list)}${shareStrip()}${profileBox()}</div>`;
 }
 
 // ---------- product page parts ----------
