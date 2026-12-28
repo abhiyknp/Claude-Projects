@@ -3,8 +3,8 @@ Not legal advice. CA to confirm. Reuse these for every label and product page.
 
 ## Confirmed by owner
 - Maker/packer name to print: **BUD & THINGS by Ashi**
-- Address to print: **Amarpali Verona Heights, Tech Zone 4, Gautam Buddha Nagar, Greater Noida West, Uttar Pradesh 201318, India**
-- Consumer care: **Abhishek Yadav, 9839176160, hello@budandthings.com**
+- Address to print: **[full address: private, Owner view → Settings → Policies]**
+- Consumer care: **Abhishek Yadav, [phone, private], hello@budandthings.com**
 - Burn time: small candles (moulded) 2 to 4 h; glass and murphy 8 to 18 h; tealight 1.5 to 3 h. Jar candle (78 g) 12 to 18 h.
 - Blank policy fields: option B. Keep "[to add]" until owner fills Settings.
 - Care lines: keep the draft below.
@@ -35,9 +35,8 @@ Net qty: [grams] g (1 candle)
 MRP Rs [price] (incl. of all taxes)
 Packed: [MM/YYYY]
 Made and packed by: BUD & THINGS by Ashi,
-Amarpali Verona Heights, Tech Zone 4, Gautam Buddha Nagar,
-Greater Noida West, Uttar Pradesh 201318, India
-Consumer care: Abhishek Yadav, 9839176160, hello@budandthings.com
+[full address, private]
+Consumer care: Abhishek Yadav, [phone, private], hello@budandthings.com
 Burn time: approx [hours] h
 
 Care: Trim the wick to 5 mm before every burn. Burn 2 to 3 hours at a time.
@@ -48,9 +47,9 @@ Stop burning when 1 cm of wax is left.
 
 ## Settings values to enter (owner Settings, Policies section)
 - Registered business name: BUD & THINGS by Ashi (proprietor: Shivani Yadav)
-- Registered address: Amarpali Verona Heights, Tech Zone 4, Gautam Buddha Nagar, Greater Noida West, Uttar Pradesh 201318 (Settings adds ", India")
+- Registered address: [private, already saved] (Settings adds ", India")
 - GSTIN: leave blank while unregistered
 - Grievance officer name: Abhishek Yadav
-- Grievance officer phone: 9839176160
+- Grievance officer phone: [phone, private]
 - Court city: Greater Noida
 - Policy date: day of go-live

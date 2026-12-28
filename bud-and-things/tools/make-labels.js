@@ -12,7 +12,9 @@ const out = process.argv[2] || 'labels.html';
 const now = new Date(); const packed = process.argv[3] || String(now.getMonth() + 1).padStart(2, '0') + '/' + now.getFullYear();
 const COPIES = Math.max(1, parseInt(process.env.COPIES || '1', 10));
 const MAKER = 'BUD & THINGS by Ashi, Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318, India';
-const CARE = 'Abhishek Yadav, 9839176160, hello@budandthings.com';
+// The phone number is private: give it when you print, e.g. CARE_PHONE='…' node bud-and-things/tools/make-labels.js out.html MM/YYYY
+const CARE = ['Abhishek Yadav', process.env.CARE_PHONE, 'hello@budandthings.com'].filter(Boolean).join(', ');
+if (!process.env.CARE_PHONE) console.warn('No CARE_PHONE given: these labels carry no consumer-care phone number. Do not print them for sale.');
 // Burn times are printed only when BURN_TESTED=1 is set, after real burn tests (tasks/AFTER_LAUNCH.md). The ranges below are untested estimates.
 const burn = (t) => !process.env.BURN_TESTED ? '' : t0(t);
 const t0 = (t) => /tealight/i.test(t) ? '1.5 to 3 h' : /moulded/i.test(t) ? '2 to 4 h' : /jar/i.test(t) ? '12 to 18 h' : /glass|murphy/i.test(t) ? '8 to 18 h' : '';

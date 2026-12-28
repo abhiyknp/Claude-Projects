@@ -1,5 +1,7 @@
 # 28 Close-out status (2026-11-03, after the owner steps)
 
+> **Later update, 2026-12-28:** this page is the record of 3 November. Since then the shop has opened, owner two-step is on, HSTS is 6 months and a full backup has been taken. What is still open: `bud-and-things/tasks/BACKLOG.md`, "Left before sign-off".
+
 Evidence rules as before: VERIFIED = checked by me in this session; OWNER-REPORTED = shown to me by the owner (screenshot or pasted output), not reproducible from my sandbox; NOT ASSESSABLE = no evidence.
 
 ## Closed or improved since the validation report

@@ -1,5 +1,7 @@
 # Launch checklist: what is done, and what only the owner can finish
 
+**Status 2026-12-28: the shop is open.** The launch steps below are kept as a record; lines still unticked are either open or were never confirmed in writing. The short list of what is left is in `BACKLOG.md` ("Left before sign-off").
+
 Updated 2026-11-28 (price ladder, new products, labels and the final steps). Target launch date: **20 November 2026**. Audit decision: **NOT READY** until the open "On you" items and the test order pass. No critical bug is known.
 The Owner view → **Launch checklist** tab shows the live state of the settings items below (it reads what is saved now).
 Sources: `audit/legal/TODO.md`, `audit/28_CLOSEOUT_STATUS.md`, `audit/26_MASTER_FINDINGS_REGISTER.md`. "Reported" means told to Claude and not checked by it.
@@ -16,11 +18,11 @@ Sources: `audit/legal/TODO.md`, `audit/28_CLOSEOUT_STATUS.md`, `audit/26_MASTER_
 1. [x] Check the live policy pages for "[to add]"; set the policy date. **Done** (reported).
 2. [x] Settings: UPI ID and name, shop WhatsApp number, contact email, shipping and free-shipping amounts, online payment on. **Done** (reported). Stock counts: check the Launch checklist tab.
 3. [x] Shiprocket: KYC, pickup address, wallet balance, pickup PIN. **Done** (reported). The test label is part of item 7.
-4. [ ] **Real product photos** (the catalogue photos are marked temporary) and the original logo files.
-5. [ ] **Labels:** test print page 1 at 100% scale, check size and wording, then print all (labels leave out burn times until real burn tests are done; `node bud-and-things/tools/make-labels.js out.html MM/YYYY`).
-6. [x] **Owner two-step** is on and tested (2026-11-17, owner-reported: code scanned, SQL line run, sign-out and sign-in asked for the code). Still open: a new preview code and the first weekly backup (Supabase → Table Editor → orders → Export → CSV) (`supabase/README.md` step 7). Order matters: set `ownerTwoStep: true` in `prototype/config.js` and let the site rebuild, scan the authenticator code, and only then run `owner_two_step()` returning `true` in the SQL editor, or editing locks.
+4. [ ] **Real product photos** (seven still to come, in Ashi's list). Logo files: **done 2026-12-28**, full size in `brand/logos/gold/`, the ones used on the site in `brand/logos/live-site/`. Cocoa Bites: better photo is live and saved.
+5. [x] **Labels (done, owner 2026-12-28):** test print page 1 at 100% scale, check size and wording, then print all (labels leave out burn times until real burn tests are done; `node bud-and-things/tools/make-labels.js out.html MM/YYYY`).
+6. [x] **Owner two-step** is on and tested (2026-11-17, owner-reported: code scanned, SQL line run, sign-out and sign-in asked for the code). Still open: a new preview code and the first weekly backup (**done 2026-12-28:** full backup file checked, every table present) (Supabase → Table Editor → orders → Export → CSV) (`supabase/README.md` step 7). Order matters: set `ownerTwoStep: true` in `prototype/config.js` and let the site rebuild, scan the authenticator code, and only then run `owner_two_step()` returning `true` in the SQL editor, or editing locks.
 7. [ ] **One real test order**, end to end, with a courier test label: customer email, shop email, order Paid, stock down, then Book courier for a tracking number and label. Cancel the test shipment in Shiprocket afterwards (live test row 13).
-8. [ ] **Last: turn off the Coming soon page** (live test row 17). **Then run the site build by hand** (GitHub → Actions → *Prototype preview (GitHub Pages)* → Run workflow): while Coming soon is on, the published home page has the Coming soon screen drawn into it so it shows fast, and the build only removes it when it sees the setting off. Without the run, visitors may see Coming soon for a moment before the shop, until the daily build. Then open the home page, the catalogue and one product on a phone.
+8. [x] **Done (checked 2026-12-28: Coming soon is off). Last: turn off the Coming soon page** (live test row 17). **Then run the site build by hand** (GitHub → Actions → *Prototype preview (GitHub Pages)* → Run workflow): while Coming soon is on, the published home page has the Coming soon screen drawn into it so it shows fast, and the build only removes it when it sees the setting off. Without the run, visitors may see Coming soon for a moment before the shop, until the daily build. Then open the home page, the catalogue and one product on a phone.
 
 ## Prices (locked 2026-11-26)
 - [x] Master sheet `data/BUD-and-THINGS_MASTER_Products-and-Prices.xlsx` locked; site, catalogue, labels, tests and the price-update SQL changed to match (PR).
@@ -54,18 +56,18 @@ Sources: `audit/legal/TODO.md`, `audit/28_CLOSEOUT_STATUS.md`, `audit/26_MASTER_
 5. [ ] Take a first backup (the Backup card in Owner view). Test data: run `supabase/clean-test-data-2026-11-28.sql` (part 1 to look, part 2 to clean: it keeps the 5 offline orders and marks them Delivered). Do the backup first.
 
 **Last step: open the shop**
-6. [ ] Owner view → Settings → turn **Coming soon** off.
+6. [x] Owner view → Settings → turn **Coming soon** off. **Done.**
 7. [ ] Run the site build by hand: GitHub → Actions → *Prototype preview (GitHub Pages)* → Run workflow. Wait for it to finish (a few minutes).
 8. [ ] On a phone, open the home page, the catalogue and one product page. Check the photos, the price, Add to cart and the menu.
-9. [ ] A week later, with no problems: raise HSTS from 1 day to 6 months in Cloudflare.
+9. [x] A week later, with no problems: raise HSTS from 1 day to 6 months in Cloudflare. **Done 2026-12-28, checked on the live site.**
 
 ## Skipped by the owner (decided 2026-11-17)
 - The four licence enquiry letters: UP Labour Department (Shop and Establishment), Greater Noida Authority (trade licence), District Fire Office, the society RWA. The letters are written and kept separately. The risk to remember: the society can object to a home business whatever the law says.
 
 ## Strongly advised, not mandatory
 - [x] Burn tests for every product. Do not print or publish a burn time you have not tested. **Done, owner 2026-12-28.**
-- [ ] Fragrance safety data sheet and IFRA certificate from the supplier.
-- [ ] Two people with recovery access to the domain, Razorpay, Supabase and email.
+- [ ] Fragrance safety data sheet and IFRA certificate from the supplier. **Parked by the owner 2026-12-28:** no fixed suppliers; ask at the next purchase.
+- [ ] Two people with recovery access to the domain, Razorpay, Supabase and email. **Chosen 2026-12-28: Ashi.** Invites still to send.
 - [ ] Keep your payment, webhook and refund IDs from the live test (finding F-13 evidence).
 - [ ] Product safety record, cost sheet and batch records (`audit/owner-pack/templates`).
 
@@ -73,7 +75,7 @@ Sources: `audit/legal/TODO.md`, `audit/28_CLOSEOUT_STATUS.md`, `audit/26_MASTER_
 The policy wording, GST wording and rate, Legal Metrology unit, DPDP duties and retention, and refund wording are unreviewed. Bring in a CA before listing on a marketplace, when turnover nears ₹35 lakh, or if an office says registration is required. The question note is ready to send.
 
 ## After launch
-- [ ] Raise HSTS from 1 day to 6 months after a week with no problems (Cloudflare).
+- [x] Raise HSTS from 1 day to 6 months after a week with no problems (Cloudflare). **Done 2026-12-28.**
 - [ ] Update the policy text when you have advice or office replies (send them to Claude).
 - [ ] Keep sales and expense records. Call the CA at ₹35 lakh turnover about GST.
 - [ ] Optional: product liability insurance, trademark, stock-photo licence check, plastic packaging (EPR) question for the CA, a WhatsApp or SMS provider, product costing.
