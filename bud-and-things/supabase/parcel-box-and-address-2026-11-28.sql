@@ -5,7 +5,6 @@
 begin;
 insert into settings (key, value) values ('parcelKg', '0.5'::jsonb), ('parcelL', '17'::jsonb), ('parcelB', '14'::jsonb), ('parcelH', '10'::jsonb)
   on conflict (key) do update set value = excluded.value, updated_at = now();
-insert into settings (key, value) values ('bizAddress', to_jsonb('Z-1001, Amrapali Verona Heights, Tech Zone 4, Bisrakh, Greater Noida, Uttar Pradesh 201318. Landmark: Metro University'::text))
-  on conflict (key) do update set value = excluded.value, updated_at = now();
+-- bizAddress (the full address) is private and already saved: change it only in Owner view -> Settings -> Policies.
 commit;
 select key, value from settings where key in ('parcelKg','parcelL','parcelB','parcelH','bizAddress') order by key;

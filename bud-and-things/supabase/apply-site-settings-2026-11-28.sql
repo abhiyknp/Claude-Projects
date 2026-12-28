@@ -14,8 +14,7 @@ commit;
 
 -- ============ PART B ============
 begin;
-insert into settings (key, value) values ('bizAddress', to_jsonb('Amarpali Verona Heights, Tech Zone 4, Gautam Buddha Nagar, Greater Noida West, Uttar Pradesh 201318'::text))
-  on conflict (key) do update set value = excluded.value, updated_at = now();
+-- bizAddress (the full address) is private and already saved: change it only in Owner view -> Settings -> Policies.
 insert into settings (key, value) values ('siteAddress', to_jsonb('Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201318'::text))
   on conflict (key) do update set value = excluded.value, updated_at = now();
 commit;
