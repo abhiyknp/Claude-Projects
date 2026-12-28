@@ -185,6 +185,36 @@ Three switches, all in Owner view → Settings, all **off** until you turn them 
 
 **To switch on:** run `supabase/live-shipping.sql` in the SQL Editor (the short way; running all of `schema.sql` again does the same), redeploy `pay` and `delivery` (GitHub → Actions → Deploy shop functions → "pay and delivery"), make sure `pickupPin` is set, then try one order of each kind with a test payment before ticking **Live shipping rates**. Turn the two switches on separately.
 
+## Sign-in code and emails in the shop's luxury look (December 2026)
+
+The sign-in page now has a welcome card, then "We sent you a key": the code goes into gold tiles that fill as you type or paste, it opens by itself on the last digit, there is a 30-second "send a new code" countdown, and "The door is open" before the page carries on. Every shop email (orders, shipping, welcome, bulk enquiries and the rest) uses one design: a dark header with the gold logo, a band of pieces, an ivory letter, a signed close and a dark footer with the tagline, shop links, Instagram and the shop email.
+
+Owner steps:
+1. **Code length.** Supabase → Authentication → Sign In / Providers → Email → "Email OTP Length": set it to **6**. In Owner view → Settings set "Sign-in code: number of digits" to the same number (it is 6 by default). If they ever differ, people can still type the longer code and use "Open the door".
+2. **Sign-in emails.** Supabase → Authentication → Email Templates. For each template, paste the matching file from `supabase/email-templates/` and the subject from `SUBJECTS.md`: Magic link, Confirm sign up, Change email address, Reauthentication, Reset password and Invite user. Rebuild them any time with `node --experimental-strip-types bud-and-things/tools/build-email-templates.mjs`.
+3. **Shop emails.** Redeploy the `notify` function (GitHub → Actions → Deploy functions). The logo, band, signature and leaf pictures are on the site in `assets/email-*`.
+
+## Bulk, wedding and corporate enquiries (December 2026)
+
+The Bulk page (`#bulk`) has a form: type of order, pieces (at least the minimum in Settings, 50), needed-by date (at least the lead time in Settings, 30 days after today), budget, city and PIN, what goes on the card, and a message. There is no WhatsApp on that page; people reach you by email or Instagram. Each enquiry is saved (Owner view → Enquiries, with a status New, Quoted, Won or Lost and your own note), emailed to your shop inbox, and the sender gets a thank-you email.
+
+Two owner steps: run `supabase/bulk-enquiries-2026-12-04.sql` once in the SQL editor, then redeploy the `notify` function (it now knows the two new emails). The minimum and the lead time are in Owner view → Settings.
+
+## Real reviews with a customer's photo (December 2026)
+
+Reviews stay hidden on the home page until there is a real one. In Owner view → Reviews → "Add a review by hand" you can copy kind words sent on Instagram or email. It now asks you to tick that you have the customer's permission, and takes an optional photo (shown whole on the page). Run `supabase/reviews-photo-2026-12-04.sql` once in the SQL editor to turn the photo and the permission note on; until then reviews are still added, without the photo.
+
+## Changing the sign-in email (December 2026)
+
+A signed-in customer can press **Change email** under My account → Your details. They type the new address, we send a code to it, and only when the code is right does the address change. The database then moves their orders, Bud Points, saved details, review marks, referral link and your notes about them to the new address (`move_customer_email` in `schema.sql`). Invoices and bills keep the address printed on them.
+
+Three one-time steps, all by the owner:
+1. Supabase → SQL Editor: run `supabase/change-email-2026-12-04.sql` (or `schema.sql` again). Safe to repeat.
+2. Supabase → Authentication → Sign In / Providers → Email: switch **Secure email change** OFF. With it on, Supabase also wants a second confirmation from the old address, which this page does not ask for (the customer would see "write to us").
+3. Supabase → Authentication → Email Templates → **Change Email Address**: show the code, not a link. Replace the body with the same style as your sign-in email, for example `<h2>Confirm your new email</h2><p>Your code is: <strong>{{ .Token }}</strong></p>`.
+
+Test it with your own two addresses: sign in as the first, change to the second, check that My orders still lists the old orders.
+
 ## Customer profiles (October 2026)
 
 Run `schema.sql` again. Signed-in customers get **Your details** on their account page: name, mobile, up to 5 saved addresses (one is the usual) and how they want to be reached. Checkout starts from these (name, mobile, and the usual address unless the order is a gift), and every order adds its address to the profile. "Clear my saved details" empties the profile and keeps past orders. "Download my data" gives the customer one JSON file with their profile, all their orders, Bud Points adjustments, reviews, sign-ups, restock requests and gift reminders (`export_my_data`, at most 5 a hour). Ashi's private notes and tags about a customer are not in it. A customer can only read and change their own profile (`my_profile`, `save_profile`, `forget_me`); Ashi can read all of them in the `profiles` table.
@@ -244,3 +274,31 @@ Run `schema.sql` again in the SQL Editor to add them. It is safe to re-run.
 ## Mobile numbers (October 2026)
 
 Every mobile number is saved as `+` the country code and the number, such as `+919876543210` or `+447911123456` (E.164), in orders, saved accounts, gift recipients, sign-ups, restock requests, gift reminders and share links. Forms show an editable country code box (it starts at `91`) beside the number box, so a customer abroad can change it. India (`+91`) takes exactly 10 digits starting with 6, 7, 8 or 9; any other country takes 6 to 12 digits. A number typed without a country code, such as `9876543210`, `919876543210` or `09876543210`, is read as Indian. The database does the conversion (`norm_phone()` in `schema.sql`), so it holds whatever the page sends. Run `schema.sql` again to convert numbers saved earlier (already-correct ones are left alone). Exports and the Customers list show the `+` form, ready for WhatsApp providers and spreadsheets, and a country can be read from the start of the number. Razorpay and Shiprocket receive the plain 10 digits for an Indian number and the full digits for any other country.
+
+
+## Rebuild the site after a save (the `rebuild` function)
+
+The real pages (an address, title and description for every product and page) are built into the site by GitHub. When the owner saves a product or a Search & links field, the Owner view calls the `rebuild` function (20 seconds after the last save), which asks GitHub to build the site again. The new pages are live about three minutes later. Without this, the site still rebuilds by itself once a day.
+
+One-time setup:
+
+1. **Token.** GitHub → your profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Name it `bud-things-rebuild`, expiry one year (put a reminder in your calendar), Repository access: **Only select repositories** → `Claude-Projects`. Under Repository permissions set **Actions: Read and write** (nothing else). Generate and copy the token once. Never paste it in a chat, a file or the repository.
+2. **Secret.** Supabase dashboard → Edge Functions → Secrets → add `GITHUB_DISPATCH_TOKEN` with the token. (Or, from `bud-and-things`: `supabase secrets set GITHUB_DISPATCH_TOKEN=...`.)
+3. **Deploy.** GitHub → Actions → "Deploy shop functions (manual)" → Run workflow → choose `rebuild`.
+4. **Check.** Owner view → Search & links → "Update the live site now". The note under the button says the site is updating; the Actions tab shows a new "Prototype preview (GitHub Pages)" run.
+
+Until the secret is saved the function answers "not set up" and nothing else happens. When the token expires, the note says the update could not be started: make a new token and save it in the same place.
+
+
+## Google sign-in (December 2026)
+
+The shop's sign-in page offers "Continue with Google" above the emailed code. The button appears by itself once Supabase's Google provider is switched on (the page asks Supabase), and stays hidden before that, so nothing breaks while you set it up. Google blocks sign-in inside Instagram and Facebook's built-in browsers, so there the page shows only the emailed code and a hint to open the page in the phone's browser. Someone who signs in with Google using the same email as before gets the same account (same orders and Bud Points) because Supabase links accounts with the same verified email.
+
+One-time set-up (about 30 to 45 minutes, free):
+
+1. **Google Cloud** (console.cloud.google.com): create a project, for example "BUD and THINGS". Open Google Auth Platform → Branding (the OAuth consent screen): choose **External**, set the app name, a support email, your logo, and the authorized domain `budandthings.com`; add `https://budandthings.com/privacy/` and `https://budandthings.com/terms/`. Under Data Access ask only for email and profile (no Google review needed). Create credentials → **OAuth client ID** → **Web application**; add the authorized redirect URI `https://cgccziskvqyatrjqdtka.supabase.co/auth/v1/callback`. Copy the Client ID and Client Secret. Set the app to **In production**.
+2. **Supabase:** Authentication → Sign In / Providers → **Google**: switch it on and paste the Client ID and Client Secret. Authentication → URL Configuration: Site URL `https://budandthings.com`, and add `https://budandthings.com/**` to the Redirect URLs. Keep "Link accounts with the same email" on.
+3. **Privacy page:** done 2026-12-22, it is in the built-in policy text ("What we collect"). If you have saved your own Privacy policy text in Owner view → Policy pages, add the same line there (the wording below is the shorter first draft; the live wording also names the profile-picture link, which Google sends and we do not use): *If you choose "Continue with Google", Google shares with us your name and email address (and nothing else), and we use them only to create your account and sign you in. We do not receive your Google password, and we do not read your Google contacts, mail or files. You can instead sign in with an emailed code at any time. To stop using Google sign-in, remove BUD & THINGS from your Google account's third-party access page, and write to us if you would like your account deleted.* Have your CA read it.
+4. **Try it once** on the live site from a normal phone browser: Account → Continue with Google. Never paste the Client Secret into chat or the repository.
+
+Customers who sign in with Google are customers only: owners still sign in with a password and the authenticator code, and `is_owner()` still checks the owners table.

@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 
+const { rules } = require('./seo-rules.js');
 const SITE = 'https://budandthings.com';
 const BRAND = 'BUD & THINGS';
 const out = path.resolve(process.argv[2] || '_site');
@@ -42,7 +43,9 @@ async function load({ url, key }) {
   return { products, stock, media, settings, text };
 }
 
+let R = null; // address rules, read once from the app's own source
 function prepare(d, fileUrl) {
+  if (!R) R = rules();
   const qty = Object.fromEntries(d.stock.map((r) => [r.sku, r.qty]));
   const set = Object.fromEntries(d.settings.map((r) => [r.key, r.value]));
   const products = d.products.filter((r) => !(r.data && r.data.upcoming)).map((r) => {
@@ -51,7 +54,7 @@ function prepare(d, fileUrl) {
     p.photos = d.media.filter((m) => m.product_id === p.id && m.kind === 'photo' && ROLE_ORDER.includes(m.role))
       .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || (a.sort || 0) - (b.sort || 0))
       .map((m) => ({ url: fileUrl(m.path), alt: m.alt || '', variant: m.variant || '' }));
-    p.link = `${SITE}/p/${encodeURIComponent(p.id)}/`;
+    p.link = `${SITE}/${String(R.seoPath(p)).replace(/^\/+|\/+$/g, '')}/`; // the real address (the old /p/<id>/ page now sends people and Google here)
     p.text = [p.line, p.notes && p.notes.length ? 'Notes: ' + p.notes.join(', ') + '.' : '', p.material].filter(Boolean).join(' ');
     p.type = p.type || (p.cat === 'candles' ? 'Scented candle' : 'Jesmonite object');
     p.updated = r.updated_at;
@@ -70,6 +73,9 @@ function patchHome(d, fileUrl) {
   const title = String(tx['seo.title'] || '').trim(); const desc = String(tx['seo.desc'] || '').trim();
   if (title) { swap(/(<title>)[^<]*(<\/title>)/, esc(title), 'title'); swap(/(<meta property="og:title" content=")[^"]*(")/, esc(title), 'og:title'); swap(/(<meta property="og:site_name" content=")[^"]*(")/, esc(title), 'site name'); }
   if (desc) { swap(/(<meta name="description" content=")[^"]*(")/, esc(desc), 'description'); swap(/(<meta property="og:description" content=")[^"]*(")/, esc(desc), 'og:description'); }
+  const ver = String(tx['seo.verify'] || '').trim().replace(/^.*content="?([^"\s>]+).*$/i, '$1').replace(/[^A-Za-z0-9_\-]/g, ''); // the code Google gives for the HTML-tag way of verifying (pasting the whole tag also works)
+  if (ver && !/google-site-verification/.test(h)) { const n = h.replace('</head>', `<meta name="google-site-verification" content="${ver}"></head>`); if (n !== h) { h = n; done.push('Search Console code'); } }
+  const kws = String(tx['seo.keywords'] || '').trim(); if (kws) { const n = h.replace(/(<meta name="description" content="[^"]*">)/, (m) => m + `<meta name="keywords" content="${esc(kws)}">`); if (n !== h) { h = n; done.push('keywords'); } }
   const share = brand('share'); if (share) swap(/(<meta property="og:image" content=")[^"]*(")/, esc(share), 'share picture');
   const icon = brand('favicon');
   if (icon) { const n = h.replace(/<link rel="icon"[^>]*>\s*<link rel="icon"[^>]*>\s*<link rel="apple-touch-icon"[^>]*>/, () => `<link rel="icon" href="${esc(icon)}"><link rel="apple-touch-icon" href="${esc(icon)}">`); if (n !== h) { h = n; done.push('tab icon'); } }
@@ -81,26 +87,28 @@ function productPage(p, qty) {
   const prices = p.variants.map((v) => v.price);
   const inStock = p.variants.some((v) => (qty[v.sku] || 0) > 0);
   const img = p.photos[0] ? p.photos[0].url : SITE + '/assets/share-v2.jpg';
-  const title = `${p.name} · ${BRAND} by Ashi`;
+  const seo = p.seo || {};
+  const title = seo.title || `${p.name} · ${BRAND} by Ashi`; // the owner's own title wins
+  const metaDesc = seo.desc || p.text;
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.text, url: p.link,
     image: p.photos.length ? p.photos.map((x) => x.url) : [img], brand: { '@type': 'Brand', name: BRAND }, category: p.type,
     offers: p.variants.map((v) => ({ '@type': 'Offer', sku: v.sku, name: `${p.name}, ${v.label}`, price: v.price, priceCurrency: 'INR', url: p.link,
       availability: 'https://schema.org/' + ((qty[v.sku] || 0) > 0 ? 'InStock' : 'OutOfStock') }))
   };
-  const go = '/#p-' + encodeURIComponent(p.id);
+  const go = new URL(p.link).pathname;
   return `<!doctype html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(p.text)}">
-<link rel="canonical" href="${esc(p.link)}">
+<meta name="description" content="${esc(metaDesc)}">
+${seo.keywords ? `<meta name="keywords" content="${esc(seo.keywords)}">\n` : ''}<link rel="canonical" href="${esc(p.link)}">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="${esc(BRAND)} by Ashi">
-<meta property="og:title" content="${esc(p.name)}">
-<meta property="og:description" content="${esc(p.text)}">
+<meta property="og:title" content="${esc(seo.title || p.name)}">
+<meta property="og:description" content="${esc(metaDesc)}">
 <meta property="og:url" content="${esc(p.link)}">
 <meta property="og:image" content="${esc(img)}">
 <meta property="product:price:amount" content="${Math.min(...prices)}">
@@ -109,7 +117,8 @@ function productPage(p, qty) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<script>location.replace('/' + location.search + ${JSON.stringify('#p-' + encodeURIComponent(p.id))});</script>
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0;url=${esc(p.link)}"><script>location.replace(${JSON.stringify(new URL(p.link).pathname)} + location.search);</script>
 </head>
 <body>
 <p><a href="${esc(go)}">${esc(p.name)} at ${esc(BRAND)}</a></p>
@@ -155,7 +164,7 @@ function catalog(items, qty) {
   return [cols, ...rows].map((r) => r.map(csv).join(',')).join('\n') + '\n';
 }
 
-(async () => {
+async function main() {
   const c = config();
   if (!c.url || !c.key) { console.log('Pinterest: no database in config.js, nothing to build.'); return; }
   let d, lastErr;
@@ -185,4 +194,6 @@ function catalog(items, qty) {
   const noPhoto = products.filter((p) => !p.photos.length).map((p) => p.id);
   console.log(`Pinterest: ${products.length} product pages; ${ready.length} products in the feeds` +
     (comingSoon ? ' (Coming soon is on, so the feeds are empty).' : '.') + (noPhoto.length && !comingSoon ? ` No photo yet: ${noPhoto.join(', ')}.` : ''));
-})();
+}
+module.exports = { config, load, prepare, esc, SITE, BRAND };
+if (require.main === module) main();

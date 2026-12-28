@@ -25,6 +25,9 @@ for (const f of walk(root)) {
     }
   }
 }
+// leftover merge conflict markers anywhere in the tracked source, including inside style blocks and text files
+for (const f of walk(root)) { const rel = path.relative(root, f); if (/^prototype\/(vendor|assets)\//.test(rel) || !/\.(js|mjs|html|css|md|sql|ts|json|yml|yaml)$/.test(f)) continue;
+  const m = fs.readFileSync(f, 'utf8').match(/^(<<<<<<< |>>>>>>> )/m); if (m) bad.push(`${rel}: leftover merge conflict marker (${m[1].trim()})`); }
 // vendored libraries versus the notes
 const notes = fs.readFileSync(path.join(root, 'prototype/vendor/VERSIONS.md'), 'utf8');
 const three = (fs.readFileSync(path.join(root, 'prototype/vendor/three/build/three.module.min.js'), 'utf8').match(/const t="(\d+)"/) || [])[1];

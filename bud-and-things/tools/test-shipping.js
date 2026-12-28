@@ -31,7 +31,7 @@ const DB = 'http://localhost:54321';
     await p.goto(url + '#p-bnt-prd-jt-001'); await p.waitForTimeout(1200); await p.click('[data-act="add"]'); await p.keyboard.press('Escape');
     await p.goto(url + '#checkout'); await p.waitForTimeout(500);
     await p.fill('#acct-email', email); await p.check('#acct-agree'); await p.click('form[data-form="acct-email"] button[type="submit"]'); await p.waitForTimeout(500);
-    await p.fill('#acct-code', '111111'); await p.click('form[data-form="acct-code"] button[type="submit"]'); await p.waitForTimeout(800);
+    await p.fill('#acct-code', '111111'); /* the code opens by itself on the last digit; the door shows for a moment */ await p.waitForTimeout(1900); await p.waitForTimeout(800);
     await p.fill('#co-name', 'Meera Rao'); await p.fill('#co-phone', '9876543210'); await p.check('#co-agree'); await p.click('form[data-form="contact"] button[type="submit"]'); await p.waitForTimeout(300);
     await p.fill('#co-line1', '12 Lake View Road'); await p.fill('#co-pin', pin); await p.fill('#co-city', 'Kanpur'); await p.selectOption('#co-state', 'Uttar Pradesh');
     await p.waitForTimeout(900); // the price is asked for in the background as soon as the PIN is complete

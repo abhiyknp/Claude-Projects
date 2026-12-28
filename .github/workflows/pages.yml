@@ -10,6 +10,7 @@ on:
       - 'bud-and-things/catalogue/**'
       - '.github/workflows/pages.yml'
       - 'bud-and-things/tools/build-pinterest.js'
+      - 'bud-and-things/tools/build-real-links.js'
       - 'bud-and-things/tools/add-csp.js'
       - 'bud-and-things/tools/split-js.js'
       - 'bud-and-things/tools/prerender-soon.js'
@@ -32,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # actions are pinned to exact commits (Dependabot proposes updates), so a moved tag can't change the build
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Assemble the site
@@ -62,6 +63,11 @@ jobs:
             printf '%s\n' '</body>' '</html>'
           } > _site/index.html
           touch _site/.nojekyll
+          # browsers ask for /favicon.ico at the site root whatever the page says
+          cp bud-and-things/prototype/assets/favicon.ico _site/favicon.ico
+          # budandthings.com/admin opens the Owner view (which lives at /#admin); sign-in is still required there
+          mkdir -p _site/admin
+          printf '%s\n' '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Owner view</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../#admin"></head><body><a href="../#admin">Open the Owner view</a></body></html>' > _site/admin/index.html
           # Stamp the scripts and styles with this commit, so browsers and Cloudflare fetch fresh copies after every deploy
           # (a fixed ?v=1 let an old festive.js stay in caches after it changed).
           sed -i -E "s#(db|festive)\.(js|css)\?v=[A-Za-z0-9]+#\1.\2?v=${GITHUB_SHA::8}#g" _site/index.html
@@ -87,6 +93,11 @@ jobs:
           npm init -y >/dev/null && npm i esbuild@0.24.0 >/dev/null
           cd "$GITHUB_WORKSPACE"
           ESBUILD_PATH="$RUNNER_TEMP/esbuild/node_modules/esbuild" node bud-and-things/tools/split-js.js _site
+      - name: Add real links (a real page and address for every product, category and page, and the sitemap)
+        # needs the split page above (each real page is a copy of it); if the database cannot be read the site is left as it was
+        env:
+          BT_REQUIRE_DB: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: node bud-and-things/tools/build-real-links.js _site
       - name: Draw the Coming soon screen into the home page (shows at once, not after the app script)
         # Only while Coming soon is on in the database. If anything goes wrong the page is left as it was and the site
         # still publishes, so this step can never stop a deploy.
@@ -99,7 +110,7 @@ jobs:
           BT_CHROME_PATH="$(command -v google-chrome || command -v chromium || true)" PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright-core" node bud-and-things/tools/prerender-soon.js _site
       - name: Add the security policy to every page
         run: node bud-and-things/tools/add-csp.js _site
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
@@ -111,4 +122,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

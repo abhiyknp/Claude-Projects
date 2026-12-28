@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
   const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   for (const [w, h] of [[1280, 900], [390, 844]]) {
     const pg = await b.newPage({ viewport: { width: w, height: h } });
-    await pg.addInitScript(() => { try { localStorage.setItem('bt-adm-mode', 'full'); } catch (e) { /* ok */ } });
+    await pg.addInitScript(() => { try { localStorage.setItem('bt-adm-mode', 'full'); localStorage.setItem('bt-welcome-seen', '1'); /* the welcome pop-up is tested in test-home-polish.js */ } catch (e) { /* ok */ } });
     // config.js now points at the live project, where the Coming soon page hides the shop; this flow runs on the built-in draft content
     await pg.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG = {};' }));
     pg.on('pageerror', (e) => errs.push(w + ' pageerror: ' + e.message));
@@ -28,11 +28,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     if (!(await pg.$('.drawer'))) throw new Error('View cart did not open the cart');
     await pg.click('.drawer a[href="#checkout"]'); await pg.waitForTimeout(100);
     // checkout asks for sign-in first; the preview shows the emailed code on screen
-    console.log(w, 'checkout gate:', (await pg.textContent('.signin h2')).trim());
+    console.log(w, 'checkout gate:', (await pg.textContent('.so-h')).trim());
     await pg.fill('#acct-email', 'meera@example.com'); await pg.check('#acct-agree'); await pg.click('form[data-form="acct-email"] button[type="submit"]'); await pg.waitForTimeout(100);
-    await pg.fill('#acct-code', '000000'); await pg.click('form[data-form="acct-code"] button[type="submit"]'); await pg.waitForTimeout(100);
+    await pg.fill('#acct-code', '000000'); /* it opens by itself on the 6th digit */ await pg.waitForTimeout(300);
     console.log(w, 'wrong code:', (await pg.textContent('#acct-err')).trim());
-    await pg.fill('#acct-code', (await pg.textContent('.signin .status strong')).trim()); await pg.click('form[data-form="acct-code"] button[type="submit"]'); await pg.waitForTimeout(150);
+    await pg.fill('#acct-code', (await pg.textContent('.so-demo strong')).trim()); await pg.waitForTimeout(1900);
     await pg.click('form[data-form="contact"] button[type="submit"]');
     console.log(w, 'contact errors:', await pg.$$eval('.err', (e) => e.map((x) => x.textContent)));
     await pg.fill('#co-name', 'Meera Rao'); await pg.fill('#co-phone', '9876543210');
@@ -49,7 +49,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     await pg.click('[data-act="adm-tab"][data-v="orders"]');
     await pg.click('[data-act="advance"]');
     console.log(w, 'admin status:', await pg.$$eval('td .pill', (e) => e.map((x) => x.textContent).slice(0, 1)));
-    await pg.click('[data-act="advance"]'); await pg.click('[data-act="advance"]');
+    // each step saves before the next is clicked: on a slow machine two quick clicks left the order at Shipped, so no points were earned
+    const pill = (t) => pg.waitForFunction((x) => (document.querySelector('td .pill') || {}).textContent === x, t);
+    await pg.click('[data-act="advance"]'); await pill('Shipped'); await pg.click('[data-act="advance"]'); await pill('Delivered');
     console.log(w, 'admin status now:', await pg.$$eval('td .pill', (e) => e.map((x) => x.textContent).slice(0, 1)));
     // Bud Points: earned once delivered, then spent at the next checkout
     await pg.goto(url + '#account'); await pg.waitForTimeout(100);

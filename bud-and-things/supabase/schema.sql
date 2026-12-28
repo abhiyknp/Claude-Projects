@@ -111,6 +111,9 @@ alter table reviews add column if not exists reply text;
 alter table reviews add column if not exists replied_at timestamptz;
 alter table reviews add column if not exists featured boolean not null default false;
 alter table reviews add column if not exists source text;
+-- a customer's photo on a review and a note that they agreed to share it (added by the owner by hand; visitors cannot set them)
+alter table reviews add column if not exists photo text;
+alter table reviews add column if not exists consent text;
 -- who wrote a review (when they were signed in). Kept apart from reviews, which anyone can read once published.
 create table if not exists review_authors (review_id uuid primary key references reviews (id) on delete cascade, email text not null, created_at timestamptz not null default now());
 create index if not exists review_authors_email on review_authors (email);
@@ -276,7 +279,7 @@ create policy "owner" on review_authors for select using (is_owner());
 create policy "owner" on customer_meta for all using (is_owner()) with check (is_owner());
 create policy "owner" on events for select using (is_owner());
 -- visitors may send a review (held until the owner publishes it), sign up, or ask to hear about a restock
-create policy "visitor" on reviews for insert with check (not published and length(name) between 1 and 60 and length(body) between 1 and 1500 and length(product_id) < 60);
+create policy "visitor" on reviews for insert with check (not published and photo is null and consent is null and length(name) between 1 and 60 and length(body) between 1 and 1500 and length(product_id) < 60);
 create policy "visitor" on subscribers for insert with check (length(contact) between 5 and 120 and length(coalesce(source, '')) <= 40);
 create policy "visitor" on restock_requests for insert with check (length(contact) between 5 and 120 and length(sku) < 60);
 create policy "visitor" on reminders for insert with check (length(contact) between 5 and 120 and length(occasion) <= 30 and length(coalesce(for_name, '')) <= 60);
@@ -1216,3 +1219,96 @@ update customer_meta set contact = norm_contact(contact) where norm_contact(cont
 -- ---------- the owner ----------
 -- Replace with the email Ashi signs in with (the same one created in Authentication → Users).
 insert into owners (email) values ('hello@budandthings.com') on conflict do nothing;
+
+-- A customer changes the email they sign in with. Supabase first sends a code to the NEW address (Auth → Providers → Email:
+-- "Secure email change" off, and the "Change email address" template shows {{ .Token }}); only when that code is entered does
+-- auth.users.email change, and this trigger then moves everything the shop keeps under the old address to the new one: orders,
+-- Bud Points, saved details, review marks, referral link and owner notes. Invoices and bills are legal records of what was
+-- issued, so they keep the address printed on them. Marketing sign-ups are what the person typed and are left alone.
+create or replace function move_customer_email() returns trigger language plpgsql security definer set search_path = public as $$
+declare o text := lower(old.email); n text := lower(new.email);
+begin
+  if o is null or n is null or o = n or new.email_confirmed_at is null then return new; end if;
+  update orders set data = jsonb_set(data, '{email}', to_jsonb(n)) || case when data ? 'contact' then jsonb_build_object('contact', (data -> 'contact') || jsonb_build_object('email', n)) else '{}'::jsonb end
+    where lower(data ->> 'email') = o;
+  update points_log set email = n where lower(email) = o;
+  update review_authors set email = n where lower(email) = o;
+  delete from profiles where email = n and exists (select 1 from profiles where email = o);
+  update profiles set email = n where email = o;
+  update referrers set contact = n where lower(contact) = o and not exists (select 1 from referrers where contact = n);
+  update customer_meta set contact = n where lower(contact) = o and not exists (select 1 from customer_meta where contact = n);
+  update reminders set contact = n where lower(contact) = o;
+  return new;
+end $$;
+drop trigger if exists move_customer_email on auth.users;
+create trigger move_customer_email after update of email on auth.users for each row when (old.email is distinct from new.email) execute function move_customer_email();
+
+-- Bulk, wedding and corporate enquiries (the Bulk page form): saved here, emailed to the shop inbox, and a thank-you email goes to the sender.
+create table if not exists enquiries (id uuid primary key default gen_random_uuid(), created_at timestamptz not null default now(),
+  kind text not null default 'Corporate gifts', name text not null, company text not null default '', email text not null, phone text not null default '',
+  qty int not null check (qty between 1 and 100000), budget int not null default 0, needed_by date, city text not null default '', pin text not null default '',
+  card text not null default '', message text not null default '', status text not null default 'New' check (status in ('New', 'Quoted', 'Won', 'Lost')),
+  note text not null default '', updated_at timestamptz not null default now());
+create index if not exists enquiries_status on enquiries (status, created_at desc);
+alter table enquiries enable row level security;
+drop policy if exists "owner" on enquiries; drop policy if exists "visitor" on enquiries;
+create policy "owner" on enquiries for all using (is_owner()) with check (is_owner());
+create policy "visitor" on enquiries for insert with check (status = 'New' and note = '' and length(name) between 1 and 80 and length(email) between 5 and 120 and length(company) <= 120 and length(message) <= 2000 and length(city) <= 60 and length(pin) <= 10 and length(card) <= 60 and length(kind) <= 40);
+create or replace function enquiry_guard() returns trigger language plpgsql security definer set search_path = public as $$
+declare me text := client_key();
+begin
+  if is_owner() then return new; end if;
+  new.id := gen_random_uuid(); new.created_at := now(); new.updated_at := now(); new.status := 'New'; new.note := '';
+  new.name := trim(new.name); new.company := trim(new.company); new.email := lower(trim(new.email)); new.message := trim(new.message);
+  if new.email !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' then raise exception 'bad_contact'; end if;
+  new.phone := coalesce(norm_phone(new.phone), '');
+  if new.qty < cfg_num('bulkMin', 50) then raise exception 'bad_qty'; end if;
+  perform hit('enquiry', me, 3, '1 hour'); perform hit('enquiry', 'site', 100, '1 hour');
+  return new;
+end $$;
+drop trigger if exists enquiry_guard on enquiries;
+create trigger enquiry_guard before insert on enquiries for each row execute function enquiry_guard();
+create or replace function enquiry_in() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  perform queue_note('enquiry', 'email', shop_inbox(), 'enquiry:' || new.id, null, jsonb_build_object('name', new.name, 'company', new.company, 'email', new.email, 'phone', new.phone, 'kind', new.kind, 'qty', new.qty, 'budget', new.budget, 'needed_by', new.needed_by, 'city', new.city, 'pin', new.pin, 'card', new.card, 'message', left(new.message, 1500)));
+  perform queue_note('enquiry_ack', 'email', new.email, 'enquiry_ack:' || new.id, null, jsonb_build_object('name', new.name, 'qty', new.qty, 'needed_by', new.needed_by));
+  return new;
+end $$;
+drop trigger if exists enquiry_in on enquiries;
+create trigger enquiry_in after insert on enquiries for each row execute function enquiry_in();
+
+-- Feedback from visitors (the "Tell us how we did" form on the Help page, and the one-tap stars after an order).
+-- Run this once in Supabase → SQL Editor. Visitors can only add a row; only the owner can read, change or delete rows.
+-- Each message is emailed to the shop inbox (the notify function needs the new "feedback" email: deploy `notify` again).
+create table if not exists feedback (id uuid primary key default gen_random_uuid(), created_at timestamptz not null default now(),
+  topic text not null default 'Other' check (topic in ('Product', 'Website', 'Delivery', 'Other')),
+  rating int check (rating between 1 and 5), message text not null default '', email text not null default '', page text not null default '',
+  status text not null default 'New' check (status in ('New', 'Done')), note text not null default '', updated_at timestamptz not null default now(),
+  check (rating is not null or length(message) >= 5));
+create index if not exists feedback_status on feedback (status, created_at desc);
+alter table feedback enable row level security;
+drop policy if exists "owner" on feedback; drop policy if exists "visitor" on feedback;
+create policy "owner" on feedback for all using (is_owner()) with check (is_owner());
+create policy "visitor" on feedback for insert with check (status = 'New' and note = '' and length(message) <= 2000 and length(email) <= 120 and length(page) <= 60);
+create or replace function feedback_guard() returns trigger language plpgsql security definer set search_path = public as $$
+declare me text := client_key();
+begin
+  if is_owner() then return new; end if;
+  new.id := gen_random_uuid(); new.created_at := now(); new.updated_at := now(); new.status := 'New'; new.note := '';
+  new.message := trim(new.message); new.email := lower(trim(new.email)); new.page := trim(new.page);
+  if new.email <> '' and new.email !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' then raise exception 'bad_contact'; end if;
+  perform hit('feedback', me, 5, '1 hour'); perform hit('feedback', 'site', 200, '1 hour');
+  return new;
+end $$;
+drop trigger if exists feedback_guard on feedback;
+create trigger feedback_guard before insert on feedback for each row execute function feedback_guard();
+create or replace function feedback_in() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  -- a one-tap high rating with no words is not worth an email; everything else is
+  if new.message <> '' or coalesce(new.rating, 0) <= 3 then
+    perform queue_note('feedback', 'email', shop_inbox(), 'feedback:' || new.id, null, jsonb_build_object('topic', new.topic, 'rating', new.rating, 'message', new.message, 'email', new.email, 'page', new.page));
+  end if;
+  return new;
+end $$;
+drop trigger if exists feedback_in on feedback;
+create trigger feedback_in after insert on feedback for each row execute function feedback_in();

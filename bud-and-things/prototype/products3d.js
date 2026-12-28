@@ -144,7 +144,7 @@ function giftBox(o) {
 const MAKERS = { jar, pillar, tray: ghatTray, plate, dish: ringDish, arch: archForm, pebbles, archtray: catchAll, box: giftBox };
 
 const leafImg = new Image(); const leafWaiters = [];
-leafImg.onload = () => { LEAF_IMG = leafImg; leafWaiters.forEach((f) => f()); }; leafImg.src = 'assets/leaf.png';
+leafImg.onload = () => { LEAF_IMG = leafImg; leafWaiters.forEach((f) => f()); }; leafImg.src = 'assets/silk/leaf.webp';
 // call back when the leaf logo is ready, so labels made before it loaded can be redrawn
 export function onLeaf(f) { if (LEAF_IMG) f(); else leafWaiters.push(f); }
 export { V, clamp, seg, ease, rnd, mixHex, canvasTex, blotches, plasterTex, noiseBump, terrazzoTex, speckleTex, tileTex, weaveTex, rugTex, skyTex, labelTex, ENV_MATS, mat, phys, textures, archPath, wallMesh, archRing, box, lathe, FLAMES, flameMesh, MAKERS };

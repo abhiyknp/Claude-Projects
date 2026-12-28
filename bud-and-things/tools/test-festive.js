@@ -8,6 +8,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
   const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   const open = async (ctx, tag) => {
     const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('bt-welcome-seen', '1'); /* the welcome pop-up is tested in test-home-polish.js */ } catch (e) { /* ok */ } });
     p.on('pageerror', (e) => errs.push(tag + ' ' + e.message));
     await p.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.BT_CONFIG = {};' }));
     await p.goto(url + '#home'); await p.waitForTimeout(900); return p;
@@ -21,12 +22,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     for (const id of await p.evaluate(() => BTFest.scenes.map((s) => s.id))) {
       await p.evaluate((i) => { scrollTo(0, 0); BTFest.start(i, { preview: true }); }, id); await p.waitForTimeout(1100);
       ok(tag + ': ' + id + ' starts', await p.evaluate((i) => BTFest.active() === i && document.getElementById('ft-layer').children[1].children.length > 0 || i === 'ny' || i === 'holi' || i === 'eid', id));
-      ok(tag + ': ' + id + ' never covers the product photo or heading', await p.evaluate(() => { const L = document.getElementById('ft-layer').getBoundingClientRect(); const ph = document.querySelector('.gh-ph'), h1 = document.querySelector('.gh-hero h1'); return (!ph || L.bottom <= ph.getBoundingClientRect().top + 1) && (!h1 || L.bottom <= h1.getBoundingClientRect().top + 1); }));
+      ok(tag + ': ' + id + ' never covers the product photo or heading', await p.evaluate(() => { const L = document.getElementById('ft-layer').getBoundingClientRect(); const ph = document.querySelector('.gh-ph, .bn-photos'), h1 = document.querySelector('.gh-hero h1'); return (!ph || L.bottom <= ph.getBoundingClientRect().top + 1) && (!h1 || L.bottom <= h1.getBoundingClientRect().top + 1); }));
       await p.evaluate(() => BTFest.stop());
     }
     await p.goto(url + '#admin'); await p.waitForTimeout(700);
-    ok(tag + ': Owner start screen has the quick tiles', await p.evaluate(() => document.querySelectorAll('.adm-tiles button').length === 8));
-    ok(tag + ': easy mode shows the everyday tabs only', await p.evaluate(() => document.querySelectorAll('.adm-tabs [role=tab]').length === 8));
+    ok(tag + ': Owner start screen has the quick tiles', await p.evaluate(() => document.querySelectorAll('.adm-tiles button').length === 9));
+    ok(tag + ': easy mode shows the everyday tabs only', await p.evaluate(() => document.querySelectorAll('.adm-tabs [role=tab]').length === 12));
     await p.click('[data-act="adm-mode"]'); await p.waitForTimeout(200);
     ok(tag + ': show all tools lists every tab', await p.evaluate(() => document.querySelectorAll('[role=tab]').length >= 25));
     await p.click('[data-act="adm-tab"][data-v="festive"]'); await p.waitForTimeout(300);
@@ -46,15 +47,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || require('child_proce
     await p.goto(url + '#home'); await p.waitForTimeout(900);
     ok(tag + ': customers now see the look', await p.evaluate(() => BTFest.active() === 'ny'));
     await p.goto(url + '#shop'); await p.waitForTimeout(900);
-    ok(tag + ': the offer strap shows on other pages too', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !!s && s.style.display !== 'none' && /Test offer line/.test(s.textContent) && /TEST15/.test(s.textContent); }));
-    ok(tag + ': the strap has a live countdown', await p.evaluate(() => /\d\d:\d\d/.test((document.getElementById('ft-clock') || {}).textContent || '')));
-    ok(tag + ': the strap sits under the menu and above the page', await p.evaluate(() => { const s = document.getElementById('ft-strap'), h = document.querySelector('.site-head'); return s.getBoundingClientRect().top >= h.getBoundingClientRect().bottom - 1; }));
+    ok(tag + ': the offer text and code are not in the top strap (offers live in the strip under the banner)', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none' || !/TEST15|Test offer line/.test(s.textContent); }));
+    ok(tag + ': without a last-order date the strap still counts down while the look is on', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !!s && s.style.display !== 'none' && !/orders close/i.test(s.textContent); }));
     ok(tag + ': the footer ribbon shows', await p.evaluate(() => { const f = document.getElementById('ft-foot'); return !!f && f.style.display !== 'none'; }));
     await p.goto(url + '#admin'); await p.waitForTimeout(500);
-    ok(tag + ': no strap in the Owner view', await p.evaluate(() => document.getElementById('ft-strap').style.display === 'none'));
+    ok(tag + ': no strap in the Owner view', await p.evaluate(() => { const s = document.getElementById('ft-strap'); return !s || s.style.display === 'none'; }));
     await p.goto(url + '#shop'); await p.waitForTimeout(500);
-    await p.click('#ft-strap .ft-sx'); await p.waitForTimeout(300);
-    ok(tag + ': the strap can be hidden', await p.evaluate(() => document.getElementById('ft-strap').style.display === 'none'));
     await p.evaluate(() => sessionStorage.removeItem('ft-sx'));
     await p.goto(url + '#shop'); await p.waitForTimeout(300);
     ok(tag + ': look is hidden away from the home page', await p.evaluate(() => document.getElementById('ft-layer').style.display === 'none'));

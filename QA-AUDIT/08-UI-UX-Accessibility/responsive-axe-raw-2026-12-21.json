@@ -1,0 +1,666 @@
+{
+ "res": [
+  {
+   "w": 320,
+   "h": "",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 320,
+   "h": "#shop",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 320,
+   "h": "#gifting",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 320,
+   "h": "#story",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 320,
+   "h": "#help",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 320,
+   "h": "#shipping",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 320,
+   "h": "#privacy",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 320,
+   "h": "#journal",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "#shop",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "#gifting",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "#story",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "#help",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "#shipping",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "#privacy",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 375,
+   "h": "#journal",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "",
+   "hs": false,
+   "over": [
+    "A.cat-tile",
+    "SPAN.cat-label",
+    "STRONG."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "#shop",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "#gifting",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "#story",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "#help",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "#shipping",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "#privacy",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 390,
+   "h": "#journal",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "#shop",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "#gifting",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "#story",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "#help",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "#shipping",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "#privacy",
+   "hs": false,
+   "over": [
+    "A.",
+    "A.",
+    "A."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 430,
+   "h": "#journal",
+   "hs": false,
+   "over": [
+    "LI.",
+    "STRONG.",
+    "SPAN."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "",
+   "hs": false,
+   "over": [
+    "A.cat-tile",
+    "SPAN.cat-label",
+    "STRONG."
+   ],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "#shop",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "#gifting",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "#story",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "#help",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "#shipping",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "#privacy",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 768,
+   "h": "#journal",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "",
+   "hs": false,
+   "over": [
+    "A.chip",
+    "A.chip",
+    "A.chip"
+   ],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "#shop",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "#gifting",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "#story",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "#help",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "#shipping",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "#privacy",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1024,
+   "h": "#journal",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "",
+   "hs": false,
+   "over": [
+    "A.chip"
+   ],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "#shop",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "#gifting",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "#story",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "#help",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "#shipping",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "#privacy",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1280,
+   "h": "#journal",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "",
+   "hs": false,
+   "over": [
+    "A.chip"
+   ],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "#shop",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "#gifting",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "#story",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "#help",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "#shipping",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "#privacy",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1440,
+   "h": "#journal",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "#shop",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "#gifting",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "#story",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "#help",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "#shipping",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "#privacy",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  },
+  {
+   "w": 1920,
+   "h": "#journal",
+   "hs": false,
+   "over": [],
+   "h1": 1
+  }
+ ],
+ "axe": {
+  "list|serious": {
+   "n": 2,
+   "pages": [
+    "home"
+   ],
+   "ex": "<ul class=\"bn-list\">"
+  },
+  "scrollable-region-focusable|serious": {
+   "n": 8,
+   "pages": [
+    "home",
+    "#shop",
+    "#gifting",
+    "#story",
+    "#help",
+    "#shipping",
+    "#privacy",
+    "#journal"
+   ],
+   "ex": "<ul class=\"why-grid\">"
+  },
+  "color-contrast|serious": {
+   "n": 1,
+   "pages": [
+    "#journal"
+   ],
+   "ex": "<button type=\"button\" class=\"btn small\" data-act=\"copy-code\" data-v=\"HELLO10\">Copy code</b"
+  }
+ }
+}

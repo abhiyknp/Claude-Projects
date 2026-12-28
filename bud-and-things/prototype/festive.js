@@ -7,6 +7,8 @@ const cfg={products:()=>[],toast:()=>{},photo:'assets/pack-jar.webp',photos:[],a
 let routeOK=true;
 const FX=.514,FY=.185,IW=1100,IH=733;
 let thxAt=null,fest=null,fxRun=0,parts=[],bursts=[],scDispose=[];
+/* a festive picture that fails to load removes itself (inline onerror handlers are blocked by the site's security rules, so one listener does it) */
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.ftrm){const n=t.dataset.ftrm==='parent'?t.parentNode:t;if(n&&n.remove)n.remove()}},true);
 const cv=document.createElement('canvas');cv.className='ftfx';cv.setAttribute('aria-hidden','true');const cx=cv.getContext('2d');const scene=document.createElement('div');scene.className='ft-scene';const tintEl=document.createElement('div');tintEl.className='ft-tint';
 function fit(){const r=Math.min(devicePixelRatio||1,1.5);cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}addEventListener('resize',fit);fit();
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -92,7 +94,7 @@ function bokeh(cols,n,seed){let s='';for(let i=0;i<n;i++){const r=(Math.sin(i*12
 const SCENES=[
  {id:'xmas',name:'Christmas',when:'25 December',m:11,d:25,line:'Snow falls, string lights twinkle and gifts wait to be opened.',h:'Wrapped with love this Christmas',ey:'Merry Christmas',p:'Tap a gift to see an idea.',kind:'snow',col:['#ffffff','#fff3dc'],n:60,tint:'radial-gradient(120% 90% at 50% 0%,rgba(214,163,74,.35),rgba(143,24,52,.25) 60%,rgba(20,40,60,.35))',
   decor(){const a=[bokeh(['rgba(255,190,100,.7)','rgba(255,90,90,.5)','rgba(255,230,170,.6)','rgba(120,210,160,.45)'],16,1),bulbs(['#ff5a5f','#ffd36a','#fff3dc','#7ad0a0'],20)];[[8,34,'#8F1834'],[22,60,'#D6A34A'],[40,28,'#fff3dc'],[60,52,'#8F1834'],[78,36,'#D6A34A'],[92,62,'#7a1229']].forEach(([x,h,c])=>a.push(`<div class="ft-bauble" style="left:${x}%;--h:${h}px;--c:${c};animation-delay:${x/20}s"><i></i></div>`));
-   if(cfg.assets&&cfg.assets.sleigh)a.push(`<img class="ft-sleigh" alt="" src="${esc(cfg.assets.sleigh)}" onerror="this.remove()">`);
+   if(cfg.assets&&cfg.assets.sleigh)a.push(`<img class="ft-sleigh" alt="" src="${esc(cfg.assets.sleigh)}" data-ftrm="self">`);
    a.push(`<svg class="ft-drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q150 6 300 34T600 30T900 34T1200 26V70H0Z" fill="#f7f1e6"/><path d="M0 52Q200 24 400 48T800 44T1200 46V70H0Z" fill="#fff" opacity=".9"/></svg>`);
    const PP=(cfg.products()||[]).filter(p=>p&&p.name);const G0=PP[0],G1=PP[1]||PP[0];const gifts=PP.length?[[4,'#8F1834','#D6A34A',G1],[12,'#D6A34A','#8F1834',G0],[84,'#fff3dc','#8F1834',G1],[92,'#8F1834','#fff3dc',G0]]:[];
    gifts.forEach(([x,c1,c2,pr],i)=>a.push(`<button class="ft-gift ft-pe" data-i="${i}" style="left:${x}%" aria-label="Open a gift">${(cfg.photos&&cfg.photos.length)?`<img alt="" src="${esc(cfg.photos[i%cfg.photos.length])}" style="width:62px;height:62px;object-fit:cover;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4);border:2px solid rgba(243,220,166,.85)">`:giftSVG(c1,c2)}<span class="ft-gp" style="${x<20?'left:0;transform:translate(0,10px)':x>80?'left:auto;right:0;transform:translate(0,10px)':''}">Gift idea: ${esc(pr.name)} · ₹${pr.price}<br>${pr.stock?'In stock':'Back soon'}</span></button>`));
@@ -124,13 +126,12 @@ const SCENES=[
 
 /* ---- real-photo layer: photographed decorations replace drawn ones (CC0 photos, see assets/festive/CREDITS.md) ---- */
 const AS=f=>(cfg.assets.base||'assets/festive/')+f;
-const imgOrn=(x,h,f,w,i)=>`<div class="ft-orn${i%2?' ft-wide':''}" style="left:${x}%;--h:${h}px;width:${w}px;animation-delay:${-i*1.3}s"><img alt="" src="${AS(f)}" onerror="this.parentNode.remove()"></div>`;
+const imgOrn=(x,h,f,w,i)=>`<div class="ft-orn${i%2?' ft-wide':''}" style="left:${x}%;--h:${h}px;width:${w}px;animation-delay:${-i*1.3}s"><img alt="" src="${AS(f)}" data-ftrm="parent"></div>`;
 const pick=()=>{const PP=(cfg.products()||[]).filter(p=>p&&p.name);return PP[0]||null};
 const S_=id=>SCENES.find(s=>s.id===id);
 const XM=S_('xmas');
-XM.photo='intro-xmas.jpg';XM.band=[132,112];S_('ny').band=[120,108];S_('val').band=[88,88];S_('diw').band=[112,104];S_('holi').band=[92,88];S_('eid').band=[122,110];S_('bday').band=[100,96];const BG={xmas:'linear-gradient(180deg,#0d1d13,#1b2b1e 55%,#3a1018)',ny:'linear-gradient(180deg,#07071a,#1a0f2e)',val:'linear-gradient(180deg,#3a0a1c,#6a1a34)',diw:'linear-gradient(180deg,#240e05,#5a2208)',holi:'linear-gradient(90deg,#2b1346,#143a46)',eid:'linear-gradient(180deg,#0c1430,#2b2540)',bday:'linear-gradient(180deg,#3a1a10,#6a2a2a)'};SCENES.forEach(s=>s.bandBg=BG[s.id]||'');S_('diw').kind='spark';S_('diw').n=36;
+XM.photo='intro-xmas.webp';XM.band=[132,112];S_('ny').band=[120,108];S_('val').band=[88,88];S_('diw').band=[112,104];S_('holi').band=[92,88];S_('eid').band=[122,110];S_('bday').band=[100,96];const BG={xmas:'linear-gradient(180deg,#0d1d13,#1b2b1e 55%,#3a1018)',ny:'linear-gradient(180deg,#07071a,#1a0f2e)',val:'linear-gradient(180deg,#3a0a1c,#6a1a34)',diw:'linear-gradient(180deg,#240e05,#5a2208)',holi:'linear-gradient(90deg,#2b1346,#143a46)',eid:'linear-gradient(180deg,#0c1430,#2b2540)',bday:'linear-gradient(180deg,#3a1a10,#6a2a2a)'};SCENES.forEach(s=>s.bandBg=BG[s.id]||'');S_('diw').kind='spark';S_('diw').n=36;
 XM.decor=function(){const a=[bokeh(['rgba(255,190,100,.7)','rgba(255,90,90,.45)','rgba(255,230,170,.6)'],12,1)];
- a.push(`<div class="ft-garland" style="background-image:url('${AS('garland.webp')}')"></div>`);
  [[5,14,'bauble-maroon.webp',40],[17,40,'bauble-gold.webp',44],[31,8,'bauble-silver.webp',36],[47,34,'bauble-maroon.webp',38],[62,12,'bauble-silver-2.webp',42],[74,44,'bauble-gold.webp',38]].forEach((o,i)=>a.push(imgOrn(...o,i)));
  a.push(`<svg class="ft-drift" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q150 6 300 34T600 30T900 34T1200 26V70H0Z" fill="#f7f1e6"/><path d="M0 52Q200 24 400 48T800 44T1200 46V70H0Z" fill="#fff" opacity=".9"/></svg>`);
  const ph=cfg.photos||[];[[2,0],[8,1]].forEach(([x,k],i)=>{const pr=pick();if(!pr||!ph.length)return;a.push(`<button class="ft-gift ft-pe" style="left:${x}%" aria-label="Open a gift" data-href="${esc(pr.href||'')}"><img alt="" src="${esc(ph[k%ph.length])}" class="ft-gimg"><span class="ft-gp" style="left:0;transform:translate(0,10px)">Gift idea: ${esc(pr.name)} · ₹${pr.price}<br>In stock${pr.href?' · tap again to see it':''}</span></button>`)});
@@ -139,12 +140,12 @@ XM.decor=function(){const a=[bokeh(['rgba(255,190,100,.7)','rgba(255,90,90,.45)'
 const xInit=XM.init;XM.init=function(){xInit&&xInit();const s=scene.querySelector('.ft-santa');if(!s)return;
  s.onclick=e=>{if(e.target.closest('a'))return;s.classList.toggle('talk')};
  const t1=setTimeout(()=>{s.classList.add('talk');const r=s.getBoundingClientRect();burst(r.left+r.width*.3,r.top+r.height*.35,['#ffd36a','#fff3dc'],22,1.6,.02,1.4)},reduce?0:3000),t2=setTimeout(()=>s.classList.remove('talk'),reduce?8000:10000);scDispose.push(()=>{clearTimeout(t1);clearTimeout(t2)})};
-S_('ny').photo='intro-ny.jpg';
+S_('ny').photo='intro-ny.webp';
 S_('ny').decor=function(){return bokeh(['rgba(255,214,120,.7)','rgba(255,160,200,.5)','rgba(150,200,255,.5)'],14,5)+`<div class="ft-sky" style="background-image:url('${AS('fireworks.webp')}')"></div>`};
 const VA=S_('val');VA.decor=function(){return bokeh(['rgba(255,150,180,.6)','rgba(255,200,215,.5)','rgba(255,110,140,.5)'],16,9)};
-const EI=S_('eid');EI.photo='intro-eid.jpg';
+const EI=S_('eid');EI.photo='intro-eid.webp';
 EI.decor=function(){return bokeh(['rgba(255,214,130,.55)','rgba(140,170,255,.4)'],12,7)+[[4,8,'lantern-a.webp',50],[20,26,'lantern-b.webp',42],[38,4,'lantern-a.webp',46],[58,22,'lantern-b.webp',44],[76,10,'lantern-a.webp',48],[92,28,'lantern-b.webp',42]].map((o,i)=>imgOrn(...o,i).replace('ft-orn','ft-orn ft-lamp')).join('')};
-const DI=S_('diw');DI.photo='intro-diwali.jpg';
+const DI=S_('diw');DI.photo='intro-diwali.webp';
 DI.decor=function(){let z='';for(let i=0;i<7;i++)z+=`<button class="ft-zone ft-pe" style="left:${i*100/7}%;width:${100/7}%" aria-label="Light a lamp" aria-pressed="false"></button>`;
  return bokeh(['rgba(255,170,60,.7)','rgba(255,120,30,.55)','rgba(255,220,120,.6)'],14,3)+`<div class="ft-lamps" style="background-image:url('${AS('lamps-diwali.webp')}');--lit:0">${z}</div><div class="ft-hintbar" id="ft-dh">Tap the lamps to light them</div>`};
 DI.init=function(){scene.classList.toggle('ft-warm',false);const band=scene.querySelector('.ft-lamps'),zs=$$('.ft-zone',scene);zs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));const n=zs.filter(x=>x.classList.contains('on')).length;band.style.setProperty('--lit',n/7);const r=b.getBoundingClientRect();if(b.classList.contains('on'))burst(r.left+r.width/2,r.top+r.height*.4,['#ffd36a','#fff3b0'],12,1.4,.02,1.2);
@@ -157,7 +158,7 @@ const THX=['Thank you for choosing something handmade.','Your order is in good h
 const OQ=['Small flames make big evenings.','Pack it like you would want to receive it.','A gift is a thought, held out in two hands.','Light first, hurry later.','Warmth is a habit. Start with one candle.','Make one person’s day feel looked after.','Good wax, good wicks, good mood.','Today’s order is somebody’s surprise.','Trim the wick, keep the glow.','Write the gift note by hand. They will keep it.'];
 let qoff=0;const doy=()=>Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
 function greet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
-function quote(){return fest&&SQ[fest.id]?{k:fest.name+' note',t:SQ[fest.id]}:{k:"Today's note · "+greet(),t:CQ[(doy()+qoff)%CQ.length]}}
+function quote(){return fest&&SQ[fest.id]&&qoff%3===0?{k:fest.name+' note',t:SQ[fest.id]}:{k:"Today's note · "+greet(),t:CQ[(doy()+qoff)%CQ.length]}}
 let layer=null,titleEl=null;
 function mount(){if(layer)return;layer=document.createElement('div');layer.id='ft-layer';titleEl=document.createElement('div');titleEl.className='ft-title';layer.appendChild(tintEl);layer.appendChild(scene);layer.appendChild(titleEl);document.body.appendChild(layer);document.body.appendChild(cv);fit()}
 function introCard(o){const d=document.createElement('div');d.className='ft-intro'+(o.photo?' ph':'');d.setAttribute('role','presentation');d.innerHTML=(o.photo?'<div class="ft-ib" style="background-image:url(\''+AS(o.photo)+'\')"></div>':'')+'<div><div class="e">'+esc(o.ey)+'</div><h2>'+esc(o.name)+'</h2><p>'+esc(SQ[o.id]||o.line)+'</p></div>';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
@@ -169,12 +170,18 @@ function start(id,opt){opt=opt||{};const o=SCENES.find(s=>s.id===id);if(!o){stop
  const n=(innerWidth<640?.5:1)*o.n*(fullUntil?1.8:1);parts=reduce?[]:Array.from({length:Math.round(n)},(_,i)=>spawn(o.kind2&&i%3===0?o.kind2:o.kind,o.col,false));if(fullUntil&&!reduce)for(let q=0;q<(innerWidth<640?36:80);q++)parts.push(spawn('snow',o.col,false,o.id!=='xmas'));
  o.init();const tS=setTimeout(()=>{if(fest===o)parts=parts.slice(0,Math.ceil(parts.length*.5))},30000);scDispose.push(()=>clearTimeout(tS));page({home:homeOn,strap:strapOn});if(reduce)cfg.toast('Your device asks for less motion, so this look stays calm and still.');else if(parts.length)loop();return true}
 let stopTok=0;function stop(quiet){scDispose.forEach(f=>f());scDispose=[];const was=!!fest;fest=null;fullUntil=0;fading=false;parts=[];bursts=[];fxRun=0;clearInterval(clockT);if(strapEl)strapEl.style.display='none';if(footEl)footEl.style.display='none';document.body.classList.remove('ft-hasstrap');cleanWorld();document.body.classList.remove('ft-scn');delete document.body.dataset.ftScene;if(!layer)return;titleEl.textContent='';const tok=++stopTok;const clear=()=>{if(tok!==stopTok)return;cx.clearRect(0,0,innerWidth,innerHeight);scene.innerHTML='';document.body.style.setProperty('--ft-band','0px')};if(quiet||!was||reduce)clear();else setTimeout(clear,700)}
-let lastTop=0,pt=0;const bandH=()=>{const b=(fest&&fest.band)||[120,110];return innerWidth<640?b[1]:b[0]};function bandBottom(){return lastTop+bandH()-scrollY}
-function place(){if(!layer)return;const h=(strapEl&&strapEl.style.display!=='none'&&strapOn)?strapEl:document.querySelector('.site-head');if(h&&scrollY<5){const r=h.getBoundingClientRect();lastTop=Math.max(0,Math.round(r.bottom));pt=0}else if(h&&pt++<8)setTimeout(place,150);layer.style.top=lastTop+'px';const b=bandH();layer.style.height=b+'px';document.body.style.setProperty('--ft-band',b+'px')}addEventListener('resize',place);
+let lastTop=0,pt=0;const bandH=()=>innerWidth<640?36:46;function bandBottom(){return layer?layer.getBoundingClientRect().bottom:0}
+function place(){if(!layer)return;const h=document.querySelector('.site-head');const xm=getComputedStyle(layer).position==='fixed';
+ /* the decoration hangs from the menu's lower edge and follows it (the menu sticks to the top while the page scrolls); it takes no room of its own */
+ if(h){const hb=Math.max(0,Math.round(h.getBoundingClientRect().bottom));const fx=getComputedStyle(layer).position==='fixed';const st=getComputedStyle(h).position;const sh=(strapEl&&strapEl.style.display!=='none')?strapEl.offsetHeight:0;lastTop=fx?hb:Math.max(0,((st==='sticky'||st==='fixed')?Math.round(h.offsetHeight)+sh:Math.round(h.getBoundingClientRect().bottom+scrollY))-18);document.body.style.setProperty('--ft-head',Math.round(h.offsetHeight)+'px')}
+ document.body.style.setProperty('--ft-strap-h',(strapEl&&strapEl.style.display!=='none'&&strapEl.isConnected?Math.round(strapEl.offsetHeight):0)+'px');
+ layer.style.top=lastTop+'px';const b=xm?0:bandH();layer.style.height=b+'px';document.body.style.setProperty('--ft-band',b+'px')}
+let stk=0;addEventListener('scroll',()=>{if(!layer||stk)return;stk=requestAnimationFrame(()=>{stk=0;if(layer.style.display!=='none')place()})},{passive:true});
+addEventListener('resize',place);addEventListener('load',()=>setTimeout(place,300));
 function setVisible(v){page({home:v,strap:v})}
 function dismissed(){try{return sessionStorage.getItem('ft-sx')==='1'}catch(e){return false}}
 function page(o){homeOn=!!o.home;strapOn=!!o.strap&&!dismissed();routeOK=homeOn||strapOn;if(!layer)return;
- const on=!!fest&&strapOn;if(strapEl){strapEl.style.display=on?'':'none';if(on)ensureStrap()}if(footEl){footEl.style.display=on?'':'none';if(on)ensureFoot()}
+ const on=!!fest&&strapOn;if(strapEl){const cd=on&&countdownOn();strapEl.style.display=cd?'':'none';if(cd)ensureStrap()}if(footEl){footEl.style.display=on?'':'none';if(on)ensureFoot()}
  document.body.classList.toggle('ft-hasstrap',on);
  layer.style.display=(homeOn&&fest)?'':'none';place();
  cv.style.display=(routeOK||bursts.length||fullUntil>Date.now())?'':'none';if(on)startClock();else clearInterval(clockT);watchWorld();decorate();if(fest&&!fxRun)loop()}
@@ -183,7 +190,7 @@ function page(o){homeOn=!!o.home;strapOn=!!o.strap&&!dismissed();routeOK=homeOn|
 let CH=null,chP=null;
 function loadChars(){if(chP)return chP;chP=fetch('assets/festive/chars/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{CH=j||{};return CH});return chP}
 function pickChar(scene,pose,not){const l=(((CH||{})[scene]||{})[pose])||[];let pool=l.filter(f=>!(not||[]).includes(f));if(!pool.length)return null;let last='';try{last=sessionStorage.getItem('ft-lastchar-'+pose)||''}catch(e){}const p2=pool.filter(f=>f!==last);if(p2.length)pool=p2;const f=pool[Math.floor(Math.random()*pool.length)];try{sessionStorage.setItem('ft-lastchar-'+pose,f)}catch(e){}return f}
-const sitHTML=(f,cls)=>'<span class="ft-sit '+(cls||'')+'" aria-hidden="true"><img alt="" src="assets/festive/chars/'+esc(f)+'" onerror="this.parentNode.remove()"></span>';
+const sitHTML=(f,cls)=>'<span class="ft-sit '+(cls||'')+'" aria-hidden="true"><img alt="" src="assets/festive/chars/'+esc(f)+'" data-ftrm="parent"></span>';
 const HAT='<span class="ft-hat" aria-hidden="true"><svg viewBox="0 0 52 40" width="48" height="37"><path d="M6 30q-2-20 18-26t20 24q-10-8-20-7T6 30z" fill="#e0283f"/><path d="M6 30q-2-20 18-26" fill="none" stroke="#ff6b78" stroke-width="2" opacity=".6"/><rect x="4" y="27" width="40" height="9" rx="4.5" fill="#fff"/><path d="M40 8q8 3 7 13" stroke="#e0283f" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="46" cy="22" r="4.5" fill="#fff"/></svg></span>';
 const WL={on:false,cv:null,cx:null,flakes:[],raf:0,mo:null,lights:null,t:0};
 const worldWanted=()=>!!fest&&fest.id==='xmas'&&strapOn;
@@ -195,10 +202,10 @@ const WLS={};function wSprites(){if(WLS.ball)return WLS;const mk=(z,f)=>{const c
  WLS.bokeh=mk(64,(g,z)=>{const r=g.createRadialGradient(z/2,z/2,0,z/2,z/2,z/2);r.addColorStop(0,'rgba(255,255,255,.85)');r.addColorStop(.7,'rgba(240,247,255,.55)');r.addColorStop(.92,'rgba(220,232,248,.5)');r.addColorStop(1,'rgba(220,232,248,0)');g.fillStyle=r;g.fillRect(0,0,z,z)});
  WLS.crystal=mk(64,(g,z)=>{g.translate(z/2,z/2);g.lineCap='round';g.shadowColor='rgba(70,92,130,.35)';g.shadowBlur=3;for(let i=0;i<6;i++){g.save();g.rotate(i*Math.PI/3);g.strokeStyle='#fff';g.lineWidth=2.2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-24);g.stroke();g.lineWidth=1.6;[[-10,8],[-17,6]].forEach(([y,l])=>{g.beginPath();g.moveTo(0,y);g.lineTo(-l,y-l*.7);g.moveTo(0,y);g.lineTo(l,y-l*.7);g.stroke()});g.restore()}g.fillStyle='#fff';g.beginPath();g.arc(0,0,3,0,6.283);g.fill()});
  return WLS}
-function wBuild(){const m=innerWidth<640,N=m?{far:20,mid:20,near:5,cry:4}:{far:40,mid:38,near:10,cry:8},out=[];
+function wBuild(){const m=innerWidth<640,N=m?{far:20,mid:14,near:0,cry:4}:{far:40,mid:30,near:0,cry:8},out=[];
  const add=(kind,n,z0,z1)=>{for(let i=0;i<n;i++)out.push({kind,z:rnd(z0,z1),x:rnd(0,innerWidth),y:rnd(-20,innerHeight),ph:rnd(0,6.28),f:rnd(.5,1.2),rot:rnd(0,6.28),spin:rnd(-.5,.5),tw:rnd(0,6.28)})};
  add('far',N.far,0,.3);add('mid',N.mid,.3,.7);add('near',N.near,.7,1);add('cry',N.cry,.5,.6);return out}
-function wStart(){if(reduce)return;if(!WL.cv){WL.cv=document.createElement('canvas');WL.cv.className='ft-wcv';WL.cv.setAttribute('aria-hidden','true');document.body.appendChild(WL.cv);WL.cx=WL.cv.getContext('2d');addEventListener('resize',wResize)}
+function wStart(){if(reduce)return;if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.connection&&navigator.connection.saveData))return; /* weak phones and data-saver: no falling snow, so scrolling stays smooth */if(!WL.cv){WL.cv=document.createElement('canvas');WL.cv.className='ft-wcv';WL.cv.setAttribute('aria-hidden','true');document.body.appendChild(WL.cv);WL.cx=WL.cv.getContext('2d');addEventListener('resize',wResize)}
  wResize();WL.cv.style.display='';if(!WL.flakes.length)WL.flakes=wBuild();if(!WL.raf){WL.on=true;WL.raf=requestAnimationFrame(wLoop)}}
 function wLoop(){if(!WL.on||document.hidden){WL.raf=0;WL.last=0;if(WL.on)document.addEventListener('visibilitychange',wWake,{once:true});return}
  const now=performance.now(),dt=Math.min((now-(WL.last||now))/1000,.05);WL.last=now;WL.t=(WL.t||0)+dt;const t=WL.t,c=WL.cx,S=wSprites(),W=innerWidth,H=innerHeight;c.clearRect(0,0,W,H);
@@ -217,7 +224,7 @@ function pickSanta(app){const h=(location.hash||'#home').slice(1)||'home';let bt
  else if((h==='cart'||h==='gifting')&&innerWidth>=640)btn=app.querySelector('.btn:not(.ghost):not(.small)');
  return btn}
 function decorate(){const app0=document.getElementById('app');if(fest&&strapOn&&app0)placeChars(app0);if(!worldWanted()){cleanWorld(!!(fest&&strapOn));return}const app=app0;if(!app)return;wStart();document.body.classList.add('ft-world');
- if(strapEl&&strapEl.style.display!=='none'&&strapEl.nextElementSibling!==lightsEl())strapEl.after(lightsEl());
+ {const h=document.querySelector('.site-head');if(h&&h.nextElementSibling!==lightsEl())h.after(lightsEl())}
  const lg=document.getElementById('cart-btn');if(lg&&!lg.querySelector('.ft-hat')){lg.classList.add('ft-lg');lg.insertAdjacentHTML('beforeend',HAT)}
  app.querySelectorAll('.card:not(.ft-capped)').forEach((el,i)=>{if(i<30){el.classList.add('ft-capped');el.insertAdjacentHTML('afterbegin','<i class="ft-cap" aria-hidden="true"></i>')}});
  app.querySelectorAll('.btn:not(.ghost):not(.small):not(.ft-capped)').forEach((el,i)=>{if(i<4&&!el.disabled){el.classList.add('ft-capped');el.insertAdjacentHTML('afterbegin','<i class="ft-cap ft-cap-s" aria-hidden="true"></i>')}});
@@ -235,26 +242,29 @@ function watchWorld(){if(WL.mo)return;const app=document.getElementById('app');i
 /* ---- the offer strap (every page), the footer ribbon, and the clock ---- */
 const SB={xmas:{bg:'garland.webp',orn:['bauble-maroon.webp','bauble-gold.webp','bauble-silver.webp']},ny:{bg:'fireworks.webp',orn:[]},eid:{orn:['lantern-a.webp','lantern-b.webp']},diw:{bg:'lamps-diwali.webp',orn:[]}};
 const STXT={xmas:'Gift boxes wrapped by hand, with your note inside.',ny:'Begin the year with something that glows.',val:'A flame says it for you. Gifts wrapped with a note.',diw:'Light up their Diwali with hand-poured gifts.',holi:'Bright, happy gifts for a colourful day.',eid:'Warm gifts for a gathering. Eid Mubarak.',bday:'Gifts for every birthday, wrapped by hand.'};
+function fmtLeft2(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return d?p(d)+'d : '+p(h)+'h : '+p(m)+'m'+(reduce?'':' : '+p(x)+'s'):s<10800?p(h)+':'+p(m)+(reduce?'':':'+p(x)):p(h)+'h : '+p(m)+'m'+(reduce?'':' : '+p(x)+'s')}
 function fmtLeft(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (d?d+'d ':'')+p(h)+':'+p(m)+(reduce?'':':'+p(x))}
 const offer=()=>((cfg.offer&&fest&&cfg.offer(fest.id))||{});
 function mountStrap(){if(strapEl)return;strapEl=document.createElement('div');strapEl.id='ft-strap';strapEl.setAttribute('role','region');strapEl.setAttribute('aria-label','Festive offer');strapEl.style.display='none';
  strapEl.addEventListener('click',e=>{if(e.target.closest('.ft-sx')){try{sessionStorage.setItem('ft-sx','1')}catch(x){}page({home:homeOn,strap:strapOn})}});
  footEl=document.createElement('div');footEl.id='ft-foot';footEl.setAttribute('role','region');footEl.setAttribute('aria-label','Festive offer reminder');footEl.style.display='none'}
-function ensureStrap(){const h=document.querySelector('.site-head');if(h&&strapEl.previousElementSibling!==h)h.after(strapEl)}
+const countdownOn=()=>{const i=offer();return !!(i.showClock&&i.endsAt&&i.endsAt>Date.now())};
+function ensureStrap(){const h=document.querySelector('.site-head');if(h&&strapEl.nextElementSibling!==h)h.before(strapEl)}
 function ensureFoot(){const f=document.querySelector('.site-foot');if(f&&footEl.nextElementSibling!==f)f.before(footEl)}
 function renderStrap(){if(!strapEl||!fest)return;const o=fest,i=offer(),sb=SB[o.id]||{};
- const L=[1.5,6.5,12],Rr=[];const orn=(sb.orn||[]).slice(0,3).map((f,k)=>`<img class="ft-so" alt="" style="left:${L[k]}%;--h:${[8,16,6][k]}px" src="${AS(f)}" onerror="this.remove()"><img class="ft-so ft-so2" alt="" style="left:${Rr[k]}%;--h:${[10,5,14][k]}px" src="${AS(f)}" onerror="this.remove()">`).join('');
+ const L=[1.5,6.5,12],Rr=[];const orn=(sb.orn||[]).slice(0,3).map((f,k)=>`<img class="ft-so" alt="" style="left:${L[k]}%;--h:${[8,16,6][k]}px" src="${AS(f)}" data-ftrm="self"><img class="ft-so ft-so2" alt="" style="left:${Rr[k]}%;--h:${[10,5,14][k]}px" src="${AS(f)}" data-ftrm="self">`).join('');
  const txt=esc(i.text||STXT[o.id]||o.line);const code=i.code?`<button type="button" class="ft-scode" data-act="copy-code" data-v="${esc(i.code)}" aria-label="Copy the code ${esc(i.code)}">${esc(i.code)}</button>`:'';
- strapEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+orn+`<div class="ft-sin"><strong class="ft-sn">${esc(o.name)}</strong><span class="ft-soff">${txt}</span>${code}<span class="ft-clock" id="ft-clock"></span></div><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a><button type="button" class="ft-sx" aria-label="Hide this banner for now">&times;</button>`;
+ /* the top strap is only the last-order countdown; the whole strap is one link and offers live in the strip under the banner */
+ strapEl.innerHTML=`<a class="ft-sin" href="${esc(i.href||'#gifting')}"><span class="ft-clock ft-clock-on" id="ft-clock"></span></a>`;
  footEl.innerHTML=(sb.bg?`<div class="ft-sbg" style="background-image:url('${AS(sb.bg)}')"></div>`:'')+`<div class="ft-fin"><strong>${esc(o.ey)}</strong><span>${txt}</span><a class="ft-scta" href="${esc(i.href||'#gifting')}">${esc(i.cta||'Shop gifts')}</a></div>`;
  tickClock()}
-function tickClock(){const c=document.getElementById('ft-clock');if(!c||!fest)return;const i=offer();if(!i.endsAt){c.textContent='';c.hidden=true;return}const ms=i.endsAt-Date.now();c.hidden=false;
- if(ms<=0){c.textContent='Happy '+fest.name;return}c.textContent=(i.label||'Ends in')+' '+fmtLeft(ms)}
+function tickClock(){const c=document.getElementById('ft-clock');if(!c||!fest)return;const i=offer();if(!i.endsAt){c.textContent='';c.hidden=true;return}const ms=i.endsAt-Date.now();c.hidden=false;c.classList.toggle('ft-clock-on',!!i.showClock);
+ if(ms<=0){if(strapEl&&i.showClock){strapEl.style.display='none';place()}return}const lb=i.label==='Orders close in'?fest.name+' orders close in':(i.label||'Ends in');const st=ms<10800000?'last':ms<86400000?'late':'';if(strapEl){strapEl.classList.toggle('ft-late',st==='late');strapEl.classList.toggle('ft-last',st==='last')}c.innerHTML=(st==='last'?'<i class="ft-pulse"></i>Last call · ':st==='late'?'Last day · ':'')+esc(lb)+' <b>'+fmtLeft2(ms)+'</b>'}
 function startClock(){clearInterval(clockT);tickClock();clockT=setInterval(()=>{if(!document.hidden)tickClock()},reduce?30000:1000)}
 function thanks(o){const d=document.createElement('div');d.className='ft-thx';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Thank you');
  const line=fest&&SQ[fest.id]?SQ[fest.id]:THX[Math.floor(Math.random()*THX.length)];
  d.innerHTML='<div class="ft-cam" aria-hidden="true"><img alt="" src="'+esc(cfg.photo)+'"><i></i><i></i></div><div><h2>Thank you.</h2><p>'+esc(o.text||'')+'</p>'+(o.points?'<p>You will earn '+o.points+' Bud Points on delivery.</p>':'')+'<div class="q">'+esc(line)+'</div><p style="margin-top:22px"><button class="ft-btn" type="button">Continue</button></p></div>';
- {const wf=fest?pickChar(fest.id,'wave'):null;if(wf)d.insertAdjacentHTML('afterbegin','<img class="ft-thxchar" alt="" src="assets/festive/chars/'+esc(wf)+'" onerror="this.remove()">')}
+ {const wf=fest?pickChar(fest.id,'wave'):null;if(wf)d.insertAdjacentHTML('afterbegin','<img class="ft-thxchar" alt="" src="assets/festive/chars/'+esc(wf)+'" data-ftrm="self">')}
  mount();document.body.appendChild(d);cv.classList.add('ft-top');cv.style.display='';
  const W=innerWidth,H=innerHeight,sc=Math.max(W*1.08/IW,H*1.08/IH),ox=(W*1.08-IW*sc)*.5-W*.04,oy=(H*1.08-IH*sc)*.22-H*.04,fx0=ox+FX*IW*sc,fy0=oy+FY*IH*sc;
  $$('i',d.firstChild).forEach(i=>{i.style.left=(fx0+W*.04)+'px';i.style.top=(fy0+H*.04)+'px'});

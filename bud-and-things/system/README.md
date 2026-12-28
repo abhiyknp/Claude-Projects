@@ -13,4 +13,4 @@ The full system is published as a page: https://claude.ai/artifact/3GX1y7W4KwiRM
 
 Print SVGs are sized in mm with 3 mm bleed. Dielines and guides sit in a group called `guides-do-not-print`; hide it before sending to print. Back-label legal fields in [brackets] are placeholders to fill and check with a compliance adviser.
 
-The logo, monogram and seal masters are in `../brand/`.
+The current logo files are in `../brand/logos/gold/`.
