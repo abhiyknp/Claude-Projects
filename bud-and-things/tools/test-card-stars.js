@@ -10,8 +10,8 @@ const DB = 'http://localhost:54321'; const url = process.env.BT_URL || 'http://l
   const CFG = "window.BT_CONFIG = { supabase: { url: '" + DB + "', anonKey: 'anon' } };"; const b = await chromium.launch(); const errs = [];
   const rv = (i, pid) => ({ id: 'r' + i, product_id: pid, rating: 5, name: 'Guest ' + i, text: 'Lovely.', published: true, created_at: new Date().toISOString() });
   const look = async () => { const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); await c.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CFG })); await c.route('**/res.cloudinary.com/**', (r) => r.abort()); await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1'));
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForTimeout(2500); const onCards = await p.locator('.card .stars').count();
-    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForTimeout(2000); const onPage = await p.locator('h1 ~ .stars, .pdp-info .stars').count(); await c.close(); return { onCards, onPage }; };
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForSelector('.card', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(2500); const onCards = await p.locator('.card .stars').count();
+    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(2000); const onPage = await p.locator('h1 ~ .stars, .pdp-info .stars').count(); await c.close(); return { onCards, onPage }; };
   await post('settings', [{ key: 'comingSoon', value: false }, { key: 'cardStarsMin', value: '' }]);
   await post('reviews', [1, 2, 3].map((i) => rv(i, 'bnt-prd-cg-001'))); let r = await look();
   ok('3 reviews, default needs 5: no stars on the card', r.onCards === 0, JSON.stringify(r)); ok('but the product page shows them from the first review', r.onPage >= 1, JSON.stringify(r));

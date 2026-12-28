@@ -15,7 +15,7 @@ const DB = 'http://localhost:54321'; const url = process.env.BT_URL || 'http://l
   await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1'));
   const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   try {
-    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.goto(url + '#checkout'); await p.waitForTimeout(1500);
+    await p.goto(url + '#p-bnt-prd-cg-001'); await p.waitForSelector('.pdp-info', { state: 'attached', timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1500); await p.click('[data-act="add"]'); await p.goto(url + '#checkout'); await p.waitForTimeout(1500);
     for (const w of [390, 360]) { await p.setViewportSize({ width: w, height: 844 }); await p.waitForTimeout(300); const h = await p.$eval('.steps', (e) => e.getBoundingClientRect().height); ok('the checkout steps stay on one line at ' + w + ' px', h < 34, 'height ' + h); }
     await p.setViewportSize({ width: 390, height: 844 });
     await p.fill('#acct-email', 'meera@example.com'); await p.check('#acct-agree'); await p.click('form[data-form="acct-email"] button[type="submit"]'); await p.waitForTimeout(800); await p.fill('#acct-code', '111111'); await p.waitForTimeout(2500);

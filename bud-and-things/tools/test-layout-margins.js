@@ -22,7 +22,7 @@ const DB = 'http://localhost:54321'; const url = process.env.BT_URL || 'http://l
     const r = await p.evaluate(() => { const g = document.querySelector('.gh-poster .gh-bn'); const b = g.getBoundingClientRect(); return { left: Math.round(b.left * 10) / 10, right: Math.round((innerWidth - b.right) * 10) / 10 }; });
     ok(w + ' px: the banner runs edge to edge (margin ' + margin + ' px)', Math.abs(r.left - margin) <= 2 && Math.abs(r.right - margin) <= 2, JSON.stringify(r));
     if (w === 390) {
-      await p.goto(url + '#shop'); await p.waitForTimeout(2000);
+      await p.goto(url + '#shop'); await p.waitForSelector('.card', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(2000);
       const wd = await p.evaluate(() => { const g = [...document.querySelectorAll('.group')].find((x) => x.querySelector(':scope > .chip')); const cs = [...g.querySelectorAll(':scope > .chip')].map((c) => Math.round(c.getBoundingClientRect().width)); return cs; });
       ok('shop filter buttons: the first four are equal in width, two to a row', wd.length >= 4 && wd[0] === wd[1] && wd[1] === wd[2] && wd[2] === wd[3], wd.join(','));
     }

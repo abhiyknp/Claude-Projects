@@ -6,7 +6,7 @@ const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   const b = await chromium.launch(); const errs = [];
   for (const [tag, w] of [['phone', 390], ['desktop', 1280]]) {
     const c = await b.newContext({ viewport: { width: w, height: 844 } }); await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1'));
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForTimeout(2200);
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#shop'); await p.waitForSelector('.card', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(2200);
     const count = async () => +((await p.locator('[role=status]').first().innerText()).match(/^(\d+)/) || [0, -1])[1];
     const all = await count(); ok(tag + ': the shop lists pieces', all > 3, all);
     ok(tag + ': a Scent drop-down is there with a few scents', await p.locator('#f-scent').count() === 1 && (await p.locator('#f-scent option').count()) > 2);
