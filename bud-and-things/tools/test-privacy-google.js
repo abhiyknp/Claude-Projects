@@ -6,7 +6,7 @@ const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   const b = await chromium.launch(); const errs = [];
   for (const [tag, w] of [['phone', 390], ['desktop', 1280]]) {
     const c = await b.newContext({ viewport: { width: w, height: 900 } }); await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1'));
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#privacy'); await p.waitForTimeout(1800); const t = (await p.locator('main').innerText()).replace(/\s+/g, ' ');
+    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url + '#privacy'); await p.waitForFunction(() => /why we use it/i.test((document.querySelector('main') || {}).innerText || ''), null, { timeout: 15000 }).catch(() => {}); /* wait for the policy text, not a fixed time: a slow runner needs longer */ const t = (await p.locator('main').innerText()).replace(/\s+/g, ' ');
     const low = t.toLowerCase(); const a = low.indexOf('what we collect'), g = t.indexOf('Continue with Google'), z = low.indexOf('why we use it');
     ok(tag + ': the Google line is there', g > 0); ok(tag + ': it sits under "What we collect", before "Why we use it"', a >= 0 && g > a && g < z, a + ' ' + g + ' ' + z);
     ok(tag + ': it names what Google shares and what we do not read', /name, your email address and the link to your Google profile picture/.test(t) && /do not read your Google contacts, mail or files/.test(t));

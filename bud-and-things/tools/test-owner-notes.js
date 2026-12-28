@@ -9,10 +9,10 @@ const url = process.env.BT_URL || 'http://localhost:8765/page.html';
   for (const [tag, w] of [['phone', 390], ['desktop', 1280]]) {
     const c = await b.newContext({ viewport: { width: w, height: 900 } }); await c.addInitScript(() => localStorage.setItem('bt-welcome-seen', '1')); await c.route('**/res.cloudinary.com/**', (r) => r.abort());
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto(url + '#story'); await p.waitForTimeout(3000);
+    await p.goto(url + '#story'); await p.waitForFunction(() => /get to know us/i.test((document.querySelector('main') || {}).innerText || ''), null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(500);
     const st = await p.locator('main').innerText(); ok(tag + ': the Our Story page shows From the journal, with a link to all stories', /from the journal/i.test(st) && await p.locator('main a[href="#journal"]').count() > 0);
     ok(tag + ': that section is not squeezed (no sideways scroll)', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await p.goto(url + '#home'); await p.waitForTimeout(3000); ok(tag + ': the home page has neither the story band nor From the journal', await p.evaluate(() => !document.querySelector('.story-band') && !/from the journal/i.test(document.querySelector('main').innerText)));
+    await p.goto(url + '#home'); await p.waitForFunction(() => /shop by category/i.test((document.querySelector('main') || {}).innerText || ''), null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(500); ok(tag + ': the home page has neither the story band nor From the journal', await p.evaluate(() => !document.querySelector('.story-band') && !/from the journal/i.test(document.querySelector('main').innerText)));
     await p.goto(url + '#bulk'); await p.waitForTimeout(1500);
     ok(tag + ': the bulk enquiry phone starts with +91', await p.locator('#bk-phone-cc').count() === 1 && (await p.inputValue('#bk-phone-cc')) === '91');
     await c.close();
