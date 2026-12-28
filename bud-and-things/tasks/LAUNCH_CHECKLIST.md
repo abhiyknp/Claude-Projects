@@ -28,21 +28,21 @@ Sources: `audit/legal/TODO.md`, `audit/28_CLOSEOUT_STATUS.md`, `audit/26_MASTER_
 - [x] Stock: every option is set to 99 (`supabase/set-all-stock-99-2026-11-28.sql`) so no order is lost to Sold out. When something is really out, set its count to 0 in Owner view → Stock. Tealight counts mean packs of 6.
 - [x] Paint Your Starfish is on sale as a multi-buy ladder (owner decision 28 Nov): 1 kit ₹149, Set of 2 ₹249, Set of 3 ₹349. Run `supabase/add-starfish-sets-2026-11-28.sql` (moves the kit out of Gift boxes, adds the two sets). The prices use an ASSUMED kit cost of ₹55: **please confirm the real cost** (blank starfish, paints, brush, pouch, labour). At the old ₹109 these prices lose money.
 - [ ] Run `supabase/apply-product-details-2026-11-26.sql` (order numbers, Chai and Tulip Tower prices, feelings, rooms and occasions where blank).
-- [ ] Seven live products are not in the team sheet (Urli x4, Lime Glass, Daisy Candle x2): send their costs, or hide them until you have.
+- [ ] **Costs, checked 2026-12-28 against the master sheet (version 11, 26 Nov).** The seven products are now in the sheet. Lime Glass and the two Daisy Candles have costs entered (the Daisy packaging cost is still the team's estimate: send the real figure and the price is re-worked). **Still open: the four Urli candles' costs are provisional.** Confirm the raw urli price (24.67 or 50), toppings per piece, labour and packaging. The 349 price only holds at 24.67 (at 50 the profit falls just under the 25% floor, and 399 is needed).
 - [ ] Fill the yellow cells on the master's Product details sheet (burn time after a real test, package size, packed on, scent story, barcode if any), then enter them in Owner view → Products.
 - [x] Christmas Tree, Teddy, Evening Ember and the three sets are live and in stock (`supabase/add-new-products-2026-11-26.sql`). Christmas Tree, Teddy and Evening Ember show their real photos until you add your own in Owner view.
 - [ ] **The three sets (Float & Bloom Trio, Moulded Six, Mini Bubble Trio) show a temporary collage of real photos of the candles in them.** Replace each with a real photo of the boxed set in Owner view → Photos & videos.
 
 ## For the teams (share these)
 ### Testing team: burn tests
-- [ ] Run a real burn test for every candle type and record the results (burn time, wick trim, how the wax melts, any soot or tunnelling). Burn times stay OFF the labels and the shop until a product has a tested number. Do not copy numbers from another brand.
+- [x] Run a real burn test for every candle type and record the results (burn time, wick trim, how the wax melts, any soot or tunnelling). Burn times stay OFF the labels and the shop until a product has a tested number. Do not copy numbers from another brand. **Done, owner 2026-12-28.** Burn times still stay off labels and the shop unless a tested number is saved in Owner view.
 - [ ] When a test is done, send the number to the owner. Then it can go in the product's Burn time field in Owner view, and on the label (`BURN_TESTED=1 node bud-and-things/tools/make-labels.js out.html`).
 - [ ] Fragrance safety data sheet and IFRA certificate from the supplier (see Strongly advised).
 
 ### Print team: reprint the labels
-- [ ] Reprint all labels with the locked Silk & Gold design (63.5 x 38.1 mm, one size for every product). Files: the SVG and PNG set, one file per product code; `node bud-and-things/tools/make-labels.js out.html` makes the A4 sheet.
-- [ ] Test print one sheet at 100% scale on the real sticker paper first. Check the smallest text (footer and care line) at arm's length, and that the dark background prints evenly.
-- [ ] Stick one label on the pouch or card of every product (not on the candle). Every price on a label must match the shop.
+- [x] Reprint all labels with the locked Silk & Gold design (63.5 x 38.1 mm, one size for every product). Files: the SVG and PNG set, one file per product code; `node bud-and-things/tools/make-labels.js out.html` makes the A4 sheet. **Done, owner 2026-12-28.**
+- [x] Test print one sheet at 100% scale on the real sticker paper first. Check the smallest text (footer and care line) at arm's length, and that the dark background prints evenly. **Done, owner 2026-12-28.**
+- [x] Stick one label on the pouch or card of every product (not on the candle). Every price on a label must match the shop. **Done, owner 2026-12-28 (labels printed).**
 - [ ] The packed month is not on the label face. The product page no longer shows a Packed line unless a batch date is saved in Owner view.
 
 ## Final steps, in this order (owner)
@@ -63,7 +63,7 @@ Sources: `audit/legal/TODO.md`, `audit/28_CLOSEOUT_STATUS.md`, `audit/26_MASTER_
 - The four licence enquiry letters: UP Labour Department (Shop and Establishment), Greater Noida Authority (trade licence), District Fire Office, the society RWA. The letters are written and kept separately. The risk to remember: the society can object to a home business whatever the law says.
 
 ## Strongly advised, not mandatory
-- [ ] Burn tests for every product. Do not print or publish a burn time you have not tested.
+- [x] Burn tests for every product. Do not print or publish a burn time you have not tested. **Done, owner 2026-12-28.**
 - [ ] Fragrance safety data sheet and IFRA certificate from the supplier.
 - [ ] Two people with recovery access to the domain, Razorpay, Supabase and email.
 - [ ] Keep your payment, webhook and refund IDs from the live test (finding F-13 evidence).
