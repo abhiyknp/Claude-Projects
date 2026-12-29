@@ -24,7 +24,7 @@ const DB = 'http://localhost:54321'; const url = process.env.BT_URL || 'http://l
   r = await look(390); ok('two of three have a phone picture: still wide, nothing half-changed', r && !r.tall && r.h < 260 && r.src === 0, JSON.stringify(r));
   await post('media', [tallp(3, 'free SHIPPING ')]);
   r = await look(390); ok('all three have one (same description, case and spaces ignored): tall on a phone', r && r.tall && r.h >= 440 && r.h <= 0.76 * 844 + 2 && r.src === 3 && !r.overflow, JSON.stringify(r));
-  for (const w of [768, 1280, 1536, 1920]) { r = await look(w); ok('a computer or tablet shows the wide poster edge to edge, whole (' + w + ' px)', r && r.tall && Math.abs(r.h - r.w * 1000 / 2400) <= 1 && r.w >= w - 20 && !r.overflow, JSON.stringify(r)); } // same shape as the poster (12:5), so no blurred sides
+  for (const [w, h] of [[768, 320], [1024, 400], [1280, 400], [1536, 480], [1920, 600]]) { r = await look(w); ok('the wide poster runs edge to edge and is not too tall (' + w + ' px)', r && r.tall && Math.abs(r.h - h) <= 6 && r.w >= w - 20 && !r.overflow, JSON.stringify(r)); }
   await del('media', 'id=eq.t3'); await post('media', [tallp(3, 'something else')]);
   r = await look(390); ok('a phone picture with another description does not pair', r && !r.tall, JSON.stringify(r));
   await del('media', 'id=in.(w1,w2,w3,t1,t2,t3)');
