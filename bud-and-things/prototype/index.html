@@ -49,8 +49,8 @@ body.hold #app, body.hold .site-head, body.hold .site-foot, body.hold #offers-sl
 :root[data-skin="silk"] .site-head .icon-btn .count { background: #D6A34A; color: #080102; }
 :root[data-skin="silk"] .mobile-menu { background: #080102; border-top-color: rgba(214,163,74,.4); }
 :root[data-skin="silk"] .mobile-menu a { color: #FBE9C2; border-bottom-color: rgba(214,163,74,.25); }
-:root[data-skin="silk"] .logo .mark.wordmark { -webkit-mask-image: none; mask-image: none; background: url(assets/silk/logo-horizontal.webp) center / contain no-repeat; width: 300px; aspect-ratio: 1400 / 320; }
-:root[data-skin="silk"] .logo .mark.monogram { background-image: url(assets/silk/leaf.webp); width: 54px; aspect-ratio: 500 / 479; }
+:root[data-skin="silk"] .logo .mark.wordmark { -webkit-mask-image: none; mask-image: none; background: url(assets/silk/logo-horizontal.webp) center / contain no-repeat; width: 219px; aspect-ratio: 1400 / 320; }
+:root[data-skin="silk"] .logo .mark.monogram { background-image: url(assets/silk/leaf.webp); width: 52px; aspect-ratio: 500 / 479; }
 :root[data-skin="silk"] .mark.lockup { background-image: url(assets/silk/logo-stacked.webp); aspect-ratio: 1240 / 944; }
 :root[data-skin="silk"] .ink-light .mark.lockup, :root[data-skin="silk"] .dark-band .mark.lockup { background-image: url(assets/silk/logo-stacked.webp); }
 :root[data-skin="silk"] .mark.monogram { background-image: url(assets/silk/leaf.webp); aspect-ratio: 500 / 479; }
@@ -87,7 +87,8 @@ figure.gal img { aspect-ratio: auto; height: min(620px, 80vw); object-fit: cover
 .hero-logo .lockup { color: var(--sk-ink); }
 .ink-light .hero-logo .lockup { color: var(--sk-light); filter: drop-shadow(0 1px 6px rgba(20,12,8,.4)); }
 .logo .mark.monogram { display: none; width: 30px; }
-@media (max-width: 560px) { .logo .mark.wordmark { display: none; } .logo .mark.monogram { display: inline-block; } .logo { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; } }
+/* phones: the horizontal logo too, as wide as the icons allow; only very narrow phones get the leaf alone */
+@media (max-width: 560px) { .logo .mark.wordmark.wordmark { width: min(156px, calc(100vw - 246px)) !important; height: auto !important; } .logo { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; } }
 .band .opts button { display: inline-flex; align-items: center; gap: 10px; }
 .options button { display: flex; align-items: center; gap: 12px; }
 .options button svg { color: var(--terra-ink); }
@@ -175,7 +176,10 @@ body.public .proto { display: none; }
 
 /* header */
 .site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--head-bg); border-bottom: 1px solid var(--line); }
-.site-head > .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.site-head > .wrap { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.site-head .logo { line-height: 0; }
+@media (max-width: 560px) { .site-head > .wrap { min-height: 64px; padding-left: 16px; padding-right: 10px; gap: 4px; } }
+@media (max-width: 359px) { .logo .mark.wordmark { display: none; } .logo .mark.monogram { display: inline-block; } }
 .logo { font-family: var(--display); font-size: 20px; letter-spacing: .14em; text-decoration: none; white-space: nowrap; }
 .nav { display: flex; gap: 26px; font-size: 16px; font-weight: 500; }
 .nav a { text-decoration: none; padding: 10px 0; border-bottom: 2px solid transparent; }
@@ -2362,7 +2366,8 @@ function applyBrand() {
   const cssUrl = (v) => 'url("' + v.replace(/["\\\n]/g, encodeURIComponent) + '")';
   const base = (v) => `-webkit-mask-image:none!important;mask-image:none!important;background:${cssUrl(v)} center / contain no-repeat!important;`;
   const add = (role, sel, size) => { if (!u[role]) return; const im = new Image(); im.onload = () => { rules[role + sel] = `${sel}{${base(u[role])}${size ? `width:auto!important;height:${size}px;` : ''}aspect-ratio:${im.naturalWidth} / ${im.naturalHeight}!important}`; flush(); }; im.src = u[role]; };
-  add('logo-wide', '.logo .mark.wordmark', 44); add('logo-stack', '.mark.lockup', 0); add('logo-leaf', '.logo .mark.monogram', 44);
+  u['logo-wide'] = u['logo-wide'].replace(/(res\.cloudinary\.com\/[^/]+\/image\/upload\/)/, '$1e_trim/'); // cut empty space around the uploaded logo, so its size on screen is the logo itself
+  add('logo-wide', '.logo .mark.wordmark', 50); add('logo-stack', '.mark.lockup', 0); add('logo-leaf', '.logo .mark.monogram', 56);
   if (u['logo-leaf']) { rules.leaf = `.mark.monogram{${base(u['logo-leaf'])}}`; flush(); }
   if (u.favicon) { const links = [...document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]')]; if (!links.length) { const l = document.createElement('link'); l.rel = 'icon'; document.head.appendChild(l); links.push(l); } links.forEach((l) => { l.href = u.favicon; l.removeAttribute('type'); l.removeAttribute('sizes'); }); }
 }
