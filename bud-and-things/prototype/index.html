@@ -503,9 +503,11 @@ td input[type="number"] { width: 84px; min-height: 40px; }
 #bt-consent.cc-bar div { display: flex; gap: 8px; }
 #bt-consent button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 8px; cursor: pointer; border: 1px solid #D6A34A; background: transparent; color: #F8F0E4; }
 #bt-consent #cc-yes { background: #8F1834; border-color: #8F1834; }
-/* once chosen: only a small link beside the copyright line */
-#bt-consent.cc-chip { display: inline-flex; margin-left: 6px; }
-#bt-consent.cc-chip button { min-height: 44px; margin-block: -12px; padding: 0 6px; font-size: 13px; font-weight: 400; background: none; border: 0; color: #F3D79B; text-decoration: underline; }
+/* once chosen: only a small cookie icon beside the copyright line (44 px to tap) */
+#bt-consent.cc-chip { display: inline-flex; margin: -12px -12px -12px -8px; }
+#bt-consent.cc-chip button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: #D6A34A; }
+#bt-consent.cc-chip button:hover { color: #FBE9C2; }
+@media (max-width: 420px) { .foot-base .wrap:has(.cc-chip) { font-size: 13px; padding-inline: 12px; gap: 4px; } }
 @media (max-width: 520px) { #bt-consent.cc-bar { bottom: 8px; } body.app #bt-consent.cc-bar { bottom: 84px; } }
 @media (max-width: 760px) { body.has-buybar #bt-consent.cc-bar { bottom: 76px; } }
 .added-pop { position: fixed; top: 88px; right: 16px; width: min(380px, calc(100% - 32px)); z-index: 45; background: var(--ivory); border: 1px solid #D6A34A; border-top: 3px solid var(--cta, #8F1834); box-shadow: 0 18px 44px rgba(21,2,6,.3); padding: 14px 16px 16px; display: grid; gap: 12px; animation: addedIn .3s ease both; }
@@ -2562,7 +2564,7 @@ function consentSync() {
   if (el.dataset.state === String(choice)) return; el.dataset.state = String(choice);
   if (choice === 'yes' || choice === 'no') {
     el.className = 'cc-chip'; el.removeAttribute('role'); el.removeAttribute('aria-label');
-    el.innerHTML = '<button type="button" id="cc-change">Cookie choices</button>';
+    el.innerHTML = '<button type="button" id="cc-change" aria-label="Cookie choices" title="Cookie choices"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9 4 4 0 0 0 4.5 4.5A4 4 0 0 0 21 12z"/><path d="M8.5 9h.01M8 14h.01M12.5 12h.01M12 17h.01M16 15.5h.01" stroke-width="2.4"/></svg></button>';
     document.getElementById('cc-change').onclick = () => { document.getElementById('welcome-pop')?.remove(); consentSet(null); el.dataset.state = ''; consentSync(); const b = document.getElementById('cc-yes'); if (b) b.focus(); };
   } else {
     el.className = 'cc-bar'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cookie choices');
