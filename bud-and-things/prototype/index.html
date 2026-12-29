@@ -503,10 +503,13 @@ td input[type="number"] { width: 84px; min-height: 40px; }
 #bt-consent.cc-bar div { display: flex; gap: 8px; }
 #bt-consent button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 8px; cursor: pointer; border: 1px solid #D6A34A; background: transparent; color: #F8F0E4; }
 #bt-consent #cc-yes { background: #8F1834; border-color: #8F1834; }
-#bt-consent.cc-chip { position: fixed; left: 8px; bottom: 8px; z-index: 40; }
-#bt-consent.cc-chip button { min-height: 32px; padding: 0 10px; font-size: 12px; font-weight: 500; background: rgba(248,240,228,.92); color: #7A1229; border-color: #D6A34A; }
-body.app #bt-consent.cc-chip { bottom: 88px; }
+/* once chosen: only a small cookie icon beside the copyright line (44 px to tap) */
+#bt-consent.cc-chip { display: inline-flex; margin: -12px -12px -12px -8px; }
+#bt-consent.cc-chip button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: #D6A34A; }
+#bt-consent.cc-chip button:hover { color: #FBE9C2; }
+@media (max-width: 420px) { .foot-base .wrap:has(.cc-chip) { font-size: 13px; padding-inline: 12px; gap: 4px; } }
 @media (max-width: 520px) { #bt-consent.cc-bar { bottom: 8px; } body.app #bt-consent.cc-bar { bottom: 84px; } }
+@media (max-width: 760px) { body.has-buybar #bt-consent.cc-bar { bottom: 76px; } }
 .added-pop { position: fixed; top: 88px; right: 16px; width: min(380px, calc(100% - 32px)); z-index: 45; background: var(--ivory); border: 1px solid #D6A34A; border-top: 3px solid var(--cta, #8F1834); box-shadow: 0 18px 44px rgba(21,2,6,.3); padding: 14px 16px 16px; display: grid; gap: 12px; animation: addedIn .3s ease both; }
 .added-x { position: absolute; top: 4px; right: 4px; }
 .added-row { display: flex; gap: 12px; align-items: center; padding-right: 36px; }
@@ -1106,7 +1109,7 @@ body.app .why-band { padding-bottom: 96px; }
 .foot-assure svg { width: 22px; height: 22px; flex: none; color: var(--caramel); }
 @media (max-width: 700px) { .foot-assure { grid-template-columns: 1fr; } }
 .foot-base { background: var(--choc); color: #FBE9C2; font-size: 14px; }
-.foot-base .wrap { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; padding-block: 16px; }
+.foot-base .wrap { display: flex; flex-flow: row wrap; justify-content: center; align-items: center; text-align: center; gap: 6px; padding-block: 16px; }
 @media (max-width: 1000px) { .site-foot .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
 /* story page */
 .story-top { background: var(--choc); color: var(--ivory); overflow: hidden; position: relative; }
@@ -2557,16 +2560,18 @@ function consentSync() {
   if (!on) { if (el) el.remove(); return; }
   const choice = consentGet();
   if (!el) { el = document.createElement('div'); el.id = 'bt-consent'; document.body.appendChild(el); }
+  const home = (choice === 'yes' || choice === 'no') && document.querySelector('#foot-copy')?.parentNode || document.body; if (el.parentNode !== home) home.appendChild(el); // once chosen, the button to change it sits beside the copyright line, not over the page
   if (el.dataset.state === String(choice)) return; el.dataset.state = String(choice);
   if (choice === 'yes' || choice === 'no') {
     el.className = 'cc-chip'; el.removeAttribute('role'); el.removeAttribute('aria-label');
-    el.innerHTML = '<button type="button" id="cc-change">Cookie choices</button>';
-    document.getElementById('cc-change').onclick = () => { consentSet(null); el.dataset.state = ''; consentSync(); const b = document.getElementById('cc-yes'); if (b) b.focus(); };
+    el.innerHTML = '<button type="button" id="cc-change" aria-label="Cookie choices" title="Cookie choices"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9 4 4 0 0 0 4.5 4.5A4 4 0 0 0 21 12z"/><path d="M8.5 9h.01M8 14h.01M12.5 12h.01M12 17h.01M16 15.5h.01" stroke-width="2.4"/></svg></button>';
+    document.getElementById('cc-change').onclick = () => { document.getElementById('welcome-pop')?.remove(); consentSet(null); el.dataset.state = ''; consentSync(); const b = document.getElementById('cc-yes'); if (b) b.focus(); };
   } else {
     el.className = 'cc-bar'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cookie choices');
-    el.innerHTML = '<p>We use cookies from Meta and Google to see which pieces people love and to show our ads. They only start if you say yes. Read our <a href="#privacy">privacy policy</a>.</p><div><button type="button" id="cc-yes">Accept</button><button type="button" id="cc-no">No thanks</button></div>';
+    const what = px && ga ? 'We use cookies from Meta and Google to see which pieces people love and to show our ads.' : px ? 'We use cookies from Meta to see which pieces people love and to show our ads.' : 'May we use Google Analytics cookies to see how people find and use our shop?'; // names only what is switched on
+    el.innerHTML = '<p>' + what + ' They only start if you say yes. Read our <a href="#privacy">privacy policy</a>.</p><div><button type="button" id="cc-yes">Accept</button><button type="button" id="cc-no">No thanks</button></div>';
     document.getElementById('cc-yes').onclick = () => { consentSet('yes'); consentSync(); adsLoad(); };
-    document.getElementById('cc-no').onclick = () => { consentSet('no'); consentSync(); };
+    document.getElementById('cc-no').onclick = () => { consentSet('no'); consentSync(); adsStop(); };
   }
 }
 // ad and analytics tags: loaded only when the owner has added an id in Settings, and only for real visitors
@@ -2576,6 +2581,13 @@ function adsLoad() {
   const add = (src) => { const el = document.createElement('script'); el.async = true; el.src = src; document.head.appendChild(el); };
   if (px) { const f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); }; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; window._fbq = f; add('https://connect.facebook.net/en_US/fbevents.js'); fbq('init', px); fbq('track', 'PageView'); }
   if (/^G-[A-Z0-9]+$/i.test(ga)) { window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', ga); add('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga)); }
+}
+// "No thanks" after an earlier "Accept": clear the cookies the tags left, then reload so nothing keeps counting
+function adsStop() {
+  if (!adsLoad.done) return;
+  const id = String(SET.gaId || '').trim(); if (id) window['ga-disable-' + id] = true;
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((k) => /^(_ga|_gid|_fbp|_fbc)/.test(k)).forEach((k) => ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach((d) => { document.cookie = k + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); }));
+  location.reload();
 }
 function adsTrack(name, d) {
   const fb = { product_view: ['ViewContent', { content_ids: [d.id] }], add_to_cart: ['AddToCart', { content_ids: [d.sku] }], checkout_start: ['InitiateCheckout', {}], purchase: ['Purchase', { value: d.value, currency: 'INR' }], signup: ['Lead', {}], bulk_enquiry: ['Contact', {}] }[name];
@@ -6921,7 +6933,7 @@ const WELCOME_OFF = /^(admin|checkout|cart|pay|bill|order|i|b|account|track)(-|$
 // the welcome gift must never sit on top of the cart, checkout or sign-in, or on top of the "added to your cart" note
 function welcomeGuard() { const el = document.getElementById('welcome-pop'); if (el && (WELCOME_OFF.test(route()) || UI.added || UI.drawer)) { el.remove(); WPOP.done = true; } }
 window.addEventListener('hashchange', welcomeGuard);
-function welcomeReady() { const r = route(); return !WPOP.done && SET.welcomeCode && +SET.welcomeOff && homeOrder().includes('welcome') && !gated() && !BTDB.owner() && !WELCOME_OFF.test(r) && !(S.account) && !(S.orders && S.orders.length); }
+function welcomeReady() { const r = route(); return !WPOP.done && !document.querySelector('.cc-bar') && /* the cookie question first, one card at a time */ SET.welcomeCode && +SET.welcomeOff && homeOrder().includes('welcome') && !gated() && !BTDB.owner() && !WELCOME_OFF.test(r) && !(S.account) && !(S.orders && S.orders.length); }
 function welcomeShow() {
   if (!welcomeReady() || document.getElementById('welcome-pop')) return; try { if (localStorage.getItem('bt-welcome-seen')) { WPOP.done = true; return; } localStorage.setItem('bt-welcome-seen', '1'); } catch (e) { /* private window: it shows once per visit */ } WPOP.done = true;
   const el = document.createElement('aside'); el.id = 'welcome-pop'; el.className = 'wpop'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Your welcome gift');
