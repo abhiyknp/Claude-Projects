@@ -497,15 +497,19 @@ td input[type="number"] { width: 84px; min-height: 40px; }
 .nx{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;max-width:290px}.nx .btn.small,.nx summary.btn{min-height:32px;padding:0 12px;font-size:12px;line-height:30px;white-space:nowrap}.nx .btn.ghost{border-color:rgba(21,2,6,.25);font-weight:600}.nx-more{position:relative}.nx-more summary{list-style:none;cursor:pointer;display:inline-block;color:var(--maroon)}.nx-more summary::-webkit-details-marker{display:none}.nx-more summary::after{content:" \25BE"}.nx-more[open] summary::after{content:" \25B4"}.nx-more[open]{flex:1 0 100%}.nx-more>div{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:4px;border:1px solid rgba(21,2,6,.18);background:#fff}.nx-more>div .btn{width:100%;border:0;background:transparent;text-align:left;font-weight:600;box-shadow:none;white-space:normal;line-height:1.25;padding:7px 8px;height:auto;box-sizing:border-box;display:block;overflow-wrap:anywhere}.nx-more>div .btn:hover{background:rgba(143,24,52,.08)}.nx-more>div .nx-danger{color:#b00020}
 .oo-row{display:grid;grid-template-columns:1fr 54px 96px;gap:6px;margin-bottom:6px}.oo-row select,.oo-row input{min-width:0}.pm-box select{padding:10px 40px 10px 10px;border:1px solid var(--line2);background-color:#fff;font:inherit}.pm-tot{font:700 18px Georgia,serif;color:var(--maroon);margin:8px 0}.pm-err{color:#a11;font-size:14px;margin:6px 0}
 /* cookie consent: Silk Maroon and Gold */
-#bt-consent.cc-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 70; max-width: 640px; margin: 0 auto; background: #150206; color: #F8F0E4; border: 1px solid #D6A34A; border-radius: 10px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; box-shadow: 0 8px 28px rgba(21,2,6,.35); font-size: 14px; line-height: 1.45; }
-#bt-consent.cc-bar p { margin: 0; flex: 1 1 260px; }
-#bt-consent.cc-bar a { color: #D6A34A; text-decoration: underline; }
-#bt-consent.cc-bar div { display: flex; gap: 8px; }
-#bt-consent button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 8px; cursor: pointer; border: 1px solid #D6A34A; background: transparent; color: #F8F0E4; }
-#bt-consent #cc-yes { background: #8F1834; border-color: #8F1834; }
-#bt-consent.cc-chip { display: flex; justify-content: center; padding: 4px 16px 14px; }
-#bt-consent.cc-chip button { min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 500; background: none; color: #F3D79B; border: 0; text-decoration: underline; }
-@media (max-width: 520px) { #bt-consent.cc-bar { bottom: 8px; } body.app #bt-consent.cc-bar { bottom: 84px; } }
+/* cookie question: one thin strip along the bottom, small text; the buttons keep a 44 px tap area inside a thinner drawing */
+#bt-consent.cc-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: #150206; color: #F8F0E4; border-top: 1px solid #D6A34A; padding: 0 16px env(safe-area-inset-bottom, 0px); display: flex; gap: 6px 14px; align-items: center; justify-content: center; font-size: 13px; line-height: 1.3; }
+#bt-consent.cc-bar p { margin: 0; }
+#bt-consent.cc-bar a { color: #F3D79B; text-decoration: underline; white-space: nowrap; }
+#bt-consent.cc-bar div { display: flex; gap: 8px; flex: none; }
+#bt-consent button { font: inherit; font-weight: 600; cursor: pointer; background: none; border: 0; color: #F8F0E4; }
+#bt-consent.cc-bar button { min-height: 44px; padding: 8px 0; }
+#bt-consent.cc-bar button span { display: flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 6px; border: 1px solid #D6A34A; white-space: nowrap; }
+#bt-consent #cc-yes span { background: #8F1834; }
+#bt-consent.cc-chip { display: inline-flex; margin-left: 6px; }
+#bt-consent.cc-chip button { min-height: 44px; margin-block: -12px; padding: 0 6px; font-size: 13px; font-weight: 400; color: #F3D79B; text-decoration: underline; }
+body.app #bt-consent.cc-bar { bottom: 72px; }
+@media (max-width: 760px) { #bt-consent.cc-bar { font-size: 12px; padding-inline: 12px; gap: 8px; justify-content: space-between; } #bt-consent.cc-bar button span { padding: 0 9px; } #bt-consent.cc-bar .cc-more { display: none; } #bt-consent.cc-bar { transition: bottom .25s ease; } body.has-buybar #bt-consent.cc-bar { bottom: 68px; } }
 .added-pop { position: fixed; top: 88px; right: 16px; width: min(380px, calc(100% - 32px)); z-index: 45; background: var(--ivory); border: 1px solid #D6A34A; border-top: 3px solid var(--cta, #8F1834); box-shadow: 0 18px 44px rgba(21,2,6,.3); padding: 14px 16px 16px; display: grid; gap: 12px; animation: addedIn .3s ease both; }
 .added-x { position: absolute; top: 4px; right: 4px; }
 .added-row { display: flex; gap: 12px; align-items: center; padding-right: 36px; }
@@ -1105,7 +1109,7 @@ body.app .why-band { padding-bottom: 96px; }
 .foot-assure svg { width: 22px; height: 22px; flex: none; color: var(--caramel); }
 @media (max-width: 700px) { .foot-assure { grid-template-columns: 1fr; } }
 .foot-base { background: var(--choc); color: #FBE9C2; font-size: 14px; }
-.foot-base .wrap { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; padding-block: 16px; }
+.foot-base .wrap { display: flex; flex-flow: row wrap; justify-content: center; align-items: center; text-align: center; gap: 6px; padding-block: 16px; }
 @media (max-width: 1000px) { .site-foot .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
 /* story page */
 .story-top { background: var(--choc); color: var(--ivory); overflow: hidden; position: relative; }
@@ -2556,7 +2560,7 @@ function consentSync() {
   if (!on) { if (el) el.remove(); return; }
   const choice = consentGet();
   if (!el) { el = document.createElement('div'); el.id = 'bt-consent'; document.body.appendChild(el); }
-  const home = (choice === 'yes' || choice === 'no') && document.querySelector('.site-foot') || document.body; if (el.parentNode !== home) home.appendChild(el); // once chosen, the button to change it sits at the end of the footer, not over the page
+  const home = (choice === 'yes' || choice === 'no') && document.querySelector('#foot-copy')?.parentNode || document.body; if (el.parentNode !== home) home.appendChild(el); // once chosen, the button to change it sits beside the copyright line, not over the page
   if (el.dataset.state === String(choice)) return; el.dataset.state = String(choice);
   if (choice === 'yes' || choice === 'no') {
     el.className = 'cc-chip'; el.removeAttribute('role'); el.removeAttribute('aria-label');
@@ -2564,8 +2568,8 @@ function consentSync() {
     document.getElementById('cc-change').onclick = () => { document.getElementById('welcome-pop')?.remove(); consentSet(null); el.dataset.state = ''; consentSync(); const b = document.getElementById('cc-yes'); if (b) b.focus(); };
   } else {
     el.className = 'cc-bar'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cookie choices');
-    const what = px && ga ? 'We use cookies from Meta and Google to see which pieces people love and to show our ads.' : px ? 'We use cookies from Meta to see which pieces people love and to show our ads.' : 'May we use Google Analytics cookies to see how people find and use our shop?'; // names only what is switched on
-    el.innerHTML = '<p>' + what + ' They only start if you say yes. Read our <a href="#privacy">privacy policy</a>.</p><div><button type="button" id="cc-yes">Accept</button><button type="button" id="cc-no">No thanks</button></div>';
+    const what = px && ga ? ['Meta and Google', 'to see what people love and show our ads'] : px ? ['Meta', 'to see what people love and show our ads'] : ['Google Analytics', 'to see how people find and use our shop']; // names only what is switched on
+    el.innerHTML = `<p>Allow ${what[0]} cookies<span${px ? '' : ' class="cc-more"'}>, ${what[1]}</span>? <a href="#privacy">Privacy policy</a></p><div><button type="button" id="cc-yes"><span>Accept</span></button><button type="button" id="cc-no"><span>No thanks</span></button></div>`;
     document.getElementById('cc-yes').onclick = () => { consentSet('yes'); consentSync(); adsLoad(); };
     document.getElementById('cc-no').onclick = () => { consentSet('no'); consentSync(); adsStop(); };
   }
